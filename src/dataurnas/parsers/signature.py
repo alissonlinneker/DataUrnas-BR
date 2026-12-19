@@ -496,7 +496,7 @@ def formato_mldsa87(sig: bytes) -> bool:
         if fim < ini or fim > 75:
             return False
         grupo = posicoes[ini:fim]
-        if any(x >= y for x, y in zip(grupo, grupo[1:])):
+        if any(x >= y for x, y in zip(grupo, grupo[1:], strict=False)):
             return False
         ini = fim
     return ini > 0 and not any(posicoes[ini:])
