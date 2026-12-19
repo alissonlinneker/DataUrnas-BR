@@ -18,16 +18,18 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 > [!CAUTION]
 > ## Alerta grave: falhas de controle na eleição de 2026
 >
-> Uma adulteração feita na origem, dentro do software da urna, **não seria percebida por quem só tem os dados públicos**. Além disso:
+> Uma adulteração feita na origem, dentro do software da urna, **não seria percebida por quem só tem os dados públicos**, e não existe registro do voto feito fora desse software para recontar. Além disso:
 >
+> - **Geração de chaves excluída dos testes públicos:** está escrito nos editais de 2016 a 2025 que lemos. A comissão avaliadora pediu a inclusão, e o relatório de 2021 registra: "O TSE não atendeu esta recomendação". **[Ver os documentos](docs/testes-publicos-seguranca.md)**
 > - **Certificado vencido:** um quinto dos boletins (199.942) depende de uma autoridade certificadora vencida desde 18/07/2026.
 > - **Emissões sem registro público:** 54 certificados de urna foram emitidos depois do vencimento, e 892 números de série intermediários não têm explicação.
-> - **Teste de integridade com ponto cego:** encerra às 17h, e seus arquivos são vedados ao público.
+> - **Liberação sem responsável identificado:** em cerca de um terço das liberações manuais da amostra, o log não permite saber qual mesário autorizou o voto.
+> - **Teste de integridade com ponto cego:** a norma manda encerrar às 17h, e os arquivos do teste são vedados ao público.
 > - **Urnas trituradas em novembro:** não localizamos lista pública de números de série.
 >
 > **Não encontramos prova de que alguém tenha usado essas falhas:** nenhum voto, boletim ou soma alterados. As duas coisas são verdade ao mesmo tempo.
 >
-> **[Ler as 8 falhas, com provas e gravidade](docs/falhas-de-controle-2026.md)** · **[Checklist com prazo em 12/01/2027](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido)**
+> **[Ler as 10 falhas, com provas e gravidade](docs/falhas-de-controle-2026.md)** · **[Checklist com prazo em 12/01/2027](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido)** · **[Textos para pedir respostas ao TSE](docs/pedidos-lai-tse-2026.md)**
 >
 > Auditoria independente de dados públicos, não orientação jurídica.
 
@@ -772,8 +774,10 @@ DataUrnas-BR/
 | [Veredicto da auditoria 2026](docs/veredicto-auditoria-2026.md) | Veredicto dos dois turnos de 2026: 27 verificações, limites e 13 pendências para o TSE |
 | [RDV x BU x log (2026)](docs/rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](docs/certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
-| [Alerta: falhas de controle](docs/falhas-de-controle-2026.md) | Oito falhas com prova, gravidade e limite, e o que o TSE diz sobre criptografia pós-quântica |
+| [Alerta: falhas de controle](docs/falhas-de-controle-2026.md) | Dez falhas com prova, gravidade e limite, e o que o TSE diz sobre criptografia pós-quântica |
 | [Certificado vencido da AC URNA](docs/ac-urna-vencida-2026.md) | Alcance do certificado vencido, emissões após o vencimento, efeito no voto e urnas trituradas |
+| [Testes públicos de segurança](docs/testes-publicos-seguranca.md) | O que os editais de 2016 a 2025 excluem, a recomendação não atendida e os modelos de urna que ficaram de fora |
+| [Pedidos ao TSE (LAI)](docs/pedidos-lai-tse-2026.md) | Textos prontos de acesso à informação e de representação ao Ministério Público |
 | [Consistência dos BUs (2026)](docs/auditoria-consistencia-bu-2026.md) | Valores impossíveis, somas, repetições e horários nos BUs dos dois turnos |
 | [Verificações externas do 2º turno](docs/verificacoes-externas-2turno-2026.md) | Teste de integridade, hashes, BU impresso, código-fonte e linha do tempo da totalização |
 | [Prorrogação da votação](docs/prorrogacao-votacao-2turno-2026.md) | Fontes primárias sobre a prorrogação até 19h no 2º turno |

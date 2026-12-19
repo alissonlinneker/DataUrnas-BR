@@ -12,6 +12,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
+- Alerta de falhas de controle com 10 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
+- Textos para pedidos de acesso à informação e representação ao Ministério Público (`docs/pedidos-lai-tse-2026.md`).
 - Confronto da correspondência efetivada do 2º turno com os BUs (`docs/confronto-dados-abertos-2026.md`, seção 4.7): urna e código de carga iguais nas 499.207 seções; as 17 seções assinadas por outra urna constam como BU gerado pelo Recuperador de Dados.
 
 ## [0.3.0] - 2026-10-30

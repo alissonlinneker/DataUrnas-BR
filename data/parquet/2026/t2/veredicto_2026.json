@@ -33,7 +33,7 @@
   },
   "alerta": {
     "titulo": "Alerta grave: falhas de controle na eleição de 2026",
-    "texto": "Uma adulteração feita na origem, dentro do software da urna, não seria percebida por quem só tem os dados públicos. Um quinto dos boletins (199.942) depende de uma autoridade certificadora vencida desde 18/07/2026, o teste de integridade tem ponto cego e não localizamos lista pública dos números de série das urnas trituradas em novembro. Não encontramos prova de que alguém tenha usado essas falhas: nenhum voto, boletim ou soma alterados.",
+    "texto": "Uma adulteração feita na origem, dentro do software da urna, não seria percebida por quem só tem os dados públicos, e não existe registro do voto feito fora desse software para recontar. Os editais dos testes públicos de segurança excluem a geração de chaves, apesar de recomendação da comissão avaliadora. Um quinto dos boletins (199.942) depende de uma autoridade certificadora vencida desde 18/07/2026, o teste de integridade tem ponto cego e não localizamos lista pública dos números de série das urnas trituradas em novembro. Não encontramos prova de que alguém tenha usado essas falhas: nenhum voto, boletim ou soma alterados.",
     "documento": "docs/falhas-de-controle-2026.md"
   },
   "veredicto": {

@@ -1,0 +1,96 @@
+# Pedidos de informação ao TSE (Lei de Acesso à Informação)
+
+Textos prontos para copiar e colar. Qualquer pessoa pode enviar, sem advogado e sem explicar o motivo (Lei 12.527/2011, art. 10). Envie **um pedido por assunto**, para que a negativa de um não derrube os outros.
+
+## Onde e como enviar
+
+1. Página da [Ouvidoria do TSE](https://www.tse.jus.br/servicos-eleitorais/servicos/ouvidoria-tse). Escolha **pedido de acesso à informação**, não reclamação nem sugestão. Telefones divulgados: 0800 648 0005 e (61) 3030-8700.
+2. Guarde o número de protocolo, a data e uma captura da tela.
+3. Prazo de resposta: 20 dias, com prorrogação justificada de mais 10 (art. 11). O recesso de fim de ano pode atrasar.
+4. Se negarem ou responderem pela metade, há recurso em 10 dias contados da ciência (art. 15). Segundo a Ouvidoria, o link para recorrer vem no e-mail da resposta.
+5. Publique protocolo e resposta na [issue #21](https://github.com/alissonlinneker/DataUrnas-BR/issues/21), sem CPF, endereço, telefone ou e-mail.
+
+A Lei de Acesso à Informação serve para obter documentos. Ela não obriga ninguém a preservar equipamento. Para isso, o caminho sem advogado é uma representação ao Ministério Público Eleitoral (último texto desta página).
+
+## Pedido 1: uso do certificado vencido da AC URNA
+
+> Com base na Lei 12.527/2011, solicito cópia dos documentos abaixo, em formato digital.
+>
+> O certificado da AC URNA (número de série 3, emitido pela AC RAIZ UE) venceu em 18/07/2026 e foi usado nos dois turnos das Eleições 2026. A resposta da Ouvidoria de protocolo 83750013171342, de 27/11/2026, conforme noticiado pela imprensa, informa que ele não foi renovado nem substituído e que o uso foi excepcional.
+>
+> 1. Ato, despacho, parecer ou ata que autorizou o uso após o vencimento, com data e autoridade responsável.
+> 2. Documento que mostre a data em que a área técnica identificou o vencimento.
+> 3. Análise de risco e justificativa técnica para não renovar o certificado.
+> 4. Norma ou política de certificação que rege a AC URNA, incluindo regras de validade, renovação e guarda da chave privada.
+> 5. Informação sobre se a AC URNA participa de alguma etapa de verificação do software da urna e, em caso positivo, de qual etapa.
+>
+> Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
+
+## Pedido 2: certificados emitidos após o vencimento
+
+> Com base na Lei 12.527/2011, solicito, em planilha, o registro de emissão da AC URNA para todos os números de série acima de 3452474, com: número de série, identificação da urna, modelo, data e hora de emissão, motivo, situação atual e destino do equipamento (seção, reserva, treinamento, teste, manutenção ou outro).
+>
+> Nos arquivos públicos dos dois turnos aparecem 54 certificados emitidos após 18/07/2026, dentro de uma faixa de 946 números de série. Solicito também:
+>
+> 1. A quantidade total de certificados emitidos após 18/07/2026.
+> 2. A lista de certificados revogados da AC URNA, AC UE2020 e AC UE2022.
+> 3. Os certificados públicos da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2.
+>
+> Certificados e listas de revogação são públicos por natureza. Se algum campo da planilha for considerado sigiloso, solicito os demais.
+
+## Pedido 3: descarte de urnas
+
+> Com base na Lei 12.527/2011, solicito sobre o descarte de urnas dos modelos 2009, 2010 e 2011:
+>
+> 1. Planilha com modelo, número interno, número de série ou patrimônio, TRE de origem, data de retirada e data de destruição.
+> 2. Íntegra dos contratos TSE 52/2023 e 53/2025, com projeto básico, termos aditivos e relatórios de fiscalização.
+> 3. Laudos, atas ou certificados de destruição, inclusive os das etapas de novembro de 2026.
+> 4. Procedimento aplicado às memórias internas, mídias e módulos de segurança antes da destruição.
+> 5. Quantidade de urnas adquiridas, descartadas, perdidas e em estoque, por modelo, com a explicação da diferença entre as adquiridas e as destinadas a descarte nos modelos 2010 e 2011.
+> 6. Previsão de descarte das urnas dos modelos 2013 e 2015 usadas nas Eleições 2026.
+
+## Pedido 4: Teste de Integridade e Teste de Autenticidade
+
+> Com base na Lei 12.527/2011, solicito, para os dois turnos das Eleições 2026:
+>
+> 1. Planilha das urnas testadas, com UF, município, zona, seção, modelo, horário de início e de encerramento e resultado.
+> 2. Relação de todas as divergências registradas, com cargo, quantidade de votos, causa apontada e ata, incluindo as noticiadas no Distrito Federal.
+> 3. Relatórios do Teste de Autenticidade, com os resumos digitais (hashes) emitidos por cada urna.
+> 4. Relatório consolidado da empresa de auditoria contratada e o respectivo contrato.
+>
+> Caso o art. 66-J da Resolução 23.673/2021 seja invocado para algum item, solicito a entrega dos demais.
+
+## Pedido 5: ocorrências nos arquivos do 2º turno
+
+> Com base na Lei 12.527/2011, solicito documentos (atas, registros de ocorrência ou relatórios técnicos) sobre:
+>
+> 1. As seções com boletim gerado pelo Recuperador de Dados (RED) nos dois turnos, entre elas SP 64777/0393/0312, RJ 58696/0027/0139 e ES 57932/0009/0085: quem autorizou, qual urna foi usada e a ata correspondente.
+> 2. A seção SP 71072/0389/0154, 1º turno, em que o log registra, às 12:57:59, "Erro na verificação de assinatura do arquivo - uenux.vsu" e a votação prossegue: o que é esse arquivo e qual é a regra do sistema para essa falha.
+> 3. Os pacotes de arquivos de urna republicados em 03/11/2026 (MG e MA no 1º turno, SP no 2º): o que mudou e por quê.
+> 4. O significado do horário de recebimento publicado no arquivo `aux.json` de cada seção.
+
+## Pedido 6: verificação do software
+
+> Com base na Lei 12.527/2011, solicito:
+>
+> 1. A chave pública e a identificação do algoritmo usados na assinatura de software dos arquivos de resultado (usuário SEVIN), para que terceiros possam verificá-la.
+> 2. As listas de resumos digitais (hashes) dos sistemas lacrados em 2026 com a assinatura digital do TSE e das entidades presentes.
+> 3. Os relatórios ou registros das entidades que inspecionaram o código-fonte de 2026.
+> 4. Informação sobre a existência de mecanismo que permita provar, depois da eleição, qual software estava em execução em cada urna.
+
+## Representação ao Ministério Público Eleitoral: preservação das urnas
+
+Qualquer cidadão pode enviar pelo [MPF Serviços](https://www.mpf.mp.br/mpfservicos), opção de representação ou denúncia. É o pedido **mais urgente**: pelo art. 272 da Resolução TSE 23.751/2026, as urnas e mídias ficam lacradas só até 12/01/2027.
+
+> Solicito que o Ministério Público Eleitoral avalie requerer a preservação das urnas, memórias e mídias usadas nas Eleições 2026, com prioridade para as dos modelos 2013 e 2015.
+>
+> Fatos, verificáveis em arquivos públicos do TSE:
+>
+> 1. Os certificados dessas urnas foram emitidos pela AC URNA, vencida em 18/07/2026. Ela está na cadeia de 199.942 boletins dos dois turnos.
+> 2. Há 54 certificados de urna emitidos após o vencimento, usados em 98 boletins.
+> 3. O termo de referência do Pregão TSE 90005/2026, item 3.3.2.1, prevê a saída das urnas do modelo 2013 do contrato de manutenção em dezembro de 2026.
+> 4. O art. 272 da Resolução TSE 23.751/2026 mantém urnas e mídias lacradas somente até 12/01/2027, salvo impedimento decorrente de ação judicial.
+>
+> Não afirmo que houve fraude. A auditoria independente que realizei não encontrou voto, boletim ou soma alterados. O pedido é para que a prova física continue disponível até que as perguntas sejam respondidas.
+>
+> Relatório técnico: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/ac-urna-vencida-2026.md

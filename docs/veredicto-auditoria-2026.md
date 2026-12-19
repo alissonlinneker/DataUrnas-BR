@@ -46,7 +46,7 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 
 ## O que não pode ser verificado com dados públicos
 
-**As falhas de controle, com gravidade e prova, estão em `docs/falhas-de-controle-2026.md`.**
+**As falhas de controle, com gravidade e prova, estão em `docs/falhas-de-controle-2026.md`.** O que os testes públicos de segurança excluem está em `docs/testes-publicos-seguranca.md`.
 
 A explicação completa (quem garante o quê, quais assinaturas existem, o que é impossível sem código-fonte e compilação reproduzível, e alertas) está em `docs/cadeia-de-confianca-2026.md`.
 
