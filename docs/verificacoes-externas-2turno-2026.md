@@ -319,7 +319,7 @@ Resumo dos resultados. O método e os limites estão em [reconferência de dezem
 | Portal de dados abertos | 1.465 recursos responderam; nenhuma exclusão encontrada; 0 divergência de voto com os BUs |
 | Lista de certificados revogados da AC DIVULGACAO, que assina os resultados (cópia de 06/11/2026 no Internet Archive) | assinatura válida, 0 revogados; a lista da autoridade raiz não foi obtida |
 
-- **Pacotes do 1º turno.** O Internet Archive guarda a versão de 07/10/2026 de 23 UFs. Ela está sendo comparada com a atual por nome, tamanho e CRC-32. Nas 21 UFs já conferidas, BUs, logs, RDVs e assinaturas são iguais. Em 22/10 entraram só as imagens do BU e, no MA, também o RDV da seção 07846/0074/0228 ([republicação do MA](ma-republicacao-2026.md)).
+- **Pacotes do 1º turno.** O Internet Archive guarda a versão de 07/10/2026 de 23 UFs. Ela está sendo comparada com a atual por nome, tamanho e CRC-32. Nas 22 UFs já conferidas, BUs, logs, RDVs e assinaturas são iguais. Em 22/10 entraram só as imagens do BU e, no MA, também o RDV da seção 07846/0074/0228 ([republicação do MA](ma-republicacao-2026.md)).
 - **Releitura completa por SHA-512.** Ainda em andamento. No 2º turno, AC, AL, AM, AP e BA terminaram com 0 problemas.
 - **Limite.** Isso prova que os arquivos não mudaram depois da publicação. Não prova qual programa gerou cada boletim ([falhas de controle](falhas-de-controle-2026.md)).
 

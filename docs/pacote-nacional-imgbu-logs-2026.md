@@ -303,9 +303,9 @@ Lista completa, com os números dos dois lados, em `data/parquet/2026/pacote_nac
 
 O TSE trocou pacotes do 1º turno depois de publicados: há versões de 07/10, e as atuais são de 22/10 (a do MA e a de MG, de 03/11). O Internet Archive guardou a versão de 07/10 de 23 UFs. Em 19/12/2026, o índice dessa versão foi comparado com o da atual por nome, tamanho e CRC-32.
 
-UFs já concluídas (21, com 245.227 BUs): AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE e TO.
+UFs já concluídas (22, com 246.537 BUs): AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE, TO e ZZ (exterior).
 
-| Arquivos nas 21 UFs | Resultado |
+| Arquivos nas 22 UFs | Resultado |
 |---|---|
 | BUs, logs e assinaturas | todos iguais; nenhum retirado |
 | RDVs | todos iguais; 1 acrescentado, o da seção [MA 07846/0074/0228](ma-republicacao-2026.md#cópia-de-07102026-no-internet-archive) |
@@ -315,7 +315,7 @@ Limites:
 
 - CRC-32 e tamanho não são hash criptográfico. Uma alteração feita de propósito poderia, em tese, manter os dois.
 - A versão arquivada é a de 07/10. No MA, não é a que esteve no ar entre 22/10 e 03/11.
-- SP e o exterior (ZZ), que têm cópia, ainda não têm resultado registrado aqui. Para BA, GO, MG, RJ e RN não foi localizada cópia.
+- SP tem cópia, mas o Internet Archive não conseguiu entregá-la em 19/12, e ainda não há resultado registrado aqui. Para BA, GO, MG, RJ e RN não foi localizada cópia.
 
 Código: `scripts/ele2026/comparar_pacotes_arquivados.py`. Outras conferências da mesma data: [reconferência de dezembro](reconferencia-dezembro-2026.md).
 
