@@ -480,6 +480,28 @@ def _verificador_hw(info: dict, algoritmo: str):
     return None, f"algoritmo de hardware não suportado: {algoritmo}"
 
 
+def formato_mldsa87(sig: bytes) -> bool:
+    """Tell whether a signature ends like ML-DSA-87 (FIPS 204, post-quantum).
+
+    That format closes with 75 position bytes and 8 cumulative counters:
+    counters never decrease, positions grow inside each group and the unused
+    ones are zero. This recognizes the format only; it does not verify the
+    signature, which needs the public key the TSE does not publish.
+    """
+    if len(sig) < 83:
+        return False
+    posicoes, contadores = sig[-83:-8], sig[-8:]
+    ini = 0
+    for fim in contadores:
+        if fim < ini or fim > 75:
+            return False
+        grupo = posicoes[ini:fim]
+        if any(x >= y for x, y in zip(grupo, grupo[1:])):
+            return False
+        ini = fim
+    return ini > 0 and not any(posicoes[ini:])
+
+
 def verificar_vsc(raw: bytes, arquivos_verificar: set[str] | None = None) -> dict:
     """Verifica criptograficamente o arquivo de assinatura de 2026.
 
