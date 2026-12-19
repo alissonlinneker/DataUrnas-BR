@@ -20,7 +20,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 >
 > Uma adulteração feita na origem, dentro do software da urna, **não seria percebida por quem só tem os dados públicos**, e não existe registro do voto feito fora desse software para recontar. Além disso:
 >
-> - **Geração de chaves e compilação excluídas dos testes públicos:** está escrito nos seis editais de 2016 a 2025, inclusive no que valeu para 2026. Esses pontos estão por trás dos **998.414 boletins** dos dois turnos. A comissão avaliadora pediu a inclusão, e o relatório de 2021 registra: "O TSE não atendeu esta recomendação". **[Ver os documentos](docs/testes-publicos-seguranca.md)**
+> - **Geração de chaves e compilação excluídas dos testes públicos:** está escrito nos seis editais de 2016 a 2025, inclusive no que valeu para 2026. Esses pontos estão por trás dos **998.414 boletins** dos dois turnos. A comissão avaliadora pediu para incluir a geração de chaves, e o relatório de 2021 registra: "O TSE não atendeu esta recomendação". **[Ver os documentos](docs/testes-publicos-seguranca.md)**
 > - **Certificado vencido:** um quinto dos boletins (199.942) depende de uma autoridade certificadora vencida desde 18/07/2026.
 > - **Emissões sem registro público:** 54 certificados de urna foram emitidos depois do vencimento, e 892 números de série intermediários não têm explicação.
 > - **Biometria que aceitou a digital errada:** no teste oficial, em SC, MA, DF e CE, a urna liberou o voto com a digital do operador como se fosse a do eleitor. Na eleição, em cerca de um terço das liberações manuais da amostra, o log não permite saber qual mesário autorizou.
