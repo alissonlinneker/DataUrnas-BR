@@ -10,13 +10,14 @@ Scripts: `scripts/ele2026/analisar_encerramento_t2.py` e `scripts/ele2026/impact
 
 | Item | Valor |
 |---|---|
-| Margem oficial final 13 menos 22 (TSE, totalização de 25/10/2026 23:22:22, 499.248 de 499.248 seções) | **4.430.191** (64.256.232 a 59.826.041) |
+| Margem oficial final 13 menos 22 (TSE, totalização final de 25/10/2026 23:26:38, 499.248 de 499.248 seções) | **4.430.191** (64.256.232 a 59.826.041) |
 | Soma dos 499.207 BUs coletados | 64.256.232 a 59.826.041, idêntica ao oficial |
 | Seções que encerraram depois de 17:10 / 17:30 / 18:00 / 19:00 (Brasília) | **11.673 / 7.581 / 7.078 / 4.359** |
 | Votos computados depois das 17:00:00, contados no log, nas 21.317 seções da amostra com log lido | **7.030** |
 | dos quais nas 7.580 tardias com log (todas as tardias do país, menos 1 sem log publicado) | **5.129** (3.219 depois de 17:30, 1.993 depois de 18:00, 699 depois de 18:30) |
 | Estimativa para o país inteiro (contagem exata na amostra + estimativa só para as 476.579 seções no horário fora da amostra, ver método) | **cerca de 31.792** |
 | Margem se todos os 31.792 fossem retirados do 13 | **4.398.399** |
+| Contagem completa feita depois (04/11/2026), com todos os logs do país e do exterior ([pacote nacional](pacote-nacional-imgbu-logs-2026.md)) | **34.747**; margem se todos fossem retirados do 13: **4.395.444** |
 | Margem se fossem retirados na fatia de cada seção | **4.422.579** |
 | Margem se só os 5.129 votos das tardias fossem retirados, todos do 13 | **4.425.062** |
 | Votos depois das 17h necessários para inverter, retirando todos do 13 | 4.430.192, ou seja, **139 vezes** a estimativa nacional |
@@ -52,7 +53,7 @@ Nenhum cenário, nem o mais desfavorável ao 13, inverte o resultado. Com a cont
 - **2º turno:** BUs versionados pela coleta, em quatro pastas do servidor de processamento (`~/dataurnas-mac/versoes/2026/t2/bus/parts`, `~/dataurnas-mac/versoes/2026/t2-sseco/bus/parts`, `~/dataurnas-versoes-t2/bus/parts` e `~/dataurnas-versoes-t2-nne/bus/parts`; 871 partes, 501.454 registros de BU, 499.207 seções depois da deduplicação), decodificados por `analisar_encerramento_t2.py` em `secoes_encerramento.parquet` (execução de 26/10/2026 09:28 UTC, 497.897 seções do Brasil e 1.310 do exterior, nenhuma seção com mais de uma versão de BU). O horário de encerramento do BU é local; foi convertido para Brasília pelo fuso do município (AC e 11 municípios do oeste do AM em UTC-5; demais AM, MT, MS, RO e RR em UTC-4; Fernando de Noronha em UTC-2).
 - **Conferência no ClickHouse:** a contagem por UF na view `v_bu_ultima` com a mesma regra de fuso (consulta em "Como reproduzir") dá exatamente os mesmos totais: 497.897 seções, 11.673 depois de 17:10, 7.581 depois de 17:30, 7.078 depois de 18:00 e 4.359 depois de 19:00. A soma de `v_votos_t2_secao` (499.205 seções com votos de Presidente) é 64.256.232 para o 13 e 59.826.041 para o 22, igual à última versão `br` de `v_totais_ultima`.
 - **1º turno:** `data/parquet/2026/secoes_2026.parquet` (hora de encerramento, aptos, comparecimento), `votos_presidente_2026.parquet` e `data/parquet/2026/rdv/log_tempo_secoes.parquet` (votos depois das 17h contados no log de todas as seções instaladas). Todas as 497.897 seções do 2º turno têm par no 1º turno (mesma UF, município, zona e seção).
-- **Totais oficiais do 2º turno:** `v_totais_ultima`, nível `br`, totalizado em 25/10/2026 23:22:22, 499.248 de 499.248 seções (na execução de 26/10/2026 08:18 os mesmos números foram passados pela linha de comando, fonte `TSE br-c0001-e006258-u.json 25/10/2026 23:22:22`). A versão anterior deste relatório usava a totalização de 23:09:21 (499.247 seções, margem 4.429.967).
+- **Totais oficiais do 2º turno:** `v_totais_ultima`, nível `br`, totalizado em 25/10/2026 23:22:22, 499.248 de 499.248 seções (na execução de 26/10/2026 08:18 os mesmos números foram passados pela linha de comando, fonte `TSE br-c0001-e006258-u.json 25/10/2026 23:22:22`). A versão anterior deste relatório usava a totalização de 23:09:21 (499.247 seções, margem 4.429.967). A totalização final é a de 23:26:38 (arquivo gerado às 23:27:02), com os mesmos votos da versão de 23:22:22.
 - **Log da urna do 2º turno:** cache incremental `logs_contagens.jsonl` (21.318 linhas, uma por seção da amostra): 5.389 seções baixadas do TSE em 25/10/2026 e 15.929 em 26/10/2026 das 06:45 às 08:15, sempre a no máximo 3 requisições por segundo. 21.317 têm contagem; uma tardia não tem log publicado (404). Contam só os eventos "O voto do eleitor foi computado" com data 25/10/2026, hora local convertida para Brasília. Em todas as 21.317 seções, menos uma (aleatória do MA, 36 votos a menos no log), o número de votos do log bate com o comparecimento do BU.
 
 ### Definições

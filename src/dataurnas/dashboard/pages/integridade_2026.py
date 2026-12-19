@@ -34,8 +34,8 @@ TTL_COLETA = 300
 
 EXPLICACAO = (
     "Ao encerrar a votação, cada urna grava o Boletim de Urna (BU), o Registro Digital do Voto (RDV) e o "
-    "log, e gera um arquivo de assinatura (`.vsc`) que contém o resumo **SHA-512** desses três arquivos, "
-    "assinado com a chave da própria urna. O TSE publica todos eles. Aqui o SHA-512 é recalculado a partir "
+    "log, e gera um arquivo de assinatura (`.vsc`) que contém o resumo **SHA-512** desses três arquivos "
+    "e de outros, assinado com a chave da própria urna. O TSE publica os três. Aqui o SHA-512 é recalculado a partir "
     "dos arquivos publicados e comparado ao valor assinado, e a assinatura do `.vsc` é verificada com o "
     "certificado da urna."
 )
@@ -50,8 +50,8 @@ DETALHES = """
   MD5; eles não fazem parte do mecanismo oficial.
 - **Token do TSE** (`aux.json`): valor de 32 bytes em base64url que não é o hash de nenhum arquivo isolado.
   É registrado no catálogo, mas não é comparado.
-- Arquivos que a assinatura não cobre (imagem do BU, o próprio `.vsc` e outros) aparecem como
-  "Não coberto pela assinatura", o que é esperado.
+- Arquivos fora desta comparação, como o próprio `.vsc`, aparecem como "Não coberto pela assinatura".
+  A imagem do BU é assinada pela urna, mas não foi comparada nesta página.
 """
 
 

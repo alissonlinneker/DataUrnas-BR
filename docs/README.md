@@ -13,8 +13,11 @@
 | [Veredicto da auditoria 2026](veredicto-auditoria-2026.md) | Veredicto dos dois turnos de 2026: 27 verificações, o que não pode ser verificado e 13 pendências para o TSE |
 | [RDV x BU x log (2026)](rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
-| [Alerta: falhas de controle](falhas-de-controle-2026.md) | Oito falhas com prova, gravidade e limite, e o que o TSE diz sobre criptografia pós-quântica |
+| [Alerta: falhas de controle](falhas-de-controle-2026.md) | Dez falhas com prova, gravidade e limite, e o que o TSE diz sobre criptografia pós-quântica |
 | [Certificado vencido da AC URNA](ac-urna-vencida-2026.md) | Alcance do certificado vencido, emissões após o vencimento, efeito no voto e urnas trituradas |
+| [Testes públicos de segurança](testes-publicos-seguranca.md) | O que os editais de 2016 a 2025 excluem, a recomendação não atendida e os modelos de urna que ficaram de fora |
+| [Teste de Integridade: relatórios do TCU](teste-integridade-tcu-2026.md) | Leitura dos 54 relatórios: divergências, casos sem explicação, digital errada aceita e horários |
+| [Pedidos ao TSE (LAI)](pedidos-lai-tse-2026.md) | Textos prontos de acesso à informação e de representação ao Ministério Público |
 | [Consistência dos BUs (2026)](auditoria-consistencia-bu-2026.md) | Valores impossíveis, somas, repetições e horários nos BUs dos dois turnos |
 | [Verificações externas do 2º turno](verificacoes-externas-2turno-2026.md) | Teste de integridade, hashes, BU impresso, código-fonte e linha do tempo da totalização |
 | [Roteiro do 2º turno](roteiro-2turno-2026.md) | Roteiro de coleta do 2º turno de 2026, que repete a do 1º turno |

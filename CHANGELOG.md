@@ -6,6 +6,18 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não publicado]
 
+### Corrigido
+
+- Revisão dos documentos de 2026: hora da totalização final (23:26:38), contagem completa dos votos depois das 17h (34.747), pior caso do efeito do modelo de urna (477.208 votos), escopo da linha do tempo, indicadores forenses maiores que em 2022, relógio adiantado na zona 0053 de MT no 1º turno e erro de assinatura em que a votação seguiu (SP 71072/0389/0154).
+
+### Adicionado
+
+- Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2019, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
+- Alerta de falhas de controle com 10 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
+- Leitura dos 54 relatórios do TCU sobre o Teste de Integridade (`docs/teste-integridade-tcu-2026.md`): divergências, 4 casos sem explicação concluída e liberações com a digital do operador. Corrige a afirmação de que uma rotina ativada depois das 17h não seria vista no teste.
+- Textos para pedidos de acesso à informação e representação ao Ministério Público (`docs/pedidos-lai-tse-2026.md`).
+- Confronto da correspondência efetivada do 2º turno com os BUs (`docs/confronto-dados-abertos-2026.md`, seção 4.7): urna e código de carga iguais nas 499.207 seções; as 17 seções assinadas por outra urna constam como BU gerado pelo Recuperador de Dados.
+
 ## [0.3.0] - 2026-10-30
 
 Auditoria completa do 2º turno da eleição presidencial de 2026 (25/10/2026, eleição 6258, pleito 3221) e veredicto da auditoria dos dois turnos. Resultado oficial do 2º turno: Lula (13) 64.256.232, Flávio Bolsonaro (22) 59.826.041, margem de 4.430.191 votos.

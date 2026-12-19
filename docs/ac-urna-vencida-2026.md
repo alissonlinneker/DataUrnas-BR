@@ -88,8 +88,8 @@ Quantidades e datas abaixo vêm da Justiça Eleitoral, diretamente ou pela impre
 
 | Lote | Quantidade | Quando |
 |---|---|---|
-| UE2009 | 195.227 | 2024 |
-| UE2010 e UE2011 | mais de 145 mil | recolhimento desde fevereiro de 2026, conclusão prevista para março de 2027 |
+| UE2009 | 195.227 | recolhidas até outubro de 2024 ([CNJ](https://www.cnj.jus.br/justica-eleitoral-destina-mais-de-195-mil-urnas-eletronica-para-descarte-ambientalmente-correto/)) |
+| UE2010 e UE2011 | 146.950 previstas ([Fato ou Boato](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-urnas-usadas-nas-eleicoes-2026-estejam-sendo-destruidas), lido em 19/12/2026: 129.413 já recolhidas) | recolhimento desde fevereiro de 2026, conclusão prevista para março de 2027 |
 
 O que os arquivos assinados permitem checar sem depender do TSE:
 
@@ -149,7 +149,7 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 
 > Este projeto é uma auditoria independente de dados públicos. O autor não é advogado, e nada aqui é orientação jurídica. A lista está aberta para que partidos, entidades fiscalizadoras, Ministério Público, advogados, jornalistas e cidadãos decidam o que fazer com ela.
 
-**Prazo: 12/01/2027.** Segundo o [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/), as urnas usadas em 2026 podem ser deslacradas depois dessa data, se não houver ação judicial sobre a votação ou a apuração.
+**Prazo: 12/01/2027.** O art. 272 da Resolução TSE 23.751/2026 manda manter lacradas até essa data as urnas de votação e as mídias de carga e de votação, [segundo a própria Justiça Eleitoral](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-urnas-usadas-nas-eleicoes-2026-estejam-sendo-destruidas). Depois disso o deslacramento é permitido, salvo impedimento por ação judicial.
 
 **Preservar**
 
@@ -160,6 +160,8 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 **Publicar**
 
 - [ ] O ato que autorizou o uso "excepcional" da AC URNA vencida: data, responsável e justificativa técnica.
+- [ ] A data em que o TSE identificou o vencimento, e a justificativa para não renovar.
+- [ ] A razão de a geração de chaves e a compilação ficarem [fora dos testes públicos](testes-publicos-seguranca.md), apesar da recomendação da comissão avaliadora.
 - [ ] O registro de emissão da AC URNA para todas as séries acima de 3452474: série, urna, data, operador e motivo.
 - [ ] A explicação para as 54 urnas com certificado tardio, nenhuma delas vista nos boletins de 2022.
 - [ ] A lista de certificados revogados e os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2.
@@ -170,7 +172,7 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 **O que qualquer pessoa pode fazer**
 
 - [ ] Comparar fotos de boletins impressos, afixados na seção, com o arquivo publicado. É o teste mais forte que não depende do TSE.
-- [ ] Pedir os itens acima pela Lei de Acesso à Informação e publicar a resposta.
+- [ ] Pedir os itens acima pela Lei de Acesso à Informação e publicar a resposta. Os [textos prontos](pedidos-lai-tse-2026.md) estão neste repositório. Um pedido com esses pontos foi enviado em 19/12/2026.
 
 ## Como reproduzir
 

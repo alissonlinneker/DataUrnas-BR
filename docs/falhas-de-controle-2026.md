@@ -11,76 +11,117 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 | # | Falha | Gravidade | Situação |
 |---|---|---|---|
 | 1 | Não dá para provar qual software rodou em cada urna | **Crítica** | Provado |
-| 2 | Autoridade certificadora vencida continuou valendo | **Alta** | Provado |
-| 3 | Não há registro público do que essa autoridade emitiu | **Alta** | Provado |
-| 4 | O teste de integridade tem um ponto cego, e seus arquivos são vedados | **Alta** | Provado |
-| 5 | Urnas destruídas sem lista pública de números de série | **Alta** | Nenhuma lista localizada |
-| 6 | Hashes oficiais do software sem assinatura digital e com lacunas | **Média** | Provado |
-| 7 | Pacotes de resultados trocados sem aviso | **Média** | Provado |
-| 8 | Três seções assinadas por urna diferente da registrada | **Média** | Provado, sem explicação oficial |
+| 2 | Não existe recontagem do voto independente do software | **Crítica** | Provado |
+| 3 | Autoridade certificadora vencida continuou valendo | **Alta** | Provado |
+| 4 | Não há registro público do que essa autoridade emitiu | **Alta** | Nenhum registro localizado |
+| 5 | Geração de chaves e compilação excluídas dos testes públicos | **Alta** | Provado nos editais lidos |
+| 6 | Biometria que aceita digital errada e liberação sem mesário identificado | **Alta** | Provado nos relatórios do TCU e em amostra de logs |
+| 7 | Teste de integridade com divergências sem explicação e arquivos vedados | **Alta** | Provado nos relatórios do TCU |
+| 8 | Urnas destruídas sem lista pública de números de série | **Alta** | Nenhuma lista localizada |
+| 9 | Hashes oficiais do software sem assinatura digital e com lacunas | **Média** | Provado |
+| 10 | Pacotes de resultados trocados sem aviso | **Média** | Provado |
+
+**Como elas se somam:** as falhas 1, 2, 3 e 5 tratam do mesmo ponto. O público não pode examinar a geração das chaves nem a compilação, não pode provar qual programa rodou e não tem um registro do voto feito fora desse programa. Se algo fosse alterado ali, as conferências públicas não mostrariam.
 
 ## 1. Não dá para provar qual software rodou (crítica)
 
 - **Fato:** o arquivo de assinatura prova que uma urna certificada gerou o boletim. Não traz nenhuma medida do programa que estava rodando. O log registra o nome de cada pacote e "SUCESSO", nunca o hash.
 - **Fato:** a assinatura de software usa chave com o mesmo identificador em todas as urnas e não tem chave pública divulgada. Ninguém de fora consegue conferi-la.
-- **Consequência:** um programa adulterado na origem geraria boletim, registro de votos e log coerentes e assinados. Se a alteração fosse igual em todas as urnas, nenhuma estatística a detectaria.
+- **Consequência:** um programa adulterado na origem geraria boletim, registro de votos e log coerentes e assinados. Se a alteração fosse igual em todas as urnas, nenhuma comparação entre urnas a detectaria.
 - **O que existe contra isso:** inspeção do código dentro do TSE, cerimônia de lacração, testes por amostragem e o boletim impresso.
 - **Correção possível:** atestado assinado pela urna com a medida do software em execução, compilação reproduzível e chave pública divulgada.
 - **Prova:** [hash do software](hash-software-urna-2026.md), [cadeia de confiança](cadeia-de-confianca-2026.md).
 
-## 2. Autoridade certificadora vencida continuou valendo (alta)
+## 2. Não existe recontagem independente do voto (crítica)
+
+- **Fato:** o boletim e o Registro Digital do Voto (RDV) são gerados pelo mesmo software, na mesma urna. Recontar o RDV prova que os dois arquivos concordam. Não prova que eles registram o que o eleitor digitou.
+- **Fato:** não há registro do voto conferido pelo eleitor fora desse software. O voto impresso do art. 59-A da Lei 9.504/1997 foi declarado inconstitucional pelo STF na ADI 5889.
+- **Consequência:** um erro ou uma alteração no momento de gravar o voto apareceria igual no boletim, no RDV e na soma. Nenhuma recontagem posterior corrigiria.
+- **O que já foi verificado:** este projeto recontou o RDV de todas as seções com voto nos dois turnos, e ele é igual ao boletim.
+- **O que o boletim impresso resolve:** comparar o papel afixado na seção com o arquivo publicado detecta troca **depois** da urna, não dentro dela.
+- **Prova:** [RDV x BU x log](rdv-log-2026.md).
+
+## 3. Autoridade certificadora vencida continuou valendo (alta)
 
 - **Fato:** o certificado da AC URNA venceu em 18/07/2026. Dele dependem 199.942 boletins nos dois turnos, um quinto do total.
 - **Fato:** 54 certificados de urna foram emitidos depois do vencimento e usados em 98 boletins, que foram totalizados.
+- **Fato:** o vencimento era previsível. A data está escrita no próprio certificado, e as urnas UE2015 receberam em 2016 certificados que valiam até 2030.
+- **O que não se sabe:** quando o TSE percebeu e por que não renovou. Sem essa resposta, não dá para distinguir descuido de decisão.
 - **Consequência:** a validade da autoridade não funcionou como barreira. Quem controla a chave dela poderia criar a identidade de uma urna que passa na conferência da cadeia (inferência técnica, não fato observado).
 - **Prova:** [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
 
-## 3. Sem registro público do que a autoridade emitiu (alta)
+## 4. Sem registro público do que a autoridade emitiu (alta)
 
 - **Fato:** entre o primeiro e o último certificado tardio vistos há 946 números de série. Só 54 aparecem em boletins. Os outros 892 não têm explicação pública.
-- **Fato:** não há lista pública de certificados revogados nem os certificados das raízes.
+- **Fato:** não localizamos lista pública de certificados revogados nem os certificados das raízes.
 - **Contexto:** nas autoridades válidas, a maior parte dos números de série do mesmo período também não aparece em boletins. O padrão pode ser rotina, mas só o registro de emissão esclarece.
 
-## 4. Ponto cego do teste de integridade (alta)
+## 5. Geração de chaves e compilação fora dos testes públicos (alta)
 
-- **Fato:** as urnas do teste encerram às 17h (art. 69 da Res. TSE 23.673/2021). No 2º turno, 75% das urnas reais encerraram a partir de 17:01:00 de Brasília.
-- **Fato:** a norma veda fornecer a imagem do boletim, o registro de votos e os logs das urnas do teste (art. 66-J).
-- **Consequência:** uma rotina ativada depois das 17h não seria vista no teste, e ninguém de fora pode reconferir o teste.
-- **O que já foi verificado:** nas urnas reais, o horário de encerramento não muda o voto dentro do mesmo local de votação.
-- **Prova:** [encerramento x voto](encerramento-minuto-t2-2026.md).
+- **Fato:** os editais do Teste Público de Segurança de 2016, 2017, 2019, 2021, 2023 e 2025 excluem, por escrito, o "sistema de geração de chaves criptográficas" e o "ambiente de compilação dos sistemas".
+- **Fato:** a comissão avaliadora de 2019 recomendou incluir a geração de chaves. O relatório de 2021 registra: "O TSE não atendeu esta recomendação".
+- **Fato:** os testes de 2023 e de 2025 não usaram urnas UE2013 nem UE2015, justamente as que dependem da autoridade vencida.
+- **Consequência:** os pontos que sustentam a confiança nas assinaturas nunca foram abertos ao público nas edições que lemos.
+- **Prova:** [o que os testes públicos deixam de fora](testes-publicos-seguranca.md).
 
-## 5. Urnas destruídas sem lista pública (alta)
+## 6. Biometria que aceita digital errada e liberação sem responsável (alta)
 
-- **Fato:** urnas dos modelos 2010 e 2011 foram trituradas em novembro de 2026, semanas depois do 2º turno. Procuramos e não localizamos lista de números de série nem laudo.
+- **Fato:** no teste de integridade, a urna liberou o voto com a digital de quem operava o teste, como se fosse a do eleitor, em SC, MA, DF e CE. O relatório do DF registra: "O sistema reconheceu a impressão digital do mesário como se fosse a do eleitor".
+- **O que não se sabe:** com que frequência isso ocorreu na eleição real. Não localizamos a taxa de erro do leitor.
+
+O segundo problema está na liberação manual. Quando a digital do eleitor não é reconhecida, a urna aceita um dado pessoal dele e pede a digital do mesário.
+
+- **Fato:** se essa digital não é de mesário registrado, a urna libera o voto mesmo assim. O log escreve "Não encontrou digital coletada em nenhum dos arquivos, vai salvar a digital em novo arquivo" ou "Não é possível associar a habilitação a um mesário".
+- **Fato (amostra de 500 seções por turno):** isso ocorreu em 35,9% das liberações manuais do 1º turno (margem de 3,8 pontos) e em 31,8% das do 2º (margem de 3,2).
+- **Estimativa, não contagem:** perto de 3,2 milhões de liberações no 1º turno e 2,8 milhões no 2º.
+- **Consequência:** nesses casos, o log não permite saber quem autorizou o voto. O controle que deveria identificar o responsável não barra nem identifica.
+- **O que isso não significa:** não são votos falsos. A causa comum pode ser mesário que não registrou a digital. O estudo de biometria não encontrou efeito do voto sem digital a favor de nenhum candidato.
+- **Prova:** [relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto), mensagens do log público de cada seção e [biometria](biometria-1t-2t-2026.md).
+
+## 7. Teste de integridade com divergências sem explicação (alta)
+
+- **Fato:** os relatórios do TCU registram divergência em ao menos 82 urnas no 1º turno e 38 no 2º, de 648 por turno. Quase todas foram atribuídas a erro de digitação, muitas com vídeo.
+- **Fato:** quatro ficaram sem explicação concluída: AP 4/68, AP 6/134, RR 4/25 e PA 73/807. Nas três primeiras, faltou a gravação em vídeo.
+- **Fato:** a norma veda fornecer a imagem do boletim, o registro de votos e os logs das urnas do teste (art. 66-J da Res. TSE 23.673/2021).
+- **Consequência:** ninguém de fora pode reconferir o teste, nem mesmo nos casos em que a comissão não chegou a uma conclusão.
+- **O que isso não significa:** nenhum relatório atribui divergência a defeito ou adulteração da urna.
+- **Correção:** a versão anterior dizia que uma rotina ativada depois das 17h não seria vista no teste. Os relatórios mostram urnas do teste fechadas até 17:56 no PA e votação até 19h na PB. Nas urnas reais, também não encontramos diferença de voto associada ao horário dentro do mesmo local (+0,03 ponto, IC 95% de -0,01 a +0,07).
+- **Prova:** [leitura dos 54 relatórios](teste-integridade-tcu-2026.md), [encerramento x voto](encerramento-minuto-t2-2026.md).
+
+## 8. Urnas destruídas sem lista pública (alta)
+
+- **Segundo a imprensa e a Justiça Eleitoral:** urnas dos modelos 2010 e 2011 foram trituradas em Guarulhos (SP) entre 9 e 13/11/2026, duas semanas depois do 2º turno.
+- **Fato:** procuramos e não localizamos lista de números de série nem laudo.
 - **Fato:** nenhum boletim de 2026 saiu de urna desses modelos.
 - **Consequência:** a afirmação de que só esses modelos foram destruídos não pode ser conferida.
 - **Prova:** [urnas destruídas](ac-urna-vencida-2026.md#as-urnas-destruídas).
 
-## 6. Hashes oficiais sem assinatura e com lacunas (média)
+## 9. Hashes oficiais sem assinatura e com lacunas (média)
 
 - **Fato:** as listas de hashes do software foram publicadas em páginas sem assinatura digital. Há arquivos verificados na carga das urnas que não estão nas listas pelo nome.
 - **Prova:** [hash do software](hash-software-urna-2026.md).
 
-## 7. Pacotes de resultados trocados sem aviso (média)
+## 10. Pacotes de resultados trocados sem aviso (média)
 
 - **Fato:** em 03/11/2026 três pacotes (MG e MA no 1º turno, SP no 2º) foram substituídos sem comunicado.
 - **O que já foi verificado:** nenhum voto mudou. Em 19/12/2026, 1.996.828 arquivos servidos pelo TSE foram comparados, por tamanho e CRC-32, com o manifesto publicado por este projeto em 05/11, com 0 diferenças.
 - **Prova:** [pacote nacional](pacote-nacional-imgbu-logs-2026.md), [republicação do MA](ma-republicacao-2026.md), [acervo](acervo-bu-2026.md).
 
-## 8. Três seções assinadas por outra urna (média)
+## Item retirado da lista
 
-- **Fato:** SP 64777/0393/0312, RJ 58696/0027/0139 e ES 57932/0009/0085 têm boletim assinado por urna diferente da registrada na carga. As assinaturas são válidas e as urnas são de contingência da própria zona.
-- **Prova:** [certificados do 2º turno](certificados-2turno-2026.md).
+A versão anterior citava como falha três seções assinadas por urna diferente da registrada. São 17 (14 no 1º turno e 3 no 2º), e a correspondência oficial explica todas como "BU gerado por RED em urna de seção": o Recuperador de Dados emitiu o boletim em outra urna. As assinaturas são válidas. **Não é consequência do certificado vencido:** em 12 das 17, a autoridade da urna que assinou estava válida. Continua faltando publicar o motivo de cada recuperação ([confronto](confronto-dados-abertos-2026.md)).
 
 ## O que o TSE diz sobre criptografia pós-quântica
 
-O TSE divulgou em dezembro de 2026 que as urnas "já utilizam criptografia pós-quântica" ([rádio](https://www.tse.jus.br/comunicacao/radio/2026/Dezembro/urnas-eletronicas-ja-utilizam-criptografia-pos-quantica-para-reforcar-a-seguranca-digital), [notícia](https://www.tse.jus.br/comunicacao/noticias/2026/Dezembro/como-a-tecnologia-quantica-ajuda-a-proteger-as-eleicoes-brasileiras)). As duas páginas recusaram acesso automático, portanto as frases abaixo vêm do título e do trecho exibido pelo buscador.
+O TSE divulgou em dezembro de 2026 que as urnas "já utilizam criptografia pós-quântica" ([rádio](https://www.tse.jus.br/comunicacao/radio/2026/Dezembro/urnas-eletronicas-ja-utilizam-criptografia-pos-quantica-para-reforcar-a-seguranca-digital), [notícia](https://www.tse.jus.br/comunicacao/noticias/2026/Dezembro/como-a-tecnologia-quantica-ajuda-a-proteger-as-eleicoes-brasileiras)). A notícia, de 14/12/2026, foi lida na íntegra em 19/12/2026. A página do rádio foi lida só no resumo.
 
 | Afirmação | Avaliação | Evidência |
 |---|---|---|
 | As urnas já usam criptografia pós-quântica | **Verdadeira, mas incompleta** | A assinatura de software segue o formato ML-DSA-87 (Dilithium) em 636 de 636 assinaturas testadas, contra 0 de 200.000 sequências aleatórias |
 | O uso começou em 2022 | **Compatível com os arquivos** | 24 de 24 assinaturas de 2022 das amostras do projeto têm o mesmo formato |
-| É usada "em diferentes etapas do processo eleitoral" | **Não verificável por completo** | Só a assinatura nos arquivos publicados pode ser examinada |
+| É usada "em diferentes etapas do processo eleitoral", inclusive nos dados biométricos | **Não verificável por completo** | Só a assinatura nos arquivos publicados pode ser examinada |
+| "Ajuda a verificar se os programas utilizados nos equipamentos são autênticos" | **Não verificável por quem está de fora** | A chave pública não é divulgada, e os arquivos não trazem medida do programa em execução |
+| "Até o momento, não houve ataque bem-sucedido contra a biblioteca durante o TPS" | **Incompleta** | A geração das chaves é [excluída do teste](testes-publicos-seguranca.md). A notícia não informa isso |
 
 **O que a divulgação não deixa claro:**
 
@@ -89,7 +130,9 @@ O TSE divulgou em dezembro de 2026 que as urnas "já utilizam criptografia pós-
 3. **A parte pós-quântica não pode ser conferida.** Sem a chave pública, só se reconhece o formato. Não se sabe se as assinaturas são válidas.
 4. **Ela não resolve as falhas acima.** Criptografia pós-quântica protege contra computadores quânticos futuros. Não prova qual software rodou nem corrige uma autoridade vencida.
 
-Não encontramos, nos trechos lidos, afirmação do TSE sobre esse tema que os arquivos provem ser falsa. O problema é de omissão.
+5. **A notícia não cita o certificado vencido.** Ela foi publicada 17 dias depois de a Ouvidoria, segundo a imprensa, admitir o uso da AC URNA vencida.
+
+Não encontramos, na notícia, afirmação sobre esse tema que os arquivos provem ser falsa. O problema é de omissão.
 
 ## O que fazer
 

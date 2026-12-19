@@ -20,9 +20,9 @@ Gravidade: **explicável** (há explicação benigna documentada ou demonstrada 
 | 8 | BU de contingência (Sistema de Apuração) | 29 no 2º turno e 31 no 1º; votos coerentes; Belo Horizonte 0039/0168 no 1º turno teve apuração mista (BU impresso da urna 2409879 digitado no SA mais 20 cédulas), com comparecimento baixo | explicável, com **1 seção a esclarecer** (urna 2409879 sem log nem BU publicados) |
 | 9 | Comparecimento de 100% | 12 seções no 2º turno, 15 no 1º; 3 seções com 100% nos dois turnos sem voto em trânsito | explicável, com **3 seções a esclarecer** |
 | 10 | Zero voto para um dos finalistas | 106 seções sem voto no 22 e 4 sem voto no 13 no 2º turno (2022: 141 e 2); 90 das 106 já tinham até 2 votos no 22 no 1º turno | explicável, com **1 seção a esclarecer** |
-| 11 | Emissão do BU antes da abertura, antes do encerramento ou fora do dia; abertura antes das 8h de Brasília; encerramento antes das 17h de Brasília | 0 em todos os casos, nos dois turnos | nenhum achado |
+| 11 | Emissão do BU antes da abertura, antes do encerramento ou fora do dia; abertura antes das 8h de Brasília; encerramento antes das 17h de Brasília | 0 em todos os casos, nos dois turnos, pelo relógio gravado no BU; em 78 seções da zona 0053 de MT, no 1º turno, esse relógio estava cerca de 1 hora adiantado (ver "Horários") | explicável (relógio da urna) |
 | 12 | Abertura antes das 7h locais | 2.826 seções, todas nos fusos UTC-5 (6h locais = 8h de Brasília) | explicável |
-| 13 | Abertura às 9h de Brasília ou depois | 84 no 2º turno (47 com urna de reserva), 213 no 1º | explicável (operacional), com **1 zona a esclarecer** |
+| 13 | Abertura às 9h de Brasília ou depois | 84 no 2º turno (47 com urna de reserva), 213 no 1º (19 delas artefato do relógio adiantado na zona 0053 de MT) | explicável (operacional), com **1 zona a esclarecer** |
 | 14 | BU emitido mais de 1 hora depois do encerramento | **368 seções no 2º turno contra 6 no 1º**, 301 delas nas capitais SP, RJ, BA e PE. O log mostra 0 voto depois do encerramento, 0 reabertura e 1 BU por seção: a urna ficou parada na tela de registro de mesários (352) ou foi reiniciada/trocada (16) | explicável quanto à contagem; motivo da espera depende da ata |
 | 15 | Tipo de urna e fase | fase "oficial" em 100%; contingência só em BU do Sistema de Apuração; reserva subiu de 3.033 para 5.714, em proporção parecida com a de 2022 | explicável |
 
@@ -78,7 +78,7 @@ Convenções importantes:
 
 As duas últimas linhas são todas de BU do Sistema de Apuração (item 2): nele o número da seção vem como 0 e o comparecimento geral não é preenchido. Em nenhum BU de urna esses campos divergem.
 
-Totais do 2º turno, soma das 499.207 seções: 64.256.232 votos no 13, 59.826.041 no 22, 1.430.496 brancos e 2.723.305 nulos, total 128.236.074, igual ao comparecimento somado e ao último total do Brasil publicado pelo TSE (499.248 de 499.248 seções, 25/10/2026 23:22:22). Totais do 1º turno: comparecimento 125.275.835, brancos 2.300.798, nulos 3.669.003 mais 5.246 nulos técnicos (3.674.249), iguais ao oficial.
+Totais do 2º turno, soma das 499.207 seções: 64.256.232 votos no 13, 59.826.041 no 22, 1.430.496 brancos e 2.723.305 nulos, total 128.236.074, igual ao comparecimento somado e ao último total do Brasil publicado pelo TSE (499.248 de 499.248 seções, totalização de 25/10/2026 23:26:38). Totais do 1º turno: comparecimento 125.275.835, brancos 2.300.798, nulos 3.669.003 mais 5.246 nulos técnicos (3.674.249), iguais ao oficial.
 
 ## 2. BUs de contingência (Sistema de Apuração)
 
@@ -285,10 +285,10 @@ Horários convertidos para Brasília no Brasil; exterior no horário local.
 | Seções | 497.897 | 1.310 | 497.897 | 1.310 |
 | Sem abertura e encerramento (contingência) | 2 | 29 | 0 | 29 |
 | Abertura, encerramento ou emissão fora do dia da eleição | 0 | 0 | 0 | 0 |
-| Abertura antes das 8h de Brasília | 0 | 0 | 0 | 0 |
+| Abertura antes das 8h de Brasília, pelo relógio gravado | 0 (não vale para 78 seções de MT, ver abaixo) | 0 | 0 | 0 |
 | Abertura antes das 7h locais | 2.826 | 0 | 2.826 | 0 |
 | Abertura às 8h10 de Brasília ou depois | 6.560 | 45 | 1.814 | 18 |
-| Abertura às 9h de Brasília ou depois | 213 | 1 | 84 | 2 |
+| Abertura às 9h de Brasília ou depois | 213 (19 são artefato do relógio, ver abaixo) | 1 | 84 | 2 |
 | Encerramento antes das 17h de Brasília | 0 | 0 | 0 | 0 |
 | Emissão do BU antes do encerramento | 0 | 0 | 0 | 0 |
 | Emissão do BU antes da abertura | 0 | 0 | 0 | 0 |
@@ -297,7 +297,9 @@ Horários convertidos para Brasília no Brasil; exterior no horário local.
 | Primeira abertura | 08:00:00 | 08:00:00 | 08:00:00 | 08:00:00 |
 | Última abertura | 12:55:30 | 09:17:14 | 13:08:44 | 09:03:34 |
 
-Abertura antes das 7h locais: todas as 2.826 são do AC e dos 11 municípios do oeste do AM, em UTC-5, onde 8h de Brasília são 6h locais. Em Fernando de Noronha (10 seções) a abertura está às 9h locais, que também são 8h de Brasília. Nenhuma urna abriu antes do horário. **Explicável.**
+Abertura antes das 7h locais: todas as 2.826 são do AC e dos 11 municípios do oeste do AM, em UTC-5, onde 8h de Brasília são 6h locais. Em Fernando de Noronha (10 seções) a abertura está às 9h locais, que também são 8h de Brasília. Pelo relógio gravado, nenhuma urna abriu antes do horário. **Explicável.**
+
+**Relógio adiantado na zona 0053 de MT, 1º turno.** Nas 78 seções da zona (Querência 54, Bom Jesus do Araguaia 19 e Serra Nova Dourada 5), os horários gravados não valem como hora real. Fatos: nenhuma registrou abertura antes das 8h06 de Brasília nem encerramento antes das 18h, enquanto nas demais zonas de MT a mediana de abertura foi 8h02; e em 53 das 78 o TSE recebeu o BU antes da hora de emissão gravada nele, com diferença de até 54 min 31 s. No 2º turno as mesmas seções abriram entre 8h00 e 8h04. Inferência: o relógio estava cerca de 1 hora adiantado em toda a zona. Com essa correção, 59 das 78 teriam aberto antes das 8h de Brasília, e as 19 que aparecem com abertura às 9h ou depois teriam aberto entre 8h e 8h30; sem elas, o total de 213 cai para 194. O relógio não altera a contagem de votos. O motivo do adiantamento não consta nos arquivos.
 
 Duração (abertura a encerramento, Brasil, minutos):
 
@@ -312,7 +314,7 @@ A duração normal é de 540 minutos (8h às 17h). Durações curtas vêm de abe
 
 ### Abertura atrasada
 
-No 2º turno, 84 seções do Brasil abriram às 9h de Brasília ou depois: 47 com urna de reserva (a urna original falhou e a substituta abriu depois) e 37 com a urna original. O comparecimento médio das 47 de reserva (81,3%) é igual ao do país (81,0%); o das 37 com urna original é menor (75,6%), como se espera de quem ficou fechado parte da manhã. No 1º turno foram 213. As 16 aberturas do 2º turno às 10h ou depois:
+No 2º turno, 84 seções do Brasil abriram às 9h de Brasília ou depois: 47 com urna de reserva (a urna original falhou e a substituta abriu depois) e 37 com a urna original. O comparecimento médio das 47 de reserva (81,3%) é igual ao do país (81,0%); o das 37 com urna original é menor (75,6%), como se espera de quem ficou fechado parte da manhã. No 1º turno foram 213, das quais 19 são artefato do relógio adiantado na zona 0053 de MT. As 16 aberturas do 2º turno às 10h ou depois:
 
 | Seção | Tipo | Abertura (Brasília) | Comparecimento |
 |---|---|---|---|
