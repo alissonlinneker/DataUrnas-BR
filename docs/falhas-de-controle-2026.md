@@ -15,8 +15,8 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 | 3 | Autoridade certificadora vencida continuou valendo | **Alta** | Provado |
 | 4 | Não há registro público do que essa autoridade emitiu | **Alta** | Nenhum registro localizado |
 | 5 | Geração de chaves e compilação excluídas dos testes públicos | **Alta** | Provado nos editais lidos |
-| 6 | Liberações manuais de eleitor sem mesário identificado | **Alta** | Provado em amostra |
-| 7 | O teste de integridade tem um ponto cego, e seus arquivos são vedados | **Alta** | Provado pela norma |
+| 6 | Biometria que aceita digital errada e liberação sem mesário identificado | **Alta** | Provado nos relatórios do TCU e em amostra de logs |
+| 7 | Teste de integridade com divergências sem explicação e arquivos vedados | **Alta** | Provado nos relatórios do TCU |
 | 8 | Urnas destruídas sem lista pública de números de série | **Alta** | Nenhuma lista localizada |
 | 9 | Hashes oficiais do software sem assinatura digital e com lacunas | **Média** | Provado |
 | 10 | Pacotes de resultados trocados sem aviso | **Média** | Provado |
@@ -58,30 +58,35 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 
 ## 5. Geração de chaves e compilação fora dos testes públicos (alta)
 
-- **Fato:** os editais do Teste Público de Segurança de 2016, 2017, 2021, 2023 e 2025 excluem, por escrito, o "sistema de geração de chaves criptográficas" e o "ambiente de compilação dos sistemas".
+- **Fato:** os editais do Teste Público de Segurança de 2016, 2017, 2019, 2021, 2023 e 2025 excluem, por escrito, o "sistema de geração de chaves criptográficas" e o "ambiente de compilação dos sistemas".
 - **Fato:** a comissão avaliadora de 2019 recomendou incluir a geração de chaves. O relatório de 2021 registra: "O TSE não atendeu esta recomendação".
 - **Fato:** os testes de 2023 e de 2025 não usaram urnas UE2013 nem UE2015, justamente as que dependem da autoridade vencida.
 - **Consequência:** os pontos que sustentam a confiança nas assinaturas nunca foram abertos ao público nas edições que lemos.
 - **Prova:** [o que os testes públicos deixam de fora](testes-publicos-seguranca.md).
 
-## 6. Liberações manuais sem mesário identificado (alta)
+## 6. Biometria que aceita digital errada e liberação sem responsável (alta)
 
-Quando a digital do eleitor não é reconhecida, a urna aceita um dado pessoal dele e pede a digital do mesário.
+- **Fato:** no teste de integridade, a urna liberou o voto com a digital de quem operava o teste, como se fosse a do eleitor, em SC, MA, DF e CE. O relatório do DF registra: "O sistema reconheceu a impressão digital do mesário como se fosse a do eleitor".
+- **O que não se sabe:** com que frequência isso ocorreu na eleição real. Não localizamos a taxa de erro do leitor.
+
+O segundo problema está na liberação manual. Quando a digital do eleitor não é reconhecida, a urna aceita um dado pessoal dele e pede a digital do mesário.
 
 - **Fato:** se essa digital não é de mesário registrado, a urna libera o voto mesmo assim. O log escreve "Não encontrou digital coletada em nenhum dos arquivos, vai salvar a digital em novo arquivo" ou "Não é possível associar a habilitação a um mesário".
 - **Fato (amostra de 500 seções por turno):** isso ocorreu em 35,9% das liberações manuais do 1º turno (margem de 3,8 pontos) e em 31,8% das do 2º (margem de 3,2).
 - **Estimativa, não contagem:** perto de 3,2 milhões de liberações no 1º turno e 2,8 milhões no 2º.
 - **Consequência:** nesses casos, o log não permite saber quem autorizou o voto. O controle que deveria identificar o responsável não barra nem identifica.
 - **O que isso não significa:** não são votos falsos. A causa comum pode ser mesário que não registrou a digital. O estudo de biometria não encontrou efeito do voto sem digital a favor de nenhum candidato.
-- **Prova:** mensagens do log público de cada seção e [biometria](biometria-1t-2t-2026.md).
+- **Prova:** [relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto), mensagens do log público de cada seção e [biometria](biometria-1t-2t-2026.md).
 
-## 7. Ponto cego do teste de integridade (alta)
+## 7. Teste de integridade com divergências sem explicação (alta)
 
-- **Fato:** a norma manda encerrar as urnas do teste às 17h (art. 69 da Res. TSE 23.673/2021). No 2º turno, 75% das urnas reais encerraram a partir de 17:01:00 de Brasília.
-- **Fato:** a norma veda fornecer a imagem do boletim, o registro de votos e os logs das urnas do teste (art. 66-J).
-- **Consequência:** uma rotina ativada depois das 17h não seria vista no teste, e ninguém de fora pode reconferir o teste.
-- **O que já foi verificado:** nas urnas reais, não encontramos diferença de voto associada ao horário dentro do mesmo local (+0,03 ponto, IC 95% de -0,01 a +0,07).
-- **Prova:** [encerramento x voto](encerramento-minuto-t2-2026.md).
+- **Fato:** os relatórios do TCU registram divergência em ao menos 82 urnas no 1º turno e 38 no 2º, de 648 por turno. Quase todas foram atribuídas a erro de digitação, muitas com vídeo.
+- **Fato:** quatro ficaram sem explicação concluída: AP 4/68, AP 6/134, RR 4/25 e PA 73/807. Nas três primeiras, faltou a gravação em vídeo.
+- **Fato:** a norma veda fornecer a imagem do boletim, o registro de votos e os logs das urnas do teste (art. 66-J da Res. TSE 23.673/2021).
+- **Consequência:** ninguém de fora pode reconferir o teste, nem mesmo nos casos em que a comissão não chegou a uma conclusão.
+- **O que isso não significa:** nenhum relatório atribui divergência a defeito ou adulteração da urna.
+- **Correção:** a versão anterior dizia que uma rotina ativada depois das 17h não seria vista no teste. Os relatórios mostram urnas do teste fechadas até 17:56 no PA e votação até 19h na PB. Nas urnas reais, também não encontramos diferença de voto associada ao horário dentro do mesmo local (+0,03 ponto, IC 95% de -0,01 a +0,07).
+- **Prova:** [leitura dos 54 relatórios](teste-integridade-tcu-2026.md), [encerramento x voto](encerramento-minuto-t2-2026.md).
 
 ## 8. Urnas destruídas sem lista pública (alta)
 

@@ -38,7 +38,7 @@ Atualizado em 19/12/2026.
 | Compilação reproduzível (código inspecionado = binário lacrado) | impossível hoje | o TSE não publica ambiente nem passos | idem |
 | Relatórios das entidades que inspecionaram o código | depende do TSE e das entidades | nenhum publicado; 8 entidades inspecionaram | `verificacoes-externas-2turno-2026.md`, seção 4 |
 | Relatórios do Teste de Autenticidade (hashes emitidos por urnas sorteadas) | depende do TSE | não publicados por seção; pedir pela Lei de Acesso à Informação | `cadeia-de-confianca-2026.md` |
-| **Relatórios do Teste de Integridade do 2º turno** | falta | O TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), que recusou o acesso automático; este projeto ainda não os analisou. É a principal proteção contra adulteração igual em todas as urnas: conferir urna a urna se o BU bate com as cédulas de teste e o horário de encerramento | `veredicto-auditoria-2026.md` |
+| **Relatórios do Teste de Integridade dos dois turnos** | feito em 19/12 | O TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída. É a principal proteção contra adulteração igual em todas as urnas: conferir urna a urna se o BU bate com as cédulas de teste e o horário de encerramento | `veredicto-auditoria-2026.md` |
 
 ## 3. Totalização e divulgação
 

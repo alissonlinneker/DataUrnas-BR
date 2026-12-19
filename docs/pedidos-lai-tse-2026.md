@@ -54,9 +54,10 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > Com base na Lei 12.527/2011, solicito, para os dois turnos das Eleições 2026:
 >
 > 1. Planilha das urnas testadas, com UF, município, zona, seção, modelo, horário de início e de encerramento e resultado.
-> 2. Relação de todas as divergências registradas, com cargo, quantidade de votos, causa apontada e ata, incluindo as noticiadas no Distrito Federal.
+> 2. Relação de todas as divergências registradas, com cargo, quantidade de votos, causa apontada e ata, incluindo as noticiadas no Distrito Federal, com as atas e os vídeos dos casos sem conclusão: AP zona 4 seção 68, AP zona 6 seção 134 e RR zona 4 seção 25 (1º turno) e PA zona 73 seção 807 (2º turno).
 > 3. Relatórios do Teste de Autenticidade, com os resumos digitais (hashes) emitidos por cada urna.
-> 4. Relatório consolidado da empresa de auditoria contratada e o respectivo contrato.
+> 4. Laudo técnico das liberações de voto com a digital do operador ("falsos positivos") registradas em SC, MA, DF e CE, e a taxa de falso positivo do leitor biométrico.
+> 5. Relatório consolidado da empresa de auditoria contratada e o respectivo contrato.
 >
 > Caso o art. 66-J da Resolução 23.673/2021 seja invocado para algum item, solicito a entrega dos demais.
 
