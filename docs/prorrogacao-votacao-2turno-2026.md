@@ -98,6 +98,21 @@ Observação de método: as páginas de `tse.jus.br`, `tre-sp.jus.br` e `tre-rs.
 | MT | Não informado | Não informado | Seções fecharam às 17h em Cuiabá | Cuiabá | Jornal Razão |
 | Demais UFs (AC, AL, AP, ES, GO, PA, RO, RR, SE, TO) | Nada encontrado | Nada encontrado | Nada encontrado | Nada encontrado | Nenhuma fonte localizada |
 
+### O que os boletins de urna mostram (acréscimo de 19/12/2026)
+
+Os números da tabela são declarações dos tribunais, feitas no calor do dia. Os boletins trazem o horário em que cada urna encerrou. No Brasil, 486.224 das 497.897 seções (97,7%) encerraram até 17:10 de Brasília.
+
+| Local | Declaração | Horário gravado nos boletins |
+|---|---|---|
+| SP | cerca de 80% encerradas às 17h18 | 101.425 de 103.656 até 17:18 (97,8%) |
+| PR | cerca de 87% dos locais encerrados às 18h18 | 27.141 de 27.142 seções até 18:18 |
+| BA | número não informado | 1.047 seções encerraram depois de 17:30, e 727 depois de 19:00 |
+| Brasil | número não divulgado | 7.581 seções depois de 17:30, e 4.359 depois de 19:00 |
+
+As declarações podem se referir a outra coisa, como locais de votação ou boletins já recebidos. A diferença não indica erro nos boletins. O horário é o do relógio da urna. Fonte: `data/parquet/2026/t2/encerramento/nacional/secoes_encerramento.parquet`; detalhes em [encerramento tardio](encerramento-tardio-2turno-2026.md).
+
+**Teste de integridade.** Na PB, a votação simulada também foi até as 19h por causa da prorrogação ([relatórios do TCU](teste-integridade-tcu-2026.md#o-horário-de-encerramento)).
+
 ## 5. Os três municípios da Bahia
 
 Municípios nomeados na Rcl 101.673 e na PetCív 0603389-27.2026.6.00.0000. Códigos extraídos de `https://resultados.tse.jus.br/oficial/ele2026/6258/config/mun-e006258-cm.json` (arquivo gerado em 15/10/2026 09:38:00, campo `cd` = código TSE, `cdi` = código IBGE, `z` = zonas eleitorais).
@@ -125,12 +140,12 @@ Municípios nomeados na Rcl 101.673 e na PetCív 0603389-27.2026.6.00.0000. Cód
 ## Lacunas
 
 - **Nota do TSE "Esclarecimento sobre prorrogação da votação":** não lida diretamente (HTTP 403). Texto conhecido só por resumo de buscador e citação da Exame. Horário 18h44/19h02 vem do índice do buscador.
-- **Horário exato da pausa da totalização:** fontes divergem (17h06, 17h20, 17h21). Nenhum comunicado oficial do TSE com esse horário foi localizado.
+- **Horário exato da pausa da totalização:** fontes divergem (17h06, 17h20, 17h21). Nenhum comunicado oficial do TSE com esse horário foi localizado. Nos arquivos do TSE, a última totalização antes das 19h é de 17:07:35 ([linha do tempo](verificacoes-externas-2turno-2026.md#52-cobertura-e-consistência-dos-totais)).
 - **Horário de assinatura da decisão e do esclarecimento de Zanin:** os documentos não trazem hora. Só há horários de divulgação pela imprensa e metadados dos PDFs.
 - **Afirmação "TSE pausou às 17h20 e retomou após as 19h":** 17h20 aparece apenas no InfoMoney (Centro de Divulgação); retomada às 19h confirmada por várias fontes.
 - **TRE-PR às 18h18:** consta só na Banda B ("encaminhou a determinação"). O próprio presidente do TRE-PR disse ter recebido a comunicação às 17h49. Não foi encontrada nota no site do TRE-PR com esses horários.
 - **TRE-BA:** nenhuma nota do TRE-BA sobre a aplicação da prorrogação foi encontrada; não há número de seções abertas na Bahia nem horário de recebimento/repasse.
-- **Número nacional de seções abertas até 19h:** não divulgado por TSE nem por TREs nas fontes encontradas. Nenhum TRE informou número absoluto (PR: "menos de 10%"; SP: cerca de 80% já encerradas).
+- **Número nacional de seções abertas até 19h:** não divulgado por TSE nem por TREs nas fontes encontradas. Nenhum TRE informou número absoluto (PR: "menos de 10%"; SP: cerca de 80% já encerradas). Os boletins de urna permitem contar ([acréscimo de 19/12/2026](#o-que-os-boletins-de-urna-mostram-acréscimo-de-19122026)).
 - **UFs sem informação:** AC, AL, AP, ES, GO, PA, RO, RR, SE, TO.
 - **Comunicado oficial do TRE-SP e nota oficial do TRE-RS:** não lidos diretamente (HTTP 403); conteúdo pelo resumo do buscador. O comunicado do TRE-SP traz 18h16 para o e-mail oficial; a Agência Brasil cita 18h17.
 - **Despacho de Nunes Marques na PetCív (30 minutos):** número do processo na Exame aparece com grafia diferente ("060338842.2026.6.00.0000"); o número no PDF da petição é 0603389-27.2026.6.00.0000. Desfecho da PetCív no TSE não encontrado.

@@ -59,11 +59,13 @@ Em poucas linhas:
 7. **Nos atípicos, a urna é quase sempre a mesma do 1º turno.** Em 960 dos 968 o número interno da urna é o mesmo nos dois turnos, e em 959 o código de carga também; nas 8 restantes a urna foi trocada. Seções que encerraram depois das 17h10 de Brasília não concentram atípicos (0,13% contra 0,20% das demais) e têm quase a mesma taxa de viradas (6,9% contra 6,4%).
 8. **A contabilidade fecha em todas as seções.** Em cada uma das 499.205 seções pareadas (Brasil e exterior), 13 + 22 + outros + brancos + nulos = comparecimento nos dois turnos, sem exceção. Por isso o ganho de 13 + 22 de cada grupo é exatamente a soma dos votos de outros do 1º turno, da queda de brancos e nulos e da variação do comparecimento (tabelas abaixo).
 
+O que este método não vê: uma troca pequena e igual em quase todas as seções se confundiria com o movimento geral. Esse limite está nos [cenários de inversão](cenarios-inversao-2026.md), de 19/12/2026.
+
 Conclusão descritiva: com o país inteiro, o número de viradas de 2026 é o que se espera de um movimento de cerca de 3 pontos a favor do 13 aplicado a seções com margem de poucos votos. Não há excesso de viradas, nem no total nem por UF. A troca mínima alta e a troca estrita estão no nível de 2022 ou abaixo dele; o que fica acima da referência é um grupo pequeno de seções no Nordeste (CE, RN, MA) e alguns municípios pequenos inteiros que se moveram contra ou muito além da tendência do estado. Essas seções estão listadas abaixo para conferência; a explicação mais comum para casos assim é local (município que mudou de lado, eleitores que votaram em um turno e não no outro, agregação de seções), mas isso só se confirma caso a caso.
 
 ## Variação de votos por grupo de virada
 
-Pedido do dono: para cada grupo (22 para 13, 13 para 22, sem virada), seções e variação de Lula, Flávio, outros, brancos, nulos, inválidos (brancos + nulos), abstenção e comparecimento, em número absoluto e percentual, do 1º para o 2º turno, no Brasil e por UF e região. Fonte: `grupos.parquet` do script; os mesmos números saem de `viradas_grupos_ch.sql` direto no ClickHouse (a linha Brasil do script é a soma das cinco regiões da consulta; o exterior está só na consulta). Abstenção = aptos menos comparecimento; percentual de abstenção sobre os aptos; percentual de inválidos sobre o comparecimento.
+Para cada grupo (22 para 13, 13 para 22, sem virada), a tabela traz o número de seções e a variação de Lula, Flávio, outros, brancos, nulos, inválidos (brancos + nulos), abstenção e comparecimento, em número absoluto e percentual, do 1º para o 2º turno, no Brasil e por UF e região. Fonte: `grupos.parquet` do script; os mesmos números saem de `viradas_grupos_ch.sql` direto no ClickHouse (a linha Brasil do script é a soma das cinco regiões da consulta; o exterior está só na consulta). Abstenção = aptos menos comparecimento; percentual de abstenção sobre os aptos; percentual de inválidos sobre o comparecimento.
 
 ### Brasil, 2026 (497.897 seções)
 
@@ -513,7 +515,7 @@ AL chama atenção (38 atípicos, 53,5 por 10 mil, contra 9,1 em 2022): 14 deles
 - Mesmo número interno de urna nos dois turnos: 960 de 968. Mesmo código de carga: 959 de 968.
 - Urna diferente: 8 (lista abaixo).
 - Urna de reserva (`reservaSecao`) no 2º turno: 12 de 968. Nenhuma de contingência.
-- Encerramento: 18 dos 968 atípicos encerraram depois das 17h10 de Brasília no 2º turno. Entre todas as seções, as 13.356 que encerraram depois das 17h10 tiveram 6,9% de viradas e 0,13% de atípicos; as demais, 6,4% e 0,20%.
+- Encerramento: 18 dos 968 atípicos encerraram depois das 17h10 de Brasília no 2º turno. Entre todas as seções, as 13.356 que encerraram depois das 17h10 (contadas a partir de 17:10:01; pelo minuto cheio, são as 11.673 do estudo de [encerramento tardio](encerramento-tardio-2turno-2026.md)) tiveram 6,9% de viradas e 0,13% de atípicos; as demais, 6,4% e 0,20%.
 
 ## Seções para conferência
 
@@ -664,5 +666,5 @@ FROM dataurnas.v_totais_ultima WHERE nivel = 'br';
 - **O modelo de esperado é simples.** É uma regressão logística com cinco variáveis, ajustada em uma única eleição. Ele acerta o total de viradas no sentido do movimento (1,03 em 2022, 0,96 em 2026), mas superestima as viradas contra o movimento geral (0,75 em 2022 e 0,70 em 2026) e as probabilidades intermediárias. Razões observado ÷ esperado por UF entre 0,3 e 4 aconteceram em 2022.
 - **2022 e 2026 não são eleições iguais.** Em 2022 o movimento entre turnos foi para o 22; em 2026, para o 13, e mais forte (+2,9 contra -1,6 pontos). Os candidatos 22 são diferentes. A régua é a mesma, mas a comparação é com o comportamento normal de seções entre dois turnos, não com o mesmo eleitorado.
 - **Critérios de atípico são de triagem.** Os limiares (10 votos e 5% do comparecimento; \|z\| > 4; 30 seções por município) foram fixados antes de olhar as seções e aplicados igualmente aos dois anos. Com quase 500 mil seções, casos extremos são esperados por acaso; ser atípico não é evidência de irregularidade, é motivo para conferir o boletim impresso.
-- **Fonte única.** Os votos vêm dos BUs publicados pelo TSE. A conferência independente (QR Code do boletim impresso, ata da mesa) não foi feita aqui para as seções listadas.
+- **Fonte única.** Os votos vêm dos BUs publicados pelo TSE. Em 19/12/2026 eles foram recontados com um segundo decodificador, escrito do zero, sem diferença em nenhuma seção. Isso confirma a leitura dos arquivos, não o que o eleitor digitou ([falhas de controle](falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)). A conferência independente (QR Code do boletim impresso, ata da mesa) não foi feita aqui para as seções listadas.
 - **Exterior.** O exterior entra só na tabela por grupo e na decomposição nacional; o modelo, os atípicos e as tabelas por UF tratam só do Brasil, como em 2022 (o Parquet de 2022 não tem o exterior).

@@ -8,10 +8,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Verificação 15 do veredicto: 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à totalização da própria seção, ligada na maioria dos casos a relógio de urna adiantado.
 - Revisão dos documentos de 2026: hora da totalização final (23:26:38), contagem completa dos votos depois das 17h (34.747), pior caso do efeito do modelo de urna (477.208 votos), escopo da linha do tempo, indicadores forenses maiores que em 2022, relógio adiantado na zona 0053 de MT no 1º turno e erro de assinatura em que a votação seguiu (SP 71072/0389/0154).
 
 ### Adicionado
 
+- Reconferência de dezembro (`docs/reconferencia-dezembro-2026.md`): recontagem dos 998.414 BUs com um segundo leitor (`scripts/ele2026/recontagem_independente/`), totais baixados de novo, pacotes do 1º turno comparados com a versão de 07/10 (`scripts/ele2026/comparar_pacotes_arquivados.py`) e logs das 184 seções assinadas com atraso. O veredicto passa a 33 verificações.
 - Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2019, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
 - Alerta de falhas de controle com 10 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
 - Cenários de inversão do resultado (`docs/cenarios-inversao-2026.md`, `scripts/ele2026/cenarios_inversao.py`): troca e criação de votos, simuladas nos dois sentidos, contra o teste de integridade, os dados por seção e 2022.

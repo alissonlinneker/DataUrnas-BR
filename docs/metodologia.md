@@ -32,7 +32,7 @@ Critérios usados nos casos de fronteira:
 
 Os arquivos publicados permitem conferir se o que foi publicado é o que a urna assinou, se cada BU é coerente por dentro e se a soma dos BUs reproduz a totalização oficial. Uma alteração feita depois da assinatura, no caminho até a publicação ou na totalização, aparece no grupo 1 ou na reconciliação.
 
-Eles não alcançam uma manipulação feita dentro da urna antes da assinatura: nesse caso o BU, o RDV e o log já nasceriam coerentes entre si e corretamente assinados. Essa hipótese é tratada por outros mecanismos, fora do alcance do projeto: a inspeção do código-fonte pelas entidades fiscalizadoras, a cerimônia de assinatura digital e lacração dos sistemas, o teste de integridade das urnas no dia da eleição e o Teste Público de Segurança. A conferência do RDV com o BU foi feita nos dois turnos de 2026 ([RDV x BU x log](rdv-log-2026.md)).
+Eles não alcançam uma manipulação feita dentro da urna antes da assinatura: nesse caso o BU, o RDV e o log já nasceriam coerentes entre si e corretamente assinados. Essa hipótese depende de outros mecanismos, fora do alcance do projeto: a inspeção do código-fonte pelas entidades fiscalizadoras, a cerimônia de assinatura digital e lacração dos sistemas, o teste de integridade das urnas no dia da eleição e o Teste Público de Segurança. Eles têm limites: os testes públicos [excluem a geração de chaves e a compilação](testes-publicos-seguranca.md), e os arquivos das urnas do teste de integridade [são vedados ao público](teste-integridade-tcu-2026.md). Ver as [falhas de controle](falhas-de-controle-2026.md). A conferência do RDV com o BU foi feita nos dois turnos de 2026 ([RDV x BU x log](rdv-log-2026.md)).
 
 ## Arquivos da urna
 
@@ -40,9 +40,9 @@ Eles não alcançam uma manipulação feita dentro da urna antes da assinatura: 
 |---|---|---|---|
 | `.bu` | `-bu.dat` | Boletim de Urna em ASN.1/BER | Votos por cargo e candidato, aptos, comparecimento, biometria, horários |
 | `.vscmr` | `-vota.vsc` | Arquivo de assinatura | Hashes SHA-512 dos demais arquivos e modelo da urna |
-| `.logjez` | arquivo `.jez` | Log da urna (7z) | Eventos de abertura, encerramento, reinícios, erros, votos |
-| `.rdv` | arquivo `.dat` | Registro Digital do Voto | Recontagem e comparação com o BU (2026) |
-| `.imgbu` | arquivo `.dat` | Imagem do BU impresso | Comparação do texto com o BU (2026) |
+| `.logjez` | `-log.jez` | Log da urna (7z em 2022, zip em 2026) | Eventos de abertura, encerramento, reinícios, erros, votos |
+| `.rdv` | `-rdv.dat` | Registro Digital do Voto | Recontagem e comparação com o BU (2026) |
+| `.imgbu` | `-imgbu.dat` | Imagem do BU impresso | Comparação do texto com o BU (2026) |
 
 A decodificação ASN.1 usa as especificações oficiais em `spec/v1` (2022) e `spec/v2` (2024 em diante), compiladas com `asn1tools`. Campos do tipo CHOICE são desembrulhados e enumerações são convertidas para nomes legíveis.
 
@@ -56,11 +56,11 @@ Para cada arquivo listado em `arquivosAssinados` no arquivo de assinatura, o pro
 | Hash calculado e diferente do assinado | C01 | crítica | 1 |
 | Arquivo assinado ausente ou assinatura ilegível | E01 | informativa | 3 |
 
-A conferência é opcional por ser custosa (`dataurnas analyze batch --hashes`). Nessa conferência (usada em 2022) o projeto **não** verifica a cadeia de certificados nem a assinatura digital em si: verifica que os arquivos publicados correspondem aos hashes que a própria urna assinou. Em 2026 a assinatura também é verificada (ver [Integridade em 2026](#integridade-em-2026)).
+A conferência é opcional por ser custosa (`dataurnas analyze batch --hashes`). Nesse comando o projeto **não** verifica a cadeia de certificados nem a assinatura digital em si: verifica que os arquivos publicados correspondem aos hashes que a própria urna assinou. A assinatura é verificada em etapas próprias, em 2022 ([integridade de 2022](integridade-2022.md)) e em 2026 (ver [Integridade em 2026](#integridade-em-2026)).
 
-A base de 2022 distribuída em `data/parquet` foi compilada sem essa conferência. Por isso a ausência de C01 nessa base não atesta a integridade dos arquivos; para conferir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos, ou recompile com `dataurnas db build --hashes`.
+A base de 2022 distribuída em `data/parquet` foi compilada sem essa conferência. Ela foi feita depois, à parte, com os pacotes de dados abertos do TSE: 3.776.042 hashes iguais e 0 divergentes em 944.051 seções, com todas as assinaturas de urna válidas. O resultado está registrado em `data/parquet/metadados.parquet`. Para repetir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos, ou recompile com `dataurnas db build --hashes`.
 
-O banco registra se a conferência foi feita na tabela `metadados` (chave `verify_hashes`, `true` ou `false`). `dataurnas db build` grava o valor conforme a opção `--hashes` (padrão: desligada); numa compilação incremental, a base só continua marcada como verificada se a parte anterior também era. `scripts/build_db.py` copia o valor de `metadados.parquet`, quando esse arquivo acompanha os Parquet; sem ele, grava `false`, a menos que a opção `--hashes-verificados` declare que os Parquet vieram de uma compilação verificada. Em bancos antigos, sem a tabela, o painel considera a conferência feita apenas se houver alguma ocorrência C01 ou E01, porque só ela gera esses códigos; caso contrário, trata a base como não verificada.
+O banco registra se a conferência foi feita na tabela `metadados` (chave `verify_hashes`, `true` ou `false`). `dataurnas db build` grava o valor conforme a opção `--hashes` (padrão: desligada); numa compilação incremental, a base só continua marcada como verificada se a parte anterior também era. `scripts/build_db.py` copia o valor de `metadados.parquet`, que acompanha os Parquet distribuídos e hoje traz `true`; sem esse arquivo, grava `false`, a menos que a opção `--hashes-verificados` declare que os Parquet vieram de uma compilação verificada. Em bancos antigos, sem a tabela, o painel considera a conferência feita apenas se houver alguma ocorrência C01 ou E01, porque só ela gera esses códigos; caso contrário, trata a base como não verificada.
 
 
 ### Integridade em 2026
@@ -75,6 +75,8 @@ Para o 1º turno de 2026 a conferência é feita em todas as seções, numa etap
 MD5 e SHA-256 não fazem parte do mecanismo da urna: ficam no catálogo para facilitar conferências com outras fontes. Uma seção é considerada divergente quando algum SHA-512 difere do assinado, a assinatura é inválida ou os votos não conferem. Um arquivo que a urna assinou e que não aparece na publicação vai para `divergencias.jsonl` (categoria `arquivo_ausente_tse`); um arquivo listado no `aux.json` que responde HTTP 404 fica no catálogo com `disponivel = false` e no registro `ocorrencias_publicacao.jsonl`, sem derrubar a seção. A cobertura é o número de seções verificadas dividido pelas seções instaladas do resultado oficial.
 
 **Resultado (concluído em 14/10/2026):** 499.207 seções verificadas de 499.207 instaladas; 1.497.620 SHA-512 iguais ao assinado e nenhum divergente; 499.207 assinaturas válidas (Ed521 399.222, ECDSA P-521 99.985) e nenhuma inválida; votos do BU assinado iguais aos do BU coletado em todas; nenhum erro pendente. Um RDV assinado e não publicado (MA, município 07846, zona 0074, seção 0228) e 2.658 imagens do BU listadas e indisponíveis, todas em seções com status "Recebida". A auditoria do BU e do log de 2026 não registrou nenhuma ocorrência do grupo 1. O resultado está na página **Integridade dos arquivos (2026)** do painel e no [relatório de integridade](relatorio-integridade-2026.md), que traz também o passo a passo para conferir uma seção à mão.
+
+**2º turno.** O SHA-512 do BU, a assinatura de todos os arquivos e a cadeia de certificados até a AC intermediária foram conferidos nas 499.207 seções: 5.487.289 assinaturas de hardware válidas e nenhuma inválida ([certificados do 2º turno](certificados-2turno-2026.md)).
 
 ### Consistência dos certificados e cadeia
 
@@ -94,7 +96,7 @@ Resultados em todas as 499.207 seções verificadas: 499.179 certificados distin
 
 **Modo completo.** `python scripts/ele2026/analisar_certificados.py --todas` lê o `-vota.vsc` de cada seção com status `ok` de `secoes_2026.parquet`, em fluxo e sem gravar o arquivo bruto: usa o hash já conhecido e o nome padrão do arquivo, e recorre ao `-aux.json` quando falta o hash ou o caminho direto responde 404. A concorrência padrão é 8, com taxa adaptativa que reduz ao receber 429; a verificação Ed521 (cerca de 0,2 s por certificado em Python puro) roda num pool de processos. Cada lote vira uma parte em `certificados_partes/`, e uma nova execução retoma das seções que faltam. A saída é `certificados.parquet`, uma linha por seção (`uf`, `cd_mun`, `zona`, `secao`, `cert_sha256`, `emissor`, `serial`, `not_before`, `not_after`, `valido_na_eleicao`, `cadeia_ok`, `nivel_cadeia`, `motivo` e campos auxiliares), e o bloco `todas` de `certificados_resumo.json`, com a cobertura e a situação (`em andamento` até cobrir todas as seções ou a amostra pedida com `--fracao`; ao terminar a amostra de 5%, `concluído (amostra de 5%)`).
 
-**Assinatura de software (CEPESC).** Cada `.vsc` traz também uma assinatura de software (algoritmo 3, usuário SEVIN) feita com o algoritmo de governo do CEPESC, que não é publicado. Ela é lida, mas não pode ser verificada com informação pública; a conferência do projeto se apoia na assinatura de hardware de cada urna.
+**Assinatura de software (CEPESC).** Cada `.vsc` traz também uma assinatura de software (algoritmo 3, usuário SEVIN) feita com o algoritmo de governo do CEPESC, que não é publicado. Ela é lida, mas não pode ser verificada com informação pública. A função `formato_mldsa87` (`src/dataurnas/parsers/signature.py`) só reconhece que o formato segue o ML-DSA-87, um padrão pós-quântico; isso não diz se a assinatura é válida ([detalhes](hash-software-urna-2026.md)). A conferência do projeto se apoia na assinatura de hardware de cada urna.
 
 ## Consistência do BU
 
@@ -106,6 +108,8 @@ Resultados em todas as 499.207 seções verificadas: 499.179 certificados distin
 | A01 | alta | Eleitores aptos diferentes entre eleições registradas na mesma urna | 2 |
 | I06 | informativa | Urna de reserva ou tipo diferente de `secao` | 3 |
 | E02 | média | BU não decodificável, inclusive `tipoVoto` ausente ou desconhecido; a seção sai dos totais | 2 |
+
+Em C05 e A02, o limite leva em conta os votos por eleitor: dois para Senador nos anos de renovação de dois terços do Senado, como 2026, e um nos demais casos.
 
 O caso E02 merece nota: versões anteriores assumiam "nominal" quando o tipo de voto não era reconhecido, o que poderia atribuir votos a candidatos indevidamente. Agora o BU é rejeitado e a seção é listada para conferência manual.
 
@@ -141,7 +145,7 @@ O log é extraído em memória, com limite de tamanho descompactado, e as linhas
 | AM, MT, MS, RO, RR | UTC-4 | -1 h |
 | Demais | UTC-3 | 0 |
 
-O fuso é resolvido por município quando há exceção conhecida (`analyzer/timezones.py`): os municípios do oeste do Amazonas (Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna e Tabatinga) seguem UTC-5, e Fernando de Noronha (PE) segue UTC-2. A base de 2022 distribuída foi compilada antes dessas exceções e usa o fuso da UF em todas as seções; elas passam a valer numa recompilação a partir dos dados brutos.
+O fuso é resolvido por município quando há exceção conhecida (`analyzer/timezones.py`): os 11 municípios do oeste do Amazonas (Amaturá, Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna, Itamarati, Jutaí, São Paulo de Olivença e Tabatinga) seguem UTC-5, e Fernando de Noronha (PE) segue UTC-2. A base de 2022 distribuída foi compilada antes dessas exceções e usa o fuso da UF em todas as seções; elas passam a valer numa recompilação a partir dos dados brutos.
 
 ## Indicadores estatísticos por seção
 
@@ -194,7 +198,7 @@ Média ponderada de sete componentes, de 0 (risco máximo) a 100:
 
 A implementação está em `compute_confidence_score` (`dashboard/analysis.py`). Cada componente recebe uma nota de 0 a 100 por faixas fixas; o índice é a média dessas notas ponderada pelos pesos acima.
 
-O componente de integridade de hash só recebe nota quando a base passou pela conferência de SHA-512 (ver [Integridade](#integridade)). Se não passou e não há ocorrências C01, ele aparece como "Não verificado", sem nota, e fica fora da média: o índice passa a ser a média ponderada dos seis componentes restantes, dividida pela soma dos pesos deles (75), o que mantém a escala de 0 a 100. É o caso da base de 2022 distribuída, e a página de veredicto mostra uma nota explicando a exclusão. Ocorrências C01 existentes sempre contam, com ou sem conferência completa, porque são evidência concreta. Quando a base foi verificada, o cálculo é o original, com os sete componentes e pesos somando 100.
+O componente de integridade de hash só recebe nota quando a base passou pela conferência de SHA-512 (ver [Integridade](#integridade)). Se não passou e não há ocorrências C01, ele aparece como "Não verificado", sem nota, e fica fora da média: o índice passa a ser a média ponderada dos seis componentes restantes, dividida pela soma dos pesos deles (75), o que mantém a escala de 0 a 100; a página de veredicto mostra uma nota explicando a exclusão. A base de 2022 distribuída já traz o registro da conferência feita à parte, e por isso usa os sete componentes depois de `make build-db`. Um banco gerado antes desse registro precisa ser refeito. Ocorrências C01 existentes sempre contam, com ou sem conferência completa, porque são evidência concreta. Quando a base foi verificada, o cálculo é o original, com os sete componentes e pesos somando 100.
 
 O índice resume os indicadores do projeto e depende dos pesos escolhidos. Ele não substitui nem contesta a totalização oficial.
 
@@ -207,7 +211,9 @@ O índice resume os indicadores do projeto e depende dos pesos escolhidos. Ele n
 - votos nominais;
 - número de seções com BU x seções instaladas.
 
-Votos nominais para números que não constam da lista de candidatos são contabilizados pelo TSE como nulos técnicos; a reconciliação leva isso em conta (ver [dados-2026.md](dados-2026.md)).
+Votos nominais para números que não constam da lista de candidatos são contabilizados pelo TSE como nulos técnicos; a reconciliação leva isso em conta (ver [dados-2026.md](dados-2026.md)). O padrão é o 1º turno; para o 2º, use `--turno 2`.
+
+Em 19/12/2026 os 998.414 BUs dos dois turnos foram recontados com um segundo leitor, escrito do zero a partir da especificação oficial. Nenhum voto para presidente mudou ([reconferência de dezembro](reconferencia-dezembro-2026.md)).
 
 ## O que não é inconsistência
 

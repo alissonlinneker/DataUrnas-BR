@@ -30,7 +30,7 @@ pytest -q
 
 O `Makefile` reúne os mesmos passos: `make install`, `make lint` e `make test` (rode `make help` para ver todos os alvos, como `build-db`, `dashboard` e `reconcile-2026`).
 
-Os testes usam fixtures sintéticas geradas a partir das especificações ASN.1 em `spec/`; eles não precisam de rede nem dos dados brutos.
+Os testes usam fixtures sintéticas geradas a partir das especificações ASN.1 em `spec/` e alguns arquivos públicos pequenos do TSE (em `tests/ele2022/fixtures` e `tests/ele2026/fixtures`); eles não precisam de rede nem da coleta completa.
 
 ## Fluxo de trabalho
 
@@ -64,6 +64,7 @@ Ao criar um código novo:
 
 - escolha a família pela natureza do achado (C, A, M, I ou E) e documente a severidade;
 - inclua descrição objetiva e, quando houver, a base legal;
+- classifique o código num grupo de leitura em `ISSUE_CATALOGO` (`src/dataurnas/dashboard/reference.py`);
 - atualize a tabela de códigos no `README.md` e em `docs/metodologia.md`, com severidade e limiar;
 - adicione teste que gere a ocorrência a partir de uma fixture.
 

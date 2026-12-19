@@ -119,7 +119,7 @@ As métricas de horário vêm de `analisar_log_tempo` (o mesmo código da recont
 | Inversões de relógio, "Data e hora atualizada" ou ajuste de hora no dia | 0 | 0 |
 | Seções com mais de 60 min sem voto | 66 | 151 |
 
-Os votos "antes das 8h" são todos da seção AM 02755 (São Paulo de Olivença), zona 0022, seção 0070: urna pronta às 06:00:01 e primeiro voto às 06:03 no horário local. O município fica no fuso UTC-5 (lista já usada em `docs/encerramento-tardio-2turno-2026.md`), mas `analyzer/timezones.py` o trata como UTC-4; com o fuso certo, o primeiro voto foi às 08:03 de Brasília. É erro da tabela de fusos do projeto, não da urna. As lacunas de 60 minutos do 2º turno ficam no fim da tarde, quando quase não havia eleitor (votação de um cargo, sem fila): em 135 das 151 seções o último voto foi depois das 15h locais.
+Os votos "antes das 8h" são todos da seção AM 02755 (São Paulo de Olivença), zona 0022, seção 0070: urna pronta às 06:00:01 e primeiro voto às 06:03 no horário local. O município fica no fuso UTC-5 (lista já usada em `docs/encerramento-tardio-2turno-2026.md`), mas `analyzer/timezones.py` o tratava como UTC-4; com o fuso certo, o primeiro voto foi às 08:03 de Brasília. Era erro da tabela de fusos do projeto, já corrigido, não da urna. Fora desta amostra, a zona 0053 de MT teve 3 votos antes das 8h no 1º turno, por relógio adiantado na própria urna ([detalhes](auditoria-consistencia-bu-2026.md#8-horários)). As lacunas de 60 minutos do 2º turno ficam no fim da tarde, quando quase não havia eleitor (votação de um cargo, sem fila): em 135 das 151 seções o último voto foi depois das 15h locais.
 
 **Votos computados por hora de Brasília** (soma das 2.997 seções; a hora é a da urna convertida pelo fuso do município):
 
@@ -174,6 +174,8 @@ A preocupação: mesário habilitando à mão, em bloco, eleitores ausentes. Par
 - **Sem biometria cadastrada, que é a via sem digital alguma, não há bloco além do acaso** e não há concentração no fim do dia: 22 eleitores sem digital depois das 17h no 2º turno, em 2.997 seções.
 - O único caso de sequência manual que termina o dia fora do estrato de leitor é PA 04723/0080/0254 no 2º turno (seção da lista de atípicas de viradas): os 7 últimos eleitores, das 15:26 às 15:59, habilitados à mão, cada um com quatro tentativas de digital, conferência do dado e digital do mesário registradas. É compatível com cansaço do leitor no fim do dia; numa seção de 162 eleitores com 16 manuais, p = 0,0025. Não é prova de nada, mas é a seção a olhar primeiro se o TSE abrir as imagens de digitais das habilitações manuais (`wsqman.jez`, gerado pela urna e não publicado).
 
+**Quem liberou nem sempre fica registrado (19/12/2026).** Em outra amostra, de 500 seções por turno, a digital usada na liberação manual não era de mesário registrado em 35,9% dos casos no 1º turno e em 31,8% no 2º. O log não diz quem autorizou esses votos ([falha 6](falhas-de-controle-2026.md#6-biometria-que-aceita-digital-errada-e-liberação-sem-responsável-alta)). Isso não quer dizer voto falso.
+
 Habilitação manual no total: 9,28% dos eleitores no 1º turno e 8,50% no 2º; sem digital, 5,87% e 6,00%. A correlação da taxa manual da mesma seção entre os turnos é 0,45; 55 seções subiram 20 pontos ou mais e 119 caíram 20 pontos ou mais, todas no estrato de leitor problemático (troca de urna entre os turnos).
 
 ### 3.4 Reinícios, erros, carga e oficialização
@@ -206,7 +208,7 @@ Habilitação manual no total: 9,28% dos eleitores no 1º turno e 8,50% no 2º; 
 | Sequências longas de habilitação manual, explicadas por leitor de digitais (UE2013 e UE2015) | baixa (operacional) |
 | PA 04723/0080/0254 (2T): 7 últimos eleitores habilitados à mão | baixa, a verificar com `wsqman.jez` |
 | "Problema ao desmontar a MR" em 2.993 das 2.997 urnas no 2º turno | baixa, pedir explicação ao TSE |
-| AM 02755 com votos "antes das 8h": erro da tabela de fusos do projeto | nenhuma (corrigir `timezones.py`) |
+| AM 02755 com votos "antes das 8h": erro da tabela de fusos do projeto | nenhuma (`timezones.py` já corrigido) |
 
 Nesta amostra, nada nos arquivos públicos da urna indica voto inserido, alterado ou removido: o RDV, que é o registro de cada voto, soma exatamente o BU; o log registra um eleitor habilitado para cada voto, no horário de votação; e as assinaturas fecham. O que esses arquivos não podem mostrar é se o eleitor habilitado era de fato quem dizia ser quando a habilitação foi manual ou sem biometria cadastrada; para isso seria preciso o caderno de votação e as imagens de digitais das habilitações manuais, que a urna grava mas o TSE não publica.
 
@@ -286,4 +288,6 @@ Por UF:
 | TO | 4.384 | 4.384 | 4.384 | 0 |
 | ZZ (exterior) | 1.310 | 1.308 | 1.308 | 0 |
 
-Conclusão: o registro de cada voto, assinado por cada urna, soma exatamente o BU de cada seção e, somado no país, exatamente o resultado oficial. Uma troca de votos entre a urna e a divulgação teria de alterar também o RDV de cada seção afetada sem quebrar a assinatura de hardware da urna, e as 499.207 assinaturas conferem. O que a recontagem não alcança é o mesmo limite do resto da auditoria: se o software da urna registrou no RDV o voto que o eleitor digitou (ver `docs/veredicto-auditoria-2026.md`, "O que não pode ser verificado").
+Conclusão: o registro de cada voto, assinado por cada urna, soma exatamente o BU de cada seção e, somado no país, exatamente o resultado oficial. Uma troca de votos entre a urna e a divulgação teria de alterar também o RDV de cada seção afetada sem quebrar a assinatura de hardware da urna, e as 499.207 assinaturas conferem. O que a recontagem não alcança é o mesmo limite do resto da auditoria: se o software da urna registrou no RDV o voto que o eleitor digitou. O RDV e o BU são gerados pelo mesmo programa; um erro na hora de gravar o voto apareceria igual nos dois. Por isso esta recontagem mostra coerência, não é uma contagem independente ([falha 2](falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica) e [veredicto](veredicto-auditoria-2026.md)).
+
+Em 19/12/2026, os BUs usados nesta comparação foram lidos por um segundo decodificador, escrito do zero, com 0 diferença de voto para Presidente nos dois turnos ([reconferência](reconferencia-dezembro-2026.md)). O RDV não fez parte dessa segunda leitura.

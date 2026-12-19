@@ -41,7 +41,7 @@ Pergunta: no pacote que o TSE publicou com todos os arquivos de todas as seçõe
 | 2º | PI 11533/0003/0216 | 258 | 259 | uma urna, 6 reinícios |
 | 2º | RS 89060/0017/0191 | 90 | 92 | troca de urna às 09:58 |
 
-A seção ES 57932/0009/0112, cujo log aparece dentro do pacote da 0085, tem o próprio pacote correto (304 votos no log e no BU). A MA 08893/0047/0445 também confere (311 e 311).
+A seção ES 57932/0009/0112, cujo log aparece dentro do pacote da 0085, tem o próprio pacote correto (304 votos no log e no BU). A leitura do log da 0085, em 19/12/2026, mostra um arquivo de log corrompido na mídia externa e falha do Recuperador de Dados (RED) na urna original ("cannot copy: File exists"). O resultado foi gerado em outra urna, a mesma da seção 0112 ([detalhes](confronto-dados-abertos-2026.md#45-as-3-seções-com-certificado-diferente-da-carga)). A MA 08893/0047/0445 também confere (311 e 311).
 
 **Pacote republicado durante a leitura.** Três arquivos do TSE mudaram em 03/11/2026, depois de lidos aqui: 1º turno MA (19:59 GMT), 1º turno MG (21:08 GMT) e 2º turno SP (19:48 GMT, no meio do download). O diretório atual dos três tem os mesmos nomes de seção e de tipo de arquivo, com três diferenças conferidas:
 
@@ -49,7 +49,7 @@ A seção ES 57932/0009/0112, cujo log aparece dentro do pacote da 0085, tem o p
 2. SP 2º turno, seção 64777/0395/0298: o `-log.jez` e o `-vota.vsc` foram regravados em 03/11 12:10. O `.vsc` tem o mesmo CRC da versão de 26/10, e as métricas do log, relidas da versão nova, são iguais às calculadas aqui (268 votos, igual ao BU). Conferido à parte: o SHA-512 do `-log.jez` regravado é o mesmo que a urna assinou no `-vota.vsc` (que não mudou desde 26/10), e as 11 assinaturas ECDSA secp521r1 de arquivo dessa seção são válidas. O conteúdo do log é, portanto, o assinado na noite da eleição; mudou só a entrada no zip.
 3. Os `-bu.dat` e `-vota.vsc` de SP 2º turno são todos iguais (CRC) aos do pacote de 26/10 já confrontado em [verificacoes-externas-2turno-2026.md](verificacoes-externas-2turno-2026.md), seção 6.
 
-No MA 1º turno a mudança não aparece no diretório (nenhum membro com data posterior a 20/10). A conferência completa do zip novo está em [ma-republicacao-2026.md](ma-republicacao-2026.md): nenhum arquivo de urna mudou, e o zip passou a trazer o RDV da seção 07846/0074/0228, que confere com a assinatura da urna.
+No MA 1º turno a mudança não aparece no diretório (nenhum membro com data posterior a 20/10). A conferência completa do zip novo está em [ma-republicacao-2026.md](ma-republicacao-2026.md): nenhum arquivo de urna mudou. O zip atual traz o RDV da seção 07846/0074/0228, que confere com a assinatura da urna e não estava na versão de 07/10. Não se sabe se ele entrou em 22/10 ou só em 03/11.
 
 **B. Mesário votando no lugar de ausentes: não há sinal em escala.** Resumo dos números do 2º turno, detalhados abaixo:
 
@@ -217,6 +217,8 @@ A fatia sem biometria depois das 17h do 2º turno (16,9%, ou 15,9% sem o exterio
 | Seções com reinício (mais de uma "Urna pronta") | 28.255 | 24.625 |
 | Seções com votos em mais de uma urna (troca) | 2.101 | 1.417 |
 
+**Correção de 19/12/2026.** A tabela usa o relógio gravado na urna, convertido pelo fuso do município. Na zona 0053 de MT, no 1º turno, esse relógio estava cerca de 1 hora adiantado. Com a hora real, 3 votos foram dados antes das 8h de Brasília ([detalhes](auditoria-consistencia-bu-2026.md#8-horários)).
+
 ### Eventos de erro
 
 Mensagens de nível ERRO mais frequentes (lista completa, com ALERTA e os demais níveis, em `eventos_nao_info.csv`):
@@ -297,13 +299,34 @@ Lista completa, com os números dos dois lados, em `data/parquet/2026/pacote_nac
 2. O log fecha com o BU em 499.167 seções do 1º turno e 499.171 do 2º. As 16 exceções são falhas de composição do log no pacote: log da urna substituída ausente, trecho perdido antes de um reinício, ou log de outra seção incluído. Nenhuma tem voto a mais no BU sem explicação: o RDV de todas as seções já conferiu com o BU.
 3. Não há rastro de mesário votando em série no lugar de ausentes. Não existe voto da mesma urna a menos de 10 s do anterior. Sequências rápidas só sem biometria: uma no Brasil (6 votos). A variação do voto sem biometria entre os turnos não favorece nenhum candidato; no extremo, os números apontam levemente contra o 13. O volume compatível com qualquer hipótese de fraude por esse caminho fica na casa de milhares de votos, contra uma diferença de 4,43 milhões.
 
+## Comparação com a versão de 07/10/2026
+
+O TSE trocou pacotes do 1º turno depois de publicados: há versões de 07/10, e as atuais são de 22/10 (a do MA e a de MG, de 03/11). O Internet Archive guardou a versão de 07/10 de 23 UFs. Em 19/12/2026, o índice dessa versão foi comparado com o da atual por nome, tamanho e CRC-32.
+
+UFs já concluídas (21, com 245.227 BUs): AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE e TO.
+
+| Arquivos nas 21 UFs | Resultado |
+|---|---|
+| BUs, logs e assinaturas | todos iguais; nenhum retirado |
+| RDVs | todos iguais; 1 acrescentado, o da seção [MA 07846/0074/0228](ma-republicacao-2026.md#cópia-de-07102026-no-internet-archive) |
+| Imagens do BU | acrescentadas em todas as seções; não existiam na versão de 07/10 |
+
+Limites:
+
+- CRC-32 e tamanho não são hash criptográfico. Uma alteração feita de propósito poderia, em tese, manter os dois.
+- A versão arquivada é a de 07/10. No MA, não é a que esteve no ar entre 22/10 e 03/11.
+- SP e o exterior (ZZ), que têm cópia, ainda não têm resultado registrado aqui. Para BA, GO, MG, RJ e RN não foi localizada cópia.
+
+Código: `scripts/ele2026/comparar_pacotes_arquivados.py`. Outras conferências da mesma data: [reconferência de dezembro](reconferencia-dezembro-2026.md).
+
 ## Limitações
 
 - O log mostra a habilitação e o voto computado, não quem estava na cabine. Habilitação manual com digital do mesário é um procedimento previsto; o que se mede aqui é se ela aparece em padrão e escala anormais.
+- Nem toda liberação manual identifica o mesário. Em amostra de 500 seções por turno, a digital usada não era de mesário registrado em 35,9% das liberações manuais do 1º turno e em 31,8% das do 2º ([falha 6](falhas-de-controle-2026.md#6-biometria-que-aceita-digital-errada-e-liberação-sem-responsável-alta)). Isso não quer dizer voto falso.
 - "Sem biometria" junta o eleitor sem biometria cadastrada (liberado pelo título ou documento) e o que tinha biometria e foi habilitado por dado pessoal depois de a digital falhar. Os dois são contados separadamente nas colunas `log_votos_sem_digital` e `log_votos_biog` dos arquivos por seção.
 - O limite de 30 s e o mínimo de 5 votos para sequência rápida são escolhas; os intervalos abaixo de 10 s (zero) não dependem delas.
 - O teste de swing compara seções do mesmo município; não controla outras diferenças entre seções vizinhas (local de votação, perfil do eleitor). Vários testes foram feitos; os dois coeficientes com p abaixo de 0,05 têm sinal contrário ao 13 e tamanho de centésimos de ponto.
-- Três arquivos foram republicados pelo TSE durante a leitura (MA 1º turno, MG 1º turno, SP 2º turno). As diferenças encontradas estão nos destaques; para o MA 1º turno, a conferência do zip novo não achou mudança em nenhum arquivo de urna; ele passou a trazer um RDV que faltava ([detalhes](ma-republicacao-2026.md)).
+- Três arquivos foram republicados pelo TSE durante a leitura (MA 1º turno, MG 1º turno, SP 2º turno). As diferenças encontradas estão nos destaques; para o MA 1º turno, a conferência do zip novo não achou mudança em nenhum arquivo de urna; ele traz um RDV que faltava na versão de 07/10 ([detalhes](ma-republicacao-2026.md)).
 - No exterior o BU não tem as contagens de habilitação e todos os votos são sem biometria; por isso os números sem o exterior aparecem separados.
 
 ## Como reproduzir

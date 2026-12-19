@@ -1,6 +1,8 @@
 # Republicação do zip do 1º turno do MA (03/11/2026)
 
-**Resumo.** O arquivo `bu_imgbu_logjez_rdv_vscmr_2026_1t_MA.zip` foi trocado pelo TSE no mesmo endereço em 03/11/2026 às 19:59:01 GMT, poucas horas depois de a versão anterior ter sido lida aqui (16:14 UTC do mesmo dia). A versão nova foi baixada inteira e conferida membro a membro. **Nenhum voto, nenhuma assinatura e nenhum arquivo de seção mudou** em relação a tudo o que havia sido guardado antes: os 72.371 arquivos que o catálogo de 13/10 tem são idênticos byte a byte, as 18.093 assinaturas de urna são válidas, os 90.465 arquivos de seção conferem com o SHA-512 que a urna assinou e a releitura das 18.093 seções repete exatamente os 94 campos da leitura anterior. Como a versão anterior do zip não foi guardada, não é possível dizer qual byte do arquivo mudou; o que a conferência mostra é que, se algo mudou, não foi o conteúdo de nenhum arquivo de urna.
+**Resumo.** O arquivo `bu_imgbu_logjez_rdv_vscmr_2026_1t_MA.zip` foi trocado pelo TSE no mesmo endereço em 03/11/2026 às 19:59:01 GMT, poucas horas depois de a versão anterior ter sido lida aqui (16:14 UTC do mesmo dia). A versão nova foi baixada inteira e conferida membro a membro. **Nenhum voto, nenhuma assinatura e nenhum arquivo de seção mudou** em relação a tudo o que havia sido guardado antes: os 72.371 arquivos que o catálogo de 13/10 tem são idênticos byte a byte, as 18.093 assinaturas de urna são válidas, os 90.465 arquivos de seção conferem com o SHA-512 que a urna assinou e a releitura das 18.093 seções repete exatamente os 94 campos da leitura anterior. Como a versão que estava no ar antes da troca não foi guardada, não é possível dizer qual byte do arquivo mudou; o que a conferência mostra é que, se algo mudou, não foi o conteúdo de nenhum arquivo de urna que o projeto já tinha.
+
+**Acréscimo de 19/12/2026.** O Internet Archive tem uma cópia de uma versão mais antiga, a de 07/10/2026. Contra ela, o pacote atual tem os mesmos BUs, logs, RDVs e assinaturas, por tamanho e CRC-32. A diferença são arquivos acrescentados: as imagens do BU e um RDV ([comparação](#cópia-de-07102026-no-internet-archive)).
 
 ## O que se sabia antes
 
@@ -61,11 +63,32 @@ Conferência do RDV:
 | Presidente no RDV | 13 = 158, 22 = 52, 14 = 1, 70 = 2, brancos 2, nulos 4 (219 votos) |
 | Presidente no BU | 13 = 158, 22 = 52, 14 = 1, 70 = 2, brancos 2, nulos 4; comparecimento 219, igual ao número de votos no log |
 
-Com isso, o RDV que faltava na publicação seção a seção pode ser conferido pelo pacote, e confere. Não dá para saber se ele já estava na versão de 22/10 do zip ou se entrou só na de 03/11: a data do membro (20/10) é anterior às duas, e a leitura anterior não registrava a presença do RDV.
+Com isso, o RDV que faltava na publicação seção a seção pode ser conferido pelo pacote, e confere. Não dá para saber se ele já estava na versão de 22/10 do zip ou se entrou só na de 03/11: a data do membro (20/10) é anterior às duas, e a leitura anterior não registrava a presença do RDV. Na versão de 07/10 ele não estava (próxima seção).
+
+## Cópia de 07/10/2026 no Internet Archive
+
+Em 19/12/2026 o índice dos dois pacotes foi comparado membro a membro, por nome, tamanho e CRC-32:
+
+| | Versão de 07/10 (arquivada) | Versão atual (03/11) |
+|---|---:|---:|
+| `Last-Modified` | 07/10/2026 17:37:43 GMT | 03/11/2026 19:59:01 GMT |
+| Tamanho (bytes) | 3.105.275.669 | 3.266.353.465 |
+| Membros | 72.372 | 90.466 |
+| BUs, logs e assinaturas (`.vsc`), de cada tipo | 18.093 | 18.093, todos iguais |
+| RDVs | 18.092 | 18.093: 18.092 iguais e 1 novo |
+| Imagens do BU | 0 | 18.093, todas novas |
+| `leiame.pdf` | 1 | 1, igual |
+
+- **Fato:** nenhum arquivo foi retirado nem alterado entre as duas versões. O RDV novo é o da seção 07846/0074/0228.
+- **Captura usada:** [10/10/2026, 19:47:27 UTC](https://web.archive.org/web/20261010194727/https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/arqurnatot/bu_imgbu_logjez_rdv_vscmr_2026_1t_MA.zip).
+- **Limite 1:** CRC-32 e tamanho pegam mudança acidental, mas não são hash criptográfico. Para os arquivos do catálogo de 13/10, a igualdade está provada por SHA-512 (tabela de resultado acima).
+- **Limite 2:** esta é a versão de 07/10. Não é a que esteve no ar entre 22/10 e 03/11, da qual não encontramos cópia.
+
+A mesma comparação para outras UFs está no [pacote nacional](pacote-nacional-imgbu-logs-2026.md#comparação-com-a-versão-de-07102026).
 
 ## O que não dá para afirmar
 
-- **Qual byte mudou.** A versão anterior não foi guardada, nem o diretório dela, e nenhuma cópia pública foi encontrada (a consulta ao índice do Internet Archive não retornou captura desses endereços). A troca pode ter sido só de bytes do zip (ordem, compressão, campos extras), de presença de algum membro que a leitura anterior não lia (RDV ou `.vsc`), ou nenhuma: um novo envio do mesmo arquivo também muda o `Last-Modified`.
+- **Qual byte mudou em 03/11.** A versão que estava no ar antes da troca (provavelmente a de 22/10) não foi guardada, nem o diretório dela, e não encontramos cópia pública. A única captura localizada no Internet Archive é a da versão de 07/10. A troca pode ter sido só de bytes do zip (ordem, compressão, campos extras), de presença de algum membro que a leitura anterior não lia (RDV ou `.vsc`), ou nenhuma: um novo envio do mesmo arquivo também muda o `Last-Modified`.
 - **O que está excluído.** Pelas conferências acima, a versão nova não tem nenhum BU, imagem do BU, log, RDV ou `.vsc` de conteúdo diferente do que a urna assinou, nem conteúdo diferente do que foi baixado em 13/10, nem nenhuma seção ou arquivo de BU, imagem do BU ou log a mais ou a menos do que a versão lida antes. Uma eventual diferença ficou restrita ao invólucro do zip ou ao RDV e ao `.vsc` da seção 07846/0074/0228, cujo conteúdo é autêntico.
 
 ## Como reproduzir
@@ -81,4 +104,4 @@ uv run python scripts/ele2026/ma_republicado.py \
     --saida ~/dataurnas-ma-republicado
 ```
 
-O script consulta o cabeçalho HTTP, confere a estrutura do zip, calcula CRC-32, MD5, SHA-256 e SHA-512 de cada membro, compara com o catálogo e com o diretório de 04/11, reconta o RDV de qualquer seção que o catálogo não tenha, verifica todas as assinaturas e relê todas as seções. A saída fica em `~/dataurnas-ma-republicado/`: `resumo.json`, `membros.parquet` (uma linha por membro, com hashes e campos do zip), `assinaturas.parquet`, `secoes_novas.parquet` e `diferencas_secoes.csv` (vazio nesta execução). A execução de 04/11/2026 levou 3 minutos e 10 segundos no servidor, com o download do zip (3,27 GB) feito antes em cerca de 6 minutos.
+O script consulta o cabeçalho HTTP, confere a estrutura do zip, calcula CRC-32, MD5, SHA-256 e SHA-512 de cada membro, compara com o catálogo e com o diretório de 04/11, reconta o RDV de qualquer seção que o catálogo não tenha, verifica todas as assinaturas e relê todas as seções. A saída fica em `~/dataurnas-ma-republicado/`: `resumo.json`, `membros.parquet` (uma linha por membro, com hashes e campos do zip), `assinaturas.parquet`, `secoes_novas.parquet` e `diferencas_secoes.csv` (vazio nesta execução). A comparação com a cópia arquivada está em `scripts/ele2026/comparar_pacotes_arquivados.py`. A execução de 04/11/2026 levou 3 minutos e 10 segundos no servidor, com o download do zip (3,27 GB) feito antes em cerca de 6 minutos.

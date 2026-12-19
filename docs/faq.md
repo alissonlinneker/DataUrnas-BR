@@ -23,6 +23,40 @@ Prova apenas o que pode ser conferido nos arquivos publicados:
 - **Não identifica eleitores.** Nenhum arquivo usado contém o voto associado a uma pessoa.
 - **Não substitui a totalização oficial.** O índice de confiança do painel resume indicadores do projeto e depende dos pesos escolhidos.
 
+## O 22 pode ter ganhado?
+
+**Com os arquivos públicos, não dá para descartar por completo que o vencedor tenha sido outro. Também não há nenhuma evidência de que tenha sido.** As duas frases precisam andar juntas.
+
+A margem foi de 4.430.191 votos. Para invertê-la, seria preciso trocar 2.215.096 votos de lado ou criar 4.430.192. Simulamos as duas formas, a favor do 13 e a favor do 22.
+
+- **Fato:** os cenários que deixariam rastro não têm rastro. É o caso da troca em parte das urnas, dos votos criados e da alteração depois da urna.
+- **O que sobra:** um programa adulterado na origem, igual em quase todas as urnas, que reconhecesse quando estava sendo testado. Ele exigiria participação interna. Não há sinal dele, mas os dados publicados não permitem excluí-lo.
+- **Esse cenário não tem lado.** O mesmo programa poderia ter aumentado a votação do 22.
+
+Não ter como descartar não é indício de que aconteceu. Também não existe um número honesto para essa probabilidade. As contas e os limites estão em [cenários de inversão](cenarios-inversao-2026.md).
+
+## O que os testes públicos deixam de fora?
+
+Os seis editais do Teste Público de Segurança que lemos, de 2016 a 2025, excluem por escrito **a geração de chaves criptográficas, o ambiente de compilação e a totalização**. O edital de 2025 é o da eleição de 2026.
+
+- **Chaves:** dão identidade a cada urna. A comissão avaliadora de 2019 recomendou incluí-las. O relatório de 2021 registra: "O TSE não atendeu esta recomendação".
+- **Compilação:** é onde o código inspecionado vira o programa que vai para as urnas.
+- **Totalização:** aqui há conferência por fora. Este projeto refez a soma dos boletins, e ela é igual à oficial.
+- **Modelos de urna:** o teste de 2025 usou só a UE2022. Dos 998.414 boletins dos dois turnos, 600.909 (60%) saíram de outros modelos.
+
+Isso não prova que as chaves foram mal usadas nem que o programa foi trocado. Prova que esses pontos não foram abertos ao teste público. Pode existir auditoria interna, mas não localizamos relatório público dela. Detalhes em [testes públicos de segurança](testes-publicos-seguranca.md).
+
+## O que dizem os relatórios do TCU?
+
+Auditores do Tribunal de Contas da União acompanharam o Teste de Integridade, em que urnas recebem votos de cédulas conhecidas e o boletim tem de bater com elas. Lemos os 54 relatórios de 2026, 27 por turno.
+
+- **Divergências:** ao menos 82 urnas no 1º turno e 38 no 2º, de 648 por turno. Quase todas foram atribuídas a erro de digitação, muitas com conferência em vídeo.
+- **Sem explicação concluída:** quatro urnas, duas no AP, uma em RR e uma no PA. Em três delas, falhou a gravação que deveria esclarecer o caso.
+- **Biometria:** em SC, MA, DF e CE, a urna liberou o voto com a digital de quem operava o teste, como se fosse a do eleitor. Os relatórios não permitem calcular a taxa de erro na eleição real.
+- **Horário:** parte das urnas do teste fechou bem depois das 17h, até 17:56 no PA, no 1º turno.
+
+**Nenhum relatório atribui divergência a defeito ou adulteração da urna.** O limite é que a norma veda fornecer os arquivos dessas urnas, portanto ninguém de fora consegue refazer a conferência. Detalhes em [relatórios do Teste de Integridade](teste-integridade-tcu-2026.md).
+
 ## Todos os códigos indicam fraude?
 
 Não. Cada código é classificado em um de três grupos de leitura, conforme o que ele pode dizer sobre manipulação:
@@ -31,11 +65,11 @@ Não. Cada código é classificado em um de três grupos de leitura, conforme o 
 2. **Inconsistência a investigar** (A01, A03, E02, E03, M03 e, em 2026, votos do BU que não conferem com a coleta): há explicações legítimas conhecidas, como a troca de urna, que divide o log entre equipamentos (A03). Só o contexto da seção permite concluir algo.
 3. **Operacional ou estatístico** (C06, A04, A05, M01, M02, M04, M05, M06, I01 a I06, E01, Benford e outliers): descreve como o dia de votação transcorreu. Reinícios, atrasos, falhas de biometria e abstenção alta não são, sozinhos, evidência de manipulação, e os testes estatísticos têm alta taxa de falso positivo em dados eleitorais.
 
-Os arquivos públicos também têm um limite: mostram se o que foi publicado é o que a urna assinou e se os números são coerentes, mas não alcançam uma manipulação feita dentro da urna antes da assinatura. Essa hipótese é coberta por outros mecanismos (inspeção do código-fonte, cerimônia de assinatura digital e lacração, teste de integridade no dia da eleição e Teste Público de Segurança). Os critérios estão em [metodologia.md](metodologia.md#grupos-de-leitura); no painel, o grupo aparece ao lado de cada ocorrência e pode ser usado como filtro.
+Os arquivos públicos também têm um limite: mostram se o que foi publicado é o que a urna assinou e se os números são coerentes, mas não alcançam uma manipulação feita dentro da urna antes da assinatura. Essa hipótese depende de outros mecanismos (inspeção do código-fonte, cerimônia de assinatura digital e lacração, teste de integridade no dia da eleição e Teste Público de Segurança), que têm [falhas de controle](falhas-de-controle-2026.md) conhecidas. Os critérios estão em [metodologia.md](metodologia.md#grupos-de-leitura); no painel, o grupo aparece ao lado de cada ocorrência e pode ser usado como filtro.
 
 ## Os certificados das urnas são confiáveis?
 
-O que dá para conferir com dados públicos foi conferido, e não apareceu falha de assinatura nem de cadeia. A coerência dos certificados cobre todas as 499.207 seções verificadas; a validação da cadeia foi **concluída na amostra de 5%, sorteio determinístico** (24.846 seções de todas as UFs). Os números estão no [relatório de integridade](relatorio-integridade-2026.md#certificados-das-urnas).
+O que dá para conferir com dados públicos foi conferido, e não apareceu falha de assinatura nem de cadeia. Os números abaixo são do 1º turno; no 2º, a cadeia até a autoridade intermediária foi conferida em todas as 499.207 seções ([certificados do 2º turno](certificados-2turno-2026.md)). A coerência dos certificados cobre todas as 499.207 seções verificadas; a validação da cadeia foi **concluída na amostra de 5%, sorteio determinístico** (24.846 seções de todas as UFs). Os números estão no [relatório de integridade](relatorio-integridade-2026.md#certificados-das-urnas).
 
 - **Um certificado por urna.** Nenhuma urna aparece com dois certificados e nenhum certificado aparece em urnas diferentes. São 499.179 certificados distintos para 499.207 seções porque um certificado de urna de apuração do exterior assina 29 BUs do sistema de apuração (votação por cédula).
 - **O certificado é da urna da seção.** O nome no certificado (`UEAO` + 8 dígitos) segue o padrão em todas as seções e é igual ao número interno da urna registrado na carga do BU em 499.193. Nas 14 restantes, o hash e a assinatura conferem; a explicação provável é troca de equipamento depois da carga, e elas estão listadas no relatório para confirmação com o TSE.
@@ -64,7 +98,7 @@ make dashboard    # abre o painel em http://localhost:8501
 
 Para refazer tudo a partir dos arquivos do TSE, use `dataurnas download state <uf>` (ou os scripts `scripts/download_full*.py`) e depois `dataurnas db build`. O download completo de 2022 ocupa cerca de 181 GB e leva muitas horas; os limites de concorrência e de taxa são propositalmente conservadores para não sobrecarregar o servidor público.
 
-Para 2026: `make fetch-2026` coleta o resultado oficial e os BUs por seção, e `make reconcile-2026` compara a soma dos BUs com o resultado oficial de cada UF.
+Para 2026: `make fetch-2026` coleta o resultado oficial e os BUs por seção, e `make reconcile-2026` compara a soma dos BUs com o resultado oficial de cada UF. Esses alvos são do 1º turno. Para o 2º, rode os scripts de `scripts/ele2026/` com `--turno 2`, por exemplo `python scripts/ele2026/fetch_resultados.py --turno 2` ([roteiro](roteiro-2turno-2026.md)).
 
 ## Qual a diferença entre BU e RDV?
 
@@ -88,7 +122,7 @@ Seções sem BU decodificável (código E02) ficam fora dos totais e são listad
 
 ## A ausência de ocorrências C01 em 2022 significa que os hashes foram conferidos?
 
-Não. A base de 2022 distribuída nos Parquet foi compilada sem a conferência de hashes, que é opcional por ser custosa. A conferência foi feita à parte, sobre os arquivos brutos: 3.776.042 hashes iguais e 0 divergentes em 944.051 seções ([integridade de 2022](integridade-2022.md)). Para repetir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos.
+Sozinha, não. A base de 2022 distribuída nos Parquet foi compilada sem a conferência de hashes, que é opcional por ser custosa. A conferência foi feita depois, à parte, com os pacotes de dados abertos do TSE: 3.776.042 hashes iguais e 0 divergentes em 944.051 seções ([integridade de 2022](integridade-2022.md)). O resultado está registrado em `data/parquet/metadados.parquet`, e o painel o usa depois de `make build-db`. Para repetir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos.
 
 ## A urna usa MD5? Por que o catálogo de 2026 tem MD5?
 

@@ -19,6 +19,8 @@ No 1º turno (04/10/2026), o recebimento publicado no `aux.json` das últimas se
 
 O que continua sem explicação oficial: **por que** os cartórios dessas zonas reenviaram os pacotes em 07/10 e em que horário cada seção foi recebida pela primeira vez. Isso vai como pendência ao TSE (seção 7).
 
+**Situação em 19/12/2026:** nada mudou nas conclusões. Os BUs e assinaturas servidos hoje pelo TSE são iguais, por tamanho e CRC-32, aos do [acervo](acervo-bu-2026.md#reconferência-de-19122026) de novembro. A pergunta sobre o horário de recebimento está no [pedido 5 ao TSE](pedidos-lai-tse-2026.md#pedido-5-ocorrências-nos-arquivos-do-2º-turno).
+
 ## 1. Quais são as seções
 
 Base: tabela das seções do 1º turno com BU (`ref_secoes_2026_t1`, a mesma de `data/parquet/2026/secoes_2026.parquet`), 499.207 seções com recebimento publicado.

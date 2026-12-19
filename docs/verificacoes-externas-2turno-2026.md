@@ -11,7 +11,9 @@ Marcação usada em cada item:
 
 Observação de método: todas as páginas de `tse.jus.br` e dos TREs consultados (`tre-ba.jus.br`, `tre-sp.jus.br`, `tre-pe.jus.br`, `tre-se.jus.br`, `tre-mt.jus.br`) responderam **HTTP 403** a acesso automatizado, tanto pela ferramenta de leitura quanto por `curl` com agente de navegador. Algumas páginas do TSE foram lidas por cópias do Internet Archive (`web.archive.org`), indicadas com a data da captura. O portal de dados abertos do TSE (`dadosabertos.tse.jus.br`), o portal do TCU e o do MPF responderam normalmente.
 
-Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 101.673/BA): ver `docs/prorrogacao-votacao-2turno-2026.md`.
+Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 101.673/BA): ver [prorrogação da votação](prorrogacao-votacao-2turno-2026.md).
+
+**Atualização de 19/12/2026.** As seções 1 a 4 registram o que foi achado na noite de 25/10. "Não encontrado" vale para aquela data. O que saiu depois está indicado no próprio item e na [seção 6.4](#64-reconferência-de-19122026).
 
 ## 1. Teste de integridade (votação paralela) do 2º turno de 2026
 
@@ -33,7 +35,7 @@ Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 
 | RR | 20 | 3 | 23 |
 | Demais UFs | não informado | não informado | não informado |
 
-  O total nacional não foi informado. Parte das urnas é auditada com biometria; a quantidade não foi informada [11].
+  O total nacional não foi informado. Parte das urnas é auditada com biometria; a quantidade não foi informada [11]. Os [relatórios do TCU](teste-integridade-tcu-2026.md), lidos em 19/12/2026, somam 648 urnas no teste de integridade, 51 delas com biometria.
 - **Bahia:** 43 urnas, 33 no teste de integridade e 10 no teste de autenticidade; escolha na Sala de Sessões do TRE-BA, em Salvador, no sábado 24/10; a auditoria de integridade ocorre na sede do TRE-BA, em Salvador, no domingo 25/10; as urnas retiradas das seções são substituídas por urnas de contingência preparadas pelos cartórios; transmissão anunciada no canal do TRE-BA no YouTube [12] [16] [terceiro, lido; o próprio texto traz data divergente na seção "Serviço"]. Não foi informado quais seções nem quais municípios foram sorteados, e não há menção a Lauro de Freitas [12].
 - **Santa Catarina:** 27 urnas sorteadas, auditoria na Alesc, Florianópolis [19] [terceiro, lido].
 - **Distrito Federal:** 20 urnas (16 na Câmara Legislativa, 2 no Museu do Voto do TSE e 2 na Escola Canadense de Brasília, estas no teste com biometria) [18] [17] [terceiro, lidos].
@@ -51,8 +53,9 @@ Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 
 | BA | **Não encontrado.** Nenhuma nota ou reportagem com o resultado da auditoria no TRE-BA | buscas em [13] [14] e imprensa baiana |
 | Demais UFs | Não encontrado | |
 
-- Não foi encontrada informação sobre efeito da prorrogação até 19h nos testes de integridade. A reportagem do Museu do Voto cita apenas o encerramento previsto às 17h [18] [terceiro, lido].
-- Não foi encontrado relatório (ata, relatório da empresa de auditoria ou do TCU) do 2º turno. Nada de relatório consolidado do 1º turno também.
+- Em 25/10 não foi encontrada informação sobre efeito da prorrogação até 19h nos testes de integridade. A reportagem do Museu do Voto cita apenas o encerramento previsto às 17h [18] [terceiro, lido].
+- Em 25/10 não foi encontrado relatório (ata, relatório da empresa de auditoria ou do TCU) do 2º turno, nem relatório consolidado do 1º.
+- **Atualização de 19/12/2026:** os 54 relatórios do TCU, 27 por turno, foram publicados e [lidos por este projeto](teste-integridade-tcu-2026.md). Eles incluem a BA. No 2º turno registram divergência em ao menos 38 urnas, quase todas atribuídas a erro de digitação, e uma sem explicação concluída (PA 73/807). Na PB, a votação do teste foi até as 19h. Portanto, as notícias de "sem divergência" da tabela acima valem só para o local citado em cada uma.
 
 ### 1.4 Quando e onde os relatórios costumam sair
 
@@ -112,7 +115,7 @@ Nenhum download em massa foi feito. Foram consultadas apenas listagens e metadad
 | Fiscais do PL [44] | [terceiro] partido | Plataforma de cadastro de fiscais que recebe "registros de ocorrências e boletins de urna" (cl. 1.1) | Uso interno. Os termos dizem que registros "não serão publicados em redes sociais, grupos abertos ou contas pessoais" (cl. 7.2) e que não haverá "listas públicas". Nenhuma API ou dado aberto | Sem dados públicos |
 | Orientação do PL no 2º turno [45] | [terceiro] reportagem | O partido pediu que fiscais permanecessem até a emissão do BU e recolhessem as cópias físicas dos BUs para conferência paralela com os dados oficiais (paráfrase da reportagem) | Não há publicação das cópias | Não informado |
 | Federação Brasil da Esperança (PT, PCdoB, PV) | [terceiro] | Nenhum aplicativo ou coleção de BUs encontrado | | Não encontrado |
-| Portal de Dados Abertos do TSE, "Resultados - 2026 - Boletim de Urna" [40] | [oficial] | BU de todas as seções, por UF, licença CC BY | CSV zipado por UF com `.sha512` ao lado, em `https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/buweb/bweb_1t_<UF>_051020261403.zip`. Metadados via API CKAN: `https://dadosabertos.tse.jus.br/api/3/action/package_show?id=resultados-2026-boletim-de-urna` | Em 25/10 22h30, só o 1º turno (recursos criados em 06/10/2026, última modificação 06/10/2026 20h14). **2º turno ainda não publicado.** Não é fonte independente: deriva dos arquivos do TSE |
+| Portal de Dados Abertos do TSE, "Resultados - 2026 - Boletim de Urna" [40] | [oficial] | BU de todas as seções, por UF, licença CC BY | CSV zipado por UF com `.sha512` ao lado, em `https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/buweb/bweb_1t_<UF>_051020261403.zip`. Metadados via API CKAN: `https://dadosabertos.tse.jus.br/api/3/action/package_show?id=resultados-2026-boletim-de-urna` | Em 25/10 22h30, só o 1º turno (recursos criados em 06/10/2026, última modificação 06/10/2026 20h14). **2º turno ainda não publicado em 25/10**; está no portal desde 27/10 ([confronto](confronto-dados-abertos-2026.md#48-bu-na-web-do-2º-turno)). Não é fonte independente: deriva dos arquivos do TSE |
 | Portal Resultados do TSE (`resultados.tse.jus.br`) | [oficial] | Arquivos de urna por seção (BU, RDV, log, imagem do BU) | Já coletado pelo projeto (ver `docs/roteiro-2turno-2026.md`) | Não é fonte independente |
 
 - O TSE informa que os BUs usados na totalização ficam na internet para comparação em tempo real com os obtidos nas seções, e que depois da totalização vão para o Portal de Dados Abertos [46] [oficial, não lido; resumo do buscador].
@@ -151,7 +154,7 @@ Lista oficial dada pelo secretário de TI do TSE na cerimônia de 04/09/2026: "A
 - **Nenhum relatório de entidade fiscalizadora sobre a inspeção do código-fonte de 2026 foi encontrado.** As notícias oficiais e reportagens descrevem datas, participantes e declarações, sem achados técnicos.
 - O MPF diz que os técnicos do MP Eleitoral "propuseram melhorias" durante o ciclo, sem detalhar quais [34] [oficial, lido].
 - O TSE afirma que, na etapa de confirmação concluída em maio de 2026, nenhuma verificação apontou falha capaz de comprometer o sigilo do voto ou alterar resultado (conteúdo de reportagem que cita o TSE, via resumo do buscador; página não lida).
-- **Teste Público de Segurança 2025 (01 a 05/12/2025), etapa ligada ao ciclo de 2026:** o TSE noticiou 38 planos aprovados após recursos [58] e 35 planos executados [59] [oficiais, não lidos; títulos indexados]. Um resumo de imprensa fala em 29 planos executados e 6 com "achados mitigáveis", e na conclusão das comissões de que nenhum achado representou risco efetivo à integridade, ao sigilo do voto ou ao resultado [61] [terceiro, não lido]. Os números divergem entre fontes; o relatório oficial [57] não foi lido (403). O Teste de Confirmação ocorreu de 13 a 15/05/2026 [60] [oficial, não lido].
+- **Teste Público de Segurança 2025 (01 a 05/12/2025), etapa ligada ao ciclo de 2026:** o TSE noticiou 38 planos aprovados após recursos [58] e 35 planos executados [59] [oficiais, não lidos; títulos indexados]. Um resumo de imprensa fala em 29 planos executados e 6 com "achados mitigáveis", e na conclusão das comissões de que nenhum achado representou risco efetivo à integridade, ao sigilo do voto ou ao resultado [61] [terceiro, não lido]. Os números divergem entre fontes; o relatório oficial [57] não foi lido (403). O Teste de Confirmação ocorreu de 13 a 15/05/2026 [60] [oficial, não lido]. Atualização de 19/12/2026: o edital de 2025 e o relatório final da comissão avaliadora foram lidos. O edital exclui do teste a geração de chaves criptográficas e o ambiente de compilação ([o que os testes públicos deixam de fora](testes-publicos-seguranca.md)).
 
 ## 5. Linha do tempo de publicação versus totalização (dados coletados pelo projeto)
 
@@ -187,7 +190,9 @@ Três verificações, da mais direta à mais ampla:
 2. **Curva de emissão.** Em cada uma das 11.932 versões de 4.767 abrangências (município, UF e Brasil) com cobertura completa de BU, conta-se quantas seções tinham BU emitido até o `ht` da versão. **Em nenhuma versão o número de seções totalizadas passa do número de BUs já emitidos.**
 3. **Recebimento publicado depois da totalização completa.** Nos mesmos 3.999 municípios, compara-se o `dr`/`hr` de cada seção com o `ht` da primeira versão completa. 16.574 seções, em 1.494 municípios, têm recebimento publicado depois de o município já aparecer 100% totalizado: mediana de 93 s, percentil 90 de 167 s, percentil 99 de 1.933 s, máximo de 6.130 s. 11.546 passam de 1 minuto, 691 de 5 minutos, 392 de 15 minutos e 50 de 1 hora. Por UF (todas): BA 5.813, PE 2.151, PI 1.693, CE 1.623, SE 1.478, PB 1.166, AL 802, MA 685, PA 450, MG 292, AM 189, AC 89, RR 76, SP 38, AP 27, TO 2. Lista completa em `secoes_recebimento_apos_totalizacao.csv`.
 
-O conjunto dos três resultados é o seguinte: nenhum BU foi totalizado antes de existir, mas em parte das seções o horário de recebimento que o TSE publica no aux.json é posterior à totalização que já as incluía. A diferença típica, de 1 a 3 minutos, é compatível com o recebimento ser carimbado no registro do pacote para divulgação, logo depois de totalizado. Os casos acima de 15 minutos não se explicam só por isso e ficam para conferência.
+**Complemento de 19/12/2026.** As verificações 1 e 2 usam a totalização completa do município e a contagem por versão. A comparação de cada BU com a própria totalização, feita depois, achou 7 BUs no 2º turno e 48 no 1º (45 deles em MT) com hora de emissão posterior. O padrão é de relógio da urna adiantado. Em MT, na zona 0053, os logs do 1º turno mostram que o operador digitou a hora de 57 a 61 minutos adiantada na carga de 23/09.
+
+O conjunto dos três resultados é o seguinte: fora esses casos de relógio, nenhum BU aparece totalizado antes de existir, mas em parte das seções o horário de recebimento que o TSE publica no aux.json é posterior à totalização que já as incluía. A diferença típica, de 1 a 3 minutos, é compatível com o recebimento ser carimbado no registro do pacote para divulgação, logo depois de totalizado. Os casos acima de 15 minutos não se explicam só por isso e ficam para conferência.
 
 Seções com recebimento publicado mais de 15 minutos depois da totalização completa do município (392, em 45 municípios):
 
@@ -300,16 +305,34 @@ Uma volta completa das 499.207 seções rodou em 03/11/2026, com a conferência 
 - **aux.json relidos.** Em 39.196 seções (37.631 e 1.565), o aux.json foi guardado de novo, porque o coletor não tinha a versão final ou ela mudou. Em todas elas, os arquivos já guardados foram reconferidos, sem nenhuma diferença.
 - **Totais.** Continuam iguais à versão de 25/10/2026 23:27:02 (13 = 64.256.232; 22 = 59.826.041; 499.248 de 499.248 seções).
 
+### 6.4 Reconferência de 19/12/2026
+
+Resumo dos resultados. O método e os limites estão em [reconferência de dezembro](reconferencia-dezembro-2026.md).
+
+| O que foi conferido | Resultado |
+|---|---|
+| Arquivos de resultado (JWS e JSON do Brasil, das UFs e de 5.757 municípios, dois turnos) | 23.144 arquivos, iguais byte a byte aos de outubro |
+| Assinaturas dos arquivos de resultado | 11.572 válidas |
+| Contagens nas 12.775 versões guardadas na noite do 2º turno | nenhuma diminuiu de uma versão para outra |
+| Versões refeitas pela soma dos BUs | 9.279 de 9.365 exatas; as outras 86 ficam dentro do intervalo do mesmo segundo |
+| Recontagem dos 998.414 BUs dos dois turnos com um segundo decodificador, escrito do zero | 0 erro de estrutura e 0 diferença de voto para Presidente |
+| Portal de dados abertos | 1.465 recursos responderam; nenhuma exclusão encontrada; 0 divergência de voto com os BUs |
+| Lista de certificados revogados da AC DIVULGACAO, que assina os resultados (cópia de 06/11/2026 no Internet Archive) | assinatura válida, 0 revogados; a lista da autoridade raiz não foi obtida |
+
+- **Pacotes do 1º turno.** O Internet Archive guarda a versão de 07/10/2026 de 23 UFs. Ela está sendo comparada com a atual por nome, tamanho e CRC-32. Nas 21 UFs já conferidas, BUs, logs, RDVs e assinaturas são iguais. Em 22/10 entraram só as imagens do BU e, no MA, também o RDV da seção 07846/0074/0228 ([republicação do MA](ma-republicacao-2026.md)).
+- **Releitura completa por SHA-512.** Ainda em andamento. No 2º turno, AC, AL, AM, AP e BA terminaram com 0 problemas.
+- **Limite.** Isso prova que os arquivos não mudaram depois da publicação. Não prova qual programa gerou cada boletim ([falhas de controle](falhas-de-controle-2026.md)).
+
 ## Limitações
 
 - **Bloqueio do TSE e TREs:** todas as páginas de `tse.jus.br` e `tre-*.jus.br` responderam 403. Os conteúdos marcados "não lido" vêm de trechos de buscador ou de reportagens e podem estar incompletos ou desatualizados. Só foram lidas na íntegra as páginas do TSE com cópia no Internet Archive: hashes de 2026 [30], índice de hashes [31], lacração [33], teste de integridade [4], códigos-fonte [48] e relatórios de 2022 [24].
 - **Seção 5 (linha do tempo):** usa só os arquivos públicos coletados; o `ht` dos totais depende da conversão de fuso da abrangência e o `dr`/`hr` do aux.json é o horário publicado, não necessariamente o da chegada ao TSE. `Last-Modified` foi medido só numa amostra e o `mtime` do `log.jez` não foi coletado.
-- **Resultados do dia:** o levantamento terminou por volta das 22h40 de 25/10/2026. Atas e relatórios dos testes do 2º turno, em especial do TRE-BA, podem ser publicados depois.
+- **Resultados do dia:** o levantamento terminou por volta das 22h40 de 25/10/2026. Os relatórios do TCU saíram depois e foram [lidos em 19/12/2026](teste-integridade-tcu-2026.md). As atas completas dos testes não estão neles.
 - **Hashes:** em 25/10 os valores dos resumos digitais de 2026 não foram obtidos (403 no TSE, ausentes no Internet Archive); em 27/10 as 32 listas foram baixadas e comparadas com os logs ([confronto](hash-software-urna-2026.md#confronto-com-a-lista-oficial-de-hashes)).
 - **Versão do software:** veio dos BUs processados pelo projeto, não de fonte oficial textual do TSE.
 - **Totalização Paralela:** amostra pequena e não aleatória; foram lidos só os metadados da listagem, sem conferir conteúdo nem assinatura dos 59 BUs do 2º turno. O fuso de `submetido_em` é inferido.
 - **Resumos de buscador:** em várias consultas o resumo trazia datas ou números que não se confirmaram nas páginas abertas (por exemplo, prazos de 30 e 90 dias para relatórios dos testes). Esses números foram descartados quando não havia página que os contivesse.
-- **Nada foi encontrado** sobre: resultado do teste de integridade e de autenticidade na Bahia no 2º turno; seções sorteadas na Bahia; cerimônia de verificação no TSE na véspera do 2º turno; relatório de qualquer entidade sobre a inspeção do código-fonte de 2026; coleção pública de BUs de Salvador ou Lauro de Freitas.
+- **Nada foi encontrado em 25/10** sobre: resultado do teste de integridade na Bahia no 2º turno (o relatório do TCU saiu depois) e do teste de autenticidade; seções sorteadas na Bahia; cerimônia de verificação no TSE na véspera do 2º turno; relatório de qualquer entidade sobre a inspeção do código-fonte de 2026; coleção pública de BUs de Salvador ou Lauro de Freitas.
 
 ## Fontes
 

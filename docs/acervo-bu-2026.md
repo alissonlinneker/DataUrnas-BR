@@ -8,7 +8,7 @@
 
 ## Por que este acervo existe
 
-Os BUs do pacote nacional ficam em zips publicados no mesmo endereço, e o TSE já trocou alguns depois da publicação: em 03/11/2026 foram regravados os zips do MA e de MG do 1º turno e o de SP do 2º turno (ver [Republicação do pacote do MA](ma-republicacao-2026.md)). Quando um arquivo é trocado no mesmo endereço, a versão anterior some. Este acervo guarda a versão lida em 04/11 e 05/11, com o `ETag`, o `Last-Modified` e o tamanho de cada zip de origem, para que uma troca futura possa ser detectada e medida arquivo a arquivo.
+Os BUs do pacote nacional ficam em zips publicados no mesmo endereço, e o TSE já trocou alguns depois da publicação: em 03/11/2026 foram regravados os zips do MA e de MG do 1º turno e o de SP do 2º turno (ver [Republicação do pacote do MA](ma-republicacao-2026.md)). Antes disso, em 22/10, já tinha trocado pacotes do 1º turno publicados em 07/10 ([o que mudou](pacote-nacional-imgbu-logs-2026.md#comparação-com-a-versão-de-07102026)). Quando um arquivo é trocado no mesmo endereço, a versão anterior some do site do TSE. Este acervo guarda a versão lida em 04/11 e 05/11, com o `ETag`, o `Last-Modified` e o tamanho de cada zip de origem, para que uma troca futura possa ser detectada e medida arquivo a arquivo.
 
 O BU é o arquivo que importa para a prova: é ele que tem os votos de cada seção, e é ele que a urna assina. A cópia de cada BU vale como prova porque o SHA-512 dele está dentro do arquivo de assinatura da urna, assinado com a chave daquela urna. Quem tiver o BU e o `.vsc` original consegue refazer a conferência sem depender deste projeto.
 
@@ -117,6 +117,13 @@ SHA-512 dos 60 arquivos acima (56 tar.zst, 2 manifestos e 2 resumos), no formato
 
 Depois de publicado, o acervo foi conferido de novo a partir dos próprios arquivos, com o script abaixo: o `SHA512SUMS` confere nos 60 arquivos, e cada um dos 998.414 BUs dos 56 tar.zst tem o SHA-512 igual ao valor assinado registrado no manifesto, sem nenhum arquivo faltando ou sobrando. A leitura do zip do exterior do 2º turno direto do TSE (`--tse`) também refez a conferência das 1.310 assinaturas da UF sem nenhum problema.
 
+### Reconferência de 19/12/2026
+
+- **Os pacotes do TSE continuam iguais ao manifesto.** Os 1.996.828 BUs e arquivos de assinatura servidos em 19/12 foram comparados com o manifesto por tamanho e CRC-32: 0 diferenças. CRC-32 e tamanho não são hash criptográfico.
+- **Releitura completa por SHA-512: em andamento.** No 2º turno, AC, AL, AM, AP e BA estão concluídos, sem problema. As demais ainda não têm resultado registrado aqui.
+- **Versão de 07/10 no Internet Archive.** Nas UFs já comparadas, os BUs e as assinaturas do 1º turno são iguais aos atuais, por tamanho e CRC-32 ([lista](pacote-nacional-imgbu-logs-2026.md#comparação-com-a-versão-de-07102026)).
+- **Segundo leitor.** Os 998.414 BUs do acervo foram lidos por outro decodificador, escrito do zero: 0 erro de estrutura e 0 diferença de voto para Presidente ([reconferência](reconferencia-dezembro-2026.md)).
+
 ## Como conferir
 
 Requisitos: Python 3.10 ou superior com as dependências do projeto (`pip install -e .`), e a ferramenta de linha de comando `zstd` para ler os tar.zst.
@@ -177,6 +184,6 @@ uv run python scripts/ele2026/acervo_bu.py fechar --saida ~/dataurnas-acervo-bu/
 
 ## Limites
 
-- O acervo prova o que estava publicado nos zips no momento da leitura (04/11 e 05/11/2026). Ele não diz nada sobre versões anteriores dos três zips regravados em 03/11; para o MA, essa comparação está em [Republicação do pacote do MA](ma-republicacao-2026.md).
+- O acervo prova o que estava publicado nos zips no momento da leitura (04/11 e 05/11/2026). Ele não diz nada sobre versões anteriores dos três zips regravados em 03/11. Para o MA, há a comparação com a versão de 07/10, guardada no Internet Archive, em [Republicação do pacote do MA](ma-republicacao-2026.md#cópia-de-07102026-no-internet-archive). A versão que esteve no ar entre 22/10 e 03/11 não foi encontrada.
 - Os arquivos de assinatura não estão nos tar.zst. Sem eles, a conferência a partir do acervo se apoia no SHA-512 assinado registrado no manifesto; a verificação criptográfica completa de uma seção exige o `.vsc` do TSE (passo 4).
 - A assinatura prova que o BU saiu da urna com aquela chave. Ela não prova qual software rodou na urna; esse limite está em [Cadeia de confiança 2026](cadeia-de-confianca-2026.md).

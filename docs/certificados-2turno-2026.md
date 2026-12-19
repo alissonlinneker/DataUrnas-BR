@@ -6,9 +6,15 @@ Auditoria independente dos arquivos públicos do 2º turno das Eleições Gerais
 
 **Mudança de conclusão em relação à versão parcial.** Na amostra parcial, as urnas UE2013 e UE2015 (AC URNA, ECDSA) apareciam em 68,24% das seções que fecharam depois das 17h30 de Brasília, contra 19,46% nas demais. Com todas as seções, a proporção é de 19,88% nas tardias contra 19,81% nas demais (abaixo até dos 21,85% esperados pela composição de UF). A sobrerrepresentação vinha da composição da amostra parcial: 316 das 614 tardias daquela amostra eram da Paraíba, onde as urnas UE2013 e UE2015 de fato fecharam mais tarde (12,92% e 12,05% delas, contra 0,02% e 0,03% das UE2020 e UE2022). Em escala nacional, as tardias se concentram em RJ (3.320), SP (1.974), BA (1.051) e PE (716), com modelos novos e antigos. Detalhes na seção "Seções que fecharam depois de 17:30".
 
+**Atualização de 19/12/2026.**
+
+- As 3 seções assinadas por outra urna têm registro oficial de recuperação de dados ([detalhes](#cn-do-certificado-diferente-do-número-interno-da-carga)).
+- O vencimento da AC URNA é tratado em [documento próprio](ac-urna-vencida-2026.md) e no [alerta de falhas de controle](falhas-de-controle-2026.md).
+- Os logs das 184 seções assinadas mais de 1 hora depois da emissão foram lidos ([detalhes](#assinatura-mais-de-1-hora-depois-da-emissão)).
+
 ## Resultado
 
-Nenhuma divergência de hash, nenhuma assinatura inválida e nenhuma cadeia quebrada nas 499.207 seções verificadas.
+Nenhuma divergência de hash, nenhuma assinatura inválida e nenhuma cadeia quebrada nas 499.207 seções verificadas. "Cadeia conferida" quer dizer que as assinaturas batem. Não quer dizer que a autoridade estava dentro da validade: em 99.957 seções ela estava vencida.
 
 | Verificação | Resultado |
 |---|---|
@@ -146,7 +152,7 @@ Certificados distintos: 499.179; chaves públicas distintas: 499.179; pares emis
 
 **Emissão a partir de junho de 2026, por mês:** 2026-06: 64, 2026-07: 71, 2026-08: 133, 2026-09: 86, 2026-10: 12.
 
-**Assinatura de software.** Algoritmo: cepesc: 499.207; usuário: SEVIN: 499.207; conjunto de chaves: 202607021654: 499.207. O algoritmo CEPESC é de governo e não é publicado, por isso essa assinatura não pode ser conferida; só o hash do conteúdo da parte de software é conferido.
+**Assinatura de software.** Algoritmo: cepesc: 499.207; usuário: SEVIN: 499.207; conjunto de chaves: 202607021654: 499.207. O TSE identifica o algoritmo só como CEPESC e não divulga a chave pública, por isso essa assinatura não pode ser conferida; só o hash do conteúdo da parte de software é conferido. Em 19/12/2026 o projeto verificou que o formato segue o do ML-DSA-87, um padrão público, sem confirmação oficial do algoritmo ([hash do software](hash-software-urna-2026.md#chave-da-parte-de-software)).
 
 ### Autoridades certificadoras
 
@@ -232,7 +238,18 @@ A situação é a mesma do 1º turno: a assinatura confere com a chave do certif
 | `RJ/58696/0027/0139` | UEAO02189420 | 02179194 | secao | UE2020 | UEAO02179194 | 02179194 | False |
 | `ES/57932/0009/0085` | ueao01758779 | 01841837 | secao | UE2015 | ueao01841837 | 01841837 | False |
 
-Nas três seções a assinatura do conteúdo, a do `bu.dat`, a de todos os arquivos listados e a cadeia conferem com o certificado que acompanha o `.vsc`; no 1º turno, as três tinham CN igual ao número interno. O que difere é a urna que assinou: o BU registra a carga feita para uma urna, e o arquivo foi assinado por outra. Em `ES/57932/0009/0085`, a urna que assinou (ueao01758779) é a mesma que, na seção vizinha `ES/57932/0009/0112`, aparece como `reservaEncerrandoSecao` (urna de reserva que encerra a seção, encerramento às 19h43 locais); é a única seção do 2º turno em que um mesmo certificado de urna de votação (`.vsc` do tipo `vota`) aparece em duas seções. As urnas que assinaram `SP/64777/0393/0312` (UEAO02399743) e `RJ/58696/0027/0139` (UEAO02189420) não aparecem como número interno em nenhum BU do 1º ou do 2º turno de 2026. Como no 1º turno (14 seções), a explicação provável é troca de equipamento depois da carga, e o ponto deve ser confirmado com o TSE; não é falha de hash nem de assinatura.
+Nas três seções a assinatura do conteúdo, a do `bu.dat`, a de todos os arquivos listados e a cadeia conferem com o certificado que acompanha o `.vsc`; no 1º turno, as três tinham CN igual ao número interno. O que difere é a urna que assinou: o BU registra a carga feita para uma urna, e o arquivo foi assinado por outra. Em `ES/57932/0009/0085`, a urna que assinou (ueao01758779) é a mesma que, na seção vizinha `ES/57932/0009/0112`, aparece como `reservaEncerrandoSecao` (urna de reserva que encerra a seção, encerramento às 19h43 locais); é a única seção do 2º turno em que um mesmo certificado de urna de votação (`.vsc` do tipo `vota`) aparece em duas seções. As urnas que assinaram `SP/64777/0393/0312` (UEAO02399743) e `RJ/58696/0027/0139` (UEAO02189420) não aparecem como número interno em nenhum BU do 1º ou do 2º turno de 2026. Não é falha de hash nem de assinatura.
+
+**Explicação registrada pelo TSE (19/12/2026).** A correspondência efetivada marca as 17 seções dos dois turnos (14 no 1º e 3 no 2º) como "BU gerado por RED em urna de seção". RED é o Recuperador de Dados, que emite o boletim em outra urna ([confronto](confronto-dados-abertos-2026.md)). Em 12 das 17, a autoridade da urna que assinou estava válida, portanto o caso não decorre do certificado vencido.
+
+Os logs do 2º turno mostram o que houve antes:
+
+- `RJ/58696/0027/0139` e `ES/57932/0009/0085`: falha de impressora ou de log, e depois o erro "cannot copy: File exists" no RED.
+- `SP/64777/0393/0312`: 14 alertas de corte de papel.
+
+A ligação entre esses problemas e o uso da outra urna é inferência. Falta o TSE publicar o motivo de cada recuperação.
+
+**Duas urnas de reserva que encerraram a seção.** `ES/57932/0009/0112` e `SP/61654/0014/0250` são as únicas do tipo `reservaEncerrandoSecao`. Nas duas, o código da carga da urna não aparece no histórico de cargas do próprio BU. Na de SP, o log mostra o RED lendo a mídia da urna original ([detalhes](auditoria-consistencia-bu-2026.md#as-16-seções-com-reinício-ou-troca-de-urna)).
 
 ### Mesmo certificado em mais de uma seção
 
@@ -342,6 +359,22 @@ Data da carga gravada no BU: 499.207 seções com data, de 15/09/2026 a 25/10/20
 | `SP/71072/0004/0114` | ueao01847509 | 2026-10-18T17:55:29 | AC URNA | UE2015 | secao |
 | `SP/62634/0214/0003` | ueao01682541 | 2026-10-19T18:04:26 | AC URNA | UE2013 | reservaSecao |
 | `MG/53716/0269/0215` | UEAO02015461 | 2026-10-22T12:55:11 | AC UE2020 | UE2020 | secao |
+
+### Assinatura mais de 1 hora depois da emissão
+
+Em 184 seções do 2º turno, a assinatura do conteúdo saiu mais de 1 hora depois da emissão do BU. Os logs delas foram lidos em 19/12/2026:
+
+| O que o log mostra entre a emissão e a assinatura | Seções |
+|---|---:|
+| Urna parada na pergunta sobre a qualidade do BU impresso | 142 |
+| Urna desligada ou reiniciada | 23 |
+| Falha de impressora | 8 |
+| RED usado na mesma urna | 6 |
+| Mídia levada a outra urna, via RED (as 3 seções com CN diferente) | 3 |
+| Urna de contingência | 1 |
+| Bateria crítica | 1 |
+
+Em nenhuma há voto ou habilitação de eleitor depois da emissão. Log, BU e assinatura conferem entre si. O log não explica por que o mesário demorou a responder nas 142 ([método](reconferencia-dezembro-2026.md#4-seções-assinadas-mais-de-uma-hora-depois)).
 
 ### Seções que fecharam depois de 17:30 (Brasília) x demais x 1º turno
 
@@ -634,9 +667,9 @@ A data da carga não está no banco; ela vem do extrato do BU gravado por `certi
 
 - **Raízes e AC URNA v2.** Os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2 não estão publicados para download; só o SHA-512 deles consta do resumo digital do TSE. A cadeia termina na AC intermediária (AC URNA, AC UE2020, AC UE2022). O script sobe até a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.
 - **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não há registro público do que a AC emitiu depois dessa data.
-- **Revogação.** Os certificados apontam para listas de revogação (cRLDistributionPoints) que não são públicas na internet; não foi possível conferir se algum certificado foi revogado.
-- **Assinatura de software (CEPESC).** Algoritmo de governo não publicado.
-- **Arquivos não guardados.** Só o `bu.dat` e o `.vsc` estão no versionamento; o hash dos demais arquivos listados no `.vsc` (RDV, log, imagens do BU) não foi comparado com os arquivos, apenas a assinatura sobre a lista de hashes.
+- **Revogação.** Os certificados apontam para listas de revogação (cRLDistributionPoints) que não são públicas na internet; não foi possível conferir se algum certificado de urna foi revogado. A lista achada no Internet Archive em 19/12/2026 é de outra autoridade, a AC DIVULGACAO, que assina os arquivos de resultado ([verificações externas](verificacoes-externas-2turno-2026.md#64-reconferência-de-19122026)).
+- **Assinatura de software (CEPESC).** A chave pública não é divulgada e o algoritmo não tem confirmação oficial.
+- **Arquivos fora deste estudo.** Só o `bu.dat` e o `.vsc` estão no versionamento da apuração. O hash dos demais arquivos listados no `.vsc` (RDV, log, imagens do BU) não foi comparado aqui, apenas a assinatura sobre a lista de hashes. O conteúdo desses arquivos foi lido depois, em todas as seções: [imagem do BU e log](pacote-nacional-imgbu-logs-2026.md) e [RDV](rdv-log-2026.md).
 - **Hora da urna.** A data e a hora da assinatura e da carga são as do relógio da urna, em hora local; a comparação com a validade do certificado usa tolerância de 3 horas.
 - **Seções sem BU.** As 41 seções do exterior com status "Nao instalada" no aux.json não têm BU nem assinatura; todas as seções com BU têm o `.vsc` do mesmo pacote.
 

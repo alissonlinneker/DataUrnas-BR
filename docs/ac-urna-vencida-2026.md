@@ -138,7 +138,7 @@ Uma releitura completa, que baixa cada arquivo e refaz SHA-512 e assinatura, est
 
 ## O que ainda poderia ser manipulado sem aparecer aqui
 
-1. **O software da urna.** Um programa alterado geraria boletim, registro de votos e log coerentes e assinados. A assinatura de software usa algoritmo não publicado.
+1. **O software da urna.** Um programa alterado geraria boletim, registro de votos e log coerentes e assinados. A assinatura de software não pode ser conferida por fora: o TSE não divulga a chave pública.
 2. **A chave da autoridade certificadora.** Não há registro público de quem a usou depois de 18/07/2026.
 3. **A revogação.** A lista de certificados revogados não é pública.
 4. **A raiz da cadeia.** Os certificados da AC RAIZ UE e da AC URNA v2 não estão publicados.

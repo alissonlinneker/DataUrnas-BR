@@ -14,6 +14,8 @@ Levantamento feito em 27/10/2026 no servidor de processamento, só com arquivos 
 
 O que dá para conferir publicamente é a consistência: a mesma versão, os mesmos pacotes verificados e o mesmo resultado em todas as urnas da amostra. O que não dá para conferir é se os bytes dos programas eram os lacrados. Essa conferência só existe fora dos arquivos públicos: na lista de hashes que a própria urna emite sob demanda e nas cerimônias do TSE.
 
+Por isso este ponto é a [falha de controle nº 1](falhas-de-controle-2026.md#1-não-dá-para-provar-qual-software-rodou-crítica) do alerta deste projeto. Ele se soma a outro: a compilação dos programas e a geração das chaves ficam [fora dos testes públicos](testes-publicos-seguranca.md). É um limite da conferência, não um indício de que o programa foi trocado.
+
 ## Fontes usadas
 
 | Fonte | Conteúdo | Volume |
@@ -190,7 +192,7 @@ A zerésima não é publicada como arquivo; o log só registra que o relatório 
 | A urna diz ter verificado a assinatura dos seus pacotes? | **Sim**, como registro | log: 25 pacotes na carga e 28 etapas a cada inicialização, todos `[SUCESSO]`, mesmo conjunto em todos os modelos |
 | Versão de firmware (UEFI) | **Sim**, nas UE2020 e UE2022 | log: `IYEA24_P` (UE2020) e `IYEA26_P` (UE2022), uniforme |
 | Hash dos programas que rodaram, para comparar com os resumos digitais lacrados | **Não** | nenhum arquivo público por seção traz esse hash |
-| Assinatura de software (SEVIN, CEPESC) | **Não** | algoritmo e chave pública não publicados |
+| Assinatura de software (SEVIN, CEPESC) | **Não** | chave pública não publicada; o formato segue o ML-DSA-87, sem confirmação oficial do algoritmo |
 | A chave de hardware só assina se o software for o lacrado | **Não** | o `.vsc` não traz medição de inicialização nem atestado do TPM |
 | Conteúdo de `-hash.dat` e `-mr.ver` | **Não** | listados no `.vsc` com SHA-512, mas não publicados |
 
@@ -199,7 +201,7 @@ A zerésima não é publicada como arquivo; o log só registra que o relatório 
 1. **Lista oficial de resumos digitais.** O TSE publica os arquivos `path1u13`, `path1u15`, `path1u20` e `path1u22` (ambiente da urna por modelo) na página "Resumos digitais (hashes) das Eleições 2026". Na tentativa registrada em `docs/verificacoes-externas-2turno-2026.md`, o site respondeu 403 e não havia cópia arquivada; em 27/10 as 32 listas foram baixadas ([confronto](#confronto-com-a-lista-oficial-de-hashes)). A página avisa que `uenux.cfg` e `avbootcfg.vsu` não têm hash publicado por serem gerados pela urna; os dois aparecem no log (`Identificação de assinatura do arquivo UENUX CFG` e a etapa `/boot/boot/avbootcfg.vsu`).
 2. **Lista emitida pela urna.** A comparação entre essa lista oficial e a urna em uso só acontece quando a urna emite a própria lista (aplicativo `VERIFICAÇÃO DE ASSINATURAS`, Teste de Autenticidade nas seções sorteadas, auditorias de partidos e entidades). O resultado não vai para o log nem para o `.vsc`. Os relatórios do Teste de Autenticidade do 2º turno não foram encontrados (ver `docs/verificacoes-externas-2turno-2026.md`).
 3. **Publicação de `-hash.dat` e `-mr.ver`.** Ambos já são assinados por cada urna; publicá-los permitiria ao menos ver o que contêm.
-4. **Meio de verificar a assinatura SEVIN.** Sem a publicação do algoritmo ou de uma chave pública, a parte de software do `.vsc` continua sem conferência independente.
+4. **Meio de verificar a assinatura SEVIN.** Sem a chave pública e a confirmação do algoritmo, a parte de software do `.vsc` continua sem conferência independente.
 
 ## Limites deste levantamento
 
@@ -301,6 +303,8 @@ A lista `pc1geda` ("GEDAI-UE - 02/09/2026", 69 arquivos) traz `gedai-ue.exe`, `g
 Com isso, o item 1 de "O que seria preciso para fechar a lacuna" fica atendido em parte: a lista oficial foi obtida, mas ela confere arquivos que estão dentro da urna e do GEDAI, e os arquivos públicos por seção continuam sem hash de software. O confronto acima é de **nomes** (o log não traz hash); o confronto de bytes continua dependendo da lista emitida pela própria urna.
 
 ### Pedidos a fazer ao TSE
+
+Textos prontos para enviar em [pedidos de informação](pedidos-lai-tse-2026.md#pedido-6-verificação-do-software). Pontos técnicos:
 
 - Explicação para os nove pacotes da carga ausentes da lista (`avbootcfg.vst` e os `avmodue20NN.vst`/`avusrlibue20NN.vst`) e os hashes deles; papel do `avusrbinof.vst`.
 - Inclusão de `app.ini.vsc` na lista do GEDAI ou explicação de por que não entra; versão do HotSwapFlash lacrada e motivo das estações com 8.10.0.0.

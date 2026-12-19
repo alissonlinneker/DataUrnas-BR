@@ -24,6 +24,8 @@ Até aqui só o cargo de Presidente tinha sido decodificado dos boletins de urna
 
 **Nenhum BU tem cargos em desacordo.** Em 787.986 BUs lidos (os três conjuntos somados), nenhum cargo deixou de fechar, nenhum comparecimento divergiu dentro de uma eleição e toda diferença entre a eleição federal e a estadual cabe exatamente no número de eleitores em trânsito de outra UF, que só votam para Presidente. Nenhuma divergência altera voto.
 
+Em 19/12/2026, um segundo decodificador, escrito do zero, leu os BUs dos dois turnos e também encontrou a soma de votos igual ao comparecimento em todos os cargos ([reconferência](reconferencia-dezembro-2026.md#1-recontagem-com-um-segundo-leitor)).
+
 ## Dados e método
 
 | Item | Valor |
@@ -83,9 +85,9 @@ A soma dos BUs por município, zona e cargo foi comparada com `detalhe_votacao_m
 
 A primeira leitura considerava só `-bu.dat` e deixou de fora 31 BUs do Sistema de Apuração (`-busa.dat`): as 29 seções do exterior e as duas de MG já descritas em [pacote nacional](pacote-nacional-imgbu-logs-2026.md) (41238/0039/0168 e 50075/0047/0041). O confronto com o arquivo oficial acusou a falta delas, e depois de incluídas as diferenças zeraram. Esses 31 BUs também fecham em todos os cargos.
 
-### Eleição municipal suplementar
+### Terceira eleição em Fernando de Noronha (PE)
 
-Em 10 seções de PE (município 30015, zona 4) o BU tem uma terceira eleição (6261) com um cargo de código 25, que o parser não nomeia, ou seja, uma eleição municipal suplementar no mesmo dia. Ela também fecha: comparecimento igual ao da eleição estadual em 3 seções e menor em 7, sempre dentro da diferença de aptos (eleitores de fora do município não votam nela). Essa eleição não consta do arquivo `detalhe_votacao_munzona` das eleições gerais.
+Nas 10 seções de Fernando de Noronha (PE, município 30015, zona 4) o BU tem uma terceira eleição (6261) com um cargo de código 25, que o parser não nomeia. Na especificação do BU, os códigos a partir de 25 são de cargo ou consulta definidos no cadastro de cada eleição. É, portanto, uma votação local; os arquivos não dizem o nome do cargo. (Correção de 19/12/2026: o texto anterior a chamava de eleição municipal suplementar, sem prova disso.) Ela também fecha: comparecimento igual ao da eleição estadual em 3 seções e menor em 7, sempre dentro da diferença de aptos. Essa eleição não consta do arquivo `detalhe_votacao_munzona` das eleições gerais.
 
 ## 2º turno de 2026
 
@@ -202,7 +204,8 @@ Para quem quiser conferir no campo, os grupos mais densos de 2026 são ES 57053 
 - 2022 entrou só como base do 2º turno (12 UFs); o 1º turno de 2022 não foi relido aqui.
 - A leitura é da versão final do pacote nacional (datas `Last-Modified` gravadas em `resumo.json`), não das versões intermediárias guardadas durante a apuração.
 - O modelo de voto dividido controla só o município. Ele não sabe de bairro, local de votação ou aldeia, então parte dos resíduos extremos é heterogeneidade local que um modelo mais fino absorveria.
-- O cargo de código 25 da eleição suplementar de PE não foi identificado pelo nome; só a sua coerência interna foi verificada.
+- O cargo de código 25 da eleição local de Fernando de Noronha não foi identificado pelo nome; só a sua coerência interna foi verificada.
+- BUs com cargos coerentes entre si podem ter sido gerados por um programa com erro. Esta checagem vale do BU em diante ([falhas de controle](falhas-de-controle-2026.md)).
 
 ## Arquivos
 
