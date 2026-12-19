@@ -15,6 +15,22 @@ Auditoria independente e reprodutível dos **arquivos públicos da urna eletrôn
 
 O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o Boletim de Urna (BU), o log e o arquivo de assinatura digital, refaz a totalização a partir dos dados brutos e aplica verificações de consistência lógica, comportamento operacional, padrões estatísticos e, opcionalmente, de integridade criptográfica. Em 2026 o Registro Digital do Voto (RDV) também é decodificado e recontado em todas as seções dos dois turnos; a imagem do BU é baixada e tem o hash conferido, mas não é decodificada. Tudo é feito com dados abertos, código aberto e resultados versionados, para que qualquer pessoa possa repetir o processo e chegar aos mesmos números.
 
+> [!CAUTION]
+> ## Alerta grave: falhas de controle na eleição de 2026
+>
+> Uma adulteração feita na origem, dentro do software da urna, **não seria percebida por quem só tem os dados públicos**. Além disso:
+>
+> - **Certificado vencido:** um quinto dos boletins (199.942) depende de uma autoridade certificadora vencida desde 18/07/2026.
+> - **Emissões sem registro público:** 54 certificados de urna foram emitidos depois do vencimento, e 892 números de série intermediários não têm explicação.
+> - **Teste de integridade com ponto cego:** encerra às 17h, e seus arquivos são vedados ao público.
+> - **Urnas trituradas em novembro:** não localizamos lista pública de números de série.
+>
+> **Não encontramos prova de que alguém tenha usado essas falhas:** nenhum voto, boletim ou soma alterados. As duas coisas são verdade ao mesmo tempo.
+>
+> **[Ler as 8 falhas, com provas e gravidade](docs/falhas-de-controle-2026.md)** · **[Checklist com prazo em 12/01/2027](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido)**
+>
+> Auditoria independente de dados públicos, não orientação jurídica.
+
 > **[Abrir o painel online](https://huggingface.co/spaces/alissonlinneker/dataurnas-br)**, sem instalação.
 
 ---
@@ -43,11 +59,6 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 - [Licença](#licença)
 
 ---
-
-> [!IMPORTANT]
-> **Checklist aberto, com prazo em 12/01/2027.** A autoridade certificadora de um quinto dos boletins de 2026 estava vencida desde 18/07/2026, e não há lista pública dos números de série das urnas trituradas em novembro. Depois de 12/01/2027 as urnas usadas em 2026 podem ser deslacradas. Não foi encontrada prova de voto alterado, mas há perguntas sem resposta. Veja [o que precisa ser preservado e respondido](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido).
->
-> Esta é uma auditoria independente de dados públicos, não orientação jurídica.
 
 ## Destaques
 
@@ -761,6 +772,7 @@ DataUrnas-BR/
 | [Veredicto da auditoria 2026](docs/veredicto-auditoria-2026.md) | Veredicto dos dois turnos de 2026: 27 verificações, limites e 13 pendências para o TSE |
 | [RDV x BU x log (2026)](docs/rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](docs/certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
+| [Alerta: falhas de controle](docs/falhas-de-controle-2026.md) | Oito falhas com prova, gravidade e limite, e o que o TSE diz sobre criptografia pós-quântica |
 | [Certificado vencido da AC URNA](docs/ac-urna-vencida-2026.md) | Alcance do certificado vencido, emissões após o vencimento, efeito no voto e urnas trituradas |
 | [Consistência dos BUs (2026)](docs/auditoria-consistencia-bu-2026.md) | Valores impossíveis, somas, repetições e horários nos BUs dos dois turnos |
 | [Verificações externas do 2º turno](docs/verificacoes-externas-2turno-2026.md) | Teste de integridade, hashes, BU impresso, código-fonte e linha do tempo da totalização |

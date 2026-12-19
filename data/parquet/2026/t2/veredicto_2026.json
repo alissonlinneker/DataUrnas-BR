@@ -1,7 +1,7 @@
 {
   "titulo": "Veredicto da auditoria independente: eleição presidencial de 2026 (1º e 2º turnos)",
   "fonte": "docs/veredicto-auditoria-2026.md",
-  "data_referencia": "05/11/2026",
+  "data_referencia": "19/12/2026",
   "escopo": "Auditoria feita sobre os arquivos públicos das urnas e da totalização (BU, RDV, log, assinaturas .vsc, aux.json, totais .json/.jws, dados abertos, logs de preparação GEDAI e listas oficiais de hashes), sem partir de nenhuma premissa sobre a confiabilidade do TSE nem sobre o resultado político.",
   "resultado_oficial_2t": {
     "data_eleicao": "25/10/2026",
@@ -30,6 +30,11 @@
     "jws_assinaturas_validas": 11572,
     "jws_assinaturas_invalidas": 0,
     "pendencias": 13
+  },
+  "alerta": {
+    "titulo": "Alerta grave: falhas de controle na eleição de 2026",
+    "texto": "Uma adulteração feita na origem, dentro do software da urna, não seria percebida por quem só tem os dados públicos. Um quinto dos boletins (199.942) depende de uma autoridade certificadora vencida desde 18/07/2026, o teste de integridade tem ponto cego e não localizamos lista pública dos números de série das urnas trituradas em novembro. Não encontramos prova de que alguém tenha usado essas falhas: nenhum voto, boletim ou soma alterados.",
+    "documento": "docs/falhas-de-controle-2026.md"
   },
   "veredicto": {
     "conclusao": "Não foi encontrada nenhuma evidência de manipulação, de contagem errada de votos ou de dado impossível nos arquivos públicos, em nenhum dos dois turnos.",
