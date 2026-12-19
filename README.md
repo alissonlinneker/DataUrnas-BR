@@ -27,7 +27,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 > - **Teste de integridade com casos sem explicação:** os relatórios do TCU registram divergência em ao menos 120 urnas nos dois turnos. Quase todas foram atribuídas a erro de digitação, mas 4 ficaram sem conclusão, e os arquivos do teste são vedados ao público. **[Ver os relatórios](docs/teste-integridade-tcu-2026.md)**
 > - **Urnas trituradas em novembro:** não localizamos lista pública de números de série.
 >
-> **Não encontramos prova de que alguém tenha usado essas falhas:** nenhum voto, boletim ou soma alterados. As duas coisas são verdade ao mesmo tempo.
+> **Não encontramos prova de que alguém tenha usado essas falhas:** nenhum voto, boletim ou soma alterados. As duas coisas são verdade ao mesmo tempo. **[O resultado poderia ter sido outro? Veja as simulações](docs/cenarios-inversao-2026.md)**
 >
 > **[Ler as 10 falhas, com provas, gravidade e alcance](docs/falhas-de-controle-2026.md#alcance-quantos-boletins-dependem-de-cada-controle)** · **[Checklist com prazo em 12/01/2027](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido)** · **[Textos para pedir respostas ao TSE](docs/pedidos-lai-tse-2026.md)**
 >
@@ -108,7 +108,7 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 | 12 | Efeito do modelo de urna, troca, recarga, reserva e contingência | 499 mil seções | Nenhum efeito capaz de inverter o resultado | [Efeito da urna](docs/efeito-urna-2026.md) |
 | 13 | Biometria 1º x 2º turno e votos sem digital | 497.895 seções; logs de 2.997 | Variações de décimos de ponto; voto sem digital não favorece nenhum candidato | [Biometria](docs/biometria-1t-2t-2026.md) |
 | 14 | Cargas das urnas x logs de preparação GEDAI | 499.207 BUs | 99,83% conferem em todos os campos; 862 sem log | [GEDAI](docs/gedai-2turno-2026.md) |
-| 15 | Linha do tempo: emissão, recebimento e totalização | 388.431 seções de 3.999 municípios, uma a uma; 11.932 versões de totais, por contagem | Nenhum BU emitido depois de totalizado | [Verificações externas](docs/verificacoes-externas-2turno-2026.md) |
+| 15 | Linha do tempo: emissão, recebimento e totalização | 388.431 seções de 3.999 municípios, uma a uma; 11.932 versões de totais, por contagem | Nenhum BU emitido depois de o município ter sido todo totalizado. Seção a seção, 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à própria totalização, por relógio adiantado da urna na maioria dos casos (45 são de MT) | [Verificações externas](docs/verificacoes-externas-2turno-2026.md) |
 | 16 | Dados abertos do TSE x BU | dois turnos, todas as seções | 0 divergências de voto | [Dados abertos](docs/confronto-dados-abertos-2026.md) |
 | 17 | Lista oficial de hashes x programas verificados nos logs | 32 listas; 6.732 logs | Todos os programas de inicialização estão na lista | [Hash do software](docs/hash-software-urna-2026.md) |
 | 18 | Assinatura JWS dos resultados divulgados x soma dos BUs | 5.786 arquivos por turno, dois turnos | 11.572 assinaturas válidas; 0 divergências | [JWS](docs/jws-totalizacao-2026.md) |
@@ -778,6 +778,7 @@ DataUrnas-BR/
 | [Certificado vencido da AC URNA](docs/ac-urna-vencida-2026.md) | Alcance do certificado vencido, emissões após o vencimento, efeito no voto e urnas trituradas |
 | [Testes públicos de segurança](docs/testes-publicos-seguranca.md) | O que os editais de 2016 a 2025 excluem, a recomendação não atendida e os modelos de urna que ficaram de fora |
 | [Teste de Integridade: relatórios do TCU](docs/teste-integridade-tcu-2026.md) | Leitura dos 54 relatórios: divergências, casos sem explicação, digital errada aceita e horários |
+| [Cenários de inversão](docs/cenarios-inversao-2026.md) | O 22 pode ter ganhado? Simulações de troca e de criação de votos, nos dois sentidos, com o que foi descartado e o que não dá para descartar |
 | [Pedidos ao TSE (LAI)](docs/pedidos-lai-tse-2026.md) | Textos prontos de acesso à informação e de representação ao Ministério Público |
 | [Consistência dos BUs (2026)](docs/auditoria-consistencia-bu-2026.md) | Valores impossíveis, somas, repetições e horários nos BUs dos dois turnos |
 | [Verificações externas do 2º turno](docs/verificacoes-externas-2turno-2026.md) | Teste de integridade, hashes, BU impresso, código-fonte e linha do tempo da totalização |
