@@ -7,7 +7,7 @@ Análise de 18/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliad
 1. **A falha é real e é do TSE.** Um em cada cinco boletins de 2026 depende de uma autoridade certificadora vencida. São 199.942 boletins nos dois turnos.
 2. **Ela abre uma brecha de controle, mas não há sinal de que alguém a tenha usado.** Nos certificados vistos no 2º turno não há incoerência entre número de série e data, nenhuma urna aparece com dois certificados, e não foi detectada mudança de voto entre os turnos nos locais comparáveis.
 3. **Há uma pergunta nova para o TSE.** Entre o primeiro e o último certificado tardio vistos há 946 números de série, e só 54 aparecem em boletins. Os outros 892 não têm explicação pública.
-4. **As urnas trituradas, segundo a imprensa, são dos modelos 2010 e 2011.** Nenhuma urna desses modelos aparece em 2026. Elas foram usadas em 2022, então o que se perde é prova física de 2022.
+4. **As urnas trituradas, segundo a imprensa, são dos modelos 2010 e 2011.** Nenhuma urna desses modelos aparece nos boletins de 2026. Não há lista pública de números de série que permita confirmar quais aparelhos foram destruídos.
 5. **Nada disso prova fraude, e nada disso prova que não houve.** O software que rodou em cada urna continua sem verificação possível por quem está fora do TSE.
 
 ## Correção de um texto anterior deste projeto
@@ -82,7 +82,14 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 
 ## As urnas destruídas
 
-As duas reportagens que motivaram esta análise não falam de destruição de urnas. Na busca feita em 18/12/2026 não apareceu notícia de **queima**. O que há é **trituração**: mais de 145 mil urnas dos modelos 2010 e 2011, em Guarulhos (SP), com conclusão prevista para março de 2027 ([Serra News](https://www.serranewsrj.com.br/2026/11/tse-vai-triturar-mais-de-145-mil-urnas-eletronicas.html), [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/)). Esses números vêm do próprio TSE e não foram verificados.
+As duas reportagens que motivaram esta análise não falam de destruição de urnas. Outras registram, entre 9 e 13/11/2026, duas semanas depois do 2º turno, uma etapa de **trituração** em Guarulhos (SP) de urnas dos modelos 2010 e 2011 ([Jornal Mais Bragança](https://jornalmaisbraganca.com.br/2026/11/17/justica-eleitoral-inicia-descarte-de-urnas-eletronicas-antigas-em-guarulhos/), [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/)). Nenhuma fonte encontrada menciona queima ou incineração. Os projetos básicos dos contratos não foram lidos, portanto isso não prova que não houve.
+
+Quantidades e datas abaixo vêm da Justiça Eleitoral, diretamente ou pela imprensa. São citadas como alegação, não como prova.
+
+| Lote | Quantidade | Quando |
+|---|---|---|
+| UE2009 | 195.227 | 2024 |
+| UE2010 e UE2011 | mais de 145 mil | recolhimento desde fevereiro de 2026, conclusão prevista para março de 2027 |
 
 O que os arquivos assinados permitem checar sem depender do TSE:
 
@@ -95,11 +102,26 @@ O que os arquivos assinados permitem checar sem depender do TSE:
 | UE2015 | 87.496 | 81.003 |
 | UE2020 | 194.679 | 173.353 |
 
-- **Para 2026:** se só foram trituradas urnas 2010 e 2011, nenhuma prova física de 2026 foi destruída. Nenhum dos boletins dos dois turnos saiu desses modelos.
-- **Para 2022:** a perda é concreta. Essas urnas produziram 120.683 boletins do 2º turno de 2022, 25,6% do total. Os arquivos públicos delas existem e as 120.683 assinaturas conferem. O que se perde com o aparelho é a chance de periciar a memória interna e o programa instalado.
-- **O que não dá para confirmar:** quais aparelhos entraram de fato na trituradora. As reportagens lidas não citam lista de números de série, laudo, nome da empresa nem fiscal de fora da Justiça Eleitoral. Sem isso, "eram só urnas velhas" é palavra do TSE.
+- **Para 2026:** nenhum boletim dos dois turnos saiu de urna 2009, 2010 ou 2011. Se só esses modelos foram triturados, nenhuma urna que recebeu voto em 2026 foi destruída.
+- **Para 2022:** as urnas UE2010 e UE2011 fizeram 120.683 boletins do 2º turno, 25,6% do total. Os arquivos públicos delas existem e as 120.683 assinaturas conferem. Com a destruição pode se perder a chance de perícia do aparelho, se a memória ainda guardasse dados de 2022, o que não foi verificado.
+- **O que não dá para confirmar:** quais aparelhos entraram na trituradora. Não foi encontrada lista pública de números de série ou de patrimônio, nem laudo, nem notícia de fiscal de fora da Justiça Eleitoral.
 
-Trocar equipamento antigo é compatível com rotina. Triturar sem lista pública e sem fiscal independente, com a eleição de 2026 ainda em discussão, é uma falha de transparência. Nenhuma das duas coisas, sozinha, demonstra queima de arquivo.
+**Teste de coerência nos estados com número publicado.** Se a quantidade entregue fosse menor que a de urnas do modelo vistas nos boletins de 2022, faltariam aparelhos. Não faltam:
+
+| Estado | Modelo | Entregues, segundo o TRE | Vistas em boletins de 2022 |
+|---|---|---:|---:|
+| TO (13/03/2026) | UE2010 | 997 | 903 |
+| TO (13/03/2026) | UE2011 | 349 | 321 |
+| PI (27 e 28/04/2026) | UE2010 | 2.127 | 1.788 |
+| PI (27 e 28/04/2026) | UE2011 | 912 | 801 |
+
+Esses dois lotes foram entregues antes da eleição de 2026. Os números dos TREs ([TO](https://www.tre-to.jus.br/comunicacao/noticias/2026/Marco/tre-to-encaminha-mais-de-1-3-mil-urnas-eletronicas-para-descarte-ecologico), [PI](https://www.tre-pi.jus.br/comunicacao/noticias/2026/Abril/tribunal-destina-mais-de-3-mil-urnas-para-descarte-ambientalmente-correto)) foram lidos no índice de busca, porque as páginas recusaram o acesso. O teste vale só para quantidade, não para identidade dos aparelhos.
+
+**O que provaria destruição de prova de 2026:** o número de uma urna usada em 2026 na lista das destruídas. Este projeto tem o número de todas as urnas que geraram boletim. A lista das 218.542 urnas vistas em 2022 e ausentes dos boletins de 2026 está em `data/parquet/2026/t2/ac_urna_vencida/urnas_2022_ausentes_2026.csv.gz`. Ausente não quer dizer destruída: a urna pode ter ficado de reserva.
+
+### O próximo descarte que importa
+
+As UE2013 usadas em 2026 dependem da autoridade vencida. O termo de referência do [Pregão TSE 90005/2026](https://pncp.gov.br/pncp-api/v1/orgaos/00509018000113/compras/2026/107/arquivos/1), item 3.3.2.1, diz: "As urnas modelo UE2013 serão excluídas do contrato no mês de dezembro de 2026". É saída do contrato de manutenção, não ordem de destruição. Mas indica fim de uso do modelo que assinou 11.921 boletins no 1º turno e 12.455 no 2º, e torna a preservação delas urgente.
 
 ## O que ainda poderia ser manipulado sem aparecer aqui
 
