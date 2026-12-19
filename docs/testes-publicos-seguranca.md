@@ -7,7 +7,7 @@ Análise de 19/12/2026 dos editais e relatórios do Teste Público de Segurança
 1. **O TSE exclui dos testes a geração de chaves criptográficas.** A exclusão está escrita nos seis editais de 2016, 2017, 2019, 2021, 2023 e 2025.
 2. **A comissão avaliadora pediu para incluir esse item, e o TSE não atendeu.** A recomendação é de 2019. O relatório de 2021 registra: "O TSE não atendeu esta recomendação".
 3. **O ambiente de compilação também fica de fora** nos seis editais. É onde o código inspecionado vira o programa que vai para as urnas.
-4. **Os modelos que usam o certificado vencido não entraram nos dois últimos testes.** O edital de 2023 lista as UE2020 e UE2022. O de 2025, só a UE2022. As UE2013 e UE2015 fizeram 199.942 boletins em 2026.
+4. **Os modelos que usam o certificado vencido não entraram nos dois últimos testes.** O edital de 2023 lista as UE2020 e UE2022. O de 2025, só a UE2022. As UE2013 e UE2015 fizeram 199.942 boletins em 2026. Somando a UE2020, 600.909 boletins (60%) saíram de modelos fora do teste desta eleição.
 5. **Nenhum dos 25 documentos trata da validade da AC URNA.** O vencimento de 18/07/2026 não aparece como item testado nem como risco.
 
 **O que isso não prova:** que as chaves tenham sido mal usadas ou que o programa tenha sido trocado. Prova que os dois pontos mais sensíveis da cadeia não foram abertos ao teste público.
@@ -27,7 +27,9 @@ A chave criptográfica dá identidade à urna. A compilação transforma o códi
 | 2019 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](https://web.archive.org/web/20200926020735/https://www.justicaeleitoral.jus.br/tps/arquivos/tps-edital-testes-seguranca-2019-atualizado-17-12-2019.pdf) |
 | 2021 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](https://web.archive.org/web/20210827141322/https://www.justicaeleitoral.jus.br/tps/arquivos/TPS-edital.pdf) |
 | 2023 | excluída (IX) | excluído (XI) | excluída (IV) | UE2020 e UE2022 | [compêndio](https://web.archive.org/web/20260320232312/https://www.tse.jus.br/eleicoes/arquivos/compendio-do-tps-digital/@@display-file/file/compendio-do-TPS-Digital.pdf) |
-| 2025 | excluída (1.6, i) | excluído (1.6, k) | excluída (1.6, d) | UE2022 | [edital](https://web.archive.org/web/20250815123619/https://www.tse.jus.br/eleicoes/arquivos/edital-2025/@@display-file/file/Edital-2025.pdf) |
+| **2025 (eleição de 2026)** | excluída (1.6, i) | excluído (1.6, k) | excluída (1.6, d) | UE2022 | [edital](https://web.archive.org/web/20250815123619/https://www.tse.jus.br/eleicoes/arquivos/edital-2025/@@display-file/file/Edital-2025.pdf) |
+
+**Não há edital separado de 2026.** O teste acontece no ano anterior à eleição: o edital de 2025 diz que os sistemas são "para uso nas eleições de 2026" (item 1.1), e a [página atual do TSE](https://www.tse.jus.br/eleicoes/tpu) aponta para ele.
 
 O texto de 2025 é direto: "Não serão objetos do Teste Público de Segurança dos Sistemas Eleitorais 2025 [...] i. sistema de geração de chaves criptográficas; [...] k. ambiente de compilação dos sistemas". A alteração do código-fonte também fica de fora.
 
@@ -68,6 +70,7 @@ Não localizamos documento que mostre quando o TSE percebeu o problema. Essa dat
 
 ## Limites desta análise
 
-- Edições anteriores a 2016 não entraram na tabela.
+- **2009:** o [edital](https://web.archive.org/web/20240515022638/https://www.justicaeleitoral.jus.br/tps/arquivos/2009/Edital_Abertura_2009.pdf) não traz lista de exclusões. O escopo (art. 2º) cita geração de mídias, preparação, hardware, lacre físico e software de votação, sem mencionar chaves nem compilação. O lacre, que era testável em 2009, passou a ser excluído.
+- **2012:** localizamos só portarias de comissões, não o edital nem o relatório.
 - A busca por "AC URNA" e por validade de certificado foi feita no texto extraído dos PDFs. Trechos em imagem podem ter escapado.
 - Os editais definem o que é teste público. Pode existir auditoria interna ou inspeção por entidades fiscalizadoras sobre chaves e compilação. Não localizamos relatório público dela.

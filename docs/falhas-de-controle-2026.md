@@ -14,12 +14,35 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 | 2 | Não existe recontagem do voto independente do software | **Crítica** | Provado |
 | 3 | Autoridade certificadora vencida continuou valendo | **Alta** | Provado |
 | 4 | Não há registro público do que essa autoridade emitiu | **Alta** | Nenhum registro localizado |
-| 5 | Geração de chaves e compilação excluídas dos testes públicos | **Alta** | Provado nos editais lidos |
+| 5 | Geração de chaves e compilação excluídas dos testes públicos | **Crítica** | Provado nos editais lidos |
 | 6 | Biometria que aceita digital errada e liberação sem mesário identificado | **Alta** | Provado nos relatórios do TCU e em amostra de logs |
 | 7 | Teste de integridade com divergências sem explicação e arquivos vedados | **Alta** | Provado nos relatórios do TCU |
 | 8 | Urnas destruídas sem lista pública de números de série | **Alta** | Nenhuma lista localizada |
 | 9 | Hashes oficiais do software sem assinatura digital e com lacunas | **Média** | Provado |
 | 10 | Pacotes de resultados trocados sem aviso | **Média** | Provado |
+
+## Alcance: quantos boletins dependem de cada controle
+
+"Depende" quer dizer que a confiança naquele boletim passa por um controle que falhou ou que o público não pode examinar. **Não quer dizer que o boletim foi alterado.** Nenhum foi encontrado alterado.
+
+| Ponto | Boletins de 2026, nos dois turnos | Uma alteração ali apareceria para o público? |
+|---|---:|---|
+| Software da urna e sua compilação (falhas 1, 2 e 5) | **998.414 (100%)** | **Não**, se feita antes da assinatura e igual em todas as urnas |
+| Geração das chaves que identificam as urnas (falha 5) | **998.414 (100%)** | **Não**: uma chave gerada ou copiada indevidamente assina como a verdadeira |
+| Urnas de modelos fora do teste público desta eleição, que só usou a UE2022 (falha 5) | 600.909 (60%) | Não se aplica: mede o que deixou de ser testado |
+| Autoridade certificadora vencida (falha 3) | 199.942 (20%) | Não pela assinatura, que continua conferindo |
+| Certificado de urna emitido depois do vencimento (falhas 3 e 4) | 98 | A emissão aparece; o motivo não é público |
+| Totalização no TSE, também fora dos testes públicos | 998.414 entram na soma | **Sim**: a soma dos boletins foi refeita por este projeto e é igual à oficial |
+
+Em votos, os boletins da autoridade vencida somam 25.272.120 comparecimentos no 1º turno e 26.020.681 no 2º. No 2º turno são 13.140.473 votos para o 13 e 12.026.599 para o 22. Sem nenhum deles, o 13 ainda ficaria à frente por 3.316.317 votos.
+
+**Por que o primeiro ponto é o mais grave.** A margem do 2º turno foi de 4.430.191 votos. Trocar 2.215.096 votos de lado a anularia, uma média de 4,4 votos por seção. Uma troca pequena e igual em todo o país, feita dentro da urna, não seria distinguida pelos testes estatísticos deste projeto. É uma conta sobre o limite da conferência, **não um indício de que isso ocorreu**, e vale para qualquer lado.
+
+**O que seria preciso para explorar isso:** acesso ao ambiente de compilação, às chaves ou à preparação das urnas, sem que inspeção do código, lacração, verificações por amostragem e teste de integridade percebessem. É um risco de quem está dentro do processo, não de quem está na internet.
+
+**O que não está sob o mesmo risco:** boletim trocado depois de sair da urna. A assinatura, o boletim impresso na seção e as cópias guardadas por este projeto permitem detectar.
+
+Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/parquet/2026/t2/ac_urna_vencida/alcance.json`.
 
 **Como elas se somam:** as falhas 1, 2, 3 e 5 tratam do mesmo ponto. O público não pode examinar a geração das chaves nem a compilação, não pode provar qual programa rodou e não tem um registro do voto feito fora desse programa. Se algo fosse alterado ali, as conferências públicas não mostrariam.
 
@@ -56,12 +79,16 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 - **Fato:** não localizamos lista pública de certificados revogados nem os certificados das raízes.
 - **Contexto:** nas autoridades válidas, a maior parte dos números de série do mesmo período também não aparece em boletins. O padrão pode ser rotina, mas só o registro de emissão esclarece.
 
-## 5. Geração de chaves e compilação fora dos testes públicos (alta)
+## 5. Geração de chaves e compilação fora dos testes públicos (crítica)
 
 - **Fato:** os editais do Teste Público de Segurança de 2016, 2017, 2019, 2021, 2023 e 2025 excluem, por escrito, o "sistema de geração de chaves criptográficas" e o "ambiente de compilação dos sistemas".
 - **Fato:** a comissão avaliadora de 2019 recomendou incluir a geração de chaves. O relatório de 2021 registra: "O TSE não atendeu esta recomendação".
-- **Fato:** os testes de 2023 e de 2025 não usaram urnas UE2013 nem UE2015, justamente as que dependem da autoridade vencida.
-- **Consequência:** os pontos que sustentam a confiança nas assinaturas nunca foram abertos ao público nas edições que lemos.
+- **Fato:** o edital de 2025 é o da eleição de 2026. O item 1.1 fala em sistemas "para uso nas eleições de 2026". O teste foi em dezembro de 2025 e a confirmação, em maio de 2026.
+- **Fato:** os testes de 2023 e de 2025 não listaram urnas UE2013 nem UE2015, justamente as que dependem da autoridade vencida.
+- **Alcance:** a compilação e as chaves estão por trás dos 998.414 boletins dos dois turnos. Desses, 600.909 saíram de modelos que não estavam no teste desta eleição, e 199.942 dependem da autoridade vencida.
+- **Consequência:** o público não pôde testar, em nenhuma das edições que lemos, os pontos que sustentam a confiança nas assinaturas e no programa. Uma adulteração ali não seria percebida pelos arquivos públicos.
+- **O que existe contra isso:** inspeção do código pelas entidades fiscalizadoras, cerimônia de lacração e verificações por amostragem. São controles feitos dentro do TSE ou por ele organizados.
+- **Por que passou de alta para crítica:** a falha ajuda a impedir a detecção de uma adulteração na origem, que é o critério desta lista.
 - **Prova:** [o que os testes públicos deixam de fora](testes-publicos-seguranca.md).
 
 ## 6. Biometria que aceita digital errada e liberação sem responsável (alta)
