@@ -44,6 +44,11 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 
 ---
 
+> [!IMPORTANT]
+> **Checklist aberto, com prazo em 12/01/2027.** A autoridade certificadora de um quinto dos boletins de 2026 estava vencida desde 18/07/2026, e não há lista pública dos números de série das urnas trituradas em novembro. Depois de 12/01/2027 as urnas usadas em 2026 podem ser deslacradas. Não foi encontrada prova de voto alterado, mas há perguntas sem resposta. Veja [o que precisa ser preservado e respondido](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido).
+>
+> Esta é uma auditoria independente de dados públicos, não orientação jurídica.
+
 ## Destaques
 
 - **2022 completo:** 941.987 seções dos dois turnos da eleição presidencial, em todas as 27 UFs, decodificadas e auditadas.

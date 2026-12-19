@@ -123,6 +123,19 @@ Esses dois lotes foram entregues antes da eleição de 2026. Os números dos TRE
 
 As UE2013 usadas em 2026 dependem da autoridade vencida. O termo de referência do [Pregão TSE 90005/2026](https://pncp.gov.br/pncp-api/v1/orgaos/00509018000113/compras/2026/107/arquivos/1), item 3.3.2.1, diz: "As urnas modelo UE2013 serão excluídas do contrato no mês de dezembro de 2026". É saída do contrato de manutenção, não ordem de destruição. Mas indica fim de uso do modelo que assinou 11.921 boletins no 1º turno e 12.455 no 2º, e torna a preservação delas urgente.
 
+## Os boletins mudaram depois da eleição?
+
+Varredura de 19/12/2026 contra o que o TSE serve hoje:
+
+| Conferência | Arquivos | Diferentes, ausentes ou novos |
+|---|---:|---:|
+| Pacotes de hoje x manifesto publicado em 05/11 (tamanho e CRC-32 de cada boletim e de cada assinatura, 56 pacotes) | 1.996.828 | 0 |
+| Boletins do 2º turno: manifesto de novembro x coleta de 25 e 26/10 (SHA-512) | 499.207 | 0 |
+
+Uma releitura completa, que baixa cada arquivo e refaz SHA-512 e assinatura, está em andamento e o resultado será publicado na issue do checklist. O [acervo](acervo-bu-2026.md) guarda o SHA-512 de cada boletim, portanto qualquer troca futura pode ser provada.
+
+**Limite:** isso prova que o arquivo não mudou depois da coleta. Não prova o que aconteceu dentro da urna antes de o boletim ser gerado.
+
 ## O que ainda poderia ser manipulado sem aparecer aqui
 
 1. **O software da urna.** Um programa alterado geraria boletim, registro de votos e log coerentes e assinados. A assinatura de software usa algoritmo não publicado.
@@ -132,15 +145,32 @@ As UE2013 usadas em 2026 dependem da autoridade vencida. O termo de referência 
 
 A verificação mais forte que não depende do TSE continua sendo comparar o boletim impresso na porta da seção com o arquivo publicado. As 98 ocorrências com certificado tardio são boas candidatas para começar.
 
-## O que pedir, e o prazo
+## Checklist: o que precisa ser preservado e respondido
 
-Segundo o Aos Fatos, as urnas usadas em 2026 podem ser deslacradas **depois de 12/01/2027** se não houver ação judicial. Depois disso, a perícia física fica prejudicada.
+> Este projeto é uma auditoria independente de dados públicos. O autor não é advogado, e nada aqui é orientação jurídica. A lista está aberta para que partidos, entidades fiscalizadoras, Ministério Público, advogados, jornalistas e cidadãos decidam o que fazer com ela.
 
-1. Preservação das urnas UE2013 e UE2015 de 2026, começando pelas que usaram os 54 certificados tardios.
-2. Registro de emissão da AC URNA: série, urna, data, operador e motivo de todas as séries acima de 3452474.
-3. Ato que autorizou o uso "excepcional", com data e responsável.
-4. Lista de revogação e certificados das raízes.
-5. Lista de números de série das urnas trituradas, contrato, laudo de destruição e suspensão do descarte até a conferência por entidade externa.
+**Prazo: 12/01/2027.** Segundo o [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/), as urnas usadas em 2026 podem ser deslacradas depois dessa data, se não houver ação judicial sobre a votação ou a apuração.
+
+**Preservar**
+
+- [ ] As urnas UE2013 e UE2015 usadas em 2026, começando pelas 54 com certificado emitido após o vencimento. O termo de referência do Pregão TSE 90005/2026 prevê a saída das UE2013 do contrato de manutenção em dezembro de 2026.
+- [ ] As memórias e mídias dessas urnas, e os registros do sistema que emitiu os certificados.
+- [ ] As urnas UE2010 e UE2011 ainda não trituradas, até a conferência por entidade externa.
+
+**Publicar**
+
+- [ ] O ato que autorizou o uso "excepcional" da AC URNA vencida: data, responsável e justificativa técnica.
+- [ ] O registro de emissão da AC URNA para todas as séries acima de 3452474: série, urna, data, operador e motivo.
+- [ ] A explicação para as 54 urnas com certificado tardio, nenhuma delas vista nos boletins de 2022.
+- [ ] A lista de certificados revogados e os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2.
+- [ ] A lista de números de série e de patrimônio das urnas destruídas, por modelo, estado e data.
+- [ ] Os projetos básicos e os laudos de destruição dos contratos TSE 52/2023 e 53/2025, incluindo o tratamento das memórias.
+- [ ] A explicação para a diferença de cerca de 5,9 mil urnas UE2010 e UE2011 entre as compradas (152.835) e as previstas para descarte (146.950).
+
+**O que qualquer pessoa pode fazer**
+
+- [ ] Comparar fotos de boletins impressos, afixados na seção, com o arquivo publicado. É o teste mais forte que não depende do TSE.
+- [ ] Pedir os itens acima pela Lei de Acesso à Informação e publicar a resposta.
 
 ## Como reproduzir
 
