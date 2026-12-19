@@ -14,6 +14,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 - Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2019, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
 - Alerta de falhas de controle com 10 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
+- Alcance das falhas de controle em boletins e votos (`scripts/ele2026/alcance_falhas.py`): 998.414 dependem do software e das chaves, 600.909 saíram de modelos fora do teste público desta eleição e 199.942 dependem da autoridade vencida. A exclusão de chaves e compilação passa a crítica.
 - Leitura dos 54 relatórios do TCU sobre o Teste de Integridade (`docs/teste-integridade-tcu-2026.md`): divergências, 4 casos sem explicação concluída e liberações com a digital do operador. Corrige a afirmação de que uma rotina ativada depois das 17h não seria vista no teste.
 - Textos para pedidos de acesso à informação e representação ao Ministério Público (`docs/pedidos-lai-tse-2026.md`).
 - Confronto da correspondência efetivada do 2º turno com os BUs (`docs/confronto-dados-abertos-2026.md`, seção 4.7): urna e código de carga iguais nas 499.207 seções; as 17 seções assinadas por outra urna constam como BU gerado pelo Recuperador de Dados.
