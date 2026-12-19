@@ -12,7 +12,8 @@ de processamento em `~/dataurnas-t2/dados_abertos/brutos/`.
 
 ## 1. Divergências encontradas
 
-Nenhuma divergência de voto. As divergências abaixo são de cadastro de urna,
+Nenhuma divergência de voto, inclusive na reconferência de 19/12/2026
+([seção 2.1](#21-reconferência-de-19122026)). As divergências abaixo são de cadastro de urna,
 de metadado do produto ou de marca de controle, em ordem de relevância.
 
 | # | Achado | Seções | Produto | Natureza |
@@ -26,7 +27,7 @@ de metadado do produto ou de marca de controle, em ordem de relevância.
 | 7 | `detalhe_votacao_secao`: número do local de votação diferente do BU em 7.033 seções no 1º turno e 7.344 no 2º. `votacao_secao`, BU na web e correspondência efetivada batem com o BU em todas essas seções. No detalhe, 431 seções trocam de local entre os turnos; no BU, 2 | 7.033 / 7.344 | detalhe | Metadado do produto |
 | 8 | `detalhe_votacao_secao`: modelo da urna diferente do modelo gravado no `.vsc` em 6 seções do 1º turno, todas com BU gerado pelo Recuperador de Dados (RED) | 6 | detalhe | Metadado do produto |
 | 9 | `votacao_secao_2026_BR.zip` e `detalhe_votacao_secao_2026.zip` não têm `.sha512` publicado (HTTP 404 em `<arquivo>.zip.sha512`); os outros 168 arquivos têm, e todos conferem | 2 arquivos | CDN | Publicação |
-| 10 | Correspondência efetivada e BU na web do 2º turno não estavam no portal na consulta deste levantamento (madrugada de 27/10/2026); os dois entraram no mesmo dia. A efetivada foi confrontada depois (seção 4.7); o BU na web do 2º turno ainda não | | CKAN | Publicado depois |
+| 10 | Correspondência efetivada e BU na web do 2º turno não estavam no portal na consulta deste levantamento (madrugada de 27/10/2026); os dois entraram no mesmo dia. Os dois foram confrontados depois (seções 4.7 e 4.8), sem divergência | | CKAN | Publicado depois |
 
 Diferenças explicadas, que não são divergência:
 
@@ -56,6 +57,7 @@ produto e conta como zero):
 | `detalhe_votacao_secao` x BU | 2º | 499.207 | idem | 0 |
 | detalhe x `votacao_secao` | 1º e 2º | 499.206 / 499.205 | nominais, brancos, nulos | 0 |
 | BU na web x BU | 1º | 499.206 | aptos, comparecimento, abstenção, votos por candidato, brancos, nulos, total, número da urna, código de carga, abertura, encerramento, emissão do BU | 0 |
+| BU na web x BU (feito em 19/12/2026, seção 4.8) | 2º | 499.205 | aptos, comparecimento, votos no 13 e no 22, brancos, nulos, total, número da urna, código de carga, abertura, encerramento, emissão do BU | 0 |
 | correspondência efetivada x BU | 1º | 499.207 | número da urna, código de carga | 0 |
 | correspondência efetivada x BU (feito em 19/12/2026, seção 4.7) | 2º | 499.207 | número da urna, código de carga | 0 |
 
@@ -68,6 +70,18 @@ Totais nacionais (Presidente), iguais nos quatro produtos:
 
 Margem do 2º turno: 4.430.191 votos. Os aptos do detalhe somam 158.745.502; a
 diferença de 423 são os aptos das 41 seções não instaladas.
+
+### 2.1 Reconferência de 19/12/2026
+
+- **Os arquivos continuam no ar.** Os 1.465 recursos dos dados abertos consultados
+  responderam normalmente (HTTP 200). Nenhum recurso excluído foi encontrado. Um
+  recurso criado e apagado entre duas consultas não seria visto.
+- **Os votos continuam iguais.** 0 divergência com os BUs, nos dois turnos.
+- **O que foi regerado:** o perfil de comparecimento, em 13/11 e 27/11. É uma base de
+  cadastro do eleitorado, não de votos.
+
+Outras conferências da mesma data estão na
+[reconferência de dezembro](reconferencia-dezembro-2026.md).
 
 ## 3. Método
 
@@ -267,6 +281,17 @@ contingência assinou o arquivo produzido com a mídia da urna original). A
 correspondência efetivada do 2º turno registra as três como "BU gerado por RED em
 urna de seção" (seção 4.7).
 
+Os logs, lidos em 19/12/2026, mostram o que houve antes da troca:
+
+- **RJ 58696/0027/0139:** falhas de impressora. O RED também falhou na urna original,
+  com o erro "cannot copy: File exists".
+- **ES 57932/0009/0085:** o mesmo erro do RED na urna original e um arquivo de log
+  corrompido na mídia externa.
+- **SP 64777/0393/0312:** 14 alertas de falha no corte do papel da impressora.
+
+Nas três, o resultado foi gerado pelo RED em outra urna. O log não mostra voto depois
+da emissão do BU.
+
 ### 4.6 As 4.435 seções com urna diferente entre os turnos
 
 | Situação no 2º turno | Seções |
@@ -297,8 +322,10 @@ município muda (urna, carga, local e marca de divergência ficam iguais).
 
 - **Assinante diferente.** As 17 seções assinadas por outra urna constam todas como
   "BU gerado por RED em urna de seção". É fato que o TSE registrou a recuperação; que
-  a assinatura saiu de outra urna por causa dela é inferência, e o motivo de cada
-  recuperação não é informado. As 3 do 2º turno são as da seção 4.5.
+  a assinatura saiu de outra urna por causa dela é confirmado pelo log nas 3 do 2º
+  turno (seção 4.5) e inferência nas 14 do 1º. O TSE não informa o motivo de cada
+  recuperação. Não é efeito do [certificado vencido](ac-urna-vencida-2026.md): em 12
+  das 17, a autoridade da urna que assinou estava válida.
 - **Trocas sem marca no 2º turno.** As 50 são as 35 seções comuns da tabela 4.3, 9 das
   10 reservas da tabela 4.4 e as 6 seções com a mesma urna e outra carga (achado 4).
   As outras 99 reservas do achado 3 têm a marca `C`. Em 28 das 50 a correspondência
@@ -306,8 +333,11 @@ município muda (urna, carga, local e marca de divergência ficam iguais).
 
 ### 4.8 BU na web do 2º turno
 
-Os arquivos por UF estão no portal desde 27/10/2026 (consulta ao CKAN em
-19/12/2026) e ainda não foram confrontados com os BUs.
+Os arquivos por UF estão no portal desde 27/10/2026 e foram confrontados com os BUs em
+19/12/2026. Nas 499.205 seções do produto, votos no 13 e no 22, brancos, nulos, total,
+aptos, comparecimento, número da urna, código de carga, abertura, encerramento e
+emissão são iguais. As 2 seções ausentes são as do exterior com comparecimento zero
+(`ZZ/29564/0001/0091` e `ZZ/30686/0001/0443`), como no `votacao_secao`.
 
 ## 5. Contagem de seções por UF e município
 
@@ -347,7 +377,7 @@ Em `data/parquet/2026/t2/dados_abertos/`:
 ## 7. Limitações
 
 - A correspondência efetivada e o BU na web do 2º turno não estavam no portal na
-  consulta de 27/10/2026. Fora da seção 4.7, o confronto do 2º turno usa a correspondência esperada, que é
+  consulta de 27/10/2026. Fora das seções 2.1, 4.5, 4.7 e 4.8, o confronto de urnas do 2º turno usa a correspondência esperada, que é
   anterior à votação (25/10, 13h45, com a votação em curso).
 - `votacao_secao` e `detalhe_votacao_secao` não têm `.sha512` publicado: a
   integridade desses dois arquivos foi conferida só entre as duas cópias baixadas

@@ -22,6 +22,15 @@ O pleito 3221 também lista suplementares e consultas, além da eleição 6258
 só as seções com 2º turno ou suplementar, e o BU é sempre filtrado pela eleição
 6258 e pelo cargo de Presidente.
 
+**Situação em 19/12/2026: coleta concluída.** Este roteiro foi escrito antes da
+votação e fica como registro de como repetir a coleta. Os resultados estão em
+[certificados](certificados-2turno-2026.md),
+[verificações externas](verificacoes-externas-2turno-2026.md),
+[pacote nacional](pacote-nacional-imgbu-logs-2026.md) e
+[veredicto](veredicto-auditoria-2026.md). O que o TSE serve hoje foi reconferido
+em 19/12/2026
+([seção 6.4](verificacoes-externas-2turno-2026.md#64-reconferência-de-19122026)).
+
 ## Interpretadores
 
 - Coleta (rede, processos longos): um Python 3.11 ou mais recente com as dependências do projeto.
@@ -185,15 +194,15 @@ versão própria do GitHub.
 
 ## 8. Painel
 
-Os carregadores do painel de 2026 (`src/dataurnas/dashboard/data2026.py` e
-`pages/eleicoes_2026.py`) ainda leem só o 1º turno em `data/parquet/2026/`.
-Os dados do 2º turno ficam isolados em `data/parquet/2026/t2/` com os mesmos
-nomes e esquemas, então uma página do 2º turno pode reutilizar os mesmos
-carregadores apontando para esse diretório. Isso fica para depois da coleta.
+O painel já tem uma página para cada turno em `src/dataurnas/dashboard/pages/`:
+`eleicoes_2026.py` (1º turno) e `eleicoes_2026_t2.py` (2º turno). As duas usam os
+carregadores de `src/dataurnas/dashboard/data2026.py`. Os dados do 1º turno ficam
+em `data/parquet/2026/` e os do 2º em `data/parquet/2026/t2/`.
 
 ## Pendências conhecidas
 
 - `scripts/ele2026/analisar_certificados.py` continua só no 1º turno (usa
-  `E.PLEITO` e a data 04/10/2026 para a validade dos certificados).
+  `E.PLEITO` e a data 04/10/2026 para a validade dos certificados). O 2º turno é
+  feito por `scripts/ele2026/certificados_t2.py`.
 - `_PLEITO_DATAS` em `src/dataurnas/analyzer/batch.py` não lista o pleito 3221;
   a coleta não depende disso, porque passa a data do turno explicitamente.

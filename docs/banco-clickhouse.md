@@ -316,7 +316,8 @@ Cada ciclo (a cada 5 min) faz:
    quebra de linha (a linha em escrita fica para o ciclo seguinte).
 3. Calcula o SHA-256 de cada parte nova; parte idêntica a outra já carregada (cópia
    em outra pasta) só é registrada como `repetida`.
-4. Decodifica as partes em paralelo (48 processos por padrão) e insere em lotes de
+4. Decodifica as partes em paralelo (48 processos no `iniciar_carregador.sh`; rodado
+   direto, o `carregar.py` usa metade das CPUs) e insere em lotes de
    até 400 mil linhas ou 768 MB de conteúdo. Os dados entram antes do registro da
    carga: se o processo cair no meio, a parte é relida e a deduplicação das tabelas
    evita repetição.

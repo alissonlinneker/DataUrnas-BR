@@ -12,7 +12,7 @@ Entre 13 e 14/10/2026, o projeto baixou do portal de resultados do TSE (`https:/
 
 O resultado foi integralmente coerente: 1.497.620 SHA-512 iguais ao valor assinado, nenhum divergente; 499.207 assinaturas válidas, nenhuma inválida; votos de cada BU assinado iguais aos do BU da coleta de resultados; soma dos BUs igual ao resultado oficial em todas as UFs e no exterior. Os detalhes estão no [relatório de integridade](relatorio-integridade-2026.md).
 
-Os itens abaixo **não indicam divergência de conteúdo** em nenhum arquivo. Referem-se a arquivos listados ou assinados que não estão disponíveis para download e a certificados da cadeia de certificação que não estão publicados. Solicita-se esclarecimento para que a conferência pública possa ser completada.
+Os itens abaixo **não indicam divergência de conteúdo** em nenhum arquivo de resultado. Referem-se a arquivos listados ou assinados que não estavam disponíveis para download, a certificados da cadeia de certificação, a logs incompletos e ao Teste de Integridade. Os textos prontos para pedir essas informações estão em [pedidos ao TSE](pedidos-lai-tse-2026.md). Solicita-se esclarecimento para que a conferência pública possa ser completada.
 
 Convenção dos endereços: cada seção tem um `aux.json` em `.../dados/<uf>/<município>/<zona>/<seção>/p003220-<uf>-m<município>-z<zona>-s<seção>-aux.json`; os arquivos ficam no subdiretório cujo nome é o campo `hash` desse `aux.json`.
 
@@ -40,7 +40,7 @@ O arquivo de assinatura da seção traz o SHA-512 do `rdv.dat`, mas o `aux.json`
 1. Informar se o RDV dessa seção foi recebido pelo TSE e por que não consta do `aux.json`.
 2. Publicar o arquivo, caso disponível, para que o SHA-512 possa ser conferido com o valor assinado pela urna.
 
-**Atualização de 04/11/2026:** o zip do pacote oficial do MA 1º turno republicado em 03/11 traz esse `rdv.dat`. O SHA-512 é o assinado no `.vsc`, e a recontagem é igual ao BU nos 5 cargos ([ma-republicacao-2026.md](ma-republicacao-2026.md)). Continua sem resposta por que o arquivo não consta do `aux.json` do site de resultados.
+**Atualização de 04/11/2026, completada em 19/12/2026:** o zip do pacote oficial do MA 1º turno republicado em 03/11 traz esse `rdv.dat`. Ele não estava na versão de 07/10 do mesmo zip, guardada no Internet Archive. O SHA-512 é o assinado no `.vsc`, e a recontagem é igual ao BU nos 5 cargos ([ma-republicacao-2026.md](ma-republicacao-2026.md)). Continua sem resposta por que o arquivo não consta do `aux.json` do site de resultados.
 
 ## 3. Imagens do BU listadas e indisponíveis em seções com status "Recebida"
 
@@ -67,6 +67,8 @@ https://resultados.tse.jus.br/oficial/ele2026/arquivo-urna/3220/dados/sp/71676/0
 A relação completa, com UF, município, zona, seção, nome do arquivo, endereço da seção, status e data de recebimento informados no `aux.json`, está em `data/parquet/2026/integridade/ocorrencias_publicacao.jsonl` no repositório do projeto. Esse registro tem 2.677 entradas: além das 2.658 acima, 19 seções do PI (municípios 11770, 10685 e 12190) apresentaram a mesma situação e, em consulta de 14/10/2026, passaram a constar com status "Totalizada", `aux.json` gerado em 14/10/2026 e sem a imagem do BU na lista; em 3 delas a data de recebimento do conjunto também mudou. Em amostra de 20 seções das demais, o status continuava "Recebida" com a imagem listada.
 
 Nessas seções o `aux.json` difere do das seções "Totalizada" também na forma: não traz o campo `idg` e usa `f = "O"` (maiúsculo). A análise completa está em [investigacao-secoes-recebidas-2026.md](investigacao-secoes-recebidas-2026.md).
+
+**Atualização de 19/12/2026:** as imagens do BU de todas as seções do 1º turno estão no [pacote nacional](pacote-nacional-imgbu-logs-2026.md) e são iguais aos BUs. O pedido 4 vale para o site de resultados. No 2º turno, o reenvio de pacotes já totalizados foi observado em 1.341 seções, com o mesmo hash e o mesmo BU ([detalhes](pr-secoes-tardias-1t-2026.md)).
 
 **Pedidos:**
 
@@ -96,7 +98,7 @@ Esse certificado venceu antes da eleição (04/10/2026). Mesmo assim, a assinatu
 1. Publicar o ato que autorizou o uso do certificado vencido, com data e responsável.
 2. Publicar o registro de emissão da AC URNA para todas as séries acima de 3452474, a última vista antes do vencimento (série, urna, data e motivo). Entre o primeiro e o último certificado tardio vistos há 946 séries, e só 54 aparecem em boletins.
 3. Publicar os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2, cujos resumos SHA-512 constam do resumo digital oficial, para permitir a validação da cadeia até a raiz.
-4. Preservar as urnas UE2013 e UE2015 usadas em 2026, a começar pelas que usaram os 54 certificados emitidos após o vencimento.
+4. Preservar as urnas UE2013 e UE2015 usadas em 2026, a começar pelas que usaram os 54 certificados emitidos após o vencimento. É urgente: o art. 272 da Resolução TSE 23.751/2026 mantém urnas e mídias lacradas só até 12/01/2027.
 5. Publicar a lista de números de série das urnas descartadas e o laudo de destruição.
 
 ## 5. Certificado da urna diferente do número interno registrado na carga do BU
@@ -120,9 +122,9 @@ Em 14 seções, o CN do certificado que assina o `.vsc` não é igual ao número
 | SP | São Paulo (71072) | 0418 | 0073 | UEAO02276282 | 02001951 |
 | SP | São Paulo (71072) | 0418 | 0418 | UEAO02403160 | 02087618 |
 
-**Atualização de 19/12/2026.** A correspondência efetivada publicada pelo TSE registra as 14 como "BU gerado por RED em urna de seção" (RED: Recuperador de Dados), assim como as 3 seções do 2º turno na mesma situação (SP 64777/0393/0312, RJ 58696/0027/0139 e ES 57932/0009/0085). Nossa leitura é que os dados foram recuperados e assinados em outra urna; o motivo de cada recuperação não está nos arquivos públicos.
+**Atualização de 19/12/2026.** A correspondência efetivada publicada pelo TSE registra as 14 como "BU gerado por RED em urna de seção" (RED: Recuperador de Dados), assim como as 3 seções do 2º turno na mesma situação (SP 64777/0393/0312, RJ 58696/0027/0139 e ES 57932/0009/0085). Nossa leitura é que os dados foram recuperados e assinados em outra urna. Nas 3 do 2º turno, o log confirma isso e mostra o problema que veio antes: falha de impressora em RJ e SP, e falha do próprio RED na urna original em RJ e ES ([detalhes](confronto-dados-abertos-2026.md#45-as-3-seções-com-certificado-diferente-da-carga)). Nas 14 do 1º turno, a leitura é inferência. Por isso o caso deixou de constar como falha no [alerta](falhas-de-controle-2026.md#item-retirado-da-lista).
 
-**Pedido:** confirmar essa leitura e informar o motivo de cada recuperação e onde esse registro é publicado (ata da mesa ou relatório da zona eleitoral).
+**Pedido:** confirmar essa leitura para as 14 do 1º turno e informar o motivo de cada recuperação e onde esse registro é publicado (ata da mesa ou relatório da zona eleitoral).
 
 ## 6. Log de urna ausente ou trocado no pacote publicado
 
@@ -146,7 +148,18 @@ Também se registra a seção RJ 58971/0087/0184: uma única urna reiniciou 17 v
 
 O art. 69 da Res. TSE 23.673/2021 manda encerrar a votação do Teste de Integridade às 17 horas, e o art. 66-J (incluído pela Res. TSE 23.758/2026) veda o fornecimento da imagem do BU, do RDV e dos logs das urnas do teste. Nas seções reais do 2º turno, 75% das urnas encerraram a partir de 17:01:00 de Brasília. Circulou em 29/10 a 05/11/2026 a alegação de que uma rotina agiria só em urnas encerradas depois desse minuto, fora do alcance do teste. A conferência com os BUs não encontrou diferença entre seções do mesmo local encerradas antes e depois das 17:01 ([encerramento-minuto-t2-2026.md](encerramento-minuto-t2-2026.md)), mas um auditor externo não consegue conferir as urnas do teste.
 
-**Pedido:** publicar, para cada urna do Teste de Integridade do 2º turno, o horário de encerramento registrado pela urna, o resultado do BU e o resultado esperado das cédulas, e considerar, nas próximas eleições, encerrar parte das urnas do teste em horários espalhados, como acontece nas seções.
+**Atualização de 19/12/2026.** Os 54 relatórios do TCU sobre o teste foram publicados e lidos ([análise](teste-integridade-tcu-2026.md)):
+
+- Parte das urnas do teste fechou depois das 17h: até 17:56 no PA, no 1º turno. Na PB, no 2º turno, a votação do teste foi até as 19h. Uma rotina ativada depois das 17h teria, portanto, chance de aparecer no teste.
+- Houve divergência em ao menos 82 urnas no 1º turno e 38 no 2º, de 648 por turno. Quase todas foram atribuídas a erro de digitação.
+- Quatro ficaram sem explicação concluída: AP 4/68, AP 6/134 e RR 4/25 (1º turno) e PA 73/807 (2º turno).
+- Nenhum relatório atribui divergência a defeito ou adulteração da urna.
+
+**Pedidos:**
+
+1. Publicar, para cada urna do teste, nos dois turnos, o horário de encerramento registrado pela urna, o resultado do BU e o resultado esperado das cédulas.
+2. Publicar as atas e os vídeos das quatro divergências sem conclusão.
+3. Nas próximas eleições, encerrar de propósito parte das urnas do teste em horários espalhados, como acontece nas seções.
 
 ## 8. Como reproduzir
 

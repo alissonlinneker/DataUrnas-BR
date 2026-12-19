@@ -86,6 +86,8 @@ O software libera a zerésima às 7h de Brasília. A primeira `Aguardando confir
 
 Da zerésima até "Urna pronta para receber votos" passam 33,2 minutos na mediana no 1º turno e 34,3 no 2º. O máximo é de 215,9 e 206,8 minutos. A zerésima depois das 8h acompanha uma abertura tardia, porque a urna só abre depois dela. O caso mais extremo é MG 46477/0134/0295, uma seção com 9 votos nos dois turnos: zerésima às 12:48:12 no 1º turno e às 13:03:50 no 2º, com o primeiro voto 9 e 6 minutos depois. No exterior a primeira zerésima foi entre 07:00:02 e 09:14:31 (1º turno) e entre 07:00:02 e 08:50:06 (2º), na hora local.
 
+**Correção de 19/12/2026: zona 0053 de MT, 1º turno.** As horas acima confiam no relógio da urna. Nas 78 seções dessa zona, o relógio estava cerca de 1 hora adiantado: marcava a hora de Brasília, e não a de MT ([detalhes](auditoria-consistencia-bu-2026.md#8-horários)). Na hora real, portanto, as zerésimas dessa zona saíram cerca de 1 hora antes do que a conversão indica. Relidos os 78 logs, 4 delas foram geradas antes das 7h de Brasília, a primeira às 06:50:59. A ordem dos fatos não muda: em todas, a zerésima veio antes da abertura e do primeiro voto. O software liberou a zerésima pela hora do relógio, que estava errada.
+
 ### Troca de urna
 
 Seções com mais de uma urna no dia: 2.500 no 1º turno e 1.723 no 2º. A urna de contingência recebe a mídia de votação da urna substituída e continua a votação sem nova zerésima. Por isso há 2.153 urnas (2.120 seções) no 1º turno e 1.456 urnas (1.429 seções) no 2º com votos e sem zerésima própria.
@@ -197,5 +199,5 @@ Saídas em `data/parquet/2026/zeresima/`:
 ## Limites
 
 - O log registra que a zerésima foi gerada e impressa, não o conteúdo dela. O relatório impresso fica na seção e não é publicado. O que se confere aqui é a ordem dos eventos, não os zeros impressos.
-- As horas são as do relógio de cada urna. A comparação entre urnas de uma mesma seção depende de os relógios estarem acertados (ver SP 71374/0172/0098). A checagem por urna, pela ordem do log, não depende disso.
+- As horas são as do relógio de cada urna. Se o relógio está errado, a hora convertida também está (ver a zona 0053 de MT, em [Horário](#horário)). A comparação entre urnas de uma mesma seção depende de os relógios estarem acertados (ver SP 71374/0172/0098). A checagem por urna, pela ordem do log, não depende disso.
 - Seção sem log no pacote não pode ser examinada. Nas duas seções sem zerésima, o que falta é o log da urna que abriu a votação.

@@ -20,7 +20,7 @@ Gravidade: **explicável** (há explicação benigna documentada ou demonstrada 
 | 8 | BU de contingência (Sistema de Apuração) | 29 no 2º turno e 31 no 1º; votos coerentes; Belo Horizonte 0039/0168 no 1º turno teve apuração mista (BU impresso da urna 2409879 digitado no SA mais 20 cédulas), com comparecimento baixo | explicável, com **1 seção a esclarecer** (urna 2409879 sem log nem BU publicados) |
 | 9 | Comparecimento de 100% | 12 seções no 2º turno, 15 no 1º; 3 seções com 100% nos dois turnos sem voto em trânsito | explicável, com **3 seções a esclarecer** |
 | 10 | Zero voto para um dos finalistas | 106 seções sem voto no 22 e 4 sem voto no 13 no 2º turno (2022: 141 e 2); 90 das 106 já tinham até 2 votos no 22 no 1º turno | explicável, com **1 seção a esclarecer** |
-| 11 | Emissão do BU antes da abertura, antes do encerramento ou fora do dia; abertura antes das 8h de Brasília; encerramento antes das 17h de Brasília | 0 em todos os casos, nos dois turnos, pelo relógio gravado no BU; em 78 seções da zona 0053 de MT, no 1º turno, esse relógio estava cerca de 1 hora adiantado (ver "Horários") | explicável (relógio da urna) |
+| 11 | Emissão do BU antes da abertura, antes do encerramento ou fora do dia; abertura antes das 8h de Brasília; encerramento antes das 17h de Brasília | 0 em todos os casos, nos dois turnos, pelo relógio gravado no BU; em 78 seções da zona 0053 de MT, no 1º turno, esse relógio estava cerca de 1 hora adiantado, e 3 votos foram dados antes das 8h reais (ver [Horários](#8-horários)) | explicável (relógio da urna); falta saber por que a hora errada foi digitada |
 | 12 | Abertura antes das 7h locais | 2.826 seções, todas nos fusos UTC-5 (6h locais = 8h de Brasília) | explicável |
 | 13 | Abertura às 9h de Brasília ou depois | 84 no 2º turno (47 com urna de reserva), 213 no 1º (19 delas artefato do relógio adiantado na zona 0053 de MT) | explicável (operacional), com **1 zona a esclarecer** |
 | 14 | BU emitido mais de 1 hora depois do encerramento | **368 seções no 2º turno contra 6 no 1º**, 301 delas nas capitais SP, RJ, BA e PE. O log mostra 0 voto depois do encerramento, 0 reabertura e 1 BU por seção: a urna ficou parada na tela de registro de mesários (352) ou foi reiniciada/trocada (16) | explicável quanto à contagem; motivo da espera depende da ata |
@@ -78,6 +78,8 @@ Convenções importantes:
 
 As duas últimas linhas são todas de BU do Sistema de Apuração (item 2): nele o número da seção vem como 0 e o comparecimento geral não é preenchido. Em nenhum BU de urna esses campos divergem.
 
+**Segunda leitura independente (19/12/2026).** Os 998.414 BUs foram lidos de novo por outro decodificador, escrito do zero a partir da especificação. Resultado: 0 erro de estrutura, 0 campo inválido e 0 diferença de voto para Presidente por seção, município, UF e Brasil, nos dois turnos ([reconferência](reconferencia-dezembro-2026.md)).
+
 Totais do 2º turno, soma das 499.207 seções: 64.256.232 votos no 13, 59.826.041 no 22, 1.430.496 brancos e 2.723.305 nulos, total 128.236.074, igual ao comparecimento somado e ao último total do Brasil publicado pelo TSE (499.248 de 499.248 seções, totalização de 25/10/2026 23:26:38). Totais do 1º turno: comparecimento 125.275.835, brancos 2.300.798, nulos 3.669.003 mais 5.246 nulos técnicos (3.674.249), iguais ao oficial.
 
 ## 2. BUs de contingência (Sistema de Apuração)
@@ -94,7 +96,7 @@ Contingência é a seção que votou, toda ou em parte, por cédula, e cujo BU f
 | Votos do cargo = comparecimento | todas | todas |
 | Comparecimento acima dos aptos | 0 | 0 |
 
-Particularidades dos BUs de contingência, presentes em todos eles e em nenhum BU de urna: `secao_bu` = 0, `comparecimento_bu` = 0, sem horário de abertura e de encerramento, e o mesmo número interno em várias seções. Isso é o formato do BU gerado pelo Sistema de Apuração, que apura várias seções no mesmo equipamento; os votos e o comparecimento do cargo continuam preenchidos e coerentes. As 29 seções do exterior com cédula são as mesmas nos dois turnos, e o comparecimento delas variou entre turnos como o do restante do exterior (37,3% para 41,6% no exterior inteiro).
+Particularidades dos BUs de contingência, presentes em todos eles e em nenhum BU de urna: `secao_bu` = 0, `comparecimento_bu` = 0, sem horário de abertura e de encerramento, e o mesmo número interno em várias seções. Isso é o formato do BU gerado pelo Sistema de Apuração, que apura várias seções no mesmo equipamento; os votos e o comparecimento do cargo continuam preenchidos e coerentes: somam 1.348 votantes no 1º turno e 831 no 2º. As 29 seções do exterior com cédula são as mesmas nos dois turnos, e o comparecimento delas variou entre turnos como o do restante do exterior (37,3% para 41,6% no exterior inteiro).
 
 Duas seções de contingência do exterior têm comparecimento zero:
 
@@ -117,7 +119,7 @@ No 1º turno, a seção mg 41238 0039/0168 foi apurada no Sistema de Apuração 
 | 0039/0511 | 493 | 383 (77,7%) | 413 (83,8%) |
 | demais 11 seções do local | 485 a 494 | 71,6% a 79,1% | 75,6% a 83,0% |
 
-Explicação benigna possível: a urna falhou durante o dia, a mesa passou a cédula e parte dos eleitores desistiu ou não esperou. Explicação que precisa ser descartada: votos dados na urna que falhou e que não entraram na apuração (a recuperação dos votos da mídia da urna original é parte do procedimento de contingência). O BU não diz qual das duas aconteceu. **Precisa esclarecimento**: ata da mesa e log do Sistema de Apuração dessa seção. A outra seção de contingência do Brasil no 1º turno, Piedade dos Gerais (mg 50075 0047/0041), teve 73,4% (278 de 379), igual ao município (74,3%), e não chama atenção.
+Explicação benigna possível: a urna falhou durante o dia, a mesa passou a cédula e parte dos eleitores desistiu ou não esperou. Explicação que precisa ser descartada: votos dados na urna que falhou e que não entraram na apuração (a recuperação dos votos da mídia da urna original é parte do procedimento de contingência). O BU não diz qual das duas aconteceu. O log do Sistema de Apuração, lido depois, mostra apuração mista: 261 votantes na urna original e 20 em cédula ([detalhes](#item-8a-belo-horizonte-zona-0039-seção-0168-1º-turno)). **Precisa esclarecimento**: a ata da mesa e o log da urna original, que não foi publicado. A outra seção de contingência do Brasil no 1º turno, Piedade dos Gerais (mg 50075 0047/0041), teve 73,4% (278 de 379), igual ao município (74,3%), e não chama atenção.
 
 ## 3. Comparecimento de 100% ou perto disso
 
@@ -297,9 +299,15 @@ Horários convertidos para Brasília no Brasil; exterior no horário local.
 | Primeira abertura | 08:00:00 | 08:00:00 | 08:00:00 | 08:00:00 |
 | Última abertura | 12:55:30 | 09:17:14 | 13:08:44 | 09:03:34 |
 
-Abertura antes das 7h locais: todas as 2.826 são do AC e dos 11 municípios do oeste do AM, em UTC-5, onde 8h de Brasília são 6h locais. Em Fernando de Noronha (10 seções) a abertura está às 9h locais, que também são 8h de Brasília. Pelo relógio gravado, nenhuma urna abriu antes do horário. **Explicável.**
+Abertura antes das 7h locais: todas as 2.826 são do AC e dos 11 municípios do oeste do AM, em UTC-5, onde 8h de Brasília são 6h locais. Em Fernando de Noronha (10 seções) a abertura está às 9h locais, que também são 8h de Brasília. Pelo relógio gravado, nenhuma urna abriu antes do horário; a exceção, pela hora real, está no próximo parágrafo. **Explicável.**
 
-**Relógio adiantado na zona 0053 de MT, 1º turno.** Nas 78 seções da zona (Querência 54, Bom Jesus do Araguaia 19 e Serra Nova Dourada 5), os horários gravados não valem como hora real. Fatos: nenhuma registrou abertura antes das 8h06 de Brasília nem encerramento antes das 18h, enquanto nas demais zonas de MT a mediana de abertura foi 8h02; e em 53 das 78 o TSE recebeu o BU antes da hora de emissão gravada nele, com diferença de até 54 min 31 s. No 2º turno as mesmas seções abriram entre 8h00 e 8h04. Inferência: o relógio estava cerca de 1 hora adiantado em toda a zona. Com essa correção, 59 das 78 teriam aberto antes das 8h de Brasília, e as 19 que aparecem com abertura às 9h ou depois teriam aberto entre 8h e 8h30; sem elas, o total de 213 cai para 194. O relógio não altera a contagem de votos. O motivo do adiantamento não consta nos arquivos.
+**Relógio adiantado na zona 0053 de MT, 1º turno.** Nas 78 seções da zona (Querência 54, Bom Jesus do Araguaia 19 e Serra Nova Dourada 5), os horários gravados não valem como hora real. Fatos: nenhuma registrou abertura antes das 8h06 de Brasília nem encerramento antes das 18h, enquanto nas demais zonas de MT a mediana de abertura foi 8h02; e em 53 das 78 o TSE recebeu o BU antes da hora de emissão gravada nele, com diferença de até 54 min 31 s. No 2º turno as mesmas seções abriram entre 8h00 e 8h04. A leitura dos logs, em 19/12/2026, confirmou a causa:
+
+- **Fato:** na carga de 23/09, o operador digitou uma hora 57 a 61 minutos adiantada. Em 15/10, o relógio foi atrasado em 59 a 61 minutos. No 1º turno, portanto, essas urnas marcavam a hora de Brasília, e não a de MT.
+- **Efeito na abertura:** com a hora real, 59 das 78 abriram antes das 8h de Brasília. As 19 que aparecem com abertura às 9h ou depois abriram entre 8h e 8h30. Sem elas, o total de 213 cai para 194.
+- **Efeito no voto:** 3 votos foram dados antes das 8h de Brasília, todos em Querência (90069): seção 0171 às 07:43:09, 0128 às 07:49:22 e 0120 às 07:55:29.
+- **Mesmo padrão no AM:** Maués (02615) 0005/0119, sem voto antes das 8h.
+- **O que não se sabe:** por que a hora errada foi digitada. O relógio não altera a contagem de votos.
 
 Duração (abertura a encerramento, Brasil, minutos):
 
@@ -363,7 +371,7 @@ Características das 368:
 
 Isso mudou o voto? Os dados dizem que não de forma detectável. Comparadas com as demais 31.086 seções das mesmas zonas, as 368 tiveram o mesmo comparecimento (77,64% para 80,43%, contra 77,66% para 80,51%) e uma variação da fatia do 13 entre turnos um pouco **menor** (+2,55 contra +3,06 pontos). O mesmo vale em cada capital (São Paulo +2,06 contra +2,70; Rio +3,58 contra +3,67; Salvador +1,76 contra +2,37; Recife +2,25 contra +2,27). E a urna não aceita voto depois do encerramento: o BU emitido mais tarde só pode conter os votos dados até o encerramento.
 
-Explicação benigna possível: depois de encerrar, a mesa demorou a confirmar a emissão (impressora, falta de papel, espera por orientação sobre a prorrogação, chegada do juiz ou do técnico). Explicação que precisa ser descartada: urna mantida ligada e manipulada entre o encerramento e a emissão. Os BUs assinados excluem alteração do arquivo depois da emissão, mas não dizem o que aconteceu na urna nesse intervalo. **Precisa esclarecimento**: o log de cada urna (`logd.dat`) registra, minuto a minuto, o encerramento, os pedidos e as impressões do BU. Nenhuma das 368 está na amostra de logs já baixada pelo projeto (2.997 seções); a análise exige baixar os 368 logs, o que não foi feito aqui. Lista completa no [apêndice B](#apêndice-b-seções-do-2º-turno-com-bu-emitido-mais-de-1-hora-depois-do-encerramento).
+Explicação benigna possível: depois de encerrar, a mesa demorou a confirmar a emissão (impressora, falta de papel, espera por orientação sobre a prorrogação, chegada do juiz ou do técnico). Explicação que precisa ser descartada: urna mantida ligada e manipulada entre o encerramento e a emissão. Os BUs assinados excluem alteração do arquivo depois da emissão, mas não dizem o que aconteceu na urna nesse intervalo. **Resolvido em parte**: os 368 logs foram baixados e lidos depois. Eles mostram 0 voto depois do encerramento e nenhuma reabertura ([resolução](#resolução-dos-itens-14-e-8a-pelos-logs)). O motivo da espera continua dependendo da ata. Lista completa no [apêndice B](#apêndice-b-seções-do-2º-turno-com-bu-emitido-mais-de-1-hora-depois-do-encerramento).
 
 ## 9. Tipo de urna e fase
 
@@ -378,22 +386,26 @@ Explicação benigna possível: depois de encerrar, a mesa demorou a confirmar a
 
 Nenhum BU de urna com tipo `contingencia` e nenhum `busa.dat` com outro tipo. A urna de reserva quase dobrou do 1º para o 2º turno (3.033 para 5.714 seções, 0,61% para 1,14%), em proporção parecida com a de 2022 (10.077 para 17.931 seções, 1,78 vezes; em 2026, 1,88 vezes). **Explicável**: urnas que falharam no 1º turno são trocadas e a substituição é registrada como reserva no 2º.
 
+**Detalhe a esclarecer (19/12/2026).** Os dois BUs `reservaEncerrandoSecao`, ES 57932/0009/0112 e SP 61654/0014/0250, trazem um código de carga que não está no próprio histórico de cargas. São os únicos dois com esse tipo de urna. Os votos fecham com o comparecimento.
+
 ## Conclusão
 
-Nos 998.414 BUs dos dois turnos (499.207 por turno) não há número impossível. Cada BU fecha por dentro (comparecimento, aptos, total do cargo, soma por tipo e por candidato), a soma dos BUs reproduz o resultado oficial do 1º turno em todos os municípios e o total do Brasil no 2º, os aptos fecham entre turnos até o último eleitor, nenhuma urna aparece em duas seções e nenhum horário fica fora do dia ou antes da abertura. As repetições de vetor de votos e as seções com zero voto para um finalista têm o tamanho e a geografia esperados pela linha de base de 2022.
+Nos 998.414 BUs dos dois turnos (499.207 por turno) não há número impossível. Cada BU fecha por dentro (comparecimento, aptos, total do cargo, soma por tipo e por candidato), a soma dos BUs reproduz o resultado oficial do 1º turno em todos os municípios e o total do Brasil no 2º, os aptos fecham entre turnos até o último eleitor, nenhuma urna de votação é registrada em duas seções no mesmo turno e nenhum horário gravado fica fora do dia ou antes da abertura. As repetições de vetor de votos e as seções com zero voto para um finalista têm o tamanho e a geografia esperados pela linha de base de 2022.
 
 Ficam para esclarecimento, em ordem de prioridade:
 
 1. **368 seções do 2º turno com BU emitido mais de 1 hora depois do encerramento** (6 no 1º turno), 301 nas capitais SP, RJ, BA e PE. Os logs mostram 0 voto depois do encerramento e nenhuma reabertura; resta saber, pela ata, por que a mesa esperou na tela de registro de mesários.
 2. **Belo Horizonte 0039/0168 no 1º turno**, apuração mista (BU impresso da urna 2409879 digitado no Sistema de Apuração mais 20 cédulas), com cerca de 80 eleitores a menos que o esperado. O log e o BU da urna 2409879 não foram publicados; resolve com a ata da mesa e esses arquivos.
-3. Baixa prioridade: Maués 0005/0176 (16 votos do 22 no 1º turno, 0 no 2º); comparecimento de 100% nos dois turnos em Santana do Acaraú 0044/0193, Deputado Irapuan Pinheiro 0055/0160 e Baião 0035/0238; quedas para 8,4% em Inácio Martins 0034/0133 e para 13,7% em Mangaratiba 0054/0140.
+3. **Relógio da zona 0053 de MT no 1º turno**: por que a hora foi digitada cerca de 1 hora adiantada na carga de 23/09, o que levou a 3 votos antes das 8h de Brasília.
+4. Baixa prioridade: Maués 0005/0176 (16 votos do 22 no 1º turno, 0 no 2º); comparecimento de 100% nos dois turnos em Santana do Acaraú 0044/0193, Deputado Irapuan Pinheiro 0055/0160 e Baião 0035/0238; quedas para 8,4% em Inácio Martins 0034/0133 e para 13,7% em Mangaratiba 0054/0140.
 
 Nenhum desses pontos, isolado ou somado, chega perto de alterar o resultado: o maior deles soma 368 seções, 0,07% do total, que votaram como as vizinhas.
 
 ## Limitações
 
-- Só o cargo Presidente foi decodificado no 2º turno. Coerência entre cargos (governador, nos estados que tiveram 2º turno) não foi verificada aqui.
-- O BU não guarda o motivo de atraso, troca de urna ou contingência. Esses motivos estão no log da urna e na ata da mesa; os logs só existem no projeto para uma amostra de 2.997 seções e não foram baixados novos logs para este relatório.
+- Este relatório trata só do cargo de Presidente. A coerência entre os cargos foi verificada depois, sem divergência ([coerência entre cargos](coerencia-cargos-2026.md)).
+- O BU não guarda o motivo de atraso, troca de urna ou contingência. Esses motivos estão no log da urna e na ata da mesa. Os logs das 368 seções foram lidos (última parte deste documento), e os de todas as seções, no [pacote nacional](pacote-nacional-imgbu-logs-2026.md). As atas não são publicadas junto com os arquivos de urna.
+- Estas contas valem do BU em diante. Elas não mostram o que ocorreu dentro da urna antes de ela gerar o BU ([falhas de controle](falhas-de-controle-2026.md)).
 - A comparação com 2022 usa a base local de 2022 (`ref_secoes_2022`), cuja coluna de aptos não soma os eleitores em trânsito no 1º turno. Por isso as contagens de 2022 que dependem de aptos (100% e 98% de comparecimento no 1º turno) são só indicativas.
 - O pareamento com 2022 é pela chave UF, município, zona e seção. Seção renumerada ou agregada entre 2022 e 2026 fica sem par (45 das 106 seções sem voto no 22).
 - O horário de Brasília das urnas do exterior não é calculado; os testes de horário do exterior usam o horário local.
@@ -737,6 +749,22 @@ Em 19 tardias e 2 controles a urna registrou, no intervalo, `Urna operando na ba
 ### Conclusão do item 14
 
 O atraso de emissão nas 368 seções não é voto tardio, reabertura nem BU refeito. Em 352 a urna ficou encerrada para votos e parada, ligada, na tela de registro de mesários, por 17 a 123 minutos (mediana 73), e a mesa só voltou a operar a urna entre 17:41 e 19:11 de Brasília, com o BU emitido entre 18:02 e 19:12; em 16 a espera envolve desligamentos, falta de rede elétrica, erros do leitor biométrico ou da gravação de estado e, em 2, troca de urna. O conteúdo do BU (votos até o encerramento) é confirmado pelo log, com o número de votos do log igual ao comparecimento do BU em todas as 368. Gravidade revista: **explicável** quanto à integridade da contagem; o motivo da espera da mesa continua dependendo da ata.
+
+### Assinatura mais de 1 hora depois da emissão (19/12/2026)
+
+É outra situação: aqui o BU saiu, mas a urna só assinou os arquivos mais de 1 hora depois. Ocorreu em 184 seções do 2º turno. O log de cada uma foi lido:
+
+| O que o log mostra | Seções |
+|---|---:|
+| Urna parada na pergunta sobre a qualidade do BU impresso | 142 |
+| Urna desligada ou reiniciada | 23 |
+| Falha de impressora | 8 |
+| Dados recuperados na mesma urna (Recuperador de Dados, RED) | 6 |
+| Mídia levada a outra urna (RED) | 3 |
+| Urna de contingência | 1 |
+| Bateria em nível crítico | 1 |
+
+Nenhum voto e nenhuma habilitação de eleitor aparecem depois da emissão. O log não diz por que a mesa demorou a responder à pergunta da urna. Método e comparação em [reconferência de dezembro](reconferencia-dezembro-2026.md#4-seções-assinadas-mais-de-uma-hora-depois).
 
 ### Item 8a: Belo Horizonte, zona 0039, seção 0168, 1º turno
 

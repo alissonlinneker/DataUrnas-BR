@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Gera o relatório de integridade dos arquivos de urna de 2026 a partir dos dados coletados.
 
+Warning: the published report also has notes written by hand on 2026-12-19 (what changed
+since October, the RED explanation and the software signature). Merge them back after
+regenerating it.
+
 Lê ``data/parquet/2026/integridade`` (catálogo de arquivos, resumo por seção,
 ``resumo.json``, ``divergencias.jsonl``, ``ocorrencias_publicacao.jsonl`` e
 ``certificados_resumo.json``), a auditoria de BU e log em

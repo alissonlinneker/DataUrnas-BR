@@ -957,7 +957,7 @@ def veredicto() -> str:
                       "TSE; nenhum deles altera a contagem.", size=13, fill=INK))
     h = int(y + 40 + 76)
     titulo = "Veredicto da auditoria: eleição presidencial de 2026"
-    subt = "27 verificações sobre os arquivos públicos dos dois turnos; método e números em docs/"
+    subt = "33 verificações sobre os arquivos públicos dos dois turnos; método e números em docs/"
     desc = ("Infográfico do veredicto: nenhuma evidência de manipulação, de contagem errada ou de "
             "dado impossível nos arquivos públicos, em nenhum dos dois turnos. Verificado: "
             + "; ".join(f"{rot}: {res}" for rot, res in VERIFICADO)

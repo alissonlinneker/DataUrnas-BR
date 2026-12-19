@@ -21,6 +21,10 @@ abstenção, eleitorado das seções instaladas e seções. No 1º turno a igual
 com o ajuste conhecido do nulo técnico (5.246 votos digitados no número 28, que não
 tinha candidato; ver [Método](#confronto-com-os-bus)).
 
+**Em 19/12/2026 tudo foi baixado de novo:** os 23.144 arquivos (`.jws` e `.json`, dois
+turnos) são iguais byte a byte aos de outubro, e as 11.572 assinaturas continuam válidas
+([reconferência](#reconferência-de-19122026)).
+
 ## O que é o .jws
 
 Desde 2026 o TSE publica cada arquivo de resultado em dois formatos, no mesmo
@@ -78,7 +82,11 @@ SHA-256 (DER) dos certificados: entidade final
 Limite: a Lista de Certificados Revogados indicada nos certificados
 (`http://actot.tse.jus.br/totalizacao/oficial/crls/acdivulgacao.crl` e `actot.crl`)
 respondeu 403 tanto do Mac quanto do servidor de processamento, por HTTP e HTTPS.
-A não revogação do certificado não foi conferida. A raiz da confiança é o manual
+Em 19/12/2026, uma cópia da lista da AC DIVULGACAO foi achada no Internet Archive
+(captura de 06/11/2026). A assinatura dela é válida e não há nenhum certificado
+revogado. Essa lista foi emitida em 25/08/2026 e valia até 23/11/2026, período que
+cobre os dois turnos; ela não mostra uma eventual revogação feita depois de 25/08. A
+lista da autoridade raiz (`actot.crl`) não foi obtida. A raiz da confiança é o manual
 publicado pelo TSE em 16/09/2026, antes das duas votações.
 
 ## Método
@@ -196,6 +204,25 @@ Totais do Brasil (iguais no .jws e na soma dos BUs):
 | Nulos digitados | 3.669.003 | 2.723.305 |
 | Nulos técnicos (número 28) | 5.246 | 0 |
 
+## Reconferência de 19/12/2026
+
+| Pergunta | Resultado |
+|---|---|
+| Os arquivos mudaram desde outubro? | Não. 23.144 de 23.144 iguais byte a byte |
+| As assinaturas continuam válidas? | Sim. 11.572 de 11.572 |
+| Alguma contagem diminuiu durante a noite do 2º turno? | Nenhuma, em 12.775 versões guardadas |
+| As parciais batem com os BUs? | De 9.365 versões refeitas pela soma dos BUs, 9.279 são exatas e 86 ficam dentro do intervalo das seções totalizadas no mesmo segundo |
+
+A hora usada para refazer as parciais vem do próprio TSE. Isso prova coerência, não
+independência.
+
+**Hora de emissão posterior à totalização.** Em 7 BUs do 2º turno e 48 do 1º, a urna
+registra uma emissão posterior à hora em que o próprio BU foi totalizado. O padrão
+é de relógio adiantado na urna; 45 dos 48 são de MT, onde isso está
+[documentado pelos logs](auditoria-consistencia-bu-2026.md#8-horários). Os votos são os mesmos.
+
+Detalhes em [reconferência de dezembro](reconferencia-dezembro-2026.md#2-totais-oficiais-baixados-de-novo).
+
 ## Outras observações
 
 - Todos os arquivos dos dois turnos trazem `tf = s` (totalização final) e
@@ -265,5 +292,6 @@ certificado "ELEICOES 2026 - DIVULGACAO DE RESULTADOS" e não foram alterados
 depois de assinados. Ela não prova que a totalização esteja certa; isso é o que o
 confronto com os BUs (assinados pelas urnas e conferidos em
 `docs/auditoria-consistencia-bu-2026.md`) mostra, nível por nível. Juntas, as duas
-verificações fecham o caminho urna, BU, totalização e divulgação para Presidente
-nos dois turnos de 2026.
+verificações fecham o caminho do BU à totalização e à divulgação para Presidente
+nos dois turnos de 2026. O que ocorre dentro da urna antes de ela gerar o BU fica fora
+deste alcance ([falhas de controle](falhas-de-controle-2026.md)).

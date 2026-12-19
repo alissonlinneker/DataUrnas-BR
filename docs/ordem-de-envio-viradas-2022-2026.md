@@ -62,14 +62,14 @@ O espaçamento "regular" vem do ritmo de transmissão de grandes zonas, não de 
 
 ### 4. A curva não altera o total
 
-A curva acumulada só depende da **ordem** das seções. O ponto final é a soma dos BUs, que são assinados por cada urna. Em 2026, a soma dos 499.205 BUs assinados bate exatamente com o resultado oficial (13: 64.256.232; 22: 59.826.041; ver `docs/certificados-2turno-2026.md`). Se o "dado fosse modificado em algum lugar" entre a urna e a divulgação, a soma dos BUs assinados divergiria do total oficial, e isso não acontece. Para 2022 a base de referência deste estudo tem 470.834 das cerca de 472 mil seções, por isso não comparo a soma com o oficial aqui.
+A curva acumulada só depende da **ordem** das seções. O ponto final é a soma dos BUs, que são assinados por cada urna. Em 2026, a soma dos 499.205 BUs assinados bate exatamente com o resultado oficial (13: 64.256.232; 22: 59.826.041; ver [certificados](certificados-2turno-2026.md)). Se o "dado fosse modificado em algum lugar" entre a urna e a divulgação, a soma dos BUs assinados divergiria do total oficial, e isso não acontece. Para 2022 a base de referência deste estudo tem 470.834 das cerca de 472 mil seções, por isso não comparo a soma com o oficial aqui.
 
 ## Conclusão
 
 As duas "provas" do vídeo não se sustentam com os dados:
 
-- A virada única e tardia é o comportamento **esperado** quando as seções chegam em ordem geográfica e temporal. Uma ordem aleatória a teria jogado para as primeiras centenas de seções, ao contrário do que o vídeo afirma.
+- A virada não foi única: na ordem real foram 14 trocas em 2022 e 26 em 2026. A última troca, tardia, é o comportamento **esperado** quando as seções chegam em ordem geográfica e temporal. Uma ordem aleatória a teria jogado para as primeiras centenas de seções, ao contrário do que o vídeo afirma.
 - Os vales são lotes de seções de um mesmo município chegando juntos, identificáveis um a um.
 - O formato da curva não tem como indicar adulteração do total, porque o total é a soma de BUs assinados que podem ser conferidos individualmente.
 
-O que este estudo **não** cobre: a integridade do software da urna, que é outra questão, tratada nos demais documentos do projeto.
+O que este estudo **não** cobre: a integridade do software da urna, que é outra questão, tratada em [falhas de controle](falhas-de-controle-2026.md). Veja também o estudo de [horário de chegada](chegada-bus-2026.md), que testa se o voto muda com a hora em que a seção chegou.
