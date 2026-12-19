@@ -44,6 +44,11 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 
 ---
 
+> [!IMPORTANT]
+> **Checklist aberto, com prazo em 12/01/2027.** A autoridade certificadora de um quinto dos boletins de 2026 estava vencida desde 18/07/2026, e não há lista pública dos números de série das urnas trituradas em novembro. Depois de 12/01/2027 as urnas usadas em 2026 podem ser deslacradas. Não foi encontrada prova de voto alterado, mas há perguntas sem resposta. Veja [o que precisa ser preservado e respondido](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido).
+>
+> Esta é uma auditoria independente de dados públicos, não orientação jurídica.
+
 ## Destaques
 
 - **2022 completo:** 941.987 seções dos dois turnos da eleição presidencial, em todas as 27 UFs, decodificadas e auditadas.
@@ -756,6 +761,7 @@ DataUrnas-BR/
 | [Veredicto da auditoria 2026](docs/veredicto-auditoria-2026.md) | Veredicto dos dois turnos de 2026: 27 verificações, limites e 13 pendências para o TSE |
 | [RDV x BU x log (2026)](docs/rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](docs/certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
+| [Certificado vencido da AC URNA](docs/ac-urna-vencida-2026.md) | Alcance do certificado vencido, emissões após o vencimento, efeito no voto e urnas trituradas |
 | [Consistência dos BUs (2026)](docs/auditoria-consistencia-bu-2026.md) | Valores impossíveis, somas, repetições e horários nos BUs dos dois turnos |
 | [Verificações externas do 2º turno](docs/verificacoes-externas-2turno-2026.md) | Teste de integridade, hashes, BU impresso, código-fonte e linha do tempo da totalização |
 | [Prorrogação da votação](docs/prorrogacao-votacao-2turno-2026.md) | Fontes primárias sobre a prorrogação até 19h no 2º turno |

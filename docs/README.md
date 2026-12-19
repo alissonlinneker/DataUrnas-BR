@@ -13,6 +13,7 @@
 | [Veredicto da auditoria 2026](veredicto-auditoria-2026.md) | Veredicto dos dois turnos de 2026: 27 verificações, o que não pode ser verificado e 13 pendências para o TSE |
 | [RDV x BU x log (2026)](rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
+| [Certificado vencido da AC URNA](ac-urna-vencida-2026.md) | Alcance do certificado vencido, emissões após o vencimento, efeito no voto e urnas trituradas |
 | [Consistência dos BUs (2026)](auditoria-consistencia-bu-2026.md) | Valores impossíveis, somas, repetições e horários nos BUs dos dois turnos |
 | [Verificações externas do 2º turno](verificacoes-externas-2turno-2026.md) | Teste de integridade, hashes, BU impresso, código-fonte e linha do tempo da totalização |
 | [Roteiro do 2º turno](roteiro-2turno-2026.md) | Roteiro de coleta do 2º turno de 2026, que repete a do 1º turno |

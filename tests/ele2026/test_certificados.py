@@ -513,5 +513,5 @@ def test_relatorio_secao_certificados(tmp_path):
     assert "**Em andamento.** Modo completo" in md and "ausente nesta cópia" in md
     assert "validade no dia da eleição: válidos: 2" in md and "cadeia: conferida: 2" in md
     assert "| AC UE2022 | UE2022 | 50 | 13/08/2023 a 21/06/2024 | sim: 50 | sim: 50 |" in md
-    assert "acue2022.cer" in md and "não indício de adulteração" in md
+    assert "acue2022.cer" in md and "não indica adulteração" in md
     assert chr(0x2014) not in md and chr(0x2013) not in md
