@@ -315,7 +315,7 @@ Limites:
 
 - CRC-32 e tamanho não são hash criptográfico. Uma alteração feita de propósito poderia, em tese, manter os dois.
 - A versão arquivada é a de 07/10. No MA, não é a que esteve no ar entre 22/10 e 03/11.
-- SP tem cópia, mas o Internet Archive não conseguiu entregá-la em 19/12, e ainda não há resultado registrado aqui. Para BA, GO, MG, RJ e RN não foi localizada cópia.
+- SP tem uma única cópia, de 11/10/2026, que o Internet Archive não conseguiu entregar em sete tentativas em 19/12 (respostas 502, 503 ou nenhuma). Por isso SP ficou sem comparação; detalhes em [reconferencia-dezembro-2026.md](reconferencia-dezembro-2026.md). Para BA, GO, MG, RJ e RN não foi localizada cópia.
 
 Código: `scripts/ele2026/comparar_pacotes_arquivados.py`. Outras conferências da mesma data: [reconferência de dezembro](reconferencia-dezembro-2026.md).
 
