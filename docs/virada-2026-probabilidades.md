@@ -158,6 +158,8 @@ Em 2.866 municípios, o eleitorado de 2026 é maior que a população com 12 ano
 
 ## 8. A probabilidade de Flávio ter sido o vencedor real
 
+Atualização de 19/12/2026: o estudo de [cenários de inversão](cenarios-inversao-2026.md) cruza cada forma de fraude com o teste de integridade e simula votos criados.
+
 Não existe um número honesto para essa probabilidade. Qualquer valor exigiria supor uma chance de fraude antes de olhar os dados, e o resultado seria só reflexo dessa suposição. O que os dados permitem é separar dois tipos de fraude:
 
 1. **Fraude que deixa rastro nos dados publicados:** votos inseridos em seções escolhidas, mesários votando por ausentes, BUs trocados na totalização, arquivos adulterados depois da eleição. Todas as verificações deste projeto buscam isso e nenhuma encontrou:
