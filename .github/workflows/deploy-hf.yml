@@ -57,7 +57,7 @@ jobs:
           done
           shopt -u dotglob
           # Depois da cópia, pois o .gitattributes do projeto sobrescreve o gerado aqui
-          git lfs track "data/parquet/*.parquet" "data/parquet/**/*.parquet" "*.png" "*.jpg" "*.ico"
+          git lfs track "data/parquet/*.parquet" "data/parquet/**/*.parquet" "*.gz" "*.png" "*.jpg" "*.ico"
 
           # Frontmatter do HF Space no README
           {

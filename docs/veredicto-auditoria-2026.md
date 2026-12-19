@@ -46,6 +46,8 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 
 ## O que não pode ser verificado com dados públicos
 
+**As falhas de controle, com gravidade e prova, estão em `docs/falhas-de-controle-2026.md`.**
+
 A explicação completa (quem garante o quê, quais assinaturas existem, o que é impossível sem código-fonte e compilação reproduzível, e alertas) está em `docs/cadeia-de-confianca-2026.md`.
 
 1. **Qual software rodou em cada urna.** O `.vsc` assina só os arquivos de resultado; o log registra o nome de cada pacote verificado e "SUCESSO", nunca o hash; a assinatura de software (chave SEVIN, algoritmo CEPESC) não é verificável fora do TSE. A ligação entre a urna e a lista lacrada existe só nas verificações por amostragem (AVPART/VPP na preparação e Teste de Autenticidade no dia), cujos relatórios ficam em ata e não são publicados.
