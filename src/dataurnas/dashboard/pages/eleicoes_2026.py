@@ -1,8 +1,9 @@
-"""Eleições 2026: Presidente, 1º turno (a página inicial passou a ser a do 2º turno, ``eleicoes_2026_t2``).
+"""2026 elections: President, 1st round (the home page is now the 2nd round one, ``eleicoes_2026_t2``).
 
-Resultado oficial (TSE) por país, UF e município, comparação com o 1º turno de
-2022 e auditoria por seção a partir dos boletins de urna, que ainda estão em
-coleta: a página funciona com cobertura parcial ou sem nenhum boletim.
+Official result (TSE) by country, state and municipality, comparison with the
+1st round of 2022 and per-section audit based on the ballot box reports (BUs).
+The collection is complete (499,207 sections); the page still works with partial
+coverage or with no BU at all.
 """
 
 from __future__ import annotations

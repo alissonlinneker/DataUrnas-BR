@@ -239,7 +239,7 @@ def tab_veredicto(store, f):
         # Risco 3: Divergência log vs BU
         div_log = issues_voto[issues_voto["codigo"] == "A03"]["total"].sum() if not issues_voto.empty else 0
         if div_log > 0:
-            riscos.append(("ATENÇÃO", f"{int(div_log)} seção(ões) com divergência entre log e BU (todas em urnas reserva)"))
+            riscos.append(("ATENÇÃO", f"{int(div_log)} seção(ões) com divergência entre log e BU (quase todas em urnas reserva)"))
         else:
             riscos.append(("OK", "Sem divergências entre log e boletim de urna"))
 
@@ -637,8 +637,8 @@ def tab_veredicto(store, f):
             "descricao": (
                 f"{int(div_log)} seção(ões) apresentaram divergência entre o número "
                 f"de votos registrados no log e o total do boletim de urna. "
-                f"Todas ocorreram em urnas do tipo 'reservaSeção', indicando "
-                f"transferência parcial de dados."
+                f"Quase todas ocorreram em urnas do tipo 'reservaSecao' (5.040 de 5.047 "
+                f"na base completa), o que é compatível com a divisão do log entre duas urnas."
             ),
             "risco": "BAIXO",
             "recomendacao": "Documentar procedimento de contingência com urnas reserva.",

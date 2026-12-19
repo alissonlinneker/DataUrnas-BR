@@ -42,7 +42,7 @@ MD5 e SHA-256 não fazem parte do mecanismo da urna: ficam no catálogo para fac
 - que o software da urna é o oficial, nem que funcionou corretamente;
 - que o certificado pertence à urna física daquela seção além do que os campos dele declaram e do que a conferência com a AC emissora mostra (ver [Certificados das urnas](#certificados-das-urnas));
 - que os votos registrados correspondem à intenção dos eleitores;
-- nada sobre os demais arquivos cujo SHA-512 o `.vsc` também traz (imagem do BU, biometria e outros), que o TSE não publica, nem sobre o próprio `.vsc` além da assinatura.
+- nada sobre os demais arquivos cujo SHA-512 o `.vsc` também traz (imagem do BU, biometria e outros), que esta conferência não compara, nem sobre o próprio `.vsc` além da assinatura.
 
 Uma divergência indica que o arquivo publicado não corresponde ao que a urna assinou e merece investigação; não é, por si só, prova de adulteração (pode haver falha de publicação, de download ou de leitura). Ausência de divergência também não prova a lisura da eleição.
 

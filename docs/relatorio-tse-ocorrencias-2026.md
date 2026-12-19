@@ -1,10 +1,10 @@
-# Pedido de esclarecimentos ao TSE: arquivos de urna do 1º turno de 2026
+# Pedido de esclarecimentos ao TSE: arquivos de urna dos dois turnos de 2026
 
-**Assunto:** pedido de esclarecimento sobre a publicação de arquivos de urna e sobre certificados da cadeia de certificação das urnas, Eleições Gerais de 2026, Presidente, 1º turno (eleição 6257, pleito 3220).
+**Assunto:** pedido de esclarecimento sobre a publicação de arquivos de urna e sobre certificados da cadeia de certificação das urnas, Eleições Gerais de 2026, Presidente, 1º turno (eleição 6257, pleito 3220) e 2º turno (eleição 6258, pleito 3221).
 
 **Origem:** projeto DataUrnas-BR, auditoria independente dos arquivos públicos da urna eletrônica (<https://github.com/alissonlinneker/DataUrnas-BR>).
 
-**Data de referência:** 15/10/2026.
+**Data de referência:** 15/10/2026, com acréscimos até 19/12/2026.
 
 ## 1. Contexto
 
@@ -89,7 +89,7 @@ Os certificados de urna dos modelos UE2013 e UE2015 são emitidos pela AC URNA. 
 | Validade | 22/07/2011 a 18/07/2026 |
 | SHA-256 do certificado (DER) | `dc20a4c3b8aef01794b80efe8e143e1fbf719707e00bb0d4ba8865191dc2731d` |
 
-Esse certificado venceu antes da eleição (04/10/2026). Mesmo assim, a assinatura dos certificados de urna emitidos pela AC URNA confere com a chave pública dele, inclusive a de um certificado de urna emitido depois do vencimento: seção SP, Marília (município 66818), zona 0400, seção 0141, certificado emitido em 03/08/2026. Na amostra de 24.846 seções em que a cadeia foi validada, as 4.957 seções com urna UE2013 ou UE2015 têm certificado conferido pela AC URNA, cuja validade publicada não cobre o dia da eleição. Segundo reportagens de 16 e 17/12/2026, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado não foi renovado nem substituído. A hipótese de renovação não publicada, que constava aqui, foi retirada. Números dos dois turnos em [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
+Esse certificado venceu antes da eleição (04/10/2026). Mesmo assim, a assinatura dos certificados de urna emitidos pela AC URNA confere com a chave pública dele, inclusive a de um dos 54 certificados de urna emitidos depois do vencimento: seção SP, Marília (município 66818), zona 0400, seção 0141, certificado emitido em 03/08/2026. Na amostra de 24.846 seções em que a cadeia foi validada, as 4.957 seções com urna UE2013 ou UE2015 têm certificado conferido pela AC URNA, cuja validade publicada não cobre o dia da eleição. Segundo reportagens de 16 e 17/12/2026, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado não foi renovado nem substituído. A hipótese de renovação não publicada, que constava aqui, foi retirada. Números dos dois turnos em [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
 
 **Pedidos:**
 
@@ -120,7 +120,9 @@ Em 14 seções, o CN do certificado que assina o `.vsc` não é igual ao número
 | SP | São Paulo (71072) | 0418 | 0073 | UEAO02276282 | 02001951 |
 | SP | São Paulo (71072) | 0418 | 0418 | UEAO02403160 | 02087618 |
 
-**Pedido:** confirmar se essas divergências correspondem a substituição de urna depois da carga e, se for o caso, onde esse registro é publicado (ata da mesa ou relatório da zona eleitoral).
+**Atualização de 19/12/2026.** A correspondência efetivada publicada pelo TSE registra as 14 como "BU gerado por RED em urna de seção" (RED: Recuperador de Dados), assim como as 3 seções do 2º turno na mesma situação (SP 64777/0393/0312, RJ 58696/0027/0139 e ES 57932/0009/0085). Nossa leitura é que os dados foram recuperados e assinados em outra urna; o motivo de cada recuperação não está nos arquivos públicos.
+
+**Pedido:** confirmar essa leitura e informar o motivo de cada recuperação e onde esse registro é publicado (ata da mesa ou relatório da zona eleitoral).
 
 ## 6. Log de urna ausente ou trocado no pacote publicado
 
@@ -136,7 +138,7 @@ Em algumas seções o pacote traz o mesmo log mais de uma vez (cópia da memóri
 
 Na seção BA 39934/0183/0175, a urna original da seção passou a gravar, às 13h23, na mídia externa que trazia o log da seção vizinha 0181, com "Resultado da verificação da mídia externa estática : 1" (nas demais urnas o resultado é 0). A seção 0181 fecha com o próprio BU (263 votos) e não há sinal de voto cruzado entre as duas seções: a mídia de votação da 0175 acompanhou só as urnas da 0175.
 
-Também se registra a seção RJ 58971/0087/0184: uma única urna reiniciou 18 vezes no dia, sem contingência, com 12 votos interrompidos; o log publicado soma 256 votos contra 258 no BU, e não permite identificar quais 2 eleitores concluíram o voto antes de um reinício.
+Também se registra a seção RJ 58971/0087/0184: uma única urna reiniciou 17 vezes no dia, sem contingência, com 12 votos interrompidos; o log publicado soma 256 votos contra 258 no BU, e não permite identificar quais 2 eleitores concluíram o voto antes de um reinício.
 
 **Pedido:** publicar ou disponibilizar os logs das urnas 02424441 (BA 39934/0183/0175), da urna que abriu a votação em SP 71072/0002/0035 (1º turno) e em MA 08893/0047/0609 (2º turno), as duas únicas seções sem registro de zerésima no log publicado ([zeresima-2026.md](zeresima-2026.md)), e da urna 01675257 (RS 89036/0083/0044), e esclarecer como a mídia externa da seção 0181 passou a integrar o pacote da seção 0175.
 

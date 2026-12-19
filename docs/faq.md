@@ -19,7 +19,7 @@ Prova apenas o que pode ser conferido nos arquivos publicados:
 
 - **Não prova fraude nem ausência de fraude.** Uma ocorrência é um indicador para investigar, e a severidade expressa a prioridade dessa investigação, não a probabilidade de irregularidade.
 - **Não audita o software da urna** nem os sistemas do TSE. O projeto trabalha só com os arquivos que a urna produz.
-- **Não valida a cadeia de certificados até a raiz.** Em 2022 a conferência de integridade compara hashes. Em 2026 também verifica a assinatura de cada urna com o certificado que a acompanha e confere esse certificado com a autoridade certificadora intermediária que o emitiu, mas não chega à raiz, cujo certificado não está publicado (ver abaixo).
+- **Não valida a cadeia de certificados até a raiz.** Em 2022 a conferência feita à parte comparou os hashes e verificou as 944.051 assinaturas de urna. Em 2026 o projeto também verifica a assinatura de cada urna com o certificado que a acompanha e confere esse certificado com a autoridade certificadora intermediária que o emitiu, mas não chega à raiz, cujo certificado não está publicado (ver abaixo).
 - **Não identifica eleitores.** Nenhum arquivo usado contém o voto associado a uma pessoa.
 - **Não substitui a totalização oficial.** O índice de confiança do painel resume indicadores do projeto e depende dos pesos escolhidos.
 
@@ -44,11 +44,11 @@ O que dá para conferir com dados públicos foi conferido, e não apareceu falha
 
 Os limites: a cadeia é conferida **até a AC intermediária**. Os certificados das raízes (AC RAIZ UE e AC RAIZ UE v2) e da AC URNA v2 não estão disponíveis publicamente para download, então não dá para fechar a cadeia até a raiz. Os certificados intermediários usados estão em [`data/certificados/`](../data/certificados/README.md), com a origem; os da AC UE2020 e AC UE2022 conferem byte a byte com o hash publicado pelo TSE.
 
-Há uma observação a esclarecer com o TSE: o certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há certificado de urna emitido em 03/08/2026 que confere com a chave dessa mesma AC. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada certificado de urna confere com a chave da AC, e a assinatura de cada arquivo confere com o certificado da urna.
+Há uma observação a esclarecer com o TSE: o certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e 54 certificados de urna usados nos dois turnos foram emitidos depois disso (um deles em 03/08/2026) e conferem com a chave dessa mesma AC. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada certificado de urna confere com a chave da AC, e a assinatura de cada arquivo confere com o certificado da urna.
 
 ## E a assinatura de software (CEPESC)?
 
-Cada arquivo de assinatura (`.vsc`) tem duas assinaturas: a de **hardware**, feita pela própria urna com a chave do seu certificado (Ed521 ou ECDSA P-521), e a de **software**, feita com o algoritmo do CEPESC (Centro de Pesquisa e Desenvolvimento para a Segurança das Comunicações). O algoritmo do CEPESC é de uso governamental e não é publicado, então essa assinatura não pode ser verificada por quem só tem os arquivos públicos. O projeto lê a assinatura de software, mas a conferência de integridade se apoia na de hardware, que é verificável e cobre o BU, o RDV e o log.
+Cada arquivo de assinatura (`.vsc`) tem duas assinaturas: a de **hardware**, feita pela própria urna com a chave do seu certificado (Ed521 ou ECDSA P-521), e a de **software**, feita com o algoritmo do CEPESC (Centro de Pesquisa e Desenvolvimento para a Segurança das Comunicações). O TSE identifica o algoritmo como CEPESC e não publica a chave; o formato segue o ML-DSA-87, sem confirmação. Por isso, essa assinatura não pode ser verificada por quem só tem os arquivos públicos. O projeto lê a assinatura de software, mas a conferência de integridade se apoia na de hardware, que é verificável e cobre o BU, o RDV e o log.
 
 ## Como reproduzir os resultados?
 
@@ -72,7 +72,7 @@ Para 2026: `make fetch-2026` coleta o resultado oficial e os BUs por seção, e 
 |---|---|---|
 | Conteúdo | Totais da seção: votos por candidato, brancos, nulos, eleitores aptos, comparecimento, biometria e horários | Cada voto registrado individualmente, em ordem embaralhada, sem identificação do eleitor |
 | Finalidade | É o documento usado na totalização | Permite recontar os votos da seção de forma independente |
-| Uso no projeto | Base de todas as somas, verificações de consistência e reconciliações | Ainda não utilizado; as especificações ASN.1 estão em `spec/` para uso futuro |
+| Uso no projeto | Base de todas as somas, verificações de consistência e reconciliações | Recontado e comparado com o BU em todas as seções com RDV dos dois turnos de 2026; em 2022 ainda não |
 
 ## O que são nulos técnicos?
 
@@ -82,12 +82,13 @@ São votos digitados para um número que não corresponde a candidato apto na to
 
 - **2022 (Presidente, 1º e 2º turnos):** 941.987 seções das 27 UFs nos dois turnos, com BU, log e assinatura decodificados. Seções do exterior não fazem parte dessa base.
 - **2026 (Presidente, 1º turno):** o resultado agregado oficial do Brasil, das 27 UFs, do exterior e de 5.757 municípios está completo, e os BUs de todas as 499.207 seções instaladas foram coletados e somados (diferença zero nas 28 UFs). A integridade dos arquivos (SHA-512 e assinatura de cada urna) e a auditoria do BU e do log também cobrem as 499.207 seções; a validação da cadeia de certificados, uma amostra determinística de 5%.
+- **2026 (Presidente, 2º turno):** os BUs das 499.207 seções instaladas foram coletados e somados, com resultado igual ao oficial. SHA-512 do BU, assinatura de cada urna e cadeia até a autoridade certificadora intermediária foram conferidos em todas ([certificados do 2º turno](certificados-2turno-2026.md)).
 
 Seções sem BU decodificável (código E02) ficam fora dos totais e são listadas para conferência manual. Falhas de leitura são registradas como falhas de verificação (códigos E), nunca como evidência de adulteração.
 
 ## A ausência de ocorrências C01 em 2022 significa que os hashes foram conferidos?
 
-Não. A base de 2022 distribuída nos Parquet foi compilada sem a conferência de hashes, que é opcional por ser custosa. Para conferir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos.
+Não. A base de 2022 distribuída nos Parquet foi compilada sem a conferência de hashes, que é opcional por ser custosa. A conferência foi feita à parte, sobre os arquivos brutos: 3.776.042 hashes iguais e 0 divergentes em 944.051 seções ([integridade de 2022](integridade-2022.md)). Para repetir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos.
 
 ## A urna usa MD5? Por que o catálogo de 2026 tem MD5?
 
@@ -97,7 +98,7 @@ A urna não usa MD5. O mecanismo oficial é o SHA-512: a urna calcula o SHA-512 
 
 Nas 499.207 seções instaladas, os 1.497.620 SHA-512 de BU, RDV e log recalculados a partir dos arquivos publicados são iguais aos que as urnas assinaram: **nenhum divergente (C01)**. As 499.207 assinaturas de urna são válidas, nenhuma inválida, e os votos de cada BU assinado são os mesmos do BU lido na coleta. A auditoria do BU e do log não registrou nenhuma ocorrência do grupo 1.
 
-Ficaram dois pontos de publicação, sem divergência de conteúdo: um RDV que a urna assinou e o TSE não publicou (seção 0228 da zona 0074, Lagoa Grande do Maranhão, MA) e 2.658 imagens do BU listadas no `aux.json` que o servidor responde com HTTP 404, todas em seções com status "Recebida". São lacunas a informar ao TSE, não evidência de adulteração; a relação está em [relatorio-tse-ocorrencias-2026.md](relatorio-tse-ocorrencias-2026.md). O catálogo com os hashes de cada um dos 1.999.485 arquivos está nos anexos da versão [v0.2.1](https://github.com/alissonlinneker/DataUrnas-BR/releases/tag/v0.2.1).
+Ficaram dois pontos de publicação, sem divergência de conteúdo: um RDV que a urna assinou e o TSE não publicou (seção 0228 da zona 0074, Lagoa Grande do Maranhão, MA) e 2.658 imagens do BU listadas no `aux.json` que o servidor responde com HTTP 404, todas em seções com status "Recebida". São lacunas a informar ao TSE, não evidência de adulteração. Os dois itens apareceram depois no pacote nacional de novembro e conferem com o BU; a relação está em [relatorio-tse-ocorrencias-2026.md](relatorio-tse-ocorrencias-2026.md). O catálogo com os hashes de cada um dos 1.999.485 arquivos está nos anexos da versão [v0.2.1](https://github.com/alissonlinneker/DataUrnas-BR/releases/tag/v0.2.1).
 
 ## Reinícios de urna indicam problema?
 

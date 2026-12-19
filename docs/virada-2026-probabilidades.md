@@ -12,13 +12,13 @@ Este documento junta os estudos feitos para responder a isso. Cada item remete a
 | Algum candidato ganhou mais votos do que havia para ganhar, em alguma seção? | Não nas seções com o mesmo eleitorado nos dois turnos. | [viradas por seção](viradas-1t-2t-2026.md), [forense estatística](forense-estatistica-2026.md) |
 | O líder do 1º turno nunca perdeu o 2º? | Para presidente, no Brasil, de fato nunca tinha perdido (6 de 6 desde 2002, mais 1989). Para governador, perdeu 29 vezes em 103 disputas. Em disputas com margem abaixo de 3 pontos, o líder perdeu em 12 de 23. Fora do Brasil, há 31 casos conferidos de líder que perdeu o 2º turno, 7 deles com margem menor que a de 2026. | seção 2 |
 | A fatia de Lula nos votos disponíveis (73,6%) é anormal? | Não. Em 2022, quem estava atrás (Bolsonaro) ficou com 69,8%. Entre as 103 disputas de governador, 73,6% está no percentil 81. | seção 3 |
-| As pesquisas indicavam outro resultado? | As de véspera davam Flávio com 50,8% a 51% dos válidos; Lula fez 51,79%. Erro de cerca de 2,8 pontos, na mesma ordem do erro de 2022 no 1º turno. | seção 4 |
+| As pesquisas indicavam outro resultado? | As de véspera davam Flávio com 50,8% a 51% dos válidos; Lula fez 51,79%. Erro de cerca de 2,8 pontos, menor que o de 7,2 pontos da última Datafolha sobre Bolsonaro no 1º turno de 2022. | seção 4 |
 | Os apoios a Flávio não deveriam ter levado os votos? | Apoio declarado não transfere voto de forma automática. A estimativa por seção indica que os eleitores do 3º colocado foram mais para Lula. Brancos e nulos que voltaram foram, em boa parte, para Lula. | seção 5 |
 | Quanta fraude seria necessária para inverter o resultado, e ela apareceria? | No mínimo 2.215.096 votos trocados. Concentrada em parte das seções ou numa região, apareceria. Só uma troca quase igual em todas as urnas, de 4 a 5 votos por seção, passaria sem deixar padrão estatístico. | seção 6 |
 | A ordem de chegada dos BUs mostra injeção? | Não. A curva da noite é reproduzida só com a geografia de chegada e o voto esperado de cada seção. | [chegada dos BUs](chegada-bus-2026.md) |
 | Votos sem biometria foram inseridos? | Nenhum valor impossível, e os eleitores extras sem digital votaram como os com digital. | [biometria](biometria-1t-2t-2026.md) |
 | Eleitorado maior que a população favoreceu Lula? | O contrário: nesses municípios a virada para Lula foi menor. | seção 7 |
-| Os arquivos das urnas conferem entre si? | Sim. Imagem do BU, BU, RDV e log conferem nas 499.207 seções dos dois turnos; as divergências pontuais têm causa documentada e não mudam votos. | [pacote nacional](pacote-nacional-imgbu-logs-2026.md), [RDV e log](rdv-log-2026.md) |
+| Os arquivos das urnas conferem entre si? | Sim. Imagem do BU, BU e RDV conferem em todas as seções com esses arquivos. O log confere em todas as seções de urna, menos 16, com causa descrita e RDV igual ao BU. | [pacote nacional](pacote-nacional-imgbu-logs-2026.md), [RDV e log](rdv-log-2026.md) |
 | Qual a probabilidade de Flávio ter vencido de verdade? | Não existe número honesto para isso. A estatística descarta as fraudes grandes que deixam rastro; a fraude que não deixa rastro estatístico só pode ser descartada pela verificação do software. | seção 8 |
 
 ## 1. A aritmética da virada
@@ -114,13 +114,13 @@ Em 2022, Bolsonaro, que estava atrás, ficou com 69,8% dos votos disponíveis e 
 
 As últimas pesquisas antes do 2º turno davam Flávio na frente: Datafolha com 51% x 49% dos válidos e AtlasIntel com 49,9% x 48,4% do total. Lula fez 51,79% dos válidos. O erro foi de cerca de 2,8 pontos na fatia de Lula.
 
-Erro desse tamanho já aconteceu no Brasil sem contestação dos números: no 1º turno de 2022, a última Datafolha dava Bolsonaro com 36% dos válidos, e ele teve 43,2%. Erro de pesquisa não é prova de nada, para nenhum lado. Ele mostra só que a disputa estava dentro da margem que as pesquisas conseguem medir.
+Erro maior que esse já aconteceu no Brasil sem contestação dos números: no 1º turno de 2022, a última Datafolha dava Bolsonaro com 36% dos válidos, e ele teve 43,2%. Erro de pesquisa não é prova de nada, para nenhum lado. Ele mostra só que a disputa estava dentro da margem que as pesquisas conseguem medir.
 
 Fontes: [Datafolha de véspera, Bem Paraná](https://www.bemparana.com.br/eleicoes-2026/datafolha-flavio-bolsonaro-tem-51-dos-votos-validos-e-lula-49-na-vespera-do-2o-turno/), [última AtlasIntel, BP Money](https://bpmoney.com.br/politica/flavio-499-lula-484-ultima-atlasintel-antes-urnas/), [Datafolha de véspera de 2022, O Povo](https://www.opovo.com.br/eleicoes-2022/2022/10/29/pesquisa-datafolha-lula-52-bolsonaro-48-no-2-turno.html).
 
 ## 5. Apoios declarados e para onde foram os votos
 
-Os principais derrotados do 1º turno apoiaram Flávio (Cury, Caiado, Zema e Clariana); Renan Santos ficou neutro ([Viva](https://viva.com.br/politica/lula-x-flavio-bolsonaro-quem-os-candidatos-derrotados-apoiam-no-segundo-turno.html)). Apoio de candidato não obriga o eleitor. Em 2022, os eleitores de Tebet também não seguiram em bloco o apoio dela a Lula.
+Os principais derrotados do 1º turno apoiaram Flávio (Cury, Caiado, Zema e Clariana); Renan Santos ficou neutro ([Viva](https://viva.com.br/politica/lula-x-flavio-bolsonaro-quem-os-candidatos-derrotados-apoiam-no-segundo-turno.html)). Apoio de candidato não obriga o eleitor.
 
 A regressão ecológica (Goodman) sobre as seções estima para onde foi cada grupo do 1º turno. Valores com efeito fixo de município entre parênteses. Detalhes em [forense estatística](forense-estatistica-2026.md#regressão-ecológica-goodman).
 
@@ -133,7 +133,7 @@ A regressão ecológica (Goodman) sobre as seções estima para onde foi cada gr
 | Nulo | 0,661 (0,608) | 0,113 (0,114) |
 | Abstenção | 0,089 (0,119) | 0,038 (0,044) |
 
-Lula e Flávio mantiveram praticamente todos os seus eleitores do 1º turno (coeficientes de 0,99 a 1,03). A diferença veio dos eleitores do 3º colocado, dos brancos e nulos que voltaram a escolher e dos ausentes do 1º turno. Isso é padrão de mobilização e de voto útil, e aparece espalhado pelo país, não concentrado em seções. É inferência ecológica: não identifica eleitor nenhum e é frágil para candidatos pequenos.
+Lula e Flávio mantiveram praticamente todos os seus eleitores do 1º turno (coeficientes de 0,99 a 1,03). A diferença veio dos eleitores do 3º colocado, dos brancos e nulos que voltaram a escolher e dos ausentes do 1º turno. Isso é compatível com mobilização e voto útil, mas a regressão não prova a causa. O movimento aparece espalhado pelo país, não concentrado em seções. É inferência ecológica: não identifica eleitor nenhum e é frágil para candidatos pequenos.
 
 ## 6. Quanta fraude seria necessária, e se ela apareceria
 
@@ -154,20 +154,20 @@ Para Flávio vencer, pelo menos 2.215.096 votos teriam de ter saído dele e ido 
 
 ## 7. Eleitorado maior que a população adulta
 
-Em 2.866 municípios, o eleitorado de 2026 é maior que a população com 12 anos ou mais no Censo 2022 (excesso somado de 2,44 milhões). Se votos em nome de ausentes tivessem favorecido Lula, esses municípios teriam virada maior. Aconteceu o contrário: variação da fatia de Lula de 2,05 pontos nesses municípios, contra 3,15 no resto. A correlação entre o excesso de eleitores e a virada é negativa (-0,24 dentro de cada UF). Os casos extremos, como Davinópolis (GO), com 2,5 eleitores por adulto, estão na lista de pedidos ao TSE em [mapa de verificações](mapa-verificacoes-2026.md). Script: [scripts/ele2026/eleitorado_populacao.py](../scripts/ele2026/eleitorado_populacao.py).
+Em 2.866 municípios, o eleitorado de 2026 é maior que a população com 12 anos ou mais no Censo 2022 (excesso somado de 2,44 milhões). Se votos em nome de ausentes tivessem favorecido Lula, esses municípios teriam virada maior. Aconteceu o contrário: variação da fatia de Lula de 2,05 pontos nesses municípios, contra 3,15 no resto. A correlação entre o excesso de eleitores e a virada é negativa (-0,24 dentro de cada UF). Os casos extremos, como Davinópolis (GO), com 2,5 eleitores por pessoa de 12 anos ou mais, merecem esclarecimento da Justiça Eleitoral. Script: [scripts/ele2026/eleitorado_populacao.py](../scripts/ele2026/eleitorado_populacao.py).
 
 ## 8. A probabilidade de Flávio ter sido o vencedor real
 
 Não existe um número honesto para essa probabilidade. Qualquer valor exigiria supor uma chance de fraude antes de olhar os dados, e o resultado seria só reflexo dessa suposição. O que os dados permitem é separar dois tipos de fraude:
 
 1. **Fraude que deixa rastro nos dados publicados:** votos inseridos em seções escolhidas, mesários votando por ausentes, BUs trocados na totalização, arquivos adulterados depois da eleição. Todas as verificações deste projeto buscam isso e nenhuma encontrou:
-   - imagem do BU, BU, RDV e log conferem entre si nas 499.207 seções dos dois turnos;
+   - imagem do BU, BU e RDV conferem entre si em todas as seções com esses arquivos, e o log em todas as seções de urna, menos 16, com causa descrita e RDV igual ao BU;
    - os arquivos assinados conferem com as assinaturas das urnas;
    - os totais oficiais conferem com a soma dos BUs;
    - a variação entre turnos não tem a dispersão que uma troca concentrada de 2,2 milhões de votos produziria;
    - nem a ordem de chegada, nem a biometria, nem o eleitorado inflado mostram efeito a favor de Lula.
 
-   Para esse tipo, a probabilidade de uma fraude capaz de inverter o resultado ter passado despercebida é muito baixa. O poder de detecção está medido em cada estudo, por exemplo cerca de 200 mil votos para inserção sem biometria.
-2. **Fraude que não deixa rastro estatístico:** um software adulterado que trocasse poucos votos por urna, de forma igual, e assinasse tudo de forma coerente. RDV, BU e log concordariam entre si e com a assinatura. Isso não pode ser descartado pelos dados; só pela verificação do software (código-fonte, compilação e lacração, hashes publicados) e pelos Testes de Integridade feitos no dia da eleição. Os limites dessa verificação estão em [cadeia de confiança](cadeia-de-confianca-2026.md). Os relatórios dos Testes de Integridade saem nos TREs até 24/11/2026 e no TSE até 23/01/2027.
+   Para esse tipo, os testes teriam detectado uma fraude capaz de inverter o resultado nas formas simuladas. O poder de detecção está medido em cada estudo, por exemplo cerca de 200 mil votos para inserção sem biometria.
+2. **Fraude que não deixa rastro estatístico:** um software adulterado que trocasse poucos votos por urna, de forma igual, e assinasse tudo de forma coerente. RDV, BU e log concordariam entre si e com a assinatura. Isso não pode ser descartado pelos dados; só pela verificação do software (código-fonte, compilação e lacração, hashes publicados) e pelos Testes de Integridade feitos no dia da eleição. Os limites dessa verificação estão em [cadeia de confiança](cadeia-de-confianca-2026.md). Sobre os relatórios dos Testes de Integridade, o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), que recusou o acesso automático; este projeto ainda não os analisou.
 
 Conclusão: a virada não é matematicamente impossível nem estatisticamente rara. Pela margem do 1º turno, a história do Brasil e de outros países dá algo perto de 50% de chance de virada. A fatia dos votos disponíveis que Lula conquistou é alta, mas próxima da de 2022 e dentro do que acontece em disputas de governador. As fraudes que deixariam rastro não aparecem. A que não deixaria rastro depende da auditoria do software, que este projeto documenta mas não consegue fazer sozinho.

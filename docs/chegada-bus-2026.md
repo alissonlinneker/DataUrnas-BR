@@ -47,6 +47,7 @@ Este estudo complementa [ordem de envio e viradas](ordem-de-envio-viradas-2022-2
 | Aptos ainda não recebidos nesse momento | 4.037.511 | 2.754.245 | 1.954.102 | 4.773.046 |
 
 - No 2º turno de 2026 a votação foi prorrogada até 19h e a totalização ficou parada de cerca de 17h06 a 19h03 ([prorrogação](prorrogacao-votacao-2turno-2026.md)). Até 17h09 só cerca de 2.160 seções (0,4%, contando o exterior) tinham recebimento publicado; o resto chegou de 19h03 em diante, quase tudo até 21h15 (a faixa cinza na figura marca a pausa). Por isso a curva do 2º turno começa tarde e sobe rápido.
+- **Pelo histórico oficial de totalização** (arquivo do TSE publicado em 03/11/2026), a última troca de líder do 2º turno foi às 20:24:04, com 234.739 seções somadas (47,0%). Pela hora de recebimento dos BUs, usada neste estudo, é às 20:28:48. O recebimento publicado pode ser posterior à soma do voto: entre os passos do histórico que somam uma única seção e puderam ser ligados ao BU dela, o recebimento aparece mais de 10 minutos depois da soma em 258 no 2º turno (de 24.081) e em 800 no 1º (de 16.617).
 - A margem que surge depois da última troca não é "nova": na seção 259.204 (51,9%) a diferença passa por zero porque as regiões que chegaram antes (Sul, Centro-Oeste, Norte) votaram mais no 22, e o Nordeste e parte do Sudeste chegaram depois (ver item 3).
 - O resultado só ficou matematicamente definido com 97,6% das seções, porque até lá o eleitorado restante ainda era maior que a vantagem. Em 2022 a régua é a mesma, mas a ordem é a da emissão.
 

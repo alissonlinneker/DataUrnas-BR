@@ -788,7 +788,7 @@ def relatorio_md(t: dict, tab: pd.DataFrame, div: pd.DataFrame, resumo: dict, ex
         "(#certificados-das-urnas));\n"
         "- que os votos registrados correspondem à intenção dos eleitores;\n"
         "- nada sobre os demais arquivos cujo SHA-512 o `.vsc` também traz (imagem do BU, biometria e outros), "
-        "que o TSE não publica, nem sobre o próprio `.vsc` além da assinatura.\n"
+        "que esta conferência não compara, nem sobre o próprio `.vsc` além da assinatura.\n"
     )
     p.append("Uma divergência indica que o arquivo publicado não corresponde ao que a urna assinou e merece "
              "investigação; não é, por si só, prova de adulteração (pode haver falha de publicação, de "

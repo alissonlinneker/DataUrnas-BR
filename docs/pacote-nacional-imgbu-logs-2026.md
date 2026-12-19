@@ -26,7 +26,7 @@ Pergunta: no pacote que o TSE publicou com todos os arquivos de todas as seçõe
 |---|---|---:|---:|---|
 | 1º | BA 39934/0183/0175 | 236 | 272 | três urnas; os logs das duas substituídas trazem 100 e 24 votos, o da última 112 |
 | 1º | ES 56995/0053/0211 | 264 | 265 | uma urna, reinício às 17:05 |
-| 1º | RJ 58971/0087/0184 | 256 | 258 | uma urna, 18 reinícios |
+| 1º | RJ 58971/0087/0184 | 256 | 258 | uma urna, 17 reinícios |
 | 1º | RN 16039/0029/0028 | 241 | 242 | troca de urna às 13:58 |
 | 1º | RS 89036/0083/0044 | 278 | 279 | troca de urna; duas cópias do log da substituída |
 | 1º | SP 63614/0227/0305 | 289 | 290 | uma urna, reinício às 08:17 |
@@ -47,7 +47,7 @@ A seção ES 57932/0009/0112, cujo log aparece dentro do pacote da 0085, tem o p
 
 1. MG 1º turno, seção 50075/0047/0041 (Piedade dos Gerais): na versão lida havia um `-imgbu.dat` da urna 02422379 (258 votos: 13 = 98, 22 = 115). A versão nova tirou esse arquivo e deixou só o `-imgbusa.dat` do Sistema de Apuração (278 votos: 13 = 103, 22 = 125), que confere com o `-busa.dat`. A diferença de 20 votos, em todos os candidatos e nulos, é a parte da votação feita em cédula depois da urna; não há BU de urna para comparar.
 2. SP 2º turno, seção 64777/0395/0298: o `-log.jez` e o `-vota.vsc` foram regravados em 03/11 12:10. O `.vsc` tem o mesmo CRC da versão de 26/10, e as métricas do log, relidas da versão nova, são iguais às calculadas aqui (268 votos, igual ao BU). Conferido à parte: o SHA-512 do `-log.jez` regravado é o mesmo que a urna assinou no `-vota.vsc` (que não mudou desde 26/10), e as 11 assinaturas ECDSA secp521r1 de arquivo dessa seção são válidas. O conteúdo do log é, portanto, o assinado na noite da eleição; mudou só a entrada no zip.
-3. Os `-bu.dat` e `-vota.vsc` de SP 2º turno são todos iguais (CRC) aos do pacote de 26/10 já confrontado em [cadeia-de-confianca-2026.md](cadeia-de-confianca-2026.md).
+3. Os `-bu.dat` e `-vota.vsc` de SP 2º turno são todos iguais (CRC) aos do pacote de 26/10 já confrontado em [verificacoes-externas-2turno-2026.md](verificacoes-externas-2turno-2026.md), seção 6.
 
 No MA 1º turno a mudança não aparece no diretório (nenhum membro com data posterior a 20/10). A conferência completa do zip novo está em [ma-republicacao-2026.md](ma-republicacao-2026.md): nenhum arquivo de urna mudou, e o zip passou a trazer o RDV da seção 07846/0074/0228, que confere com a assinatura da urna.
 
@@ -303,7 +303,7 @@ Lista completa, com os números dos dois lados, em `data/parquet/2026/pacote_nac
 - "Sem biometria" junta o eleitor sem biometria cadastrada (liberado pelo título ou documento) e o que tinha biometria e foi habilitado por dado pessoal depois de a digital falhar. Os dois são contados separadamente nas colunas `log_votos_sem_digital` e `log_votos_biog` dos arquivos por seção.
 - O limite de 30 s e o mínimo de 5 votos para sequência rápida são escolhas; os intervalos abaixo de 10 s (zero) não dependem delas.
 - O teste de swing compara seções do mesmo município; não controla outras diferenças entre seções vizinhas (local de votação, perfil do eleitor). Vários testes foram feitos; os dois coeficientes com p abaixo de 0,05 têm sinal contrário ao 13 e tamanho de centésimos de ponto.
-- Três arquivos foram republicados pelo TSE durante a leitura (MA 1º turno, MG 1º turno, SP 2º turno). As diferenças encontradas estão nos destaques; para o MA 1º turno, o que mudou não é visível no diretório do zip e não foi possível conferir sem baixar o arquivo de novo.
+- Três arquivos foram republicados pelo TSE durante a leitura (MA 1º turno, MG 1º turno, SP 2º turno). As diferenças encontradas estão nos destaques; para o MA 1º turno, a conferência do zip novo não achou mudança em nenhum arquivo de urna; ele passou a trazer um RDV que faltava ([detalhes](ma-republicacao-2026.md)).
 - No exterior o BU não tem as contagens de habilitação e todos os votos são sem biometria; por isso os números sem o exterior aparecem separados.
 
 ## Como reproduzir
