@@ -46,7 +46,7 @@ Código: `scripts/ele2026/recontagem_independente/`.
 
 O Internet Archive guardou os pacotes de 23 das 28 UFs com data de 07/10. Os que o TSE serve hoje são de 22/10 ou depois. Não encontramos aviso da troca. Das outras cinco UFs (BA, GO, MG, RJ e RN) não há cópia antiga. Comparamos o índice de cada pacote: nome, tamanho e CRC-32 de cada arquivo.
 
-**22 UFs comparadas, com o exterior** (AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE, TO e ZZ, o exterior). Falta SP: o Internet Archive tem a cópia, mas não conseguiu entregá-la em 19/12.
+**22 UFs comparadas, com o exterior** (AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE, TO e ZZ, o exterior). **SP não pôde ser comparado.** O Internet Archive tem uma única cópia do pacote de SP, capturada em 11/10/2026 às 19:14:45 UTC (18.978.325.642 bytes, digest `NRM2I2BM4Y7V6PC4Y3YAPVNRJVL3NQ2C` no índice CDX). Em 19/12 fizemos seis tentativas, uma a cada 25 minutos, e mais uma depois disso. Todas falharam: o servidor respondeu 502, 503 ou não respondeu. Sem o índice do arquivo não há como saber se o pacote de SP mudou. Quem quiser repetir: `python3 scripts/ele2026/comparar_pacotes_arquivados.py --ufs SP`.
 
 | Arquivo | Comparados | Iguais | Diferentes ou removidos | Acrescentados |
 |---|---:|---:|---:|---:|
