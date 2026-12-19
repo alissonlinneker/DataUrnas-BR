@@ -46,15 +46,15 @@ Código: `scripts/ele2026/recontagem_independente/`.
 
 O Internet Archive guardou os pacotes de 23 das 28 UFs com data de 07/10. Os que o TSE serve hoje são de 22/10 ou depois. Não encontramos aviso da troca. Das outras cinco UFs (BA, GO, MG, RJ e RN) não há cópia antiga. Comparamos o índice de cada pacote: nome, tamanho e CRC-32 de cada arquivo.
 
-**21 UFs já comparadas** (AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE, TO). Faltam SP e o exterior.
+**22 UFs comparadas, com o exterior** (AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE, TO e ZZ, o exterior). Falta SP: o Internet Archive tem a cópia, mas não conseguiu entregá-la em 19/12.
 
 | Arquivo | Comparados | Iguais | Diferentes ou removidos | Acrescentados |
 |---|---:|---:|---:|---:|
-| Boletim de urna (BU) | 245.227 | 245.227 | 0 | 0 |
-| Registro Digital do Voto (RDV) | 245.226 | 245.226 | 0 | 1 |
-| Log | 245.227 | 245.227 | 0 | 0 |
-| Assinaturas | 245.227 | 245.227 | 0 | 0 |
-| Imagem do BU | 0 | 0 | 0 | 245.227 |
+| Boletim de urna (BU) | 246.537 | 246.537 | 0 | 0 |
+| Registro Digital do Voto (RDV) | 246.536 | 246.536 | 0 | 1 |
+| Log | 246.537 | 246.537 | 0 | 0 |
+| Assinaturas | 246.537 | 246.537 | 0 | 0 |
+| Imagem do BU | 0 | 0 | 0 | 246.537 |
 
 **Conclusão:** a troca de 22/10 acrescentou as imagens dos boletins. No MA entrou também o registro de votos da seção 07846/0074/0228, que faltava.
 
