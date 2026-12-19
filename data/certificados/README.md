@@ -63,4 +63,4 @@ Em 2022 as urnas usaram duas AC emissoras, as duas com certificado nesta pasta: 
 
 ## Observação sobre a AC URNA
 
-O certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há certificado de urna UE2013 emitido em 03/08/2026 cuja assinatura confere com a chave dessa AC. A explicação mais provável é um certificado renovado da AC URNA, com a mesma chave, que não foi publicado. É um ponto a esclarecer com o TSE, não indício de adulteração: a assinatura de cada urna continua conferindo com a chave da AC.
+O certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há certificado de urna UE2013 emitido em 03/08/2026 cuja assinatura confere com a chave dessa AC. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](../../docs/ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada urna continua conferindo com a chave da AC.

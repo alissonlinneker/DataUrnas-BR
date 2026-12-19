@@ -220,7 +220,7 @@ Seções com certificado emitido pela AC URNA: 99.957. Cadeia conferida: sim: 99
 | `SP/71072/0004/0114` | ueao01847509 | 18/10/2026 | UE2015 | True |
 | `SP/62634/0214/0003` | ueao01682541 | 19/10/2026 | UE2013 | True |
 
-A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. A explicação mais provável continua sendo um certificado renovado da AC URNA, com a mesma chave, que não foi publicado (ver a seção 4 de [ocorrências para o TSE](relatorio-tse-ocorrencias-2026.md)).
+A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)).
 
 ### CN do certificado diferente do número interno da carga
 
@@ -633,7 +633,7 @@ A data da carga não está no banco; ela vem do extrato do BU gravado por `certi
 ## O que não pode ser verificado com dados públicos
 
 - **Raízes e AC URNA v2.** Os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2 não estão publicados para download; só o SHA-512 deles consta do resumo digital do TSE. A cadeia termina na AC intermediária (AC URNA, AC UE2020, AC UE2022). O script sobe até a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.
-- **AC URNA renovada.** O certificado publicado da AC URNA venceu em 18/07/2026. Não há como confirmar, com dados públicos, a existência de um certificado renovado com a mesma chave.
+- **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não há registro público do que a AC emitiu depois dessa data.
 - **Revogação.** Os certificados apontam para listas de revogação (cRLDistributionPoints) que não são públicas na internet; não foi possível conferir se algum certificado foi revogado.
 - **Assinatura de software (CEPESC).** Algoritmo de governo não publicado.
 - **Arquivos não guardados.** Só o `bu.dat` e o `.vsc` estão no versionamento; o hash dos demais arquivos listados no `.vsc` (RDV, log, imagens do BU) não foi comparado com os arquivos, apenas a assinatura sobre a lista de hashes.

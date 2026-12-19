@@ -44,7 +44,7 @@ O que dá para conferir com dados públicos foi conferido, e não apareceu falha
 
 Os limites: a cadeia é conferida **até a AC intermediária**. Os certificados das raízes (AC RAIZ UE e AC RAIZ UE v2) e da AC URNA v2 não estão disponíveis publicamente para download, então não dá para fechar a cadeia até a raiz. Os certificados intermediários usados estão em [`data/certificados/`](../data/certificados/README.md), com a origem; os da AC UE2020 e AC UE2022 conferem byte a byte com o hash publicado pelo TSE.
 
-Há uma observação a esclarecer com o TSE: o certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há certificado de urna emitido em 03/08/2026 que confere com a chave dessa mesma AC. A explicação mais provável é que a AC URNA tenha um certificado renovado, com a mesma chave, que não foi publicado. Isso não é indício de adulteração: a assinatura de cada certificado de urna confere com a chave da AC, e a assinatura de cada arquivo confere com o certificado da urna.
+Há uma observação a esclarecer com o TSE: o certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há certificado de urna emitido em 03/08/2026 que confere com a chave dessa mesma AC. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada certificado de urna confere com a chave da AC, e a assinatura de cada arquivo confere com o certificado da urna.
 
 ## E a assinatura de software (CEPESC)?
 

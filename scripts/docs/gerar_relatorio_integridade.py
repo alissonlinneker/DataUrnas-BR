@@ -485,10 +485,10 @@ def secao_certificados(pasta: Path, consistencia: dict | None = None) -> str:
                if exemplo.get("secao_id") else "")
     p.append("**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até "
              "18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja "
-             f"assinatura confere com a chave dessa AC{detalhe}. A explicação mais provável é um certificado "
-             "renovado da AC URNA, com a mesma chave, que não foi publicado. É um ponto a esclarecer com "
-             "o TSE (ver [ocorrências para o TSE](relatorio-tse-ocorrencias-2026.md)), não indício de "
-             "adulteração.\n")
+             f"assinatura confere com a chave dessa AC{detalhe}. Segundo resposta da "
+             "Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado "
+             "vencido. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA]"
+             "(ac-urna-vencida-2026.md)); sozinha, não indica adulteração.\n")
     p.append("**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software feita "
              "com algoritmo de governo não publicado; ela não pode ser verificada com informação pública. "
              "A conferência acima usa a assinatura de hardware de cada urna.\n")

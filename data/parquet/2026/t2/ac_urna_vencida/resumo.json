@@ -1,0 +1,133 @@
+{
+  "ac_urna": {
+    "secoes_1t": 99985,
+    "secoes_2t": 99957,
+    "secoes_2_turnos": 199942,
+    "certificados_distintos": 101756,
+    "inversoes_serie_x_data": 0
+  },
+  "emitidos_apos_vencimento": {
+    "certificados_distintos": 54,
+    "ocorrencias": 98,
+    "primeiro": "2026-07-20 18:25:51",
+    "ultimo": "2026-10-19 18:04:26",
+    "faixa_de_series": 946,
+    "series_nao_vistas": 892,
+    "ultima_serie_antes_do_vencimento": 3452474,
+    "series_sem_data_antes_da_faixa": 106,
+    "votos_13_2t": 7878,
+    "votos_22_2t": 5580,
+    "controle_acs_validas": {
+      "AC UE2020": {
+        "faixa_de_series": 867,
+        "vistos_2t": 64
+      },
+      "AC UE2022": {
+        "faixa_de_series": 1327,
+        "vistos_2t": 151
+      }
+    }
+  },
+  "voto_ac_vencida_x_valida_mesmo_local": {
+    "t1": {
+      "diferenca_pp": 0.661,
+      "ic95_pp": [
+        0.103,
+        1.252
+      ],
+      "secoes": 1281,
+      "locais": 113
+    },
+    "t2": {
+      "diferenca_pp": 0.532,
+      "ic95_pp": [
+        -0.0,
+        1.102
+      ],
+      "secoes": 1281,
+      "locais": 113
+    },
+    "t1_para_t2": {
+      "diferenca_pp": -0.128,
+      "ic95_pp": [
+        -0.416,
+        0.17
+      ],
+      "secoes": 1281,
+      "locais": 113
+    },
+    "t2_2022": {
+      "diferenca_pp": 0.44,
+      "ic95_pp": [
+        -0.172,
+        1.078
+      ],
+      "secoes": 1281,
+      "locais": 113
+    },
+    "2022_para_2026": {
+      "diferenca_pp": 0.092,
+      "ic95_pp": [
+        -0.348,
+        0.529
+      ],
+      "secoes": 1281,
+      "locais": 113
+    }
+  },
+  "votos_2t_sem_exterior": {
+    "ac_vencida": [
+      12940319,
+      11855102
+    ],
+    "ac_valida": [
+      51115759,
+      47799442
+    ],
+    "desvio_necessario_pp": 8.88
+  },
+  "modelos": {
+    "usados_em_2026": [
+      "UE2013",
+      "UE2015",
+      "UE2020",
+      "UE2022"
+    ],
+    "urnas_2022_vistas_em_2026": {
+      "UE2009": {
+        "em_2022": 50358,
+        "em_2026": 0
+      },
+      "UE2010": {
+        "em_2022": 97299,
+        "em_2026": 0
+      },
+      "UE2011": {
+        "em_2022": 28364,
+        "em_2026": 0
+      },
+      "UE2013": {
+        "em_2022": 26006,
+        "em_2026": 11304
+      },
+      "UE2015": {
+        "em_2022": 87496,
+        "em_2026": 81003
+      },
+      "UE2020": {
+        "em_2022": 194679,
+        "em_2026": 173353
+      }
+    },
+    "secoes_2022_ue2010_ue2011": {
+      "1T": {
+        "secoes": 121905,
+        "assinatura_valida": 121905
+      },
+      "2T": {
+        "secoes": 120683,
+        "assinatura_valida": 120683
+      }
+    }
+  }
+}

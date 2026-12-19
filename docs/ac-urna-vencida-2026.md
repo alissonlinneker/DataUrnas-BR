@@ -1,0 +1,130 @@
+# Certificado vencido da AC URNA e urnas trituradas
+
+Análise de 18/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros) e [Nuvo News](https://www.nuvonews.com.br/noticia/apos-investigacao-independente-tse-reconhece-que-manteve-certificado-digital-de-urnas-vencido)). Segundo elas, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado da AC URNA, vencido em 18/07/2026, não foi renovado nem substituído e foi usado "em caráter excepcional". Este projeto não teve acesso ao e-mail original. Nenhuma explicação do TSE foi usada como prova: as conclusões abaixo saem dos arquivos assinados pelas urnas.
+
+## Resposta curta
+
+1. **A falha é real e é do TSE.** Um em cada cinco boletins de 2026 depende de uma autoridade certificadora vencida. São 199.942 boletins nos dois turnos.
+2. **Ela abre uma brecha de controle, mas não há sinal de que alguém a tenha usado.** Nos certificados vistos no 2º turno não há incoerência entre número de série e data, nenhuma urna aparece com dois certificados, e não foi detectada mudança de voto entre os turnos nos locais comparáveis.
+3. **Há uma pergunta nova para o TSE.** Entre o primeiro e o último certificado tardio vistos há 946 números de série, e só 54 aparecem em boletins. Os outros 892 não têm explicação pública.
+4. **As urnas trituradas, segundo a imprensa, são dos modelos 2010 e 2011.** Nenhuma urna desses modelos aparece em 2026. Elas foram usadas em 2022, então o que se perde é prova física de 2022.
+5. **Nada disso prova fraude, e nada disso prova que não houve.** O software que rodou em cada urna continua sem verificação possível por quem está fora do TSE.
+
+## Correção de um texto anterior deste projeto
+
+O projeto apontou o vencimento em outubro, mas escreveu que a explicação "mais provável" era um certificado renovado, com a mesma chave, que não tinha sido publicado. Segundo a resposta noticiada, não houve renovação. O projeto não tem como verificar isso de forma independente, mas retirou a hipótese dos documentos, porque ela nunca teve prova.
+
+## O certificado vencido
+
+| Medida | Valor |
+|---|---:|
+| Boletins do 1º turno ligados à AC URNA (UE2013 e UE2015) | 99.985 |
+| Boletins do 2º turno | 99.957 |
+| Total nos dois turnos | 199.942 |
+| Certificados de urna distintos | 101.756 |
+| Certificados emitidos depois do vencimento | 54 |
+| Boletins assinados com eles, nos dois turnos | 98 |
+
+O relatório do Observatório citado nas reportagens chegou a 199.884 registros, 101.754 certificados, 54 emitidos após o vencimento e 98 ocorrências. Os dois últimos números são iguais aos nossos e os dois primeiros diferem em 58 e 2. Uma das reportagens cita o DataUrnas-BR como fonte, portanto as duas contagens não devem ser tratadas como totalmente independentes.
+
+O vencimento era previsível: os certificados das urnas UE2015 emitidos em 2016 já valiam até 2030, quatro anos além da autoridade que os assinou.
+
+### O que o vencimento muda
+
+A assinatura matemática continua conferindo: vencer não altera a chave. O que se perde é a garantia de procedimento. Na prática comum de certificação, uma autoridade vencida não emite nem tem novas emissões aceitas. Aqui os boletins foram aceitos e totalizados. Logo, a validade da autoridade não foi tratada como condição obrigatória.
+
+Inferência técnica, não fato observado: quem controla a chave da AC URNA consegue criar a identidade de uma urna que passa na conferência da cadeia. Esse risco já existia antes do vencimento, e está na mão do próprio TSE. Com o vencimento, some também a regra que limitava até quando a chave podia ser usada.
+
+### Testes feitos
+
+| Pergunta | Resultado |
+|---|---|
+| Há incoerência entre número de série e data de emissão? | Não. Nos 99.929 certificados do 2º turno, o número de série e a data seguem a mesma ordem, com 0 inversões |
+| Alguma urna aparece com dois certificados da AC URNA entre o 1º e o 2º turno? | 0 |
+| Os 54 certificados tardios decidiram algo? | Não. No 2º turno são 53 seções, com 7.878 votos para o 13 e 5.580 para o 22 |
+| Os certificados tardios surgiram entre os turnos? | Só 2 dos 53 foram emitidos depois do 1º turno. Outros 44 já tinham sido usados no 1º turno, e 7 foram emitidos antes dele mas só aparecem no 2º |
+| Essas 54 urnas tinham sido usadas em 2022? | Nenhuma aparece nos boletins de 2022. O mesmo vale para as 37 com certificado de 2026 emitido antes do vencimento. O motivo não é conhecido |
+
+O teste da ordem tem limites: não cobre os 1.827 certificados vistos só no 1º turno, cuja data não foi guardada, e não detecta data falsa coerente com a série. A AC UE2020, que é válida, tem 10 quebras de ordem, portanto uma inversão isolada também não provaria fraude.
+
+**Reconferência em 18/12/2026:** os arquivos das 53 seções foram baixados de novo do TSE. Os 53 boletins e as 53 assinaturas são idênticos, byte a byte (SHA-512), aos coletados em outubro. Nas 53, o certificado da urna foi assinado pela chave da AC URNA vencida e as assinaturas conferem.
+
+### Os 892 números sem explicação
+
+Entre o primeiro e o último certificado emitido após o vencimento (20/07 e 19/10/2026) há 946 números de série, e 54 aparecem em boletins. Nas autoridades válidas, no mesmo período, a proporção também é baixa:
+
+| Autoridade | Faixa de séries | Vistos em boletins | % |
+|---|---:|---:|---:|
+| AC URNA (vencida) | 946 | 54, nos dois turnos | 5,7% |
+| AC UE2020 | 867 | 64, só 2º turno | 7,4% |
+| AC UE2022 | 1.327 | 151, só 2º turno | 11,4% |
+
+Logo, emitir muito mais certificados do que aparecem em boletins parece rotina (reserva, treinamento, teste e manutenção são explicações possíveis, não confirmadas). O total real pode ser maior ou menor: séries podem ter sido puladas, e outras 106, logo antes da faixa, têm data desconhecida (entre 17 e 20/07). Mesmo assim, só o TSE pode dizer para quais equipamentos foram esses certificados, e deve responder.
+
+### As urnas da autoridade vencida votam diferente?
+
+Comparação entre seções do **mesmo local de votação**, percentual do 13 entre os dois candidatos, sempre com as mesmas 1.281 seções de 113 locais:
+
+| Medida | AC vencida menos AC válida | IC 95% |
+|---|---:|---:|
+| 2º turno de 2022 | +0,44 ponto | -0,17 a +1,08 |
+| 1º turno de 2026 | +0,66 ponto | +0,10 a +1,25 |
+| 2º turno de 2026 | +0,53 ponto | 0,00 a +1,10 |
+| Mudança do 1º para o 2º turno | -0,13 ponto | -0,42 a +0,17 |
+| Mudança de 2022 para 2026 | +0,09 ponto | -0,35 a +0,53 |
+
+Há uma diferença pequena e sensível à amostra. Não foi detectada mudança entre os turnos nem desde 2022, mas os intervalos admitem cerca de meio ponto. **O teste não identifica a causa e não representa o país:** poucos locais misturam os dois tipos de urna, e quase todos são de SP.
+
+Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
+
+- Para inverter o resultado só com essas urnas, seria preciso ter desviado 8,88 pontos percentuais, em média, em todas elas.
+- Sem contar nenhum voto delas, o 13 ainda fica à frente por 3.316.317 votos.
+
+## As urnas destruídas
+
+As duas reportagens que motivaram esta análise não falam de destruição de urnas. Na busca feita em 18/12/2026 não apareceu notícia de **queima**. O que há é **trituração**: mais de 145 mil urnas dos modelos 2010 e 2011, em Guarulhos (SP), com conclusão prevista para março de 2027 ([Serra News](https://www.serranewsrj.com.br/2026/11/tse-vai-triturar-mais-de-145-mil-urnas-eletronicas.html), [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/)). Esses números vêm do próprio TSE e não foram verificados.
+
+O que os arquivos assinados permitem checar sem depender do TSE:
+
+| Modelo | Urnas distintas vistas em 2022 | Vistas de novo em 2026 |
+|---|---:|---:|
+| UE2009 | 50.358 | 0 |
+| UE2010 | 97.299 | 0 |
+| UE2011 | 28.364 | 0 |
+| UE2013 | 26.006 | 11.304 |
+| UE2015 | 87.496 | 81.003 |
+| UE2020 | 194.679 | 173.353 |
+
+- **Para 2026:** se só foram trituradas urnas 2010 e 2011, nenhuma prova física de 2026 foi destruída. Nenhum dos boletins dos dois turnos saiu desses modelos.
+- **Para 2022:** a perda é concreta. Essas urnas produziram 120.683 boletins do 2º turno de 2022, 25,6% do total. Os arquivos públicos delas existem e as 120.683 assinaturas conferem. O que se perde com o aparelho é a chance de periciar a memória interna e o programa instalado.
+- **O que não dá para confirmar:** quais aparelhos entraram de fato na trituradora. As reportagens lidas não citam lista de números de série, laudo, nome da empresa nem fiscal de fora da Justiça Eleitoral. Sem isso, "eram só urnas velhas" é palavra do TSE.
+
+Trocar equipamento antigo é compatível com rotina. Triturar sem lista pública e sem fiscal independente, com a eleição de 2026 ainda em discussão, é uma falha de transparência. Nenhuma das duas coisas, sozinha, demonstra queima de arquivo.
+
+## O que ainda poderia ser manipulado sem aparecer aqui
+
+1. **O software da urna.** Um programa alterado geraria boletim, registro de votos e log coerentes e assinados. A assinatura de software usa algoritmo não publicado.
+2. **A chave da autoridade certificadora.** Não há registro público de quem a usou depois de 18/07/2026.
+3. **A revogação.** A lista de certificados revogados não é pública.
+4. **A raiz da cadeia.** Os certificados da AC RAIZ UE e da AC URNA v2 não estão publicados.
+
+A verificação mais forte que não depende do TSE continua sendo comparar o boletim impresso na porta da seção com o arquivo publicado. As 98 ocorrências com certificado tardio são boas candidatas para começar.
+
+## O que pedir, e o prazo
+
+Segundo o Aos Fatos, as urnas usadas em 2026 podem ser deslacradas **depois de 12/01/2027** se não houver ação judicial. Depois disso, a perícia física fica prejudicada.
+
+1. Preservação das urnas UE2013 e UE2015 de 2026, começando pelas que usaram os 54 certificados tardios.
+2. Registro de emissão da AC URNA: série, urna, data, operador e motivo de todas as séries acima de 3452474.
+3. Ato que autorizou o uso "excepcional", com data e responsável.
+4. Lista de revogação e certificados das raízes.
+5. Lista de números de série das urnas trituradas, contrato, laudo de destruição e suspensão do descarte até a conferência por entidade externa.
+
+## Como reproduzir
+
+```sh
+uv run --no-project --with duckdb --with pandas --with numpy --with pytz \
+  python scripts/ele2026/ac_urna_vencida.py
+```
+
+Saída: `data/parquet/2026/t2/ac_urna_vencida/resumo.json`. Lista das 53 seções do 2º turno: [certificados do 2º turno](certificados-2turno-2026.md#ac-urna-com-certificado-publicado-vencido). A seção do 1º turno que completa os 54 é PE 24198/0056/0102.

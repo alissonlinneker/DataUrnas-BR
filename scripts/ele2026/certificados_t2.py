@@ -1291,9 +1291,9 @@ def gerar_relatorio(res: dict) -> str:
               f"{s['modelo']} | {s['cadeia_ok']} |")
     a("")
     a("A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado "
-      "publicado da AC URNA, que venceu em 18/07/2026. A explicação mais provável continua "
-      "sendo um certificado renovado da AC URNA, com a mesma chave, que não foi publicado "
-      "(ver a seção 4 de [ocorrências para o TSE](relatorio-tse-ocorrencias-2026.md)).")
+      "publicado da AC URNA, que venceu em 18/07/2026. Segundo resposta da Ouvidoria do TSE "
+      "noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido "
+      "(ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)).")
     a("")
     dc = pad["cn_difere_numero_interno"]
     a("### CN do certificado diferente do número interno da carga")
@@ -1522,9 +1522,8 @@ def gerar_relatorio(res: dict) -> str:
       "não estão publicados para download; só o SHA-512 deles consta do resumo digital do TSE. "
       "A cadeia termina na AC intermediária (AC URNA, AC UE2020, AC UE2022). O script sobe até "
       "a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.")
-    a("- **AC URNA renovada.** O certificado publicado da AC URNA venceu em 18/07/2026. Não há "
-      "como confirmar, com dados públicos, a existência de um certificado renovado com a mesma "
-      "chave.")
+    a("- **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não há "
+      "registro público do que a AC emitiu depois dessa data.")
     a("- **Revogação.** Os certificados apontam para listas de revogação (cRLDistributionPoints) "
       "que não são públicas na internet; não foi possível conferir se algum certificado foi "
       "revogado.")
