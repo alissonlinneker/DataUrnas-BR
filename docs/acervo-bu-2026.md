@@ -120,7 +120,7 @@ Depois de publicado, o acervo foi conferido de novo a partir dos próprios arqui
 ### Reconferência de 19/12/2026
 
 - **Os pacotes do TSE continuam iguais ao manifesto.** Os 1.996.828 BUs e arquivos de assinatura servidos em 19/12 foram comparados com o manifesto por tamanho e CRC-32: 0 diferenças. CRC-32 e tamanho não são hash criptográfico.
-- **Releitura completa por SHA-512: em andamento.** No 2º turno, AC, AL, AM, AP e BA estão concluídos, sem problema. As demais ainda não têm resultado registrado aqui.
+- **Releitura completa por SHA-512.** 2º turno concluído: os 998.414 arquivos das 28 UFs têm o SHA-512 igual ao do manifesto, sem nenhum ausente ou novo. 1º turno em andamento: 18 UFs concluídas (AC a PR, em ordem alfabética), sem problema ([detalhes](reconferencia-dezembro-2026.md#6-releitura-byte-a-byte-dos-boletins)).
 - **Versão de 07/10 no Internet Archive.** Nas UFs já comparadas, os BUs e as assinaturas do 1º turno são iguais aos atuais, por tamanho e CRC-32 ([lista](pacote-nacional-imgbu-logs-2026.md#comparação-com-a-versão-de-07102026)).
 - **Segundo leitor.** Os 998.414 BUs do acervo foram lidos por outro decodificador, escrito do zero: 0 erro de estrutura e 0 diferença de voto para Presidente ([reconferência](reconferencia-dezembro-2026.md)).
 

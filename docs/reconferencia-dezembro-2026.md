@@ -8,6 +8,7 @@ Em 19/12/2026 o projeto refez as conferências centrais, para responder a duas p
 |---|---|
 | Os votos por seção mudaram? | Não. Boletins servidos hoje iguais aos guardados em outubro e novembro |
 | Os totais oficiais mudaram? | Não. 23.144 arquivos iguais byte a byte |
+| Os boletins do 2º turno servidos hoje são os mesmos de novembro? | Sim. 998.414 arquivos com o SHA-512 igual ao do acervo |
 | O projeto leu errado os boletins? | Não. Um segundo leitor, escrito do zero, chegou aos mesmos votos |
 | O TSE trocou pacotes do 1º turno? | Sim, em 22/10 e 03/11, sem mudar nenhum boletim nos estados conferidos |
 | O TSE excluiu algum arquivo dos dados abertos? | Nenhum encontrado |
@@ -85,3 +86,12 @@ Depois da emissão, **nenhum voto e nenhuma habilitação de eleitor**. Os votos
 - **Produtos regerados:** o perfil de comparecimento mudou em 13/11 e 27/11. É base de cadastro, não de urna. Não há mudança nos votos de presidente.
 
 Detalhes em [dados abertos x BU](confronto-dados-abertos-2026.md).
+
+## 6. Releitura byte a byte dos boletins
+
+Entre 19 e 20/12/2026, cada BU e cada arquivo de assinatura foi baixado de novo dos zips do TSE e teve o SHA-512 comparado com o [acervo de 05/11](acervo-bu-2026.md). Igualdade de SHA-512 significa os mesmos bytes, então a conferência de assinatura feita em novembro continua valendo para o que o TSE serve hoje.
+
+- **2º turno, concluído:** 998.414 arquivos nas 28 UFs (499.178 `-bu.dat`, 499.178 `-vota.vsc`, 29 `-busa.dat` e 29 `-sa.vsc`), o mesmo número de linhas do manifesto. **0 diferença, 0 ausente, 0 novo.**
+- **1º turno, em andamento:** AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI e PR concluídos, sem nenhum problema. As demais UFs ainda não têm resultado registrado aqui.
+
+O script lê só os trechos necessários de cada zip (requisições com `Range` e `If-Range`), com no máximo três conexões ao TSE, e para se o zip mudar no meio da leitura.
