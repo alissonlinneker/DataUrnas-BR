@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="728" viewBox="0 0 1000 728" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">O certificado vencido, explicado</title>
+<desc id="descricao">Infográfico. A autoridade AC URNA, do próprio TSE, certifica as urnas e venceu em 18/07/2026. Ela garante o certificado da urna, que identifica a assinatura do boletim. Datas: 18/07 Autoridade vence; 04/09 Sistemas lacrados 48 dias depois; 15/09 a 25/10 Carga das urnas do 2º turno 59 a 99 dias depois; 04/10 1º turno 78 dias depois; 25/10 2º turno 99 dias depois. Continua funcionando: Compilar o programa, Ligar a urna e votar, Conferir a assinatura, Somar os boletins de novo. Perde a garantia: O prazo de uso da chave, 54 certificados emitidos já, com a autoridade vencida, 98 boletins assinados com eles. O público não sabe: Qual programa rodou na urna, Quem usou a chave, e quando, Quem autorizou o uso vencido, Se algum alerta apareceu. Alcance: 199.942 boletins, um em cada cinco. Nenhum voto alterado foi encontrado.</desc>
+<rect x="1" y="1" width="998" height="726" rx="18" fill="#FFFFFF" stroke="#CBD8E3" stroke-width="1.5"/>
+<g font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<rect x="32.0" y="30.0" width="6.0" height="30.0" rx="3" fill="#E69F00"/>
+<text x="50.0" y="50.0" font-size="22" font-weight="700" fill="#0B3A5B" text-anchor="start">O certificado vencido, explicado</text>
+<text x="50.0" y="74.0" font-size="14" font-weight="400" fill="#4F6B80" text-anchor="start">Onde ele entra na votação, quando foi usado e o que muda com o vencimento</text>
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F6B80"/></marker></defs>
+<text x="32.0" y="116.0" font-size="15" font-weight="700" fill="#0B3A5B" text-anchor="start">Quem garante quem</text>
+<rect x="32.0" y="132.0" width="212.0" height="92.0" rx="12" fill="#FFFFFF" stroke="#B3261E" stroke-width="2"/>
+<rect x="32.0" y="132.0" width="212.0" height="34.0" rx="12" fill="#B3261E"/>
+<rect x="32.0" y="152.0" width="212.0" height="14.0" rx="0" fill="#B3261E"/>
+<text x="46.0" y="155.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">Autoridade AC URNA</text>
+<text x="46.0" y="188.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Certifica as urnas</text>
+<text x="46.0" y="207.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">É do próprio TSE</text>
+<rect x="273.3" y="132.0" width="212.0" height="92.0" rx="12" fill="#FFFFFF" stroke="#0072B2" stroke-width="2"/>
+<rect x="273.3" y="132.0" width="212.0" height="34.0" rx="12" fill="#0072B2"/>
+<rect x="273.3" y="152.0" width="212.0" height="14.0" rx="0" fill="#0072B2"/>
+<text x="287.3" y="155.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">Certificado da urna</text>
+<text x="287.3" y="188.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Diz de quem é a</text>
+<text x="287.3" y="207.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">assinatura</text>
+<path d="M247.0,178.0 L270.3,178.0" stroke="#4F6B80" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+<rect x="514.6" y="132.0" width="212.0" height="92.0" rx="12" fill="#FFFFFF" stroke="#0072B2" stroke-width="2"/>
+<rect x="514.6" y="132.0" width="212.0" height="34.0" rx="12" fill="#0072B2"/>
+<rect x="514.6" y="152.0" width="212.0" height="14.0" rx="0" fill="#0072B2"/>
+<text x="528.6" y="155.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">Assinatura da urna</text>
+<text x="528.6" y="188.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Mostra se o boletim</text>
+<text x="528.6" y="207.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">foi alterado depois</text>
+<path d="M488.3,178.0 L511.6,178.0" stroke="#4F6B80" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+<rect x="755.9" y="132.0" width="212.0" height="92.0" rx="12" fill="#FFFFFF" stroke="#009E73" stroke-width="2"/>
+<rect x="755.9" y="132.0" width="212.0" height="34.0" rx="12" fill="#009E73"/>
+<rect x="755.9" y="152.0" width="212.0" height="14.0" rx="0" fill="#009E73"/>
+<text x="769.9" y="155.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">Boletim de urna</text>
+<text x="769.9" y="188.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Votos da seção,</text>
+<text x="769.9" y="207.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">somados no resultado</text>
+<path d="M729.6,178.0 L752.9,178.0" stroke="#4F6B80" stroke-width="2" fill="none" marker-end="url(#seta)"/>
+<rect x="32.0" y="232.0" width="212.0" height="28.0" rx="8" fill="#FBE9E7"/>
+<text x="138.0" y="251.0" font-size="13.5" font-weight="800" fill="#B3261E" text-anchor="middle">VENCIDA em 18/07/2026</text>
+<text x="32.0" y="312.0" font-size="15" font-weight="700" fill="#0B3A5B" text-anchor="start">O uso veio depois do vencimento</text>
+<line x1="60" y1="360" x2="940" y2="360" stroke="#B3261E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="100.0" cy="360" r="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="4"/>
+<text x="100.0" y="342.0" font-size="14" font-weight="700" fill="#0B3A5B" text-anchor="middle">18/07</text>
+<text x="100.0" y="388.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="middle">Autoridade vence</text>
+<text x="100.0" y="406.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="middle"></text>
+<circle cx="300.0" cy="360" r="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="4"/>
+<text x="300.0" y="342.0" font-size="14" font-weight="700" fill="#0B3A5B" text-anchor="middle">04/09</text>
+<text x="300.0" y="388.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="middle">Sistemas lacrados</text>
+<text x="300.0" y="406.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="middle">48 dias depois</text>
+<circle cx="500.0" cy="360" r="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="4"/>
+<text x="500.0" y="342.0" font-size="14" font-weight="700" fill="#0B3A5B" text-anchor="middle">15/09 a 25/10</text>
+<text x="500.0" y="388.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="middle">Carga das urnas do 2º turno</text>
+<text x="500.0" y="406.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="middle">59 a 99 dias depois</text>
+<circle cx="700.0" cy="360" r="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="4"/>
+<text x="700.0" y="342.0" font-size="14" font-weight="700" fill="#0B3A5B" text-anchor="middle">04/10</text>
+<text x="700.0" y="388.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="middle">1º turno</text>
+<text x="700.0" y="406.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="middle">78 dias depois</text>
+<circle cx="900.0" cy="360" r="8" fill="#FFFFFF" stroke="#B3261E" stroke-width="4"/>
+<text x="900.0" y="342.0" font-size="14" font-weight="700" fill="#0B3A5B" text-anchor="middle">25/10</text>
+<text x="900.0" y="388.0" font-size="12.5" font-weight="400" fill="#0B3A5B" text-anchor="middle">2º turno</text>
+<text x="900.0" y="406.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="middle">99 dias depois</text>
+<rect x="32.0" y="452.0" width="298.7" height="142.0" rx="12" fill="#E7F5EF"/>
+<rect x="32.0" y="452.0" width="6.0" height="142.0" rx="3" fill="#009E73"/>
+<text x="52.0" y="480.0" font-size="15" font-weight="700" fill="#009E73" text-anchor="start">Continua funcionando</text>
+<text x="52.0" y="506.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Compilar o programa</text>
+<text x="52.0" y="528.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Ligar a urna e votar</text>
+<text x="52.0" y="550.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Conferir a assinatura</text>
+<text x="52.0" y="572.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Somar os boletins de novo</text>
+<rect x="350.7" y="452.0" width="298.7" height="142.0" rx="12" fill="#FBE9E7"/>
+<rect x="350.7" y="452.0" width="6.0" height="142.0" rx="3" fill="#B3261E"/>
+<text x="370.7" y="480.0" font-size="15" font-weight="700" fill="#B3261E" text-anchor="start">Perde a garantia</text>
+<text x="370.7" y="506.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">O prazo de uso da chave</text>
+<text x="370.7" y="528.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">54 certificados emitidos já</text>
+<text x="370.7" y="550.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">com a autoridade vencida</text>
+<text x="370.7" y="572.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">98 boletins assinados com eles</text>
+<rect x="669.3" y="452.0" width="298.7" height="142.0" rx="12" fill="#FFF6E0"/>
+<rect x="669.3" y="452.0" width="6.0" height="142.0" rx="3" fill="#B07800"/>
+<text x="689.3" y="480.0" font-size="15" font-weight="700" fill="#B07800" text-anchor="start">O público não sabe</text>
+<text x="689.3" y="506.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Qual programa rodou na urna</text>
+<text x="689.3" y="528.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Quem usou a chave, e quando</text>
+<text x="689.3" y="550.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Quem autorizou o uso vencido</text>
+<text x="689.3" y="572.0" font-size="13.5" font-weight="400" fill="#0B3A5B" text-anchor="start">Se algum alerta apareceu</text>
+<rect x="32.0" y="614.0" width="936.0" height="44.0" rx="10" fill="#F2F6F9"/>
+<text x="48.0" y="641.0" font-size="14" font-weight="700" fill="#0B3A5B" text-anchor="start">Alcance: 199.942 boletins, um em cada cinco. Prova falha de controle. Nenhum voto alterado foi encontrado.</text>
+<line x1="32" y1="682" x2="968" y2="682" stroke="#D9E3EB" stroke-width="1"/>
+<text x="32.0" y="706.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">Fonte: docs/certificado-vencido-explicado.md e arquivos publicados pelo TSE</text>
+<text x="968.0" y="706.0" font-size="12.5" font-weight="700" fill="#0B3A5B" text-anchor="end">DataUrnas-BR</text>
+</g></svg>

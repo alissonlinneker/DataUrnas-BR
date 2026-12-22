@@ -84,7 +84,7 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **Fato: a guarda das chaves teve risco grave.** Os 12 equipamentos que guardam as chaves da AC-Urna ficaram sem suporte de 28/12/2024 a 26/01/2026. O TSE tinha alertado por escrito para "consequências catastróficas" se elas se perdessem. Não há sinal de perda ou uso indevido ([documentos oficiais](documentos-oficiais-2026.md)).
 - **A favor do TSE:** a AC URNA emitiu volume parecido no mesmo período de 2022 e de 2024, compatível com rotina de manutenção.
 - **Limite:** os arquivos não têm carimbo de tempo de terceiro. A data de emissão é a declarada pela autoridade, e a hora da assinatura vem do relógio da urna.
-- **Prova:** [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
+- **Prova:** [certificado vencido da AC URNA](ac-urna-vencida-2026.md) e [explicação para leigos, com teste para repetir](certificado-vencido-explicado.md).
 
 ## 4. Sem registro público do que a autoridade emitiu (alta)
 

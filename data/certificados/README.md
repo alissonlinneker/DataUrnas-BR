@@ -66,3 +66,12 @@ Em 2022 as urnas usaram duas AC emissoras, as duas com certificado nesta pasta: 
 ## Observação sobre a AC URNA
 
 O certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há 54 certificados de urna com data de emissão posterior, usados em 98 boletins dos dois turnos, cuja assinatura confere com a chave dessa AC (por exemplo, o de uma UE2013, emitido em 03/08/2026). Ao todo, 199.942 boletins de 2026 dependem dela. Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](../../docs/ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada urna continua conferindo com a chave da AC.
+
+## Exemplos de certificado de urna
+
+A pasta `exemplos/` tem dois certificados de urna UE2013 ou UE2015 emitidos pela AC URNA, extraídos dos arquivos `-vota.vsc` do 2º turno publicados pelo TSE. Eles servem para repetir o [teste de vencimento](../../docs/certificado-vencido-explicado.md#como-repetir-os-testes).
+
+| Arquivo | Seção | Emitido em | SHA-256 do certificado |
+|---|---|---|---|
+| `urna-al-28894-0031-0139.pem` | AL 28894/0031/0139 | 29/08/2013 | `8619d6cc03e497e02a2a4978541f74087d6d8ee18d4e934eaa36981eecb7bcba` |
+| `urna-al-28894-0031-0159.pem` | AL 28894/0031/0159 | 09/09/2026, depois do vencimento | `5ed5a420246ae491a3f110bead3ee7eca6525428702d75d056592fc474663b6f` |

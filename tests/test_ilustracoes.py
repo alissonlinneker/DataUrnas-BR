@@ -28,6 +28,11 @@ def test_published_verdict_svg_is_up_to_date():
     assert svg.strip() == gerar.veredicto().strip()
 
 
+def test_published_certificate_svg_is_up_to_date():
+    svg = (ROOT / "docs/assets/2026-certificado-vencido.svg").read_text(encoding="utf-8")
+    assert svg.strip() == gerar.certificado_vencido().strip()
+
+
 def test_covers_follow_the_published_documents():
     # The cover must not drift from the failures document nor from the published counts
     failures = gerar.falhas_de_controle()
