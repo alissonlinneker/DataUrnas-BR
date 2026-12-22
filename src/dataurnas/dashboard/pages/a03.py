@@ -25,8 +25,12 @@ def tab_a03(store, f):
             "**No 2º Turno**, há um fator adicional: o log acumula registros do 1º e 2º turno. "
             "A contagem de votos no log pode incluir eventos de ambos os turnos, "
             "gerando divergência artificial com o BU do 2º turno.\n\n"
-            "**Conclusão:** A03 é um artefato do processo de contingência e acumulação de logs, "
-            "**não indicando adulteração de votos**."
+            "**Contagem superestimada:** a base de 2022 foi compilada antes de o leitor abrir o log da "
+            "urna substituída, que vem dentro do mesmo pacote. Em 13 de 13 seções de reserva com A03 "
+            "conferidas com o leitor corrigido, o log completo coincide com o BU.\n\n"
+            "**Conclusão:** nas urnas reserva, A03 vem da leitura parcial do log, "
+            "**não indicando adulteração de votos**. As 7 ocorrências em seções normais, das 5.047 da base "
+            "completa, não têm essa explicação e pedem conferência do log."
         )
 
     # A03 por turno

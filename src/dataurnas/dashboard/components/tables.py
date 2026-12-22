@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from dataurnas.dashboard.components.formatting import acentuar, severidade_label
+from dataurnas.dashboard.data2026 import municipio_rotulo
 
 MAX_TABLE_HEIGHT = 520
 
@@ -54,6 +55,9 @@ def prepare_display(df: pd.DataFrame) -> pd.DataFrame:
     if "descricao" in df.columns:
         out = out.copy()
         out["descricao"] = out["descricao"].map(acentuar)
+    if "municipio" in df.columns:  # the 2022 database stores only the TSE code
+        out = out.copy() if out is df else out
+        out["municipio"] = out["municipio"].map(municipio_rotulo)
     if "severidade" in df.columns and df["severidade"].dtype == object:
         out = out.copy() if out is df else out
         out["severidade"] = out["severidade"].map(severidade_label)

@@ -45,6 +45,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
+from dataurnas.config import PARQUET_DIR
 from dataurnas.dashboard.data2026 import CHAVE_SECAO, UF_NOMES, _legivel, _sql_list, base_dir
 
 logger = logging.getLogger("dataurnas.dashboard")
@@ -536,14 +537,26 @@ def divergencias(secoes: pd.DataFrame) -> pd.DataFrame:
 # Contagens para o resumo por grupo de leitura (reference.GRUPOS)
 # ----------------------------------------------------------------------
 # Categorias que só existem no divergencias.jsonl (as demais saem de ``totais``)
-CATEGORIAS_SO_NO_JSONL = ("hash_assinado_ausente", "arquivo_ausente_tse")
+CATEGORIAS_SO_NO_JSONL = ("hash_assinado_ausente", "arquivo_ausente_tse", "arquivo_ausente_localizado")
+
+# Files missing from the per-section publication that were later found in the
+# official package, with the same SHA-512 the machine signed: {file name: SHA-512}.
+# MA 07846/0074/0228: docs/ma-republicacao-2026.md (package of 03/11/2026).
+ARQUIVOS_LOCALIZADOS = {
+    "o03220ma0784600740228-rdv.dat":
+        "ef182803995b07a03896bc5c5e5d2be9fbe41721fbf30ff239f5a6c777a916de"
+        "0de450c7f02f51705233b81a289f928ff8be71329de9ddfed80f217ea33f126d",
+}
 
 
-def contar_divergencias(pasta: Path | None = None) -> dict[str, int]:
+def contar_divergencias(pasta: Path | None = None, turno: int | None = None) -> dict[str, int]:
     """Divergências por categoria em ``divergencias.jsonl``, sem repetir.
 
     Usa a mesma chave de deduplicação do resumo da coleta. O arquivo é gravado
     durante a coleta: linhas incompletas ou ilegíveis são ignoradas.
+
+    ``turno`` keeps only one round (the 2022 records carry that field). A
+    missing file listed in ``ARQUIVOS_LOCALIZADOS`` counts as located.
     """
     path = (pasta or integ_dir()) / "divergencias.jsonl"
     if not path.exists():
@@ -563,12 +576,37 @@ def contar_divergencias(pasta: Path | None = None) -> dict[str, int]:
             continue
         if not isinstance(d, dict) or not d.get("categoria"):
             continue
+        if turno is not None and d.get("turno") != turno:
+            continue
         k = (d.get("uf"), d.get("cd_mun"), d.get("zona"), d.get("secao"),
              d.get("arquivo"), d.get("categoria"), d.get("token_tse"))
         if k in vistos:
             continue
         vistos.add(k)
-        out[d["categoria"]] = out.get(d["categoria"], 0) + 1
+        cat = d["categoria"]
+        if cat == "arquivo_ausente_tse" and d.get("sha512_assinado") and (
+                ARQUIVOS_LOCALIZADOS.get(d.get("arquivo")) == d["sha512_assinado"]):
+            cat = "arquivo_ausente_localizado"
+        out[cat] = out.get(cat, 0) + 1
+    return out
+
+
+def arquivos_ausentes_2022(turno: int | None = None) -> int:
+    """Files signed by the 2022 machines and absent from the TSE open data package."""
+    pasta = Path(PARQUET_DIR) / "2022" / "integridade"
+    return contar_divergencias(pasta, turno).get("arquivo_ausente_tse", 0)
+
+
+def contagens_2022(por_codigo: pd.DataFrame, f) -> dict[str, int]:
+    """Totals per code for the 2022 reading groups, plus signed files the TSE did not publish.
+
+    The missing files are recorded outside the section table (most are from
+    abroad, which that table does not cover), so they only count when no section
+    or issue filter is active.
+    """
+    out = {str(c): int(n) for c, n in zip(por_codigo["codigo"], por_codigo["total"], strict=True)}
+    if not f.conditions and not f.issue_conditions:
+        out["arquivo_ausente_tse"] = arquivos_ausentes_2022(f.turno)
     return out
 
 
@@ -592,7 +630,7 @@ def contagens_2026(t: dict, pasta: Path | None = None, base: Path | None = None)
 
     ``t`` é o resultado de ``totais``: hashes divergentes (por arquivo), assinaturas
     inválidas e votos que não conferem (por seção) saem dele, para bater com os
-    indicadores da página. As outras duas categorias vêm do ``divergencias.jsonl``.
+    indicadores da página. As outras categorias vêm do ``divergencias.jsonl``.
     """
     out = {
         "hash_diverge": int(t.get("hash_diverge", 0)),

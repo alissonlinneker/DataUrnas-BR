@@ -30,7 +30,7 @@ São poucas urnas, e erro de operação é a hipótese dos próprios relatórios
 | SC, 2º | "falsos-positivos" em sete urnas (a mesma linha cita cinco), com liberação "mediante a validação da biometria do próprio auxiliar" (p. 13) |
 | MA, 2º | Uma lista de eventos de "liberação de urna mediante a digital do habilitador", sem pedir a data de nascimento do eleitor (p. 15) |
 | DF, 2º | "O sistema reconheceu a impressão digital do mesário como se fosse a do eleitor", na primeira tentativa (p. 24) |
-| CE, 1º e 2º | Um caso em cada turno. O relatório do 1º, lido por reconhecimento de texto, anota risco alto de fraude (p. 48) |
+| CE, 1º e 2º | Um caso em cada turno. O relatório do 1º foi lido por reconhecimento de texto (p. 48) |
 
 **Por que importa:** a biometria existe para garantir que quem vota é o titular. Aqui ela confundiu duas pessoas em teste controlado. Os tribunais informaram que encaminhariam ou registrariam os casos. Não localizamos a resposta técnica do TSE.
 
@@ -53,7 +53,7 @@ No TO, 1º turno, as cédulas foram colocadas nas urnas de lona "uma semana ante
 
 ## Seções excluídas antes do sorteio
 
-Na BA, 1º turno, a comissão deliberou sobre pedidos para retirar seções do sorteio, quase sempre por acesso difícil (p. 41 a 43). Um dos pedidos cita também o "parque de urnas (modelos de 2013/2015)", que são os modelos ligados ao certificado vencido. Seção excluída não tem chance de ser testada, e quem quisesse evitar o teste saberia disso. O relatório não aponta má-fé, e nós também não encontramos sinal dela.
+Na BA, 1º turno, a comissão deliberou sobre pedidos para retirar seções do sorteio, quase sempre por acesso difícil (p. 41 a 43). Um dos pedidos cita também o "parque de urnas (modelos de 2013/2015)", que são os modelos ligados ao certificado vencido. Seção excluída não tem chance de ser testada. O relatório não aponta má-fé, e nós também não encontramos sinal dela.
 
 ## O que o teste consegue detectar
 
@@ -67,9 +67,16 @@ Incluir não é detectar. O teste não vê o que depende de uma condição ausen
 - [ ] O laudo técnico das liberações com digital errada e a taxa de falso positivo do leitor.
 - [ ] A lista das 648 urnas por turno, com horário de encerramento, resultado e causa de cada divergência.
 
+**O que ainda está no prazo** (Res. TSE 23.673/2021):
+
+- O TSE pode publicar o relatório consolidado do teste até 90 dias depois do 2º turno, isto é, 23/01/2027 (art. 66, § 3º). Ele pode esclarecer esses casos.
+- As atas dos tribunais regionais devem chegar ao TSE até 12/01/2027 (art. 72 e calendário).
+- "Havendo questionamento por escrito quanto ao resultado da auditoria, o material permanecerá guardado até o trânsito em julgado da respectiva decisão" (art. 72, § 4º). Não verificamos quem é aceito como autor. Sem isso, o material do teste pode ser descartado a partir de 13/01/2027, exceto as atas.
+
 ## Limites
 
 - As atas completas não estão nos relatórios, portanto faltam cargo e quantidade de votos em muitos casos.
 - Alguns relatórios dizem que houve divergência sem informar quantas urnas. Nesses casos contamos uma. O total real pode ser maior.
 - Quatro PDFs são imagem (BA nos dois turnos, CE e ES no 1º) e foram lidos por reconhecimento de texto.
+- **Correção de 21/12/2026:** a versão anterior atribuía ao relatório do CE no 1º turno uma anotação sobre risco de fraude. A leitura vinha de texto reconhecido por máquina, não temos a frase exata e não foi possível reabrir o PDF para conferir. A menção foi retirada.
 - O DF registra duas divergências no 1º turno. A imprensa noticiou três. A diferença não foi esclarecida.

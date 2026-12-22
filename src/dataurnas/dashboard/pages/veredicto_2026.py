@@ -40,6 +40,8 @@ def render() -> None:
     if alerta := veredicto.get("alerta"):
         st.error(f"**{alerta['titulo']}**\n\n{alerta['texto']}\n\n"
                  f"[Ler as falhas, com provas e gravidade]({REPO_URL}/blob/main/{alerta['documento']})")
+    if prazo := veredicto.get("prazo"):
+        st.warning(prazo)
     with safe_section("o resumo do veredicto"):
         _resumo(veredicto)
     with safe_section("a recontagem pelo RDV"):
@@ -73,7 +75,7 @@ def _resumo(v: dict) -> None:
         {"label": "Divergências RDV x BU", "value": fmt_int(ind.get("rdv_divergencias")), "tone": "green",
          "help": f"{fmt_int(ind.get('rdv_secoes_recontadas_2t'))} seções recontadas no 2º turno"},
         {"label": "Pendências para o TSE", "value": fmt_int(ind.get("pendencias")), "tone": "amber",
-         "help": "Nenhuma altera a contagem"},
+         "help": "Em nenhuma encontramos efeito na contagem"},
     ])
 
 

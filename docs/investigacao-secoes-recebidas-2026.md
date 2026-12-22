@@ -21,6 +21,8 @@ Lista completa das seções: `data/parquet/2026/secoes_recebidas_2026.csv` (2.67
 >   como "Recebida" depois de já totalizado ([detalhes](pr-secoes-tardias-1t-2026.md)). Isso reforça a interpretação
 >   abaixo, mas para o 1º turno ela continua sendo inferência.
 > - **Continua sem resposta** por que os cartórios reenviaram os pacotes.
+> - **Limite:** esta conferência vale do boletim em diante. Ela não prova qual programa rodou dentro da urna
+>   ([falhas de controle](falhas-de-controle-2026.md)).
 
 ## Resumo
 
