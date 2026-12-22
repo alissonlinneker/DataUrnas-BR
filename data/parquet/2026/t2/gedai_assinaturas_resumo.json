@@ -1,0 +1,173 @@
+{
+ "acs_publicadas_testadas": [
+  "acue2020",
+  "acue2022"
+ ],
+ "pacotes": {
+  "1t 031020261345": {
+   "ufs": 28,
+   "logs": 4748,
+   "ilegiveis": 0,
+   "hash_do_log_confere": 4748,
+   "hash_do_conteudo_confere": 4748,
+   "assinaturas_validas": 4748,
+   "valido_ao_assinar": 4748,
+   "certificados_distintos": 4729,
+   "assinado_em_min": "2026-09-16T17:47:29-03:00",
+   "assinado_em_max": "2026-10-03T16:49:08-03:00"
+  },
+  "1t 041020261441": {
+   "ufs": 28,
+   "logs": 4760,
+   "ilegiveis": 0,
+   "hash_do_log_confere": 4760,
+   "hash_do_conteudo_confere": 4760,
+   "assinaturas_validas": 4760,
+   "valido_ao_assinar": 4760,
+   "certificados_distintos": 4742,
+   "assinado_em_min": "2026-09-16T17:47:29-03:00",
+   "assinado_em_max": "2026-10-04T17:45:55-03:00"
+  },
+  "2t 241020261329": {
+   "ufs": 28,
+   "logs": 4333,
+   "ilegiveis": 0,
+   "hash_do_log_confere": 4333,
+   "hash_do_conteudo_confere": 4333,
+   "assinaturas_validas": 4333,
+   "valido_ao_assinar": 4333,
+   "certificados_distintos": 4331,
+   "assinado_em_min": "2026-10-10T11:43:14-03:00",
+   "assinado_em_max": "2026-10-24T16:32:27-03:00"
+  },
+  "2t 251020261327": {
+   "ufs": 28,
+   "logs": 4360,
+   "ilegiveis": 0,
+   "hash_do_log_confere": 4360,
+   "hash_do_conteudo_confere": 4360,
+   "assinaturas_validas": 4360,
+   "valido_ao_assinar": 4360,
+   "certificados_distintos": 4358,
+   "assinado_em_min": "2026-10-10T11:43:14-03:00",
+   "assinado_em_max": "2026-10-25T16:29:59-03:00"
+  }
+ },
+ "titular": {
+  "chaveAssinaturaDesktop": 18201
+ },
+ "emissor": {
+  "Coruscant_Assinatura": 18201
+ },
+ "algoritmo_hw": {
+  "rsa-2048": 18201
+ },
+ "algoritmo_sw": {
+  "cepesc, usuário SEVIN, chaves 202607021654": 18201
+ },
+ "algoritmo_do_emissor": {
+  "2b0601040182dc2c0201": 18201
+ },
+ "aki": {
+  "538424b219bb0a99bf7b03b5951b1487e8d4d27ea0b532ddd8b2203756b657da": 18201
+ },
+ "serial_do_emissor": {
+  "12": 18201
+ },
+ "ac_publicada_que_assinou": {
+  "None": 18201
+ },
+ "certificados": {
+  "distintos": 5589,
+  "nao_antes_min": "2026-09-04T19:00:32+00:00",
+  "nao_antes_max": "2026-10-24T23:13:27+00:00",
+  "nao_depois_min": "2029-09-04T19:00:32+00:00",
+  "nao_depois_max": "2029-10-24T23:13:27+00:00",
+  "validade_dias": {
+   "1096": 5589
+  }
+ },
+ "estacoes": 4907,
+ "estacoes_com_mais_de_uma_chave": 697,
+ "chaves_em_mais_de_uma_estacao": [
+  [
+   "gedai-ue-ba-oficial-ZBA038WKS01-37A498E6-3E311EE2-log.jez",
+   "gedai-ue-ba-oficial-ZBA038WKS01-37A498E6-FE9A96CB-log.jez"
+  ],
+  [
+   "gedai-ue-ba-oficial-ZBA042WKS01-31E52EB8-465339C2-log.jez",
+   "gedai-ue-ba-oficial-ZBA042WKS01-31E52EB8-6B829A36-log.jez"
+  ],
+  [
+   "gedai-ue-go-oficial-ZGO013WKS02-50CB4B6E-0D1CDE6F-log.jez",
+   "gedai-ue-go-oficial-ZGO013WKS02-50CB4B6E-9C49C24C-log.jez"
+  ],
+  [
+   "gedai-ue-mg-oficial-ZMG042STD02-57E804A8-45A70CE2-log.jez",
+   "gedai-ue-mg-oficial-ZMG042STD02-57E804A8-EC8ECC6A-log.jez"
+  ],
+  [
+   "gedai-ue-mg-oficial-ZMG088STD03-2469C516-69F30CF0-log.jez",
+   "gedai-ue-mg-oficial-ZMG088STD03-2469C516-DB86C8BA-log.jez"
+  ],
+  [
+   "gedai-ue-mg-oficial-ZMG103STD02-2663BBAF-42BB99AF-log.jez",
+   "gedai-ue-mg-oficial-ZMG103STD02-2663BBAF-B328F33D-log.jez"
+  ],
+  [
+   "gedai-ue-mg-oficial-ZMG152STD02-7261A2BC-791FED27-log.jez",
+   "gedai-ue-mg-oficial-ZMG152STD02-7261A2BC-7C027812-log.jez",
+   "gedai-ue-mg-oficial-ZMG152STD02-7261A2BC-968E8AD3-log.jez"
+  ],
+  [
+   "gedai-ue-mt-oficial-ZMT024WKS60540-D3BA0AACDC30D7E47686-516C4DD1-log.jez",
+   "gedai-ue-mt-oficial-ZMT024WKS60540-D3BA0AACDC30D7E47686-E6136F81-log.jez"
+  ],
+  [
+   "gedai-ue-mt-oficial-ZMT024WKS65029-375F5B864993CAE6CA85-27D20897-log.jez",
+   "gedai-ue-mt-oficial-ZMT024WKS65029-375F5B864993CAE6CA85-5CB76474-log.jez",
+   "gedai-ue-mt-oficial-ZMT024WKS65029-375F5B864993CAE6CA85-E06FCB9A-log.jez"
+  ],
+  [
+   "gedai-ue-pa-oficial-ZPA013STD90-1831F21D6CF02BE10C05-81C52E02-log.jez",
+   "gedai-ue-pa-oficial-ZPA013STD92-1831F21D6CF02BE10C05-81C52E02-log.jez"
+  ],
+  [
+   "gedai-ue-pa-oficial-ZPA045STD91-0EA1568701E3E48A51B3-4C6A7A9C-log.jez",
+   "gedai-ue-pa-oficial-ZPA045STD91-0EA1568701E3E48A51B3-C25315FA-log.jez"
+  ],
+  [
+   "gedai-ue-pa-oficial-ZPA092STD69549-38BABC0D-5B3A28EF-log.jez",
+   "gedai-ue-pa-oficial-ZPA092STD69549-38BABC0D-68769B21-log.jez"
+  ],
+  [
+   "gedai-ue-pa-oficial-ZPA092STD69588-20E3786D-1A75BB98-log.jez",
+   "gedai-ue-pa-oficial-ZPA092STD69588-20E3786D-BB293461-log.jez"
+  ],
+  [
+   "gedai-ue-rj-oficial-ZRJ001STD30-751751F7-B722F3A6-log.jez",
+   "gedai-ue-rj-oficial-ZRJ001STD30-751751F7-DEE097E2-log.jez"
+  ],
+  [
+   "gedai-ue-sp-oficial-ZSP110STD15-282D251500CD2EDA0567-A82337DE-log.jez",
+   "gedai-ue-sp-oficial-ZSP110STD15-282D251500CD2EDA0567-A8EA3CC1-log.jez"
+  ],
+  [
+   "gedai-ue-sp-oficial-ZSP301STD04-4F948E59-D8A91C8D-log.jez",
+   "gedai-ue-sp-oficial-ZSP301STD04-4F948E59-E200EB11-log.jez"
+  ],
+  [
+   "gedai-ue-sp-oficial-ZSP347STD04-07FACA20-0F656640-log.jez",
+   "gedai-ue-sp-oficial-ZSP347STD04-07FACA20-43F9B601-log.jez"
+  ],
+  [
+   "gedai-ue-sp-oficial-ZSP391STD02-0DE1A3DDA75F2BD5E593-16D63F67-log.jez",
+   "gedai-ue-sp-oficial-ZSP391STD02-0DE1A3DDA75F2BD5E593-E1677287-log.jez"
+  ],
+  [
+   "gedai-ue-sp-oficial-ZSP391STD03-9E417EE7D543702C7E61-31FA6B27-log.jez",
+   "gedai-ue-sp-oficial-ZSP391STD03-9E417EE7D543702C7E61-C75232D4-log.jez"
+  ]
+ ],
+ "falhas": []
+}
