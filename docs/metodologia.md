@@ -15,9 +15,9 @@ A severidade de um código diz a prioridade de investigar. O grupo de leitura di
 
 | Grupo | Critério | Códigos e categorias |
 |---|---|---|
-| 1. Indício direto de adulteração | Não deveria ocorrer num sistema íntegro; uma única ocorrência exige explicação | C01, C05, A02, A06; em 2026, `hash_diverge`, `assinatura_invalida`, `hash_assinado_ausente` e `arquivo_ausente_tse` |
-| 2. Inconsistência a investigar | Há explicações legítimas conhecidas; o achado só ganha sentido com o contexto da seção | A01 (já sem o voto em trânsito), A03 (a troca de urna divide o log), E02, E03, M03; em 2026, `votos_divergem` |
-| 3. Operacional ou estatístico | Descreve como o dia de votação transcorreu; sozinho, não é evidência de manipulação | C06, A04, A05, M01, M02, M04, M05, M06, I01 a I06, E01, além das análises agregadas (Benford e outliers) |
+| 1. Indício direto de adulteração | Não deveria ocorrer num sistema íntegro; uma única ocorrência exige explicação | C01, C05, A02, A06; em 2026, `hash_diverge`, `assinatura_invalida` e `hash_assinado_ausente` |
+| 2. Inconsistência a investigar | Há explicações legítimas conhecidas; o achado só ganha sentido com o contexto da seção | A01 (já sem o voto em trânsito), A03 (a troca de urna divide o log), E02, E03, M03; em 2026, `votos_divergem`; em 2022 e 2026, `arquivo_ausente_tse` |
+| 3. Operacional ou estatístico | Descreve como o dia de votação transcorreu; sozinho, não é evidência de manipulação | C06, A04, A05, M01, M02, M04, M05, M06, I01 a I06, E01, além das análises agregadas (Benford e outliers); em 2026, `arquivo_ausente_localizado` |
 
 Critérios usados nos casos de fronteira:
 
@@ -25,6 +25,7 @@ Critérios usados nos casos de fronteira:
 - **A01** fica no grupo 2: até o desconto do voto em trânsito, todas as ocorrências de 2022 eram explicadas por ele.
 - **E01** fica no grupo 3: significa que a verificação não pôde ser feita (arquivo ausente ou ilegível), não que ela falhou.
 - **`votos_divergem`** (2026) fica no grupo 2: compara o BU assinado com o BU lido na coleta de resultados, duas leituras do mesmo boletim; a diferença pode vir de versão republicada ou de contingência.
+- **`arquivo_ausente_tse`** (2022 e 2026) fica no grupo 2: a urna assinou um arquivo que o TSE não publicou. Sem o arquivo não há conteúdo a comparar, e a falta dele não mostra alteração. Quando o arquivo é localizado em outra publicação oficial com o SHA-512 assinado, passa a `arquivo_ausente_localizado`, no grupo 3. Até 21/12/2026 a categoria ficava no grupo 1.
 - **`hash_assinado_ausente`** inclui o caso de um conjunto publicado sem `.vsc`. Fica no grupo 1 porque um BU, RDV ou log publicado sem cobertura da assinatura da urna não pode ser autenticado.
 - **Benford e outliers** ficam no grupo 3: votos por seção não seguem Benford por natureza e seções atípicas existem em qualquer eleição, de modo que os dois testes têm alta taxa de falso positivo em dados eleitorais.
 

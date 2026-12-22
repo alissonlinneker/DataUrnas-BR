@@ -117,11 +117,11 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 | 16 | Dados abertos do TSE x BU | dois turnos, todas as seções | 0 divergências de voto | [Dados abertos](docs/confronto-dados-abertos-2026.md) |
 | 17 | Lista oficial de hashes x programas verificados nos logs | 32 listas; 6.732 logs | Todos os programas de inicialização estão na lista | [Hash do software](docs/hash-software-urna-2026.md) |
 | 18 | Assinatura JWS dos resultados divulgados x soma dos BUs | 5.786 arquivos por turno, dois turnos | 11.572 assinaturas válidas; 0 divergências | [JWS](docs/jws-totalizacao-2026.md) |
-| 19 | Alegações externas ("virada única", "vales igualmente espaçados") | 2022 e 2026 | Explicadas pela ordem geográfica de chegada | [Ordem de envio](docs/ordem-de-envio-viradas-2022-2026.md) |
+| 19 | Alegações externas ("virada única", "vales igualmente espaçados") | 2022 e 2026 | "Vales" de 2022: efeito de ordenar a planilha só pelo segundo (um vale por segundo; somem com empate sorteado). Virada tardia: explicada pela ordem das seções | [Ordem de envio](docs/ordem-de-envio-viradas-2022-2026.md) |
 | 20 | Pacote oficial do 2º turno x arquivos guardados na noite da eleição | 998.356 arquivos | Todos idênticos; nenhum total novo depois de 25/10 | [Verificações externas](docs/verificacoes-externas-2turno-2026.md) |
 | 21 | Imagem do BU x BU e log eleitor a eleitor x BU no pacote completo | 499.207 seções por turno | Votos iguais em todas; diferenças de log explicadas e sem efeito no voto | [Pacote nacional](docs/pacote-nacional-imgbu-logs-2026.md) |
 | 22 | Ordem e horário de chegada dos BUs x voto | 499.205 seções, 2022 de controle | Nenhum sinal de injeção | [Chegada dos BUs](docs/chegada-bus-2026.md) |
-| 23 | Plausibilidade da virada (história, pesquisas, transferências, simulação de fraude, eleitorado x população) | Brasil 1994 a 2026 e 31 casos internacionais | Chance de virada perto de 50% pela margem; fraude concentrada apareceria | [Virada e probabilidades](docs/virada-2026-probabilidades.md) |
+| 23 | Plausibilidade da virada (história, pesquisas, transferências, simulação de fraude, eleitorado x população) | Brasil 1994 a 2026 e 31 casos internacionais | Chance de virada de 30% a 48% pela margem, conforme o modelo; fraude concentrada e feita só no 2º turno apareceria | [Virada e probabilidades](docs/virada-2026-probabilidades.md) |
 | 24 | Zerésima em todas as urnas | 998.354 logs, dois turnos | Nenhum voto antes da zerésima; 2 seções sem zerésima no log publicado por falta do log da urna que abriu a votação | [Zerésima](docs/zeresima-2026.md) |
 | 25 | Coerência entre cargos no mesmo BU e voto dividido | 787.986 BUs (2026 e 2022) | 0 BUs com cargos incoerentes; voto dividido dentro da faixa de 2022 | [Coerência entre cargos](docs/coerencia-cargos-2026.md) |
 | 26 | Últimas seções recebidas no 1º turno (PR, 07/10) | 500 seções do PR | Já somadas no resultado de 05/10; 07/10 é reenvio do mesmo pacote | [Seções tardias do PR](docs/pr-secoes-tardias-1t-2026.md) |
@@ -316,7 +316,7 @@ São lacunas de publicação, não evidência de adulteração. Os pedidos de es
 
 | Grupo | Resultado |
 |---|---|
-| 1. Indício direto de adulteração | Nenhuma ocorrência de C01, C05, A02 ou A06. Na conferência dos arquivos, 1 registro: o RDV não publicado descrito acima. |
+| 1. Indício direto de adulteração | Nenhuma ocorrência de C01, C05, A02 ou A06, e nenhum registro na conferência dos arquivos. O RDV não publicado descrito acima é lacuna de publicação, já resolvida, e deixou este grupo em 21/12/2026. |
 | 2. Inconsistência a investigar | Nenhuma ocorrência de A01. 2 A03 (votos no log diferentes do BU), nas seções em que o pacote publicado não traz o log da urna que recebeu parte dos votos (BA 39934/0183/0175 e SP 71072/0002/0035; ver a [investigação](docs/investigacao-log-bu-2026.md)). 31 M03 (abertura não encontrada no log), todas em seções com BU do sistema de apuração (votação por cédula), cujo log não tem abertura de urna. |
 | 3. Operacional ou estatístico | I04 177.616, I03 35.631, C06 28.255 (23.488 de severidade média e 4.767 alta), I05 3.794, I06 3.064, I01 2.902, I02 2.693, A04 1.015, M04 563, M06 533, A05 88, M05 86, M02 33. |
 
@@ -506,7 +506,7 @@ A letra do código indica a família do achado (C, A, M e I por gravidade; E par
 | A02 | Alta | Votos computados de um cargo excedem o comparecimento | Integridade da contagem |
 | A06 | Alta | Comparecimento diferente entre cargos da mesma eleição na seção | Eleitor vota em todos os cargos na mesma sessão |
 
-Na auditoria de integridade de 2026 (arquivos publicados conferidos com o `.vsc` de cada urna), entram neste grupo as categorias `hash_diverge` (SHA-512 diferente do assinado, equivalente ao C01), `assinatura_invalida` (assinatura da urna inválida), `hash_assinado_ausente` (BU, RDV ou log publicado sem hash assinado) e `arquivo_ausente_tse` (arquivo assinado pela urna que não aparece na publicação).
+Na auditoria de integridade de 2026 (arquivos publicados conferidos com o `.vsc` de cada urna), entram neste grupo as categorias `hash_diverge` (SHA-512 diferente do assinado, equivalente ao C01), `assinatura_invalida` (assinatura da urna inválida) e `hash_assinado_ausente` (BU, RDV ou log publicado sem hash assinado).
 
 ### 2. Inconsistência a investigar
 
@@ -519,6 +519,8 @@ Na auditoria de integridade de 2026 (arquivos publicados conferidos com o `.vsc`
 | M03 | Média | Log com mais de 100 entradas e sem evento de abertura | | Log incompleto ou de urna substituída |
 
 Em 2026 entra aqui também `votos_divergem`: os votos do BU assinado não conferem com os do BU lido na coleta de resultados. São duas leituras do mesmo boletim, e a diferença pode vir de uma versão republicada ou de contingência.
+
+Nas duas eleições entra aqui `arquivo_ausente_tse`: arquivo que a urna assinou e o TSE não publicou. É lacuna de publicação: sem o arquivo não há conteúdo a conferir, e a falta dele não mostra alteração. São 173 arquivos em 2022. O único caso de 2026, um RDV do MA, foi localizado no pacote oficial com o SHA-512 assinado pela urna e conta no grupo 3, como resolvido.
 
 ### 3. Operacional ou estatístico
 

@@ -538,10 +538,9 @@ def secao_registro_divergencias(registro: list[dict], pasta: Path) -> str:
         if cat == "arquivo_ausente_tse":
             p.append("O `aux.json` da seção não lista o arquivo e o endereço dele responde HTTP 404. O BU e o "
                      "log publicados conferem com o que a urna assinou, a assinatura da urna é válida e os votos "
-                     "do BU assinado são os mesmos do BU da coleta. O que falta é o próprio arquivo na "
-                     "publicação, de modo que ele não pode ser conferido. A categoria pertence ao grupo 1 por "
-                     "definição (a urna assinou um arquivo que não aparece na publicação), mas o quadro é de "
-                     "lacuna de publicação a ser informada ao TSE, sem indício de alteração de conteúdo.\n")
+                     "do BU assinado são os mesmos do BU da coleta. O que faltava era o próprio arquivo na "
+                     "publicação por seção. A categoria é do grupo 2: é lacuna de publicação a ser informada "
+                     "ao TSE, e a falta do arquivo não mostra alteração de conteúdo.\n")
     return "\n".join(p)
 
 
@@ -623,12 +622,17 @@ def secao_auditoria(aud: dict | None, registro: list[dict]) -> str:
     p.append(_tabela(["Grupo", "Códigos encontrados", "Ocorrências", "Seções"], resumo_g,
                      ["---", "---", "---:", "---:"]) + "\n")
     g1 = sorted(c for c, g in ref.ISSUE_GRUPOS.items() if g == "adulteracao")
-    n_reg = len(registro)
+    n_ausentes = sum(d.get("categoria") == "arquivo_ausente_tse" for d in registro)
+    # A signed file that was not published is a publication gap, never group 1.
+    n_reg = sum(ref.INTEGRIDADE_CATEGORIAS.get(d.get("categoria"), ("", "", ""))[1] == "adulteracao"
+                for d in registro if d.get("categoria") != "arquivo_ausente_tse")
     p.append(f"**Grupo 1 (indício direto de adulteração).** Nenhuma ocorrência de {', '.join(g1)} no BU e no log "
              "de 2026: nenhum BU com votos acima dos aptos ou do comparecimento, nenhum comparecimento diferente "
              "entre cargos e nenhum SHA-512 divergente. Na conferência dos arquivos, as categorias do grupo 1 "
-             f"somam {_plural(n_reg, 'registro', 'registros')}"
-             + (": o RDV assinado e não publicado descrito em [Divergências](#divergências)." if n_reg else ".")
+             + (f"somam {_plural(n_reg, 'registro', 'registros')}, em [Divergências](#divergências)." if n_reg
+                else "não têm registro.")
+             + (" O RDV assinado e não publicado, descrito em [Divergências](#divergências), é do grupo 2 e foi "
+                "localizado depois no pacote oficial." if n_ausentes else "")
              + "\n")
     sub2 = por[por["grupo"] == "investigar"]
     if not sub2.empty:

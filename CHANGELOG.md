@@ -16,6 +16,20 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Ilustração do veredicto: lista as 33 verificações (parava na 27), corrige a linha do tempo e informa que os relatórios do Teste de Integridade foram lidos.
 - Assinatura de software descrita como da família Dilithium, nível 5, porque o teste não separa o Dilithium5 do ML-DSA-87.
 - Relatório do CE no Teste de Integridade: retirada uma menção a risco de fraude que vinha de reconhecimento de texto e não pôde ser conferida.
+- Ordem de envio: os "vales" de 2022 eram atribuídos a lotes de um mesmo município. Eram efeito do desempate por UF e município entre seções do mesmo segundo. As janelas de 10 e 30 minutos passam a ser publicadas.
+- Virada e probabilidades: a chance de virada pela margem do 1º turno passa de "perto de 50%" para 30% a 48%, conforme o modelo.
+- Cenários de inversão: o "mínimo de urnas" usava a média por urna. O mínimo real é 8.478 urnas com 100% dos votos trocados (antes 17.210) e 18.071 com 50% (antes 34.419).
+- Biometria: o controle de 2022 do voto sem digital deixava de fora os liberados à mão. A parcela de 2022 passa de 16,00% e 16,07% para 24,7% e 24,1%. O limite de 200 mil votos passa a valer só para inserção concentrada em 20% das seções.
+- Simulação de fraude: passa a desfazer a troca (antes somava uma fraude ao resultado publicado) e a declarar que é cega à troca feita nos dois turnos.
+- Forense: a contagem de grupos com p < 0,001 no último dígito, que daria zero com qualquer dado, foi trocada pelo menor p e por correção para muitos testes.
+- Dados abertos: o campo `QT_ELEI_BIOM_SEM_HABILITACAO` do BU na web corresponde aos habilitados por ano de nascimento do BU, sem divergência. O texto dizia que não correspondia a nenhum campo.
+- Painel: arquivo assinado pela urna e não publicado pelo TSE passa do grupo 1 (indício direto de adulteração) para o grupo 2, em 2022 e 2026, porque a falta do arquivo não mostra alteração. O painel de 2026 contava 1 indício e passa a 0: o RDV do MA está no pacote oficial e confere com a assinatura da urna. O painel de 2022 passa a contar os 173 arquivos ausentes, que não mostrava.
+- Painel de 2022: a taxa de reinícios passa a contar seções, e não eventos: 15,5% no 1º turno (antes 19,8%) e 13,6% no 2º (antes 16,9%).
+- Painel de 2022: retirada a afirmação falsa de que os modelos antigos predominam no Norte e no Nordeste e a UE2020 no Sul e no Sudeste.
+- Painel de 2022: com filtro de estado, modelo ou tipo de urna, o resultado do recorte não é mais comparado com o nacional, o que gerava um alerta falso de desvio.
+- Referência oficial do 2º turno de 2022: válidos 118.552.353 (antes 118.556.778), brancos 1.769.678 (antes 1.958.988), nulos 3.930.765 (antes 3.736.630) e abstenção 32.200.558 (antes 32.201.215). Nenhuma página exibia esses campos.
+- Painel de 2022: a página de reinícios não falha mais em recorte pequeno, os municípios aparecem com nome e o cache em disco é refeito quando o banco muda.
+- Painel: o veredicto de 2026 mostra o prazo de 07/01/2027 e o mesmo texto do documento, com teste que compara os dois.
 - Data da versão 0.3.0: 02/11/2026, a da etiqueta e da release, e não 30/10/2026.
 - Verificação 15 do veredicto: 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à totalização da própria seção, ligada na maioria dos casos a relógio de urna adiantado.
 - Revisão dos documentos de 2026: hora da totalização final (23:26:38), contagem completa dos votos depois das 17h (34.747), pior caso do efeito do modelo de urna (477.208 votos), escopo da linha do tempo, indicadores forenses maiores que em 2022, relógio adiantado na zona 0053 de MT no 1º turno e erro de assinatura em que a votação seguiu (SP 71072/0389/0154).
@@ -34,6 +48,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
 - Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
 - As pendências para o TSE passam de 12 para 13.
+
+### Alterado
+
+- Integração contínua: todas as páginas de 2022 são executadas com um banco sintético.
+- Imagem: base fixada por digest e dependências com versão e hash exatos em `requirements-image.txt`.
+- Deploy só a partir da main, com o token fora da linha de comando do git.
 - Confronto da correspondência efetivada do 2º turno com os BUs (`docs/confronto-dados-abertos-2026.md`, seção 4.7): urna e código de carga iguais nas 499.207 seções; as 17 seções assinadas por outra urna constam como BU gerado pelo Recuperador de Dados.
 
 ## [0.3.0] - 2026-11-02
