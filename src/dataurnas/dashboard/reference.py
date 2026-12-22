@@ -195,6 +195,13 @@ INTEGRIDADE_CATEGORIAS: dict[str, tuple[str, str, str]] = {
                        "Compara duas leituras do BU; a diferença pode vir de versão republicada ou de contingência."),
 }
 
+# 2022 sections whose log was not read when the database was compiled
+# (docs/metodologia.md): their zero reboots mean "unknown", not "none".
+NOTA_LOG_2022 = (
+    "Número mínimo: em 19.354 das 941.987 seções da base de 2022 o log não foi lido na compilação (elas "
+    "aparecem com 0 voto no log), e os reinícios delas ficaram de fora. Votos e totais não mudam."
+)
+
 NOTA_AUSENTES_2022 = (
     "Sem filtro de seção ou de inconsistência, o grupo 2 inclui os arquivos que a urna assinou e que não estão "
     "no pacote de dados abertos do TSE (173 nos dois turnos, 162 deles do exterior). É lacuna de publicação: "

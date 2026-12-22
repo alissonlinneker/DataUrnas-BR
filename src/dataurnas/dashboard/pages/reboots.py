@@ -3,6 +3,7 @@
 import streamlit as st
 import plotly.graph_objects as go
 
+from dataurnas.dashboard.reference import NOTA_LOG_2022
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import show_chart
 from dataurnas.dashboard.components.errors import show_error
@@ -13,7 +14,7 @@ from dataurnas.dashboard.components.tables import show_df
 def tab_reboots_impact(store, f):
     """Aba Impacto de Reboots na votação."""
     st.subheader("Impacto de Reboots na Votação")
-    st.caption("Análise comparativa entre seções com e sem reinicializações")
+    st.caption("Análise comparativa entre seções com e sem reinicializações. " + NOTA_LOG_2022)
 
     # Distribuição de votos: reboot vs não-reboot
     st.markdown("### Distribuição de Votos: Com Reboot vs Sem Reboot")

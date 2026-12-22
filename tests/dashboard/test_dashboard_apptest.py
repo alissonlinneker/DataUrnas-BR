@@ -46,6 +46,9 @@ def dados_2022():
     dados = _dados_sinteticos()
     secoes = dados["secoes"]
     secoes.loc[secoes["uf"] == UF_SEM_REBOOT, "reboots"] = 0
+    secoes.loc[(secoes["uf"] == "rs") & (secoes["reboots"] == 0), "votos_log"] = 0  # log not read
+    dados["totais_cargo"].loc[dados["totais_cargo"]["cargo"] == "Governador", "cargo"] = "Cargo 8"
+    dados["votos"].loc[dados["votos"]["cargo"] == "Governador", "cargo"] = "Cargo 8"
     return dados
 
 
@@ -86,6 +89,26 @@ def test_paginas_2022_rodam_sem_excecao(monkeypatch, banco_2022, modulo, funcao,
 def test_reboots_em_recorte_sem_reinicio(monkeypatch, banco_2022):
     at = _abrir_2022(monkeypatch, banco_2022, "reboots", "tab_reboots_impact", ufs=[UF_SEM_REBOOT])
     assert any("Dados insuficientes" in i.value for i in at.info)
+
+
+def test_secao_com_log_nao_lido_nao_conta_como_sem_reboot(monkeypatch, banco_2022):
+    from dataurnas.dashboard.filters import Filters
+    from dataurnas.dashboard.state import analysis, get_store
+
+    monkeypatch.setenv("DATAURNAS_DB_PATH", str(banco_2022))
+    store, f = get_store(), Filters.build(ufs=["rs"])
+    assert set(analysis.reboot_vote_distribution(store, f)["grupo"]) == {"Com Reboot"}
+    linha = analysis.reboot_by_state(store, f).iloc[0]
+    assert linha["pct_lula_reboot"] > 0 and linha["pct_lula_normal"] != linha["pct_lula_normal"]  # NaN
+    outra = analysis.reboot_vote_distribution(store, Filters.build(ufs=["sp"]))
+    assert set(outra["grupo"]) == {"Com Reboot", "Sem Reboot"}
+
+
+def test_votacao_mostra_deputado_distrital(monkeypatch, banco_2022):
+    at = _abrir_2022(monkeypatch, banco_2022, "votacao", "tab_votacao")
+    next(s for s in at.selectbox if s.label == "Cargo").select("Deputado Distrital").run()
+    assert not at.exception
+    assert not [i.value for i in at.info if "Nenhum voto nominal" in i.value]
 
 
 def test_veredicto_filtrado_nao_compara_com_o_resultado_nacional(monkeypatch, banco_2022):

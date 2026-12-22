@@ -7,7 +7,7 @@ from dataurnas.dashboard import integridade2026 as ig
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.ui import grupos_resumo, severity_line
 from dataurnas.dashboard.filters import TURNO_LABELS
-from dataurnas.dashboard.reference import NOTA_AUSENTES_2022, TSE_2022, contar_por_grupo
+from dataurnas.dashboard.reference import NOTA_AUSENTES_2022, NOTA_LOG_2022, TSE_2022, contar_por_grupo
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_num, fmt_pct
 from dataurnas.dashboard.components.tables import show_df
@@ -272,6 +272,7 @@ def tab_veredicto(store, f):
 
         for nivel, desc in riscos:
             severity_line(nivel, desc)
+        st.caption(f"Reboots: {NOTA_LOG_2022}")
 
     with col2:
         st.markdown("**Resumo de Issues**")
@@ -618,7 +619,7 @@ def tab_veredicto(store, f):
             "titulo": "Reinicialização durante a votação (C06)",
             "descricao": (
                 f"**{fmt_int(total_reboots)} reboots** em {fmt_int(secoes_reboot)} de {fmt_int(total_secoes)} "
-                f"seções ({fmt_pct(pct_reboot, 1)}). Urnas reiniciando durante a votação representam "
+                f"seções ({fmt_pct(pct_reboot, 1)}). {NOTA_LOG_2022} Urnas reiniciando durante a votação representam "
                 f"uma vulnerabilidade de disponibilidade. Embora os votos já computados "
                 f"sejam preservados (segundo o TSE), o processo de reinício pode causar "
                 f"filas, inibir eleitores e potencialmente expor a urna a vetores de ataque."
@@ -654,7 +655,8 @@ def tab_veredicto(store, f):
                 f"{int(div_log)} seção(ões) apresentaram divergência entre o número "
                 f"de votos registrados no log e o total do boletim de urna. "
                 f"Quase todas ocorreram em urnas do tipo 'reservaSecao' (5.040 de 5.047 "
-                f"na base completa), o que é compatível com a divisão do log entre duas urnas. "
+                f"na base completa), porque a compilação da base de 2022 leu só o log da segunda urna: em 13 de "
+                f"13 dessas seções conferidas com o leitor corrigido, o log coincide com o BU. "
                 f"As 7 em seções normais não têm essa explicação e pedem conferência do log."
             ),
             "risco": "BAIXO",

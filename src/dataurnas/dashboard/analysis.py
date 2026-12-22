@@ -620,6 +620,11 @@ def outlier_summary(store, f) -> pd.DataFrame:
 # 3. Análise de Impacto de Reboots
 # ============================================================
 
+# False when the section has votes but none in the log: the log was not read, so
+# the reboot count is unknown (docs/metodologia.md). A rebuilt database has NULL.
+_LOG_LIDO = "(s.reboots IS NOT NULL AND (s.votos_log > 0 OR s.comparecimento = 0))"
+
+
 def reboot_vote_distribution(store, f) -> pd.DataFrame:
     """Distribuição de votos para Presidente em seções com/sem reboot.
 
@@ -629,8 +634,9 @@ def reboot_vote_distribution(store, f) -> pd.DataFrame:
     cols = ["grupo", "candidato", "votos", "pct"]
 
     df = votos_13_22_por_grupo(
-        store, f, "CASE WHEN s.reboots > 0 THEN 'Com Reboot' ELSE 'Sem Reboot' END",
+        store, f, f"CASE WHEN s.reboots > 0 THEN 'Com Reboot' WHEN {_LOG_LIDO} THEN 'Sem Reboot' END",
     )
+    df = df[df["grupo"].notna()].copy()  # log not read: the section belongs to neither group
 
     if df.empty:
         return _empty_df(cols)
@@ -678,7 +684,7 @@ def reboot_by_state(store, f) -> pd.DataFrame:
     votos_df = store.query_df(f"""
         SELECT
             s.uf,
-            CASE WHEN s.reboots > 0 THEN 'reboot' ELSE 'normal' END AS grupo,
+            CASE WHEN s.reboots > 0 THEN 'reboot' WHEN {_LOG_LIDO} THEN 'normal' END AS grupo,
             SUM({_P13}) AS lula,
             SUM({_P13} + {_P22}) AS total
         FROM {_pres_join(store)}
