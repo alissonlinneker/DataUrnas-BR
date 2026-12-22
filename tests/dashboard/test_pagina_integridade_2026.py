@@ -19,6 +19,12 @@ from dataurnas.dashboard import integridade2026 as ig  # noqa: E402
 TRAVESSOES = (chr(0x2014), chr(0x2013))
 
 
+@pytest.fixture(autouse=True)
+def restaurar_modulo(monkeypatch):
+    """AppTest runs in this process: undo what its script replaces, or the next tests would see it."""
+    monkeypatch.setattr(ig, "integ_dir", ig.integ_dir)
+
+
 @pytest.fixture
 def pasta(tmp_path):
     return sint.gerar(tmp_path / "integridade")

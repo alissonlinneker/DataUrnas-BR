@@ -23,6 +23,13 @@ import integridade_sintetica as sint  # noqa: E402
 from dataurnas.dashboard import integridade2026 as ig  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def restaurar_modulo(monkeypatch):
+    """AppTest runs in this process: undo what its script replaces, or the next tests would see it."""
+    for nome in ("integ_dir", "_abrir_url"):
+        monkeypatch.setattr(ig, nome, getattr(ig, nome))
+
+
 def _publicar_mod():
     path = ROOT / "scripts" / "ele2026" / "publicar_catalogo.py"
     spec = importlib.util.spec_from_file_location("publicar_catalogo", path)

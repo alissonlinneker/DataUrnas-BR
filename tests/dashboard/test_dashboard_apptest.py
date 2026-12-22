@@ -463,6 +463,9 @@ def test_comparacao_com_2022_exclui_o_exterior_dos_dois_anos():
 
 
 def test_pagina_2022_sem_banco_mostra_estado_vazio(monkeypatch, tmp_path):
+    from dataurnas.dashboard import state
+
+    monkeypatch.setattr(state, "candidate_db_paths", state.candidate_db_paths)  # undo the script's change below
     script = (
         "import sys\n"
         f"sys.path.insert(0, {str(SRC)!r})\n"
