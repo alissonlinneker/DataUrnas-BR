@@ -17,7 +17,7 @@ UFS_ARG := $(if $(UFS),--ufs $(UFS),)
 
 .DEFAULT_GOAL := help
 
-.PHONY: help venv install lint format-check test test-cov build-db dashboard \
+.PHONY: help venv install lint test test-cov build-db dashboard \
 	fetch-2026 fetch-2026-resultados fetch-2026-secoes consolidate-2026 reconcile-2026 \
 	docker-build docker-run clean
 
