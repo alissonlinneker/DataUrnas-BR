@@ -216,7 +216,8 @@ def cmd_coletar(a: argparse.Namespace) -> None:
                         texto = texto_log(membro(dados, info[1], info))
                         if not texto:
                             raise ValueError(f"unreadable log {info[0]}")
-                        linha = {"turno": turno, **dict(zip(CHAVE, k)), **contar(texto, turno)}
+                        linha = {"turno": turno, **dict(zip(CHAVE, k, strict=True)),
+                                 **contar(texto, turno)}
                         f.write(json.dumps(linha) + "\n")
                 time.sleep(3)    # lets another reader take the lock
 
@@ -322,7 +323,8 @@ def associacoes(d: pd.DataFrame) -> dict:
                "por_100_votantes": regressao(base, y, ["sem_por_100", "com_por_100"],
                                              "municipio", "comparecimento")}
            for k, (base, y) in testes.items()}
-    for r, p in zip(out.values(), holm([r["principal"]["F"]["p"] for r in out.values()])):
+    ajustados = holm([r["principal"]["F"]["p"] for r in out.values()])
+    for r, p in zip(out.values(), ajustados, strict=True):
         r["principal"]["F"]["p_holm"] = p
     return out
 
@@ -356,6 +358,11 @@ def cmd_resumir(a: argparse.Namespace) -> None:
         sem = g.manual_log.ge(10) & g.com_mesario.eq(0)
         r["secoes_com_10_ou_mais_e_nenhuma_identificada"] = int(sem.sum())
         r["secoes_sem_nenhuma_falha_de_identificacao"] = int(g.sem_mesario.eq(0).sum())
+        # each "new" finger matched no registered one and no unknown one stored before it
+        muitas = g.digital_nova.ge(5)
+        r["secoes_com_5_ou_mais_digitais_novas"] = int(muitas.sum())
+        r["sem_mesario_nessas_secoes"] = int(g.sem_mesario[muitas].sum())
+        r["secoes_sorteadas_sem_log"] = (N_ORIGINAL if nome == "original" else N_AMPLIADA) - len(g)
         por = {}
         for c in ("modelo_urna", "mesarios_registrados", "urnas_com_voto", "uf"):
             por[c] = {str(v): razao(h.sem_mesario, h.manual_log, len(q))

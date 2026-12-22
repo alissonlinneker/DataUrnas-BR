@@ -1,6 +1,7 @@
 """Manual releases by outcome in the log, ratio estimate and the weighted regression."""
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,11 @@ import pytest
 _P = Path(__file__).resolve().parents[2] / "scripts" / "ele2026" / "liberacao_manual_amostra.py"
 _spec = importlib.util.spec_from_file_location("liberacao_manual_amostra", _P)
 L = importlib.util.module_from_spec(_spec)
+# The script puts scripts/ele2026 on sys.path, which would shadow the modules of
+# the same name in scripts/ele2022 used by other tests.
+_path = sys.path[:]
 _spec.loader.exec_module(L)
+sys.path[:] = _path
 
 NOVA = ("Não encontrou digital coletada em nenhum dos arquivos, "
         "vai salvar a digital em novo arquivo.")
