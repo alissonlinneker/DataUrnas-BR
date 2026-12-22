@@ -1,14 +1,21 @@
 # Certificado vencido da AC URNA e urnas trituradas
 
-Análise de 18/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros) e [Nuvo News](https://www.nuvonews.com.br/noticia/apos-investigacao-independente-tse-reconhece-que-manteve-certificado-digital-de-urnas-vencido)). Segundo elas, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado da AC URNA, vencido em 18/07/2026, não foi renovado nem substituído e foi usado "em caráter excepcional". Este projeto não teve acesso ao e-mail original. Nenhuma explicação do TSE foi usada como prova: as conclusões abaixo saem dos arquivos assinados pelas urnas.
+> **Prazo para agir: 07/01/2027.** É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01. Ver o [checklist](#checklist-o-que-precisa-ser-preservado-e-respondido).
+
+Análise de 18/12/2026, revista em 21/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros) e [Nuvo News](https://www.nuvonews.com.br/noticia/apos-investigacao-independente-tse-reconhece-que-manteve-certificado-digital-de-urnas-vencido)). Segundo elas, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado da AC URNA, vencido em 18/07/2026, não foi renovado nem substituído e foi usado em caráter excepcional.
+
+**A posição do TSE.** Segundo as mesmas reportagens, o tribunal afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. O Aliados Brasil registra que a resposta não trouxe documentação técnica adicional. O que este projeto conferiu é compatível com parte dessa afirmação: as assinaturas dos arquivos são válidas.
+
+**A fonte é a imprensa.** Este projeto não teve acesso ao e-mail original nem encontrou nota pública do TSE sobre o assunto. As conclusões abaixo saem dos arquivos assinados pelas urnas, não das reportagens.
 
 ## Resposta curta
 
-1. **A falha é real e é do TSE.** Um em cada cinco boletins de 2026 depende de uma autoridade certificadora vencida. São 199.942 boletins nos dois turnos.
-2. **Ela abre uma brecha de controle, mas não há sinal de que alguém a tenha usado.** Nos certificados vistos no 2º turno não há incoerência entre número de série e data, nenhuma urna aparece com dois certificados, e não foi detectada mudança de voto entre os turnos nos locais comparáveis.
-3. **Há uma pergunta nova para o TSE.** Entre o primeiro e o último certificado tardio vistos há 946 números de série, e só 54 aparecem em boletins. Os outros 892 não têm explicação pública.
-4. **As urnas trituradas, segundo a imprensa, são dos modelos 2010 e 2011.** Nenhuma urna desses modelos aparece nos boletins de 2026. Não há lista pública de números de série que permita confirmar quais aparelhos foram destruídos.
-5. **Nada disso prova fraude, e nada disso prova que não houve.** O software que rodou em cada urna continua sem verificação possível por quem está fora do TSE.
+1. **O vencimento está nos arquivos, e a gestão desse certificado cabe ao TSE.** Um em cada cinco boletins de 2026 depende de uma autoridade certificadora vencida. São 199.942 boletins nos dois turnos.
+2. **O peso disso depende da regra de validação.** Se toda a cadeia precisa estar válida na hora da conferência, os 199.942 falham. Se basta a autoridade estar válida quando emitiu o certificado da urna, falham só 98. Não encontramos documento que diga qual regra o TSE usa ([os dois modelos](#os-dois-modelos-de-validação)).
+3. **Ela enfraquece um controle, mas não há sinal de uso indevido.** De cada 10 certificados da AC URNA vistos em 2026, 9 já estavam em boletins de 2022, antes do vencimento. Nenhuma urna aparece com dois certificados, e não foi detectada mudança de voto entre os turnos nos locais comparáveis.
+4. **Há uma pergunta para o TSE.** Entre o primeiro e o último certificado tardio vistos há 946 números de série, e só 54 aparecem em boletins. Os outros 892 são lacunas de numeração: podem ser certificados não usados ou números que nunca foram emitidos.
+5. **As urnas trituradas, segundo a imprensa, são dos modelos 2010 e 2011.** Nenhuma urna desses modelos aparece nos boletins de 2026. Não localizamos lista pública de números de série que permita confirmar quais aparelhos foram destruídos.
+6. **Nada disso prova fraude, e nada disso prova que não houve.** Os dados públicos não permitem verificar o software que rodou em cada urna.
 
 ## Correção de um texto anterior deste projeto
 
@@ -22,36 +29,68 @@ O projeto apontou o vencimento em outubro, mas escreveu que a explicação "mais
 | Boletins do 2º turno | 99.957 |
 | Total nos dois turnos | 199.942 |
 | Certificados de urna distintos | 101.756 |
-| Certificados emitidos depois do vencimento | 54 |
+| Certificados com data de emissão posterior ao vencimento | 54 |
 | Boletins assinados com eles, nos dois turnos | 98 |
+
+A data de emissão é a declarada no próprio certificado pela autoridade que o assinou. Nenhum terceiro a confirma.
 
 O relatório do Observatório citado nas reportagens chegou a 199.884 registros, 101.754 certificados, 54 emitidos após o vencimento e 98 ocorrências. Os dois últimos números são iguais aos nossos e os dois primeiros diferem em 58 e 2. Uma das reportagens cita o DataUrnas-BR como fonte, portanto as duas contagens não devem ser tratadas como totalmente independentes.
 
-O vencimento era previsível: os certificados das urnas UE2015 emitidos em 2016 já valiam até 2030, quatro anos além da autoridade que os assinou.
+O vencimento era previsível. Todos os certificados da AC URNA usados no 2º turno passam da validade dela, a começar pelo mais antigo, de julho de 2013, que vale até 08/04/2027. As UE2015 receberam em 2016 certificados que valem até 2030.
+
+O mesmo desenho existe em uma autoridade que ainda está válida: 2.248 certificados da AC UE2020 vistos no 2º turno vencem depois dela (01/07/2037). Na AC UE2022 não há nenhum.
 
 ### O que o vencimento muda
 
-A assinatura matemática continua conferindo: vencer não altera a chave. O que se perde é a garantia de procedimento. Na prática comum de certificação, uma autoridade vencida não emite nem tem novas emissões aceitas. Aqui os boletins foram aceitos e totalizados. Logo, a validade da autoridade não foi tratada como condição obrigatória.
+A assinatura matemática continua conferindo: vencer não altera a chave. O que se perde é a garantia de procedimento. Aqui os boletins foram aceitos e totalizados. Logo, ou a validade da autoridade não foi exigida, ou o sistema só a exige no momento da emissão. Neste segundo caso, os 98 boletins com certificado tardio também deveriam ter sido recusados.
 
-Inferência técnica, não fato observado: quem controla a chave da AC URNA consegue criar a identidade de uma urna que passa na conferência da cadeia. Esse risco já existia antes do vencimento, e está na mão do próprio TSE. Com o vencimento, some também a regra que limitava até quando a chave podia ser usada.
+Inferência técnica, não fato observado: quem controla a chave de uma autoridade certificadora consegue criar a identidade de uma urna que passa na conferência da cadeia. Isso vale para qualquer autoridade, vencida ou não, e o risco já existia antes de 18/07/2026. Não há indício de uso indevido. O que o vencimento retira é a data-limite de uso da chave.
+
+### Os dois modelos de validação
+
+As normas técnicas reconhecem mais de uma forma de tratar a validade de uma cadeia. O resultado muda muito entre elas:
+
+| Modelo | O que exige | Boletins de 2026 que falham |
+|---|---|---:|
+| Da RFC 5280 (também chamado de "shell") | Todos os certificados da cadeia válidos no momento da conferência | 199.942 |
+| De cadeia ("chain") | A autoridade válida quando emitiu o certificado da urna | 98, dos 54 certificados tardios |
+
+Fontes: [RFC 5280, seção 6.1.3](https://www.rfc-editor.org/rfc/rfc5280.txt) e [ETSI EN 319 102-1](https://www.etsi.org/deliver/etsi_en/319100_319199/31910201/01.03.01_60/en_31910201v010301p.pdf), que define os dois termos.
+
+- **No modelo de cadeia, os outros 199.844 boletins passam.** Certificados de 5.000 dias, que já nasciam com prazo além do da autoridade, são compatíveis com esse modelo. Isso é uma hipótese: não encontramos documento do TSE que informe a regra adotada.
+- **Os 98 falham nos dois modelos.** São o ponto mais forte desta análise.
+- **Falta um carimbo de tempo de terceiro.** A hora da assinatura vem do relógio da urna, e a data de emissão vem da autoridade. Sem carimbo independente, o arquivo sozinho não prova quando foi assinado. A coleta com data feita por este projeto cobre parte disso.
 
 ### Testes feitos
 
 | Pergunta | Resultado |
 |---|---|
+| Os certificados já existiam antes do vencimento? | Em 9 de cada 10 casos, sim: o mesmo certificado, com o mesmo SHA-256, já estava em arquivo de urna de 2022 (tabela abaixo) |
 | Há incoerência entre número de série e data de emissão? | Não. Nos 99.929 certificados do 2º turno, o número de série e a data seguem a mesma ordem, com 0 inversões |
 | Alguma urna aparece com dois certificados da AC URNA entre o 1º e o 2º turno? | 0 |
 | Os 54 certificados tardios decidiram algo? | Não. No 2º turno são 53 seções, com 7.878 votos para o 13 e 5.580 para o 22 |
 | Os certificados tardios surgiram entre os turnos? | Só 2 dos 53 foram emitidos depois do 1º turno. Outros 44 já tinham sido usados no 1º turno, e 7 foram emitidos antes dele mas só aparecem no 2º |
-| Essas 54 urnas tinham sido usadas em 2022? | Nenhuma aparece nos boletins de 2022. O mesmo vale para as 37 com certificado de 2026 emitido antes do vencimento. O motivo não é conhecido |
+| Essas 54 urnas tinham sido usadas em 2022? | Nenhuma aparece nos boletins de 2022, e isso é o esperado: nos dados, cada número de urna tem um só certificado, e nenhum dos emitidos a partir de novembro de 2022, em qualquer autoridade, aparece em 2022 |
 
-O teste da ordem tem limites: não cobre os 1.827 certificados vistos só no 1º turno, cuja data não foi guardada, e não detecta data falsa coerente com a série. A AC UE2020, que é válida, tem 10 quebras de ordem, portanto uma inversão isolada também não provaria fraude.
+**O melhor controle contra data falsa: os boletins de 2022.** Um certificado que já estava em arquivo de 2022 não pode ter sido criado depois de 18/07/2026.
+
+| AC URNA em 2026 | Já vistos em 2022 | Total | % |
+|---|---:|---:|---:|
+| Certificados distintos | 92.307 | 101.756 | 90,7% |
+| Boletins do 1º turno | 90.787 | 99.985 | 90,8% |
+| Boletins do 2º turno | 90.722 | 99.957 | 90,8% |
+
+Sobram 9.235 boletins do 2º turno sem essa prova: 8.967 com certificado datado de antes de 02/10/2022, 215 entre essa data e o vencimento e 53 depois dele. A prova vale se os pacotes de 2022 que o projeto usou não foram trocados antes do download. Ela trata da idade do certificado e não exclui cópia da chave de uma urna.
+
+**O teste da ordem é mais fraco.** Ele usa dados escritos pela própria autoridade e não detecta data falsa coerente com a série. Não cobre 1.732 certificados vistos só no 1º turno, cuja data não foi guardada; outros 95 têm data e, incluídos, mantêm 0 inversões. A AC UE2020, que é válida, tem 89.423 certificados com data anterior à de algum com número menor, causados por 10 quedas entre números vizinhos. Portanto, uma inversão também não provaria fraude.
+
+**Correções de 21/12/2026.** A versão anterior dizia que o motivo de as 54 urnas não aparecerem em 2022 não era conhecido e dava 1.827 certificados sem data. Também comparava as 0 inversões da AC URNA, contadas de um jeito, com 10 da AC UE2020, contadas de outro. As contas acima usam a mesma medida.
 
 **Reconferência em 18/12/2026:** os arquivos das 53 seções foram baixados de novo do TSE. Os 53 boletins e as 53 assinaturas são idênticos, byte a byte (SHA-512), aos coletados em outubro. Nas 53, o certificado da urna foi assinado pela chave da AC URNA vencida e as assinaturas conferem.
 
-### Os 892 números sem explicação
+### Os 892 números de série sem registro público
 
-Entre o primeiro e o último certificado emitido após o vencimento (20/07 e 19/10/2026) há 946 números de série, e 54 aparecem em boletins. Nas autoridades válidas, no mesmo período, a proporção também é baixa:
+São lacunas de numeração, não certificados que alguém tenha visto. Entre o primeiro e o último certificado com data posterior ao vencimento (20/07 e 19/10/2026) há 946 números de série, e 54 aparecem em boletins. Nas autoridades válidas, no mesmo período, a proporção também é baixa:
 
 | Autoridade | Faixa de séries | Vistos em boletins | % |
 |---|---:|---:|---:|
@@ -59,7 +98,7 @@ Entre o primeiro e o último certificado emitido após o vencimento (20/07 e 19/
 | AC UE2020 | 867 | 64, só 2º turno | 7,4% |
 | AC UE2022 | 1.327 | 151, só 2º turno | 11,4% |
 
-Logo, emitir muito mais certificados do que aparecem em boletins parece rotina (reserva, treinamento, teste e manutenção são explicações possíveis, não confirmadas). O total real pode ser maior ou menor: séries podem ter sido puladas, e outras 106, logo antes da faixa, têm data desconhecida (entre 17 e 20/07). Mesmo assim, só o TSE pode dizer para quais equipamentos foram esses certificados, e deve responder.
+Logo, a maior parte dos números não aparecer em boletins parece rotina (reserva, treinamento, teste e manutenção são explicações possíveis, não confirmadas). Quantos certificados foram de fato emitidos não se sabe: séries podem ter sido puladas, e outras 106, logo antes da faixa, têm data desconhecida (entre 17 e 20/07). Só o registro de emissão do TSE esclarece.
 
 ### As urnas da autoridade vencida votam diferente?
 
@@ -82,7 +121,7 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 
 ## As urnas destruídas
 
-As duas reportagens que motivaram esta análise não falam de destruição de urnas. Outras registram, entre 9 e 13/11/2026, duas semanas depois do 2º turno, uma etapa de **trituração** em Guarulhos (SP) de urnas dos modelos 2010 e 2011 ([Jornal Mais Bragança](https://jornalmaisbraganca.com.br/2026/11/17/justica-eleitoral-inicia-descarte-de-urnas-eletronicas-antigas-em-guarulhos/), [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/)). Nenhuma fonte encontrada menciona queima ou incineração. Os projetos básicos dos contratos não foram lidos, portanto isso não prova que não houve.
+As duas reportagens que motivaram esta análise não falam de destruição de urnas. O recolhimento das urnas antigas começou em fevereiro de 2026, antes da eleição. Segundo o TSE, as usadas em 2026 seguem lacradas e servidores do tribunal acompanham o descarte. Outras reportagens registram, entre 9 e 13/11/2026, uma etapa de **trituração** em Guarulhos (SP) de urnas dos modelos 2010 e 2011 ([Jornal Mais Bragança](https://jornalmaisbraganca.com.br/2026/11/17/justica-eleitoral-inicia-descarte-de-urnas-eletronicas-antigas-em-guarulhos/), [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/)). Nenhuma fonte encontrada menciona queima ou incineração. Os projetos básicos dos contratos não foram lidos, portanto isso não prova que não houve.
 
 Quantidades e datas abaixo vêm da Justiça Eleitoral, diretamente ou pela imprensa. São citadas como alegação, não como prova.
 
@@ -104,7 +143,7 @@ O que os arquivos assinados permitem checar sem depender do TSE:
 
 - **Para 2026:** nenhum boletim dos dois turnos saiu de urna 2009, 2010 ou 2011. Se só esses modelos foram triturados, nenhuma urna que recebeu voto em 2026 foi destruída.
 - **Para 2022:** as urnas UE2010 e UE2011 fizeram 120.683 boletins do 2º turno, 25,6% do total. Os arquivos públicos delas existem e as 120.683 assinaturas conferem. Com a destruição pode se perder a chance de perícia do aparelho, se a memória ainda guardasse dados de 2022, o que não foi verificado.
-- **O que não dá para confirmar:** quais aparelhos entraram na trituradora. Não foi encontrada lista pública de números de série ou de patrimônio, nem laudo, nem notícia de fiscal de fora da Justiça Eleitoral.
+- **O que não dá para confirmar:** quais aparelhos entraram na trituradora. Não foi encontrada lista pública de números de série ou de patrimônio, nem laudo, nem notícia de fiscal de fora da Justiça Eleitoral. Segundo o Jornal Mais Bragança, a empresa deve entregar um relatório conclusivo no término dos trabalhos, previsto para março de 2027. A falta de laudo hoje, portanto, não é descumprimento.
 
 **Teste de coerência nos estados com número publicado.** Se a quantidade entregue fosse menor que a de urnas do modelo vistas nos boletins de 2022, faltariam aparelhos. Não faltam:
 
@@ -132,16 +171,16 @@ Varredura de 19/12/2026 contra o que o TSE serve hoje:
 | Pacotes de hoje x manifesto publicado em 05/11 (tamanho e CRC-32 de cada boletim e de cada assinatura, 56 pacotes) | 1.996.828 | 0 |
 | Boletins do 2º turno: manifesto de novembro x coleta de 25 e 26/10 (SHA-512) | 499.207 | 0 |
 
-Uma releitura completa, que baixa cada arquivo e refaz SHA-512 e assinatura, está em andamento e o resultado será publicado na issue do checklist. O [acervo](acervo-bu-2026.md) guarda o SHA-512 de cada boletim, portanto qualquer troca futura pode ser provada.
+Uma releitura byte a byte, que baixa cada boletim e cada assinatura de novo e refaz o SHA-512, terminou no 2º turno sem nenhuma diferença. O andamento e o resultado do 1º turno ficam na [reconferência, seção 6](reconferencia-dezembro-2026.md#6-releitura-byte-a-byte-dos-boletins). O [acervo](acervo-bu-2026.md) guarda o SHA-512 de cada boletim, portanto qualquer troca futura pode ser provada.
 
 **Limite:** isso prova que o arquivo não mudou depois da coleta. Não prova o que aconteceu dentro da urna antes de o boletim ser gerado.
 
 ## O que ainda poderia ser manipulado sem aparecer aqui
 
 1. **O software da urna.** Um programa alterado geraria boletim, registro de votos e log coerentes e assinados. A assinatura de software não pode ser conferida por fora: o TSE não divulga a chave pública.
-2. **A chave da autoridade certificadora.** Não há registro público de quem a usou depois de 18/07/2026.
-3. **A revogação.** A lista de certificados revogados não é pública.
-4. **A raiz da cadeia.** Os certificados da AC RAIZ UE e da AC URNA v2 não estão publicados.
+2. **A chave da autoridade certificadora.** Não localizamos registro público das emissões feitas com ela depois de 18/07/2026.
+3. **A revogação.** Não localizamos a lista de certificados revogados.
+4. **A raiz da cadeia.** Não localizamos os certificados da AC RAIZ UE e da AC URNA v2.
 
 A verificação mais forte que não depende do TSE continua sendo comparar o boletim impresso na porta da seção com o arquivo publicado. As 98 ocorrências com certificado tardio são boas candidatas para começar.
 
@@ -149,21 +188,32 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 
 > Este projeto é uma auditoria independente de dados públicos. O autor não é advogado, e nada aqui é orientação jurídica. A lista está aberta para que partidos, entidades fiscalizadoras, Ministério Público, advogados, jornalistas e cidadãos decidam o que fazer com ela.
 
-**Prazo: 12/01/2027.** O art. 272 da Resolução TSE 23.751/2026 manda manter lacradas até essa data as urnas de votação e as mídias de carga e de votação, [segundo a própria Justiça Eleitoral](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-urnas-usadas-nas-eleicoes-2026-estejam-sendo-destruidas). Depois disso o deslacramento é permitido, salvo impedimento por ação judicial.
+**Prazo para agir: 07/01/2027.**
+
+| Data | O que acontece | Fonte |
+|---|---|---|
+| **07/01/2027** | Último dia para as entidades fiscalizadoras pedirem verificação dos sistemas depois da eleição, com fatos, indícios e plano de trabalho | [Res. 23.673/2021](https://web.archive.org/web/20261220142126/https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021), art. 51; [calendário, Res. 23.760/2026](https://web.archive.org/web/20261210193208/https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-760-de-2-de-marco-de-2026) |
+| 12/01/2027 | Último dia dos lacres obrigatórios nas urnas e nas mídias de carga e de votação. É também o último dia para as entidades pedirem relatórios e cópias de arquivos com cadeia de custódia | Res. 23.751/2026, art. 272; Res. 23.673/2021, art. 48; [Justiça Eleitoral](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-urnas-usadas-nas-eleicoes-2026-estejam-sendo-destruidas) |
+| 13/01/2027 | Os lacres podem ser removidos e as mídias, formatadas, se o conteúdo não for objeto de processo judicial | Calendário, Res. 23.760/2026 |
+
+**Quem pode pedir a verificação** (Res. 23.673/2021, art. 6º): partidos, federações e coligações, OAB, Ministério Público, Defensoria Pública, Congresso Nacional, CGU, Polícia Federal, SBC, Confea, CNJ, CNMP, TCU e outras entidades e universidades habilitadas pela norma. **O cidadão não está na lista.** O caminho dele é provocar uma dessas entidades a tempo, por exemplo com a [representação ao Ministério Público Eleitoral](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas).
+
+**Cuidado antes de questionar o sistema em juízo ou perante a Justiça Eleitoral.** O art. 85-A da mesma resolução exige indícios substanciais atestados por profissional habilitado e prevê multa por atuação temerária ou má-fé. Procure orientação profissional.
 
 **Preservar**
 
-- [ ] As urnas UE2013 e UE2015 usadas em 2026, começando pelas 54 com certificado emitido após o vencimento. O termo de referência do Pregão TSE 90005/2026 prevê a saída das UE2013 do contrato de manutenção em dezembro de 2026.
+- [ ] As urnas UE2013 e UE2015 usadas em 2026, começando pelas 54 cujo certificado tem data posterior ao vencimento. O termo de referência do Pregão TSE 90005/2026 prevê a saída das UE2013 do contrato de manutenção em dezembro de 2026.
 - [ ] As memórias e mídias dessas urnas, e os registros do sistema que emitiu os certificados.
 - [ ] As urnas UE2010 e UE2011 ainda não trituradas, até a conferência por entidade externa.
 
 **Publicar**
 
-- [ ] O ato que autorizou o uso "excepcional" da AC URNA vencida: data, responsável e justificativa técnica.
+- [ ] O ato que autorizou o uso da AC URNA vencida: data, responsável e justificativa técnica.
+- [ ] A regra de validação adotada: a autoridade precisa estar válida na conferência ou só na emissão? E por que os 98 boletins com certificado tardio foram aceitos?
 - [ ] A data em que o TSE identificou o vencimento, e a justificativa para não renovar.
 - [ ] A razão de a geração de chaves e a compilação ficarem [fora dos testes públicos](testes-publicos-seguranca.md), apesar da recomendação da comissão avaliadora.
 - [ ] O registro de emissão da AC URNA para todas as séries acima de 3452474: série, urna, data, operador e motivo.
-- [ ] A explicação para as 54 urnas com certificado tardio, nenhuma delas vista nos boletins de 2022.
+- [ ] O motivo de cada uma das 54 emissões com data posterior ao vencimento.
 - [ ] A lista de certificados revogados e os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2.
 - [ ] A lista de números de série e de patrimônio das urnas destruídas, por modelo, estado e data.
 - [ ] Os projetos básicos e os laudos de destruição dos contratos TSE 52/2023 e 53/2025, incluindo o tratamento das memórias.
@@ -171,6 +221,7 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 
 **O que qualquer pessoa pode fazer**
 
+- [ ] Enviar a [representação ao Ministério Público Eleitoral](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas) o quanto antes. O pedido de verificação só pode ser feito até 07/01/2027.
 - [ ] Comparar fotos de boletins impressos, afixados na seção, com o arquivo publicado. É o teste mais forte que não depende do TSE.
 - [ ] Pedir os itens acima pela Lei de Acesso à Informação e publicar a resposta. Os [textos prontos](pedidos-lai-tse-2026.md) estão neste repositório. Um pedido com esses pontos foi enviado em 19/12/2026.
 
@@ -181,4 +232,26 @@ uv run --no-project --with duckdb --with pandas --with numpy --with pytz \
   python scripts/ele2026/ac_urna_vencida.py
 ```
 
-Saída: `data/parquet/2026/t2/ac_urna_vencida/resumo.json`. Lista das 53 seções do 2º turno: [certificados do 2º turno](certificados-2turno-2026.md#ac-urna-com-certificado-publicado-vencido). A seção do 1º turno que completa os 54 é PE 24198/0056/0102.
+A tabela dos certificados já vistos em 2022 e a medida de inversões por autoridade saem desta consulta, no DuckDB, a partir da raiz do repositório:
+
+```sql
+CREATE MACRO emissor(x) AS regexp_extract(x, 'CN=([^,]+)', 1);
+CREATE TABLE t1 AS SELECT cert_sha256 h FROM 'data/parquet/2026/integridade/secoes.parquet'
+  WHERE emissor(cert_issuer) = 'AC URNA';
+CREATE TABLE t2 AS SELECT emissor AS ac, cert_sha256 h, ('0x' || serial)::UBIGINT s, not_before::TIMESTAMP nb
+  FROM 'data/parquet/2026/t2/certificados/secoes.parquet';
+CREATE TABLE v22 AS SELECT DISTINCT cert_sha256 h FROM 'data/parquet/2022/integridade/secoes.parquet'
+  WHERE cert_sha256 IS NOT NULL;
+
+SELECT 'boletins 1T' k, count(*) FILTER (h IN (FROM v22)) em_2022, count(*) total FROM t1
+UNION ALL SELECT 'boletins 2T', count(*) FILTER (h IN (FROM v22)), count(*) FROM t2 WHERE ac = 'AC URNA'
+UNION ALL SELECT 'certificados', count(*) FILTER (h IN (FROM v22)), count(*)
+  FROM (SELECT h FROM t1 UNION SELECT h FROM t2 WHERE ac = 'AC URNA');
+
+SELECT ac, count(*) FILTER (nb < maximo) abaixo_do_maximo, count(*) FILTER (nb < anterior) quedas_vizinhas
+FROM (SELECT *, max(nb) OVER (PARTITION BY ac ORDER BY s ROWS UNBOUNDED PRECEDING) maximo,
+             lag(nb) OVER (PARTITION BY ac ORDER BY s) anterior
+      FROM (SELECT DISTINCT ac, s, nb FROM t2)) GROUP BY ac;
+```
+
+Saída do script: `data/parquet/2026/t2/ac_urna_vencida/resumo.json`. Lista das 53 seções do 2º turno: [certificados do 2º turno](certificados-2turno-2026.md#ac-urna-com-certificado-publicado-vencido). A seção do 1º turno que completa os 54 é PE 24198/0056/0102.
