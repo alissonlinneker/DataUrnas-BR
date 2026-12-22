@@ -358,6 +358,11 @@ def verificar_assinatura(bol: BoletimQR, chaves25519: dict, dir_ac: Optional[Pat
                 bol.erros.append("certificado da urna não foi emitido pelas AC do TSE disponíveis")
         else:
             bol.certificado["cadeia"] = "não verificada (sem certificados de AC)"
+            if bol.assinatura_ok:
+                # Anyone can sign with a certificate of their own: without the chain
+                # up to the TSE the signature does not prove where the QR came from.
+                bol.assinatura_ok = None
+                bol.erros.append(f"nenhum certificado de AC em {dir_ac}: a origem da assinatura não foi conferida")
         return
 
     if len(sig) == 64:
@@ -695,7 +700,7 @@ def autoteste() -> int:
         b6 = montar_boletim(fx.read_text(encoding="ascii"), fx.name)
         verificar_assinatura(b6, {}, DIR_AC if DIR_AC.is_dir() else None)
         checa("BU real 2026: cadeia de hash", b6.hash_ok is True)
-        checa("BU real 2026: assinatura Ed521 da urna", b6.assinatura_ok is True)
+        checa("BU real 2026: assinatura Ed521 da urna", b6.assinatura_ok is (True if DIR_AC.is_dir() else None))
         checa("BU real 2026: certificado da urna 2385618",
               re.sub(r"\D", "", b6.certificado.get("cn") or "") == "02385618")
         if DIR_AC.is_dir():
@@ -715,7 +720,8 @@ def autoteste() -> int:
         b8 = montar_boletim(fx2.read_text(encoding="ascii"), fx2.name)
         verificar_assinatura(b8, {}, DIR_AC if DIR_AC.is_dir() else None)
         checa("BU real 2026 (UE2015): cadeia de hash", b8.hash_ok is True)
-        checa("BU real 2026 (UE2015): assinatura ECDSA P-521 da urna", b8.assinatura_ok is True)
+        checa("BU real 2026 (UE2015): assinatura ECDSA P-521 da urna",
+              b8.assinatura_ok is (True if DIR_AC.is_dir() else None))
         if DIR_AC.is_dir():
             checa("BU real 2026 (UE2015): certificado emitido pela AC URNA",
                   "AC URNA" in (b8.certificado.get("cadeia") or ""))
@@ -764,15 +770,22 @@ def main(argv=None) -> int:
 
     chaves = carregar_chaves25519(a.chave_ed25519, a.dir_chaves, a.lista_hashes_chaves)
     boletins = []
+    falha_leitura = False
     for p in arquivos:
         try:
-            for origem, texto in ler_entrada(p):
+            entradas = ler_entrada(p)
+        except (OSError, ValueError) as e:
+            print(f"ERRO lendo {p}: {e}", file=sys.stderr)
+            falha_leitura = True
+            continue
+        for origem, texto in entradas:
+            try:
                 bol = montar_boletim(texto, origem)
                 verificar_assinatura(bol, chaves, a.dir_ac)
-                boletins.append(bol)
-        except (OSError, ValueError, json.JSONDecodeError) as e:
-            print(f"ERRO lendo {p}: {e}", file=sys.stderr)
-            return 2
+            except ValueError as e:  # one damaged QR Code must not cancel the other bulletins
+                bol = BoletimQR(origem=origem, erros=[f"boletim ilegível: {e}"])
+                falha_leitura = True
+            boletins.append(bol)
 
     chaves_sec = [k for k in (chave_secao(b) for b in boletins) if k]
     tse_sec, tse_vot = carregar_tse(chaves_sec, a.secoes, a.votos)
@@ -804,7 +817,9 @@ def main(argv=None) -> int:
             for lin in linhas:
                 w.writerow({**lin, "divergencias": " | ".join(lin["divergencias"]),
                             "erros": " | ".join(lin["erros"])})
-    return 1 if cont.get("DIVERGE") else 0
+    if cont.get("DIVERGE"):
+        return 1
+    return 2 if falha_leitura else 0
 
 
 if __name__ == "__main__":

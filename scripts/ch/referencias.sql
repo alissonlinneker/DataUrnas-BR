@@ -39,8 +39,11 @@ SELECT turno, uf, regiao, municipio, zona, secao, ifNull(modelo_urna, ''),
        ifNull(comp_biometrico, 0),
        parseDateTimeOrNull(hora_abertura, '%d/%m/%Y %H:%i:%s', 'UTC'),
        parseDateTimeOrNull(hora_encerramento, '%d/%m/%Y %H:%i:%s', 'UTC'),
-       ifNull(duracao_min, 0), ifNull(reboots, 0), ifNull(is_reserva, false),
-       ifNull(n_issues, 0)
+       duracao_min,
+       -- No vote in the log of a section with turnout: the log was not read, so
+       -- zero restarts in the Parquet means unknown (docs/metodologia.md).
+       if(ifNull(votos_log, 0) = 0 AND ifNull(comparecimento, 0) > 0 AND reboots = 0, NULL, reboots),
+       ifNull(is_reserva, false), ifNull(n_issues, 0)
 FROM file('ref/2022/secoes.parquet', Parquet);
 
 TRUNCATE TABLE IF EXISTS dataurnas.ref_votos_2022;

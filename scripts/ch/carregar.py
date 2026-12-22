@@ -119,7 +119,7 @@ def inteiro(x: Any) -> Optional[int]:
 
 def dt_coleta(s: Optional[str]) -> Optional[datetime]:
     """'2026-10-26T00:25:38+0000' -> datetime com fuso."""
-    if not s:
+    if not s or not isinstance(s, str):
         return None
     try:
         return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
@@ -332,13 +332,13 @@ def linhas_totais(linhas: Iterable[bytes], origem: str) -> list[tuple]:
     for ln in linhas:
         try:
             r = json.loads(ln)
-        except ValueError:
+            cand = {str(k): int(v or 0) for k, v in (r.get("cand") or {}).items()}
+        except (AttributeError, TypeError, ValueError):  # skipped here, reported by ciclo()
             continue
         abr = txt(r.get("abr")).lower()
         if not abr:
             continue
         nivel, uf, mun = nivel_abr(abr)
-        cand = {str(k): int(v or 0) for k, v in (r.get("cand") or {}).items()}
         sha = r.get("sha256") or hashlib.sha256(ln).hexdigest()
         out.append((
             abr, nivel, uf, mun, sha,
