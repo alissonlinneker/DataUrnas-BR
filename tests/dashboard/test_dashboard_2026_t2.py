@@ -1,5 +1,6 @@
 """2nd round of 2026 and audit verdict: loaders, helpers and the two new pages."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -103,6 +104,36 @@ def test_veredicto_json_coerente_com_os_dados():
     assert rdv["confere"].all()
     texto = (T2 / "veredicto_2026.json").read_text(encoding="utf-8")
     assert chr(0x2014) not in texto and chr(0x2013) not in texto
+
+
+def _normalizar(texto: str) -> str:
+    """Words only: drops Markdown marks, links' labels and the "see document" pointers."""
+    texto = re.sub(r"\[([^\]]*)\]\(([\w./-]+\.md)[^)]*\)", r"\2", texto)
+    texto = re.sub(r"\s*\(ver [\w./-]+\.md\)|; ver [\w./-]+\.md(?=\))", "", texto).replace("docs/", "")
+    return " ".join(re.findall(r"\w+", texto.lower()))
+
+
+def test_veredicto_json_igual_ao_documento():
+    """The page shows the JSON and links to the document: the same text in both."""
+    v = d26.load_veredicto()
+    doc = (ROOT / "docs" / "veredicto-auditoria-2026.md").read_text(encoding="utf-8")
+    secoes = dict(re.findall(r"^## (.+?)\n(.*?)(?=^## |\Z)", doc, flags=re.M | re.S))
+
+    tabela = [[c.strip() for c in ln.strip("| ").split(" | ")]
+              for ln in secoes["O que foi verificado e o resultado"].splitlines() if re.match(r"\| \d+ \|", ln)]
+    assert [[_normalizar(c) for c in ln] for ln in tabela] == [
+        [_normalizar(str(i[k])) for k in ("n", "verificacao", "escopo", "resultado", "documento")]
+        for i in v["verificacoes"]]
+    for titulo, itens in (
+        ("Pendências para esclarecimento do TSE", [p["descricao"] for p in v["pendencias"]]),
+        ("O que não pode ser verificado com dados públicos",
+         [f"{i['titulo']}. {i['descricao']}" for i in v["nao_verificavel"]]),
+    ):
+        no_doc = re.findall(r"^\d+\. (.+)$", secoes[titulo], flags=re.M)
+        assert [_normalizar(x) for x in no_doc] == [_normalizar(x) for x in itens], titulo
+    resumo = _normalizar(secoes["Veredicto"].replace(" (lista no fim)", ""))
+    for texto in (*v["veredicto"].values(), v["prazo"]):
+        assert _normalizar(texto) in resumo, texto
 
 
 # ----------------------------------------------------------------------

@@ -163,6 +163,7 @@ def _persist_mode() -> str | None:
 def _run_analysis(name: str, filters_key, args: tuple, kwargs: tuple, versao: str = ""):
     # ``versao`` (analysis.ANALYSIS_CACHE_VERSION) entra só na chave do cache:
     # mudar a semântica de uma análise invalida o cache persistido em disco.
+    # It also carries the database identity (see CachedAnalysis._versao).
     store = get_store()
     if store is None:
         raise RuntimeError("Banco de dados indisponível")
@@ -180,6 +181,12 @@ class CachedAnalysis:
     Constantes (ex.: ``BENFORD_SECOND_EXPECTED``) são repassadas sem mudança.
     """
 
+    @staticmethod
+    def _versao(store) -> str:
+        """Cache version plus the database identity: rebuilding the database invalidates the disk cache."""
+        info = Path(store.path).stat()
+        return f"{_analysis.ANALYSIS_CACHE_VERSION}:{store.path}:{info.st_size}:{info.st_mtime_ns}"
+
     def __getattr__(self, name: str):
         attr = getattr(_analysis, name)
         if not callable(attr) or name.startswith("_") or isinstance(attr, type):
@@ -190,9 +197,9 @@ class CachedAnalysis:
         def call(store, *args, **kwargs):
             if args and isinstance(args[0], Filters):
                 return _run_analysis(name, args[0].cache_key(), tuple(args[1:]),
-                                     tuple(sorted(kwargs.items())), _analysis.ANALYSIS_CACHE_VERSION)
+                                     tuple(sorted(kwargs.items())), self._versao(store))
             return _run_analysis(name, None, tuple(args), tuple(sorted(kwargs.items())),
-                                 _analysis.ANALYSIS_CACHE_VERSION)
+                                 self._versao(store))
 
         call.__name__ = name
         return call

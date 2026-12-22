@@ -27,6 +27,7 @@ import json
 import logging
 import math
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import duckdb
@@ -124,6 +125,22 @@ def load_resultado_uf(base: Path | None = None) -> pd.DataFrame:
 def load_resultado_municipio(base: Path | None = None) -> pd.DataFrame:
     path = (base or base_dir()) / "resultado_municipio.parquet"
     return pd.read_parquet(path) if path.exists() else pd.DataFrame()
+
+
+@lru_cache(maxsize=1)
+def _nomes_municipios() -> dict[str, str]:
+    df = load_resultado_municipio()
+    return {} if df.empty else {str(c): str(n).title() for c, n in zip(df["cd_mun"], df["nome"], strict=True)}
+
+
+def municipio_rotulo(codigo) -> str:
+    """``Nome (code)`` for a TSE municipality code; any other value comes back unchanged.
+
+    The 2022 database stores only the code. TSE codes are national and stable,
+    so the names published in 2026 also label 2022.
+    """
+    nome = _nomes_municipios().get(str(codigo))
+    return f"{nome} ({codigo})" if nome else codigo
 
 
 def vote_columns(df: pd.DataFrame) -> list[str]:

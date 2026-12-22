@@ -4,6 +4,7 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 
+from dataurnas.dashboard.data2026 import municipio_rotulo
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_GREEN, C_ORANGE, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
@@ -49,7 +50,8 @@ def tab_drilldown(store, f):
     mun_list = mun_df["municipio"].tolist() if not mun_df.empty else []
 
     with col_mun:
-        mun_sel = st.selectbox("Município", options=mun_list, key="drilldown_mun")
+        mun_sel = st.selectbox("Município", options=mun_list, key="drilldown_mun",
+                               format_func=municipio_rotulo)
 
     # 3. Zona
     zona_params = list(f["params"]) + [uf_sel, mun_sel]
@@ -108,7 +110,7 @@ def tab_drilldown(store, f):
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("UF", str(info.get("uf", "-")).upper())
-    c2.metric("Município", str(info.get("municipio", "-")))
+    c2.metric("Município", str(municipio_rotulo(info.get("municipio", "-"))))
     c3.metric("Zona / Seção", f"{info.get('zona', '-')} / {info.get('secao', '-')}")
     c4.metric("Turno", f"{info.get('turno', '-')}o")
 
@@ -333,6 +335,7 @@ def tab_dados_brutos_v2(store, f):
             [""] + mun_list,
             index=0,
             key="brutos_v2_mun",
+            format_func=municipio_rotulo,
         )
     with search_col3:
         search_zona = st.text_input("Filtrar por zona", key="brutos_v2_zona")

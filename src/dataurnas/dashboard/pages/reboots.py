@@ -3,6 +3,7 @@
 import streamlit as st
 import plotly.graph_objects as go
 
+from dataurnas.dashboard.reference import NOTA_LOG_2022
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import show_chart
 from dataurnas.dashboard.components.errors import show_error
@@ -13,7 +14,7 @@ from dataurnas.dashboard.components.tables import show_df
 def tab_reboots_impact(store, f):
     """Aba Impacto de Reboots na votação."""
     st.subheader("Impacto de Reboots na Votação")
-    st.caption("Análise comparativa entre seções com e sem reinicializações")
+    st.caption("Análise comparativa entre seções com e sem reinicializações. " + NOTA_LOG_2022)
 
     # Distribuição de votos: reboot vs não-reboot
     st.markdown("### Distribuição de Votos: Com Reboot vs Sem Reboot")
@@ -48,15 +49,17 @@ def tab_reboots_impact(store, f):
     try:
         corr = analysis.reboot_candidate_correlation(store, f)
         if corr:
-            p_val = corr.get("p_value", 1.0)
-            chi2_val = corr.get("chi2", 0)
+            p_val = corr.get("p_value")  # None when the slice has too little data for the test
+            chi2_val = corr.get("chi2")
             conclusion = corr.get("conclusion", "")
 
             col1, col2 = st.columns(2)
             col1.metric("Chi-Quadrado", f"{fmt_num(chi2_val, 4)}")
             col2.metric("P-Valor", f"{fmt_num(p_val, 4)}")
 
-            if p_val > 0.05:
+            if p_val is None:
+                st.info(f"Resultado: {conclusion}")
+            elif p_val > 0.05:
                 st.success(f"Resultado: {conclusion}")
             elif p_val > 0.01:
                 st.warning(f"Resultado: {conclusion}")
