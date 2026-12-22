@@ -104,7 +104,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 >
 > **Fatos**
 >
-> 1. Os certificados das urnas dos modelos 2013 e 2015 foram emitidos pela autoridade certificadora AC URNA, cujo próprio certificado venceu em 18/07/2026. Ela está na cadeia de 199.942 boletins dos dois turnos. Quase todos os certificados de urna foram emitidos antes dessa data, e 90,7% deles já apareciam em boletins de 2022.
+> 1. Os certificados das urnas dos modelos 2013 e 2015 foram emitidos pela autoridade certificadora AC URNA, cujo próprio certificado venceu em 18/07/2026. Ela está na cadeia de 199.942 boletins dos dois turnos. Quase todos os 101.756 certificados de urna foram emitidos antes dessa data, e 90,7% do total já aparecia em boletins de 2022.
 > 2. Há 54 certificados de urna com data de emissão posterior ao vencimento. Eles foram usados em 98 boletins, que foram totalizados.
 > 3. Os arquivos públicos não permitem provar qual programa estava em execução em cada urna.
 > 4. Relatórios do Teste de Integridade, publicados pelo TSE, registram quatro divergências sem explicação concluída: AP zona 4 seção 68, AP zona 6 seção 134 e RR zona 4 seção 25, no 1º turno, e PA zona 73 seção 807, no 2º turno.
@@ -130,6 +130,6 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > Relatórios técnicos:
 >
 > - Certificado vencido: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/ac-urna-vencida-2026.md
-> - Lista das seções com certificado tardio: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/certificados-2turno-2026.md
+> - Lista das 53 seções do 2º turno com certificado tardio (a do 54º está no relatório acima): https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/certificados-2turno-2026.md
 > - Falhas de controle: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/falhas-de-controle-2026.md
 > - Relatórios do Teste de Integridade: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/teste-integridade-tcu-2026.md
