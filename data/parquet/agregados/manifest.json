@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "definicoes": "eb32b760bf838a14949a9c4dfa88ede1b77123a76fec0f231e46a032bd97210a",
-  "entradas": "8641e3557303b8cea94c9ff5f6244660e1f8a1ab3de245f36279fec059160ba9",
+  "entradas": "37f9ce0803e6c938eeee89f44f4e31ba1f0f18630551eb869026064cde7420bb",
   "tabelas": {
     "agg_presidente_secao": {
       "arquivo": "agg_presidente_secao.parquet",
