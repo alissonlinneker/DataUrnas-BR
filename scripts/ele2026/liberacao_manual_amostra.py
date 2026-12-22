@@ -309,7 +309,10 @@ def associacoes(d: pd.DataFrame) -> dict:
     d["com_por_100"] = 100 * d.com_mesario / d.comparecimento
     a, b = (d[d.turno == t].set_index(CHAVE) for t in (1, 2))
     dif = b.join(a[["F", "voto13", "comparecimento_pct", "sem_por_100", "com_por_100",
-                    "manual_log"]], rsuffix="_1", how="inner")
+                    "manual_log"]].add_suffix("_1"), how="inner")
+    # Exploratory, added after the six tests were read: first round releases cannot
+    # have produced second round votes, so a slope here comes from the section itself.
+    cruzado = regressao(dif.reset_index(), "voto13", ["F_1"], "municipio", "manual_log_1")
     for c in ("F", "voto13", "comparecimento_pct", "sem_por_100", "com_por_100"):
         dif[c] -= dif[c + "_1"]
     dif["manual_log"] = (dif.manual_log * dif.manual_log_1
@@ -326,6 +329,7 @@ def associacoes(d: pd.DataFrame) -> dict:
     ajustados = holm([r["principal"]["F"]["p"] for r in out.values()])
     for r, p in zip(out.values(), ajustados, strict=True):
         r["principal"]["F"]["p_holm"] = p
+    out["exploratorio_voto13_turno2_sobre_F_do_turno1"] = {"principal": cruzado}
     return out
 
 
