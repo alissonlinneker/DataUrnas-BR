@@ -63,7 +63,20 @@ class SignatureParser:
 
         Returns:
             Dict mapeando nome_arquivo -> hash SHA-512 (bytes)
+
+        Raises:
+            ValueError: no file list could be read, so nothing can be verified.
         """
+        file_path = Path(file_path)
+        if file_path.suffix == ".vsc":
+            # The published 2026 files differ from the v2 spec (see parse_vsc)
+            vsc = parse_vsc(file_path.read_bytes())
+            hashes = {a["nome"]: a["hash"] for ent in (vsc["sw"], vsc["hw"])
+                      for a in ent["arquivos"]}
+            if not hashes:
+                raise ValueError("assinatura sem lista de arquivos legível")
+            return hashes
+
         decoded = self.parse(file_path)
         hashes = {}
 
@@ -94,6 +107,8 @@ class SignatureParser:
             except Exception as e:
                 logger.warning("Erro ao decodificar assinatura %s: %s", sig_type, e)
 
+        if not hashes:
+            raise ValueError("assinatura sem lista de arquivos legível")
         return hashes
 
     def verify_file_hashes(
@@ -528,6 +543,11 @@ def verificar_vsc(raw: bytes, arquivos_verificar: set[str] | None = None) -> dic
         out["falhas"].append(f"arquivo de assinatura ilegível: {e}")
         out["assinatura_valida"] = False
         return out
+    _, ini, tam = _ber_tlv(raw, 0)
+    if ini + tam != len(raw):
+        out["motivos"].append(
+            f"arquivo com {len(raw)} bytes e estrutura de {ini + tam}: o excesso ou a falta "
+            "não é coberto por assinatura")
     out["modelo_cod"] = v["modelo_cod"]
     sw, hw = v["sw"], v["hw"]
     for parte, ent in (("SW", sw), ("HW", hw)):
@@ -538,6 +558,17 @@ def verificar_vsc(raw: bytes, arquivos_verificar: set[str] | None = None) -> dic
     for nome in set(hs_sw) & set(hs_hw):
         if hs_sw[nome] != hs_hw[nome]:
             out["falhas"].append(f"{nome}: hash difere entre as partes SW e HW")
+    # Only the HW part is verified here, so a file listed in the SW part alone
+    # has a hash that no verified signature covers.
+    if set(hs_sw) != set(hs_hw):
+        out["motivos"].append("listas de arquivos diferentes nas partes SW e HW")
+    for nome in sorted(arquivos_verificar or ()):
+        if nome in hs_hw:
+            continue
+        if nome in hs_sw:
+            out["falhas"].append(f"{nome}: listado só na parte SW, sem assinatura verificável")
+        else:
+            out["motivos"].append(f"{nome}: ausente da lista de arquivos assinados")
     out["hashes"] = {**hs_sw, **hs_hw}
     alg_sw = sw["algoritmo_assinatura"]
     if alg_sw != "cepesc":

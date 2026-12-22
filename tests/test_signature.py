@@ -1,12 +1,20 @@
 import hashlib
+from pathlib import Path
 
 import pytest
 
 from dataurnas.analyzer.batch import BatchAnalyzer
 from dataurnas.analyzer.integrity import IntegrityAnalyzer
 from dataurnas.models import SpecVersion
+from dataurnas.parsers import ed521, signature
 from dataurnas.parsers.asn1_helper import get_compiler
-from dataurnas.parsers.signature import SignatureParser, modelo_codigo_from_bytes
+from dataurnas.parsers.signature import (
+    SignatureParser,
+    modelo_codigo_from_bytes,
+    verificar_vsc,
+)
+
+FIXTURES_2026 = Path(__file__).parent / "ele2026" / "fixtures"
 
 
 def _entidade_assinatura(compiler, arquivos: dict[str, bytes]) -> dict:
@@ -90,6 +98,79 @@ def test_verificacao_ponta_a_ponta(tmp_path):
     issues = IntegrityAnalyzer().verify_section_hashes(tmp_path)
     por_arquivo = {i.detalhes["arquivo"]: i.codigo for i in issues}
     assert por_arquivo == {"o00406-1.rdv": "C01", "o00406-1.imgbu": "E01"}
+
+
+def test_hashes_dos_dois_turnos_sao_conferidos(tmp_path):
+    for pleito in ("406", "407"):
+        (tmp_path / f"o00{pleito}-1.bu").write_bytes(b"adulterado")
+        (tmp_path / f"o00{pleito}-1.vscmr").write_bytes(
+            make_vscmr_2022({f"o00{pleito}-1.bu": hashlib.sha512(b"bu").digest()}))
+    issues, conferidos = IntegrityAnalyzer().check_section_hashes(tmp_path)
+    assert conferidos == 2
+    assert sorted(i.detalhes["arquivo"] for i in issues) == ["o00406-1.bu", "o00407-1.bu"]
+    issues, conferidos = IntegrityAnalyzer().check_section_hashes(tmp_path, "o00407-1")
+    assert conferidos == 1 and issues[0].detalhes["arquivo"] == "o00407-1.bu"
+
+
+def test_assinatura_ausente_ou_sem_lista_e_e01(tmp_path):
+    issues, conferidos = IntegrityAnalyzer().check_section_hashes(tmp_path)
+    assert (conferidos, [i.codigo for i in issues]) == (0, ["E01"])
+
+    ent = _entidade_assinatura(get_compiler(SpecVersion.V1, "assinatura"), {})
+    ent["conteudoAutoAssinado"] = b"\xff\xff"  # unreadable list in both parts
+    raw = get_compiler(SpecVersion.V1, "assinatura").encode(
+        "EntidadeAssinaturaResultado",
+        {"modeloUrna": "ue2020", "assinaturaSW": ent, "assinaturaHW": ent})
+    (tmp_path / "o00406-1.vscmr").write_bytes(bytes(raw))
+    issues, conferidos = IntegrityAnalyzer().check_section_hashes(tmp_path)
+    assert (conferidos, [i.codigo for i in issues]) == (0, ["E01"])
+
+
+def test_verificar_vsc_arquivo_so_na_parte_sw():
+    """The BU is listed only in the SW part, whose signature cannot be verified."""
+    vsc = (FIXTURES_2026 / "vsc_ac_m01066_z0004_s0077.bin").read_bytes()
+    nome = "o03220ac0106600040077-bu.dat"
+    integro = verificar_vsc(vsc, {nome})
+    assert integro["assinatura_valida"] is True and integro["motivos"] == []
+
+    original = signature.parse_vsc
+
+    def sem_bu_na_hw(raw):
+        v = original(raw)
+        v["hw"]["arquivos"] = [a for a in v["hw"]["arquivos"] if a["nome"] != nome]
+        return v
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(signature, "parse_vsc", sem_bu_na_hw)
+        r = verificar_vsc(vsc, {nome, "inexistente.dat"})
+    assert r["assinatura_valida"] is False
+    assert any(nome in f and "parte SW" in f for f in r["falhas"])
+    assert any("inexistente.dat" in m for m in r["motivos"])
+
+
+def test_verificar_vsc_aponta_bytes_sobrando():
+    vsc = (FIXTURES_2026 / "vsc_ac_m01066_z0004_s0077.bin").read_bytes()
+    r = verificar_vsc(vsc + b"extra", set())
+    assert r["assinatura_valida"] is True
+    assert any("bytes" in m for m in r["motivos"])
+
+
+def test_hashes_do_vsc_de_2026(tmp_path):
+    nome = "o03220ac0106600040077"
+    (tmp_path / f"{nome}-vota.vsc").write_bytes(
+        (FIXTURES_2026 / "vsc_ac_m01066_z0004_s0077.bin").read_bytes())
+    (tmp_path / f"{nome}-bu.dat").write_bytes(
+        (FIXTURES_2026 / "bu_ac_m01066_z0004_s0077.bin").read_bytes())
+    issues, conferidos = IntegrityAnalyzer().check_section_hashes(tmp_path)
+    assert conferidos == 1
+    assert {i.codigo for i in issues} == {"E01"}  # the files not downloaded
+
+
+def test_ed521_recusa_chave_de_ordem_baixa():
+    """With the neutral point as key, R = s*B would validate any message."""
+    neutro = (1).to_bytes(66, "little")
+    assinatura = neutro + bytes(66)  # R = neutral, s = 0
+    assert ed521.verificar(neutro, b"qualquer mensagem", assinatura) is False
 
 
 def test_batch_usa_modelo_da_assinatura(raw_tree):
