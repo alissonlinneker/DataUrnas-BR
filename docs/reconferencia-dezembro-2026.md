@@ -89,9 +89,24 @@ Detalhes em [dados abertos x BU](confronto-dados-abertos-2026.md).
 
 ## 6. Releitura byte a byte dos boletins
 
-Entre 19 e 20/12/2026, cada BU e cada arquivo de assinatura foi baixado de novo dos zips do TSE e teve o SHA-512 comparado com o [acervo de 05/11](acervo-bu-2026.md). Igualdade de SHA-512 significa os mesmos bytes, então a conferência de assinatura feita em novembro continua valendo para o que o TSE serve hoje.
+Entre 19 e 20/12/2026, cada BU e cada arquivo de assinatura foi baixado de novo dos zips do TSE e teve o SHA-512 comparado com o [acervo de 05/11](acervo-bu-2026.md). Igualdade de SHA-512 significa os mesmos bytes, então a conferência de assinatura feita em novembro continua valendo para o que o TSE servia no momento em que cada UF foi lida. As UFs foram lidas em horas e dias diferentes.
 
 - **2º turno, concluído:** 998.414 arquivos nas 28 UFs (499.178 `-bu.dat`, 499.178 `-vota.vsc`, 29 `-busa.dat` e 29 `-sa.vsc`), o mesmo número de linhas do manifesto. **0 diferença, 0 ausente, 0 novo.**
 - **1º turno, em andamento:** AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI e PR concluídos, sem nenhum problema. As demais UFs ainda não têm resultado registrado aqui.
 
-O script lê só os trechos necessários de cada zip (requisições com `Range` e `If-Range`), com no máximo três conexões ao TSE, e para se o zip mudar no meio da leitura.
+**Como essa leitura foi feita.** Um script de uso único leu só os trechos necessários de cada zip (requisições com `Range` e `If-Range`), com no máximo três conexões ao TSE, e comparou o SHA-512 com o manifesto. Ele não registrou o `ETag` de cada zip, e recomeçava a UF se o servidor respondesse com outra versão. Nomes fora do padrão `-bu.dat`, `-busa.dat`, `-vota.vsc` e `-sa.vsc` não eram contados. As linhas de registro de AC, AL, AM e AP do 2º turno (38.884 arquivos) foram refeitas à mão a partir da saída original, então não servem como registro bruto. Por isso essas quatro UFs, e também o exterior, foram lidas de novo com o comando abaixo entre 21 e 22/12: 41.504 arquivos, todos com o SHA-512 do manifesto e assinatura válida. As outras 23 UFs do 2º turno ainda não foram relidas com ele.
+
+**Nomes fora do padrão, conferidos em 21/12.** O índice dos 56 zips foi lido de novo com `conferir_acervo_bu.py confrontar`. Os 1.996.828 BUs e assinaturas têm o tamanho e o CRC-32 do manifesto, e os 56 `ETag` são os mesmos de novembro. Nenhum nome aparece repetido. O 1º turno não tem nenhum arquivo além dos esperados. O 2º turno tem **77 arquivos `.id`** de 47 bytes, em 19 UFs. Todos foram lidos: o conteúdo é só o próprio nome, que é o identificador do pacote de uma seção no portal de resultados. Não têm voto nem assinatura. Em 76 deles o identificador contém por acaso o trecho `-bu` e no outro `-log`, o que sugere que entraram por um filtro de nomes na montagem do zip. Isso é inferência, não informação do TSE.
+
+**Como refazer.** O comando abaixo faz a mesma comparação, verifica de novo as assinaturas e não depende daquele script. A pasta `acervo` precisa dos dois manifestos, dos dois resumos e do `SHA512SUMS` da [versão `acervo-bu-2026`](acervo-bu-2026.md).
+
+```sh
+python scripts/ele2026/conferir_acervo_bu.py conferir --acervo acervo --tse --estado registros --conexoes 3
+```
+
+- **Registro por UF.** Cada turno e UF gera um JSON em `registros`, com `ETag`, `Last-Modified`, tamanho e número de membros do zip, hora da leitura, arquivos esperados, conferidos, novos, ausentes e diferentes, nomes fora do padrão e nomes repetidos.
+- **Retomada.** Se a leitura parar, o mesmo comando continua. Uma UF só é pulada se o registro dela não tem problema, cobre todos os arquivos do manifesto e o zip ainda tem o mesmo `ETag` e tamanho.
+- **Fechamento.** O código de saída é 0 só com as 28 UFs dos dois turnos conferidas e nenhum problema. UF não conferida, nome repetido ou nome fora do padrão conta como problema. Os `.id` só são aceitos quando o tamanho e o CRC-32 provam que o conteúdo é o próprio nome.
+- **Troca do zip.** Todas as requisições ficam presas ao `ETag` visto no começo, e ele é lido de novo no fim. Se o servidor responder com outra versão, a UF é abandonada e registrada como erro, sem misturar as duas. Uma troca feita depois da leitura de uma UF só aparece quando o comando roda de novo e compara os `ETag`.
+
+Código: `scripts/ele2026/conferir_acervo_bu.py`.
