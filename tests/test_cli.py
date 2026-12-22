@@ -35,6 +35,7 @@ def test_analyze_bu(runner, tmp_path, bu_bytes):
     assert res.exit_code == 0, res.output
     assert "Presidente" in res.output
     assert "Nenhuma inconsistência detectada." in res.output
+    assert "None" not in res.output
 
 
 @pytest.mark.parametrize("args", [
@@ -102,7 +103,13 @@ def test_analyze_batch_grava_json(runner, raw_tree, tmp_path, monkeypatch):
     out = tmp_path / "rel.json"
     res = runner.invoke(cli.main, ["analyze", "batch", "-o", str(out)])
     assert res.exit_code == 0, res.output
-    assert out.read_text(encoding="utf-8").startswith("{")
+    relatorio = out.read_text(encoding="utf-8")
+    assert relatorio.startswith("{")
+    # A wrong or empty state must not replace the report with an empty one
+    for uf in ("sao", "rj"):
+        res = runner.invoke(cli.main, ["analyze", "batch", "--uf", uf, "-o", str(out)])
+        assert res.exit_code != 0
+        assert out.read_text(encoding="utf-8") == relatorio
 
 
 def test_db_stats_sem_banco(runner, tmp_path, monkeypatch):
