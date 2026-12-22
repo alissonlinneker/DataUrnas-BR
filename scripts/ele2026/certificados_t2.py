@@ -89,6 +89,11 @@ RELATORIO_PADRAO = ROOT / "docs" / "certificados-2turno-2026.md"
 DIA_T2 = datetime(2026, 10, 25, 12, 0, tzinfo=timezone.utc)
 DIA_T1 = datetime(2026, 10, 4, 12, 0, tzinfo=timezone.utc)
 BSB = timezone(timedelta(hours=-3))
+# Late sections: closed at 17:30:01 (Brasília) or later, compared with ">" on
+# minutes with fraction. Same cut as software_carga_t2.py and gedai_t2.py: 7,611
+# sections. analisar_encerramento_t2.py and impacto_prorrogacao_t2.py count from
+# the minute 17:31 (31 or more): 7,581. The 30 sections between 17:30:01 and
+# 17:30:59 are the whole difference; both figures are published with their rule.
 LIMITE_TARDE_MIN = 30  # minutos depois das 17h de Brasília
 CHAVE = ["uf", "cd_mun", "zona", "secao"]
 TIPOS_VSC = ("vota", "sa")
@@ -510,26 +515,38 @@ def verificar_linha(r: dict, todas_fracao: float = 0.0) -> dict:
     return out
 
 
+def parametros_verif(parte: Path) -> Optional[dict]:
+    """Parameters a verif part was made with (fraction of the sections with every
+    signature checked and SHA-256 of the AC certificates); None if not recorded."""
+    v = (pq.read_schema(parte).metadata or {}).get(b"parametros")
+    return json.loads(v) if v else None
+
+
 def _job_verificar(caminho: str, destino: str, ac_dir: Optional[str],
-                   todas_fracao: float) -> int:
+                   parametros: dict) -> int:
     _init_acs(ac_dir)
     cols = CHAVE + ["hash", "sha512_vsc", "erro", "hw_alg", "bu_nome_vsc"] + PAYLOAD
-    linhas = [verificar_linha(r, todas_fracao)
+    linhas = [verificar_linha(r, parametros["todas_fracao"])
               for r in pq.read_table(caminho, columns=cols).to_pylist()]
-    _gravar(_tabela(linhas, SCHEMA_VERIF), Path(destino))
+    _gravar(_tabela(linhas, SCHEMA_VERIF).replace_schema_metadata(
+        {"parametros": json.dumps(parametros)}), Path(destino))
     return len(linhas)
 
 
 def verificar(saida: Path, ac_dir: Optional[Path], processos: int = 0,
               todas_fracao: float = 0.0, log=print) -> dict:
+    """Checks every extract whose part is missing, older than the extract or made
+    with other parameters (or before the parameters were recorded)."""
     ext = saida / "_partes" / "extrato"
     dest = saida / "_partes" / "verif"
+    acs = AC.carregar_acs(Path(ac_dir)) if ac_dir and Path(ac_dir).exists() else []
+    parametros = {"todas_fracao": todas_fracao, "acs": AC.impressao_acs(acs)}
     jobs = []
     entradas = sorted(ext.glob("*.vsc.parquet"))
     for p in entradas:
         d = dest / p.name.replace(".vsc.parquet", ".verif.parquet")
-        if not _atual(d, p):
-            jobs.append((str(p), str(d), str(ac_dir) if ac_dir else None, todas_fracao))
+        if not _atual(d, p) or parametros_verif(d) != parametros:
+            jobs.append((str(p), str(d), str(ac_dir) if ac_dir else None, parametros))
     log(f"verificar: {len(entradas)} extratos; pendentes: {len(jobs)}")
     if processos <= 0:
         _init_acs(str(ac_dir) if ac_dir else None)
@@ -825,8 +842,9 @@ def comparar_turnos(df: pd.DataFrame, t1: Optional[pd.DataFrame]) -> dict:
     com["_cn"] = com["cn"].str.upper()
     com["_t1_certs"] = com["_cn"].map(t1_por_cn)
     achou = com[com["_t1_certs"].notna()]
-    troca = achou[[(n, c) not in pares for n, c in zip(achou["_cn"], achou["cert_sha256"],
-                                                      strict=True)]]
+    # .loc: with no row at all, a plain [[]] would select zero columns
+    troca = achou.loc[[(n, c) not in pares for n, c in zip(achou["_cn"], achou["cert_sha256"],
+                                                          strict=True)]]
     out["cn_presente_no_t1"] = int(len(achou))
     out["cn_novo_no_t2"] = int(len(com) - len(achou))
     out["mesmo_cn_certificado_diferente_entre_turnos"] = int(len(troca))
@@ -851,10 +869,15 @@ def comparar_turnos(df: pd.DataFrame, t1: Optional[pd.DataFrame]) -> dict:
     out["certificado_nao_visto_no_t1_emitido_apos_t1"] = int((nb > DIA_T1).sum())
     out["lista_emitido_apos_t1"] = _lista(
         novos[nb > DIA_T1], ["secao_id", "cn", "emissor", "not_before", "modelo", "tipo_urna"])
-    out["outra_urna_por_tipo_urna"] = _cont(dif[~dif["mesmo_cn_t1"].astype(bool)]["tipo_urna"])
+    outra = dif[~dif["mesmo_cn_t1"].astype(bool)]
+    out["outra_urna_por_tipo_urna"] = _cont(outra["tipo_urna"])
+    # False or not checked: either way the report cannot say they were all checked
+    out["outra_urna_sem_conferencia"] = int(sum(
+        any(v is not True for v in linha) for linha in outra[
+            ["bu_hash_confere", "assinatura_conteudo_ok", "assinatura_bu_ok", "cadeia_ok"]
+        ].astype(object).itertuples(index=False, name=None)))
     out["lista_outra_urna"] = _lista(
-        dif[~dif["mesmo_cn_t1"].astype(bool)],
-        ["secao_id", "t1_cn", "cn", "tipo_urna", "fechou_tarde"])
+        outra, ["secao_id", "t1_cn", "cn", "tipo_urna", "fechou_tarde"])
     # distribuições do 1º turno (todas as seções com certificado)
     out["distribuicao_t1"] = distribuicao(t1, "t1_emissor", "t1_alg", "t1_modelo")
     return out
@@ -1043,6 +1066,10 @@ def analisar(saida: Path, enc_path: Path = ENC_PADRAO, t1_catalogo: Path = T1_CA
     res = resumir(df, t1, descrever_acs(ac_dir, DIA_T2), fontes or {})
     res["fontes"].update({"encerramento": str(enc_path), "t1_catalogo": str(t1_catalogo),
                           "t1_bu": str(t1_bu)})
+    # what the parts were checked with, not what this run was asked for
+    feitas = {(parametros_verif(p) or {}).get("todas_fracao")
+              for p in (saida / "_partes" / "verif").glob("*.verif.parquet")}
+    res["fontes"]["todas_fracao"] = feitas.pop() if len(feitas) == 1 else sorted(feitas, key=str)
     tab = df.drop(columns=[c for c in COLS_SAIDA_EXCLUIR if c in df.columns])
     for c in tab.columns:  # colunas com tipos mistos (pd.NA e bool) viram boolean
         if tab[c].dtype == object and tab[c].map(lambda v: isinstance(v, bool) or v is pd.NA
@@ -1476,10 +1503,13 @@ def gerar_relatorio(res: dict) -> str:
         a(f"| Idem, emitido depois do 1º turno | "
           f"{_n(tu['certificado_nao_visto_no_t1_emitido_apos_t1'])} |")
         a("")
+        sem = tu["outra_urna_sem_conferencia"]
+        conf = (f"em {_n(sem)} dessas seções o hash, a assinatura ou a cadeia não confere ou não "
+                "pôde ser conferido" if sem else
+                "todas essas seções têm hash, assinatura e cadeia conferidos como as demais")
         a(f"Urna diferente da do 1º turno, por tipo de urna no BU do 2º turno: "
           f"{_rot_cont(tu['outra_urna_por_tipo_urna'])}. A maior parte é urna de reserva "
-          "(`reservaSecao`), isto é, urna substituída; todas essas seções têm hash, assinatura "
-          "e cadeia conferidos como as demais.")
+          f"(`reservaSecao`), isto é, urna substituída; {conf}.")
         a("")
         if tu["lista_certificado_do_t1_em_outra_secao"]:
             a("**Urnas que votaram em outra seção no 1º turno** (mesmo certificado):")
@@ -1536,8 +1566,9 @@ def gerar_relatorio(res: dict) -> str:
       "os arquivos, apenas a assinatura sobre a lista de hashes.")
     a("- **Hora da urna.** A data e a hora da assinatura e da carga são as do relógio da urna, "
       "em hora local; a comparação com a validade do certificado usa tolerância de 3 horas.")
-    a("- **Cobertura parcial.** Parte das seções ainda não tem `.vsc` guardado; ver a tabela de "
-      "cobertura.")
+    if c["bu_sem_vsc"]:
+        a("- **Cobertura parcial.** Parte das seções ainda não tem `.vsc` guardado; ver a tabela "
+          "de cobertura.")
     a("")
     a("## Reproduzir")
     a("")
@@ -1596,8 +1627,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     saida = Path(a.saida)
     ac_dir = Path(a.ac) if a.ac else None
     dirs = _dirs(a.versoes)
-    fontes = {"versoes": {r: str(p) for r, p in dirs}, "ac": str(ac_dir),
-              "todas_fracao": a.todas_fracao}
+    fontes = {"versoes": {r: str(p) for r, p in dirs}, "ac": str(ac_dir)}
     if a.comando in ("extrair", "tudo"):
         print(f"extrair: {extrair(dirs, saida, a.processos)}")
     if a.comando in ("verificar", "tudo"):

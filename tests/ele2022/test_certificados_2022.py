@@ -263,7 +263,40 @@ def test_coleta_para_na_falha_critica(C, acs, tmp_path):
 def test_pacote_indisponivel(C, acs, tmp_path):
     am = _amostra(("01007", "0009", "0001"))
     asyncio.run(C.coletar(am, FetcherFalso({}), acs, tmp_path))
-    assert C.consolidar(tmp_path)["motivo"].tolist() == ["pacote indisponível"]
+    df = C.consolidar(tmp_path)
+    assert df["motivo"].tolist() == ["pacote indisponível"]
+    assert C.resumir(df, {"1T/ac": (1, 1)}, 1, 1.0, None)["situacao"] == "em andamento"
+    # the package answered 404 only for a while: the next run reads it
+    from dataurnas.downloader import zip_remoto as Z
+
+    f = FetcherFalso({Z.url_pacote_2022(1, "ac"): _zip(
+        {"o00406-0100700090001.vscmr": VSCMR_URNA.read_bytes()})})
+    assert asyncio.run(C.coletar(am, f, acs, tmp_path))["ja_feitos"] == 0
+    df = C.consolidar(tmp_path)
+    assert df["cadeia_ok"].tolist() == [True]
+    assert C.resumir(df, {"1T/ac": (1, 1)}, 1, 1.0, None)["situacao"] == "concluído"
+
+
+def test_estrato_refeito_com_outra_amostra_ou_outras_acs(C, acs, tmp_path):
+    from dataurnas.downloader import zip_remoto as Z
+
+    f = FetcherFalso({Z.url_pacote_2022(1, "ac"): _zip(
+        {"o00406-0100700090001.vscmr": VSCMR_URNA.read_bytes(),
+         "o00406-0139200010003.vscsa": VSCMR_2020.read_bytes()})})
+    a1, a2 = _amostra(("01007", "0009", "0001")), _amostra(("01392", "0001", "0003"))
+
+    def ja_feitos(amostra, certificados=acs) -> int:
+        return asyncio.run(C.coletar(amostra, f, certificados, tmp_path))["ja_feitos"]
+
+    assert ja_feitos(a1) == 0 and ja_feitos(a1) == 1
+    assert C.consolidar(tmp_path, a2).empty      # sections of the other draw stay out
+    assert ja_feitos(a2) == 0                    # another seed or fraction draws others
+    assert C.consolidar(tmp_path, a2)["secao"].tolist() == ["0003"]
+    assert ja_feitos(a2, acs[:1]) == 0 and ja_feitos(a2, acs) == 0 and ja_feitos(a2) == 1
+    # a part from before the AC certificates were recorded is accepted
+    p = tmp_path / "certificados_amostra_partes" / "t1_ac.parquet"
+    pd.read_parquet(p).to_parquet(p, index=False)
+    assert ja_feitos(a2) == 1
 
 
 # --- relatório -------------------------------------------------------------------

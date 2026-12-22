@@ -419,6 +419,14 @@ def carregar_acs(d: Path) -> list:
     return acs
 
 
+def impressao_acs(acs: list) -> list[str]:
+    """SHA-256 (DER) of each AC certificate, sorted. Recorded with a saved result
+    to tell whether it was checked with the same set of AC certificates."""
+    from cryptography.hazmat.primitives.serialization import Encoding
+
+    return sorted(hashlib.sha256(c.public_bytes(Encoding.DER)).hexdigest() for c in acs)
+
+
 def assinado_por(cert, ac) -> bool:
     """True se a assinatura do certificado confere com a chave da AC."""
     from cryptography.exceptions import InvalidSignature
@@ -750,6 +758,10 @@ def nome_vsc(uf: str, mun: str, zona: str, secao: str, fase: str = "o",
     return f"{fase}{p:05d}{uf.lower()}{mun}{zona}{secao}-vota.vsc"
 
 
+# "origem" of a section whose .vsc was not found; the next run tries it again.
+VSC_NAO_ENCONTRADO = ("aux sem hash", "aux sem .vsc", "vsc ausente (404)")
+
+
 async def baixar_vsc(fetcher, r, via_aux: bool = False,
                      pleito: Optional[str] = None) -> tuple[Optional[bytes], str]:
     """(bytes, origem). Tenta o caminho direto com o hash já conhecido
@@ -769,14 +781,14 @@ async def baixar_vsc(fetcher, r, via_aux: bool = False,
     aux = await fetcher.get_json(E.url_aux(r.uf, r.cd_mun, r.zona, r.secao, **url))
     esc = E.escolher_hash(aux) if aux else None
     if not esc:
-        return None, "aux sem hash"
+        return None, VSC_NAO_ENCONTRADO[0]
     nm = esc["arquivos"].get("vota") or next(
         (v for v in esc["arquivos"].values() if v.endswith(".vsc")), None)
     if not nm:
-        return None, "aux sem .vsc"
+        return None, VSC_NAO_ENCONTRADO[1]
     raw = await fetcher.get(E.url_arquivo(r.uf, r.cd_mun, r.zona, r.secao, esc["hash"], nm,
                                           **url))
-    return raw, ("aux" if raw is not None else "vsc ausente (404)")
+    return raw, ("aux" if raw is not None else VSC_NAO_ENCONTRADO[2])
 
 
 def carregar_secoes_ok(path: Path, ufs: Optional[list[str]] = None,
@@ -815,13 +827,16 @@ def partes_de(tabela: Path) -> Path:
 
 
 def chaves_feitas(partes: Path) -> set[tuple]:
+    """Sections already evaluated. One whose .vsc was not found has a row with the
+    reason, but is still pending: the 404 may only have been a late file."""
     import pyarrow.parquet as pq
     feitas: set[tuple] = set()
     for p in sorted(partes.glob("parte-*.parquet")):
         try:
-            t = pq.read_table(p, columns=CHAVE).to_pandas()
+            t = pq.read_table(p, columns=CHAVE + ["origem"]).to_pandas()
         except Exception:  # noqa: BLE001 - parte truncada por interrupção
             continue
+        t = t[~t["origem"].isin(VSC_NAO_ENCONTRADO)]
         feitas.update(map(tuple, t[CHAVE].itertuples(index=False, name=None)))
     return feitas
 
@@ -960,11 +975,13 @@ def _contagem(s: pd.Series) -> dict:
 def resumir_tabela(df: pd.DataFrame, total_ok: int) -> dict:
     """Resumo de certificados.parquet para certificados_resumo.json."""
     com = df[df["cert_sha256"].notna()]
+    pend = int(df["origem"].isin(VSC_NAO_ENCONTRADO).sum())
     out: dict = {
         "secoes_ok_no_pais": int(total_ok),
         "secoes_processadas": int(len(df)),
+        "secoes_sem_vsc_pendentes": pend,
         "cobertura_pct": round(100 * len(df) / total_ok, 2) if total_ok else None,
-        "situacao": "concluído" if total_ok and len(df) >= total_ok else "em andamento",
+        "situacao": "concluído" if total_ok and len(df) - pend >= total_ok else "em andamento",
         "ufs": sorted(df["uf"].dropna().unique().tolist()),
         "com_certificado": int(len(com)),
         "sem_certificado_por_motivo": {str(k): int(v) for k, v in
@@ -1061,7 +1078,7 @@ def executar_todas(args) -> int:
     bloco["acs"] = descrever_acs(ac_dir, ctx["dia"]) if ac_dir else []
     bloco["ultima_execucao"] = st
     if args.fracao:
-        if bloco["secoes_processadas"] >= len(secoes):
+        if bloco["secoes_processadas"] - bloco["secoes_sem_vsc_pendentes"] >= len(secoes):
             bloco["situacao"] = f"concluído (amostra de {args.fracao:.0%})"
         bloco["amostra_fracao"] = args.fracao
         bloco["amostra_criterio"] = "SHA-256 da chave uf/cd_mun/zona/secao abaixo do limiar"
