@@ -221,12 +221,12 @@ Levantamento de 27/10/2026, 07h13 a 07h40 UTC. Os arquivos oficiais foram obtido
 |---|---|---|---|
 | 27/10 07:13:30 | Mac, `curl` com User-Agent de navegador | `https://www.tse.jus.br/eleicoes/urna-eletronica/seguranca-da-urna/hash/resumos-digitais-hashes-das-eleicoes-2026-1o-e-2o-turnos` | 403 (Akamai, "Access Denied") |
 | 27/10 07:13:30 | Mac, idem | mesma página sem `www` | 403 |
-| 27/10 07:13:39 | servidor de processamento (London), idem | página com e sem `www` | 403 e 403 |
+| 27/10 07:13:39 | servidor de processamento, idem | página com e sem `www` | 403 e 403 |
 | 27/10 07:14:33 | Internet Archive, índice CDX | página de 2026 | uma captura com conteúdo: 05/10/2026 10:30:12, status 200 |
 | 27/10 07:15:11 | Internet Archive | `web.archive.org/web/20261005103012id_/...` | 200; dela saíram os 32 links reais (`.../hash/arquivos/2026/<ambiente>/<nome>`) |
 | 27/10 07:16:34 | Internet Archive, índice CDX | prefixo `.../hash/arquivos/2026/` | só 5 capturas, todas com status 204 (corpo vazio) |
-| 27/10 07:17:02 | Mac e London, User-Agent de navegador | `.../sistemas-em-ambiente-urna-eletronica/path1u20`, `.../path1u20/@@download/file`, `.../path1u20/@@display-file/file` | 403 nas seis tentativas |
-| 27/10 07:17:49 | Mac e London | cópia no TRE-PE (`www.tre-pe.jus.br/eleicoes/eleicoes-2026/resumos-digitais-hashes-das-eleicoes-2026-1o-turno-e-2o-turnos`) e `www.justicaeleitoral.jus.br` | 403 |
+| 27/10 07:17:02 | duas redes (estação e servidor), User-Agent de navegador | `.../sistemas-em-ambiente-urna-eletronica/path1u20`, `.../path1u20/@@download/file`, `.../path1u20/@@display-file/file` | 403 nas seis tentativas |
+| 27/10 07:17:49 | duas redes (estação e servidor) | cópia no TRE-PE (`www.tre-pe.jus.br/eleicoes/eleicoes-2026/resumos-digitais-hashes-das-eleicoes-2026-1o-turno-e-2o-turnos`) e `www.justicaeleitoral.jus.br` | 403 |
 | 27/10 07:18:42 | Mac, `curl` com o conjunto completo de cabeçalhos que um navegador envia (`Accept`, `Accept-Language`, `Accept-Encoding`, `sec-ch-ua*`, `Sec-Fetch-*`, `Upgrade-Insecure-Requests`, HTTP/2) | `.../path1u20` | **200**, `application/zip` |
 | 27/10 07:18:55 a 07:20:38 | Mac, mesmos cabeçalhos, uma requisição a cada 2 a 4 segundos | a página e os 32 arquivos | 200 em todos |
 

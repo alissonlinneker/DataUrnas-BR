@@ -22,7 +22,7 @@ Scripts: `scripts/ele2026/analisar_encerramento_t2.py` e `scripts/ele2026/impact
 | Contagem completa feita depois (04/11/2026), com todos os logs do país e do exterior ([pacote nacional](pacote-nacional-imgbu-logs-2026.md)) | **34.747**; margem se todos fossem retirados do 13: **4.395.444** |
 | Margem se fossem retirados na fatia de cada seção | **4.422.579** |
 | Margem se só os 5.129 votos das tardias fossem retirados, todos do 13 | **4.425.062** |
-| Votos depois das 17h necessários para inverter, retirando todos do 13 | 4.430.192, ou seja, **139 vezes** a estimativa nacional |
+| Votos depois das 17h necessários para inverter, retirando todos do 13 | 4.430.192, ou seja, **127 vezes** a contagem nacional (34.747) |
 | Idem, retirando na fatia de cada seção | 18,50 milhões, **582 vezes** a estimativa nacional |
 | Teto da única tardia sem log (comparecimento inteiro de 186 depois das 17h, todos do 13, mais o resto da estimativa) | margem **4.398.213** (não inverte) |
 
@@ -48,7 +48,7 @@ Nenhum cenário, nem o mais desfavorável ao 13, inverte o resultado. Com a cont
 2. **No 1º turno, encerrar tarde era comum por causa de fila.** No mesmo conjunto de seções, 84.759 encerraram depois de 17:30 no 1º turno, e o log registra 3.722.948 votos depois das 17h no país. No 2º turno, as seções que fecharam no horário tiveram em média 0,05 voto depois das 17h (amostra aleatória de 4.194 seções, todos antes de 17:10), e a fila normal depois das 17h foi 0,7% da do 1º turno nas mesmas seções.
 3. **As tardias ficaram abertas, mas quase ninguém votou depois das 17h.** Nas 7.580 tardias com log (todas menos uma), 5.129 votos depois das 17h (0,23% do comparecimento delas); depois de 17:30, 3.219; depois das 18h, 1.993; depois de 18:30, 699. RJ 1.974, SP 1.644, BA 852, PE 296, PB 141. O maior número numa seção foi 39 (Ouro Branco, AL); 4.187 das 7.580 tardias não tiveram nenhum voto depois das 17h. Nas mesmas tardias, o 1º turno teve 71.924 votos depois das 17h.
 4. **Comparação 1º x 2º turno (mesma seção, contra seções do mesmo município e zona que fecharam no horário):** no Brasil, a fatia do 13 cresceu um pouco **menos** nas tardias do que nos controles. Diferença em diferenças: **-0,17 ponto percentual (IC 95%: -0,27 a -0,07)**; na medida de dois candidatos, -0,20 (-0,29 a -0,11). O comparecimento cresceu um pouco mais nas tardias: +0,20 ponto (+0,11 a +0,29).
-5. **Não há padrão regional a favor do 13.** O DiD da fatia do 13 é negativo no Sudeste (-0,24), no RJ (-0,31) e em SP (-0,13), praticamente zero no Nordeste (+0,03, IC inclui zero) e em PE (-0,06), e só positivo, sem significância, na BA (+0,19, IC -0,02 a +0,39). Fora da BA: -0,23 (-0,34 a -0,12).
+5. **Não há padrão regional a favor do 13.** O DiD da fatia do 13 é negativo no Sudeste (-0,24), no RJ (-0,31) e em SP (-0,13), praticamente zero no Nordeste (+0,03, IC inclui zero) e em PE (-0,06), e, nas UFs com 29 tardias ou mais, só é positivo, sem significância, na BA (+0,19, IC -0,02 a +0,39). Nas UFs com 1 a 17 tardias há resultados nos dois sentidos (ES, RN, RS, GO e MS positivos; AL, AM, AP, MA, MG, MT, PR e RO negativos), que não devem ser lidos como padrão da UF. Fora da BA: -0,23 (-0,34 a -0,12).
 
 ## Fonte e método
 
@@ -290,7 +290,7 @@ No RJ o saldo dos cenários (b) e (c) é negativo porque o 22 teve mais votos qu
 | Seções no horário fora da amostra | 476.579 | 24.761,6 | votos depois das 17h da seção no 1º turno (3.525.399) vezes a razão 2º/1º turno da amostra aleatória (0,00702); pela taxa da amostra aleatória sobre o comparecimento, 24.689 |
 | Total | 497.897 | 31.792 | 22% exato, 78% estimado |
 
-Votos necessários para inverter: retirando só do 13, 4.430.192 votos depois das 17h (139 vezes a estimativa nacional). Retirando na fatia de cada seção, a margem média por voto retirado é 0,24 (país) ou 0,15 (tardias e intermediárias), e seriam necessários de 18,5 a 30 milhões de votos depois das 17h, mais do que o comparecimento de todas as seções que encerraram depois de 17:10 (3,29 milhões).
+Votos necessários para inverter: retirando só do 13, 4.430.192 votos depois das 17h (127 vezes a contagem nacional de 34.747; 139 vezes a estimativa anterior). Retirando na fatia de cada seção, a margem média por voto retirado é 0,24 (país) ou 0,15 (tardias e intermediárias), e seriam necessários de 18,5 a 30 milhões de votos depois das 17h, mais do que o comparecimento de todas as seções que encerraram depois de 17:10 (3,29 milhões).
 
 ## 5. Padrões nas tardias
 

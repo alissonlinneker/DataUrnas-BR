@@ -151,7 +151,7 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 | 8 | Encerramento tardio (prorrogação até 19h) e impacto na margem | 497.897 seções; logs de 21.317 | 5.129 votos depois das 17h nas tardias e 34.747 no total (todos os logs, com o exterior); retirando todos do 13, a margem fica em 4.395.444 | [Encerramento tardio](docs/encerramento-tardio-2turno-2026.md) |
 | 9 | BUs emitidos mais de 1 h depois do encerramento | 368 seções e 368 controles | 0 votos depois do encerramento, 0 reabertura | [Consistência dos BUs](docs/auditoria-consistencia-bu-2026.md) |
 | 10 | Viradas por seção do 1º para o 2º turno, com modelo de 2022 | 497.897 seções | 31.341 viradas para o 13 contra 32.604 previstas pelo modelo (4% a menos) | [Viradas](docs/viradas-1t-2t-2026.md) |
-| 11 | Estatística forense com 2022 de controle | todas as seções, 2022 e 2026 | Nenhum padrão típico de fraude; alguns indicadores são maiores que em 2022 (entre eles, seções com 95% ou mais de comparecimento e de voto no vencedor, 64 contra 31; zonas com desvio concentrado, 48 contra 27), com explicação no documento | [Forense estatística](docs/forense-estatistica-2026.md) |
+| 11 | Estatística forense com 2022 de controle | todas as seções, 2022 e 2026 | Nenhum padrão típico de fraude; alguns indicadores são maiores que em 2022 (entre eles, seções com 95% ou mais de comparecimento e de voto no vencedor, 64 contra 31; zonas com desvio concentrado, 48 contra 31), com explicação no documento | [Forense estatística](docs/forense-estatistica-2026.md) |
 | 12 | Efeito do modelo de urna, troca, recarga, reserva e contingência | 499 mil seções | Nenhum efeito capaz de inverter o resultado | [Efeito da urna](docs/efeito-urna-2026.md) |
 | 13 | Biometria 1º x 2º turno e votos sem digital | 497.895 seções; logs de 2.997 | Variações de décimos de ponto; voto sem digital não favorece nenhum candidato | [Biometria](docs/biometria-1t-2t-2026.md) |
 | 14 | Cargas das urnas x logs de preparação GEDAI | 499.207 BUs | 99,83% conferem em todos os campos; 862 sem log | [GEDAI](docs/gedai-2turno-2026.md) |
@@ -580,7 +580,7 @@ Nas duas eleições entra aqui `arquivo_ausente_tse`: arquivo que a urna assinou
 | M02 | Média | Encerramento depois das 22h | |
 | M04 | Média | Mais de 10 erros no log | |
 | M05 | Média | Ajustes de hora registrados no log | Integridade da linha do tempo de eventos |
-| M06 | Média | Mais de 30% dos eleitores liberados por código, sem biometria | Resolução TSE 23.669/2021 |
+| M06 | Média | Liberados à mão acima de 30% ([em 2022 o limite real é 43%](docs/metodologia.md#indicadores-estatísticos-por-seção)) | Resolução TSE 23.669/2021 |
 | I01 | Informativa | Eventos de substituição ou contingência no log | |
 | I02 | Informativa | Mais de 20 alertas de mesário | |
 | I03 | Informativa | Nulos acima de 15% dos votos de um cargo | |

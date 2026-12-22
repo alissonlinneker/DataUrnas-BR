@@ -81,7 +81,7 @@ A diferença de comparecimento entre Presidente e os cargos estaduais, 507.350, 
 
 ### Confronto com o resultado oficial
 
-A soma dos BUs por município, zona e cargo foi comparada com `detalhe_votacao_munzona_2026` (TSE, gerado em 03/11/2026). Em todas as 31.743 combinações de município, zona e cargo que têm BU, aptos, comparecimento e brancos são iguais, em todos os seis cargos. Sobram 40 combinações do exterior que estão no arquivo oficial e não têm BU: são seções não instaladas (comparecimento 0 em todas; 423 aptos no total). O arquivo oficial lista 499.248 seções principais e 41 não instaladas; 499.248 menos 41 dá os 499.207 BUs lidos.
+A soma dos BUs por município, zona e cargo foi comparada com `detalhe_votacao_munzona_2026` (TSE, gerado em 03/11/2026). Em todas as 31.702 combinações de município, zona e cargo que têm BU e linha oficial (30.676 no 1º turno e 1.026 no 2º), aptos, comparecimento e brancos são iguais, em todos os seis cargos. Uma combinação só existe no BU (prefeito, em TO). Sobram 40 combinações do exterior que estão no arquivo oficial e não têm BU: são seções não instaladas (comparecimento 0 em todas; 423 aptos no total). O arquivo oficial lista 499.248 seções principais e 41 não instaladas; 499.248 menos 41 dá os 499.207 BUs lidos.
 
 A primeira leitura considerava só `-bu.dat` e deixou de fora 31 BUs do Sistema de Apuração (`-busa.dat`): as 29 seções do exterior e as duas de MG já descritas em [pacote nacional](pacote-nacional-imgbu-logs-2026.md) (41238/0039/0168 e 50075/0047/0041). O confronto com o arquivo oficial acusou a falta delas, e depois de incluídas as diferenças zeraram. Esses 31 BUs também fecham em todos os cargos.
 

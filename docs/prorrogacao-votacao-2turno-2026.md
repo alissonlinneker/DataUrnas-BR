@@ -72,7 +72,7 @@ Observação de método: as páginas de `tse.jus.br`, `tre-sp.jus.br` e `tre-rs.
   - Pausa anunciada pelo Centro de Divulgação das Eleições às 17h20 (InfoMoney); 17h21 (BM&C).
   - Retomada às 19h (Agência Brasil; Exame; nota do TSE fala em "após as 19h").
   - Não foi encontrado comunicado oficial do TSE com o horário exato da pausa. A divergência 17h06 / 17h20 / 17h21 pode refletir momentos diferentes (corte no painel e anúncio), mas nenhuma fonte explica isso.
-- **Outras notícias do TSE do dia** (títulos indexados; páginas não lidas diretamente): 2º, 3º, 4º e 5º Boletins (o 5º com dados de 20h, publicado 20h24); "Presidente do TSE destaca baixo índice de ocorrências no 2º turno"; teste de integridade do 2º turno às 20h11 (389 votos, sem divergência, segundo o resumo do buscador); "Saiba como acompanhar a totalização dos votos após as 17h".
+- **Outras notícias do TSE do dia** (títulos indexados; páginas não lidas diretamente): 2º, 3º, 4º e 5º Boletins (o 5º com dados de 20h, publicado 20h24); "Presidente do TSE destaca baixo índice de ocorrências no 2º turno"; teste de integridade do 2º turno às 20h11 (389 votos, sem divergência, segundo o resumo do buscador; a leitura dos relatórios por este projeto achou 38 urnas com divergência no 2º turno, quase todas por erro de digitação: [detalhes](teste-integridade-tcu-2026.md)); "Saiba como acompanhar a totalização dos votos após as 17h".
 - Não foi encontrada resolução do TSE específica sobre a prorrogação. O único ato normativo/administrativo localizado é o Ofício-Circular 354/2026.
 
 ## 4. Aplicação por TRE

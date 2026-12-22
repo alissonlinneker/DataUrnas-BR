@@ -104,7 +104,7 @@ Também foram encontrados 54 certificados de urna com data de emissão posterior
 | Pacote oficial do 2º turno (26/10) x arquivos guardados na noite da eleição | 998.356 de 998.356 BUs e assinaturas idênticos | idem, seção 6 |
 | Totais divulgados nunca caíram | 15.682 versões | `docs/verificacoes-externas-2turno-2026.md` |
 | Votos de eleitores sem biometria favorecendo um lado | mesma proporção dos com biometria | `docs/biometria-1t-2t-2026.md` |
-| Padrões estatísticos de 2026 x 2022 | nenhum padrão típico de fraude; alguns indicadores são maiores que em 2022 (entre eles, seções com 95% ou mais de comparecimento e de voto no vencedor, 64 contra 31; zonas com desvio concentrado, 48 contra 27), com explicação no documento | `docs/forense-estatistica-2026.md` |
+| Padrões estatísticos de 2026 x 2022 | nenhum padrão típico de fraude; alguns indicadores são maiores que em 2022 (entre eles, seções com 95% ou mais de comparecimento e de voto no vencedor, 64 contra 31; zonas com desvio concentrado, 48 contra 31), com explicação no documento | `docs/forense-estatistica-2026.md` |
 | Programas verificados no log x lista oficial de hashes | todos na lista; divergências de nome e versão registradas | `docs/hash-software-urna-2026.md` |
 
 ### 3.2 Não verificável com dados públicos (só com acesso a dados que o TSE tem e não publica)

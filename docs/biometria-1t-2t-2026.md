@@ -13,7 +13,7 @@ Duas fontes, as duas públicas e baixadas do TSE:
 | `scripts/ele2026/biometria_t1_t2.py` | análise do BU, escolha da amostra, download dos logs, leitura dos eventos do log e todas as tabelas deste relatório |
 | `data/parquet/2026/t2/biometria/` (fora do git) | `secoes_biometria.parquet`, `amostra.parquet`, `logs_secoes.parquet`, `logs_vocabulario.csv`, `extremos.csv`, `tab_*.parquet`, `resumo.json`, `tabelas.md` |
 
-Os logs brutos da amostra ficam no servidor de análise, em `~/dataurnas-t2/biometria/brutos/t1/` e `t2/` (826 MB). Todo número abaixo sai de `resumo.json`, `tabelas.md`, `logs_vocabulario.csv` ou `extremos.csv`.
+Os logs brutos da amostra ficam no servidor de análise, em `~/dataurnas-t2/biometria/brutos/t1/` e `t2/` (853 MB). Todo número abaixo sai de `resumo.json`, `tabelas.md`, `logs_vocabulario.csv` ou `extremos.csv`.
 
 Reprodução (no servidor de análise):
 
@@ -43,12 +43,12 @@ A amostra é fixa: depois de criado, `amostra.parquet` é reaproveitado. O downl
 | Habilitados **por ano de nascimento**, tendo biometria cadastrada | 8.342.249 (6,677%) | 8.632.488 (6,752%) | +0,074 ponto |
 | Entre quem tinha biometria cadastrada, parcela habilitada por ano de nascimento | 7,070% | 7,158% | +0,088 ponto |
 | Seções com 100% sem biometria (comparecimento de 20 ou mais) | 0 | 0 | |
-| Seções em que mais da metade dos cadastrados foi habilitada por ano de nascimento | 153 | 106 | -47 |
+| Seções em que metade ou mais dos cadastrados foi habilitada por ano de nascimento | 153 | 106 | -47 |
 
 1. **Sim, o log fala de biometria, e muito.** Cada eleitor gera uma sequência de eventos da aplicação VOTA: "Solicita digital. Tentativa [N] de [4]", "Capturada a digital", "Número de tentativas de reconhecimento do dedo" (a digital não bateu), "Timeout de reconhecimento do dedo", "Tipo de habilitação do eleitor [biométrica]" e, quando a digital falha nas quatro tentativas, "Solicitação de dado pessoal do eleitor para habilitação manual", "Ano de nascimento digitado é igual ao do cadastro" e "Mesário N habilitou o eleitor". A lista completa está na seção 2.
 2. **O log fecha com o BU.** Nas 5.994 leituras, os votos computados no log são iguais ao comparecimento do BU em 100% das seções, e as três formas de habilitação contadas no log batem com os três campos do BU em 93% a 99,9% das seções; as diferenças vêm de eleitor suspenso e habilitado de novo, que o log conta duas vezes e o BU uma (seção 3).
 3. **No país, quase nada mudou entre os turnos.** A parcela sem biometria cadastrada subiu 0,12 ponto e a parcela habilitada por ano de nascimento subiu 0,07 ponto. Na amostra aleatória do log, os pedidos de digital por eleitor ficaram em 1,48 nos dois turnos e as falhas de reconhecimento por eleitor em 0,58.
-4. **Os extremos são de urna, não de voto.** Das 140 seções em que a parcela habilitada por ano de nascimento mudou 30 pontos ou mais entre os turnos, 116 usaram urna **UE2013** e 21 a UE2015. A UE2013 é 2,2% das seções pareadas e responde por 130 das 153 seções do 1º turno em que a maioria dos cadastrados foi habilitada por ano de nascimento (119 por 10 mil urnas desse modelo, contra 0,05 por 10 mil nas UE2020 e UE2022). Nessas seções o log mostra 1,62 falha de reconhecimento por eleitor, quase o triplo da amostra aleatória. O padrão é compatível com leitor de digitais que não reconhece, e não com mudança do eleitorado.
+4. **Os extremos são de urna, não de voto.** Das 140 seções em que a parcela habilitada por ano de nascimento mudou 30 pontos ou mais entre os turnos, 116 usaram urna **UE2013** e 21 a UE2015. A UE2013 é 2,2% das seções pareadas e responde por 130 das 153 seções do 1º turno em que metade ou mais dos cadastrados foi habilitada por ano de nascimento (119 por 10 mil urnas desse modelo, contra 0,05 por 10 mil nas UE2020 e UE2022). Nessas seções o log mostra 1,62 falha de reconhecimento por eleitor, quase o triplo da amostra aleatória. O padrão é compatível com leitor de digitais que não reconhece, e não com mudança do eleitorado.
 5. **Sem relação com o voto, com as seções tardias ou com as 968 seções atípicas de viradas.** A correlação entre a variação da parcela habilitada por ano de nascimento e a variação da fatia do 13 é -0,0085 no país e -0,0009 dentro de cada município (p = 0,51). As 968 seções atípicas têm 13 seções com variação de 10 pontos ou mais; o esperado só pelo tamanho delas é 13,6. As 7.581 seções tardias têm 13, contra 9,6 esperadas.
 
 **Atualização de 19/12/2026: dois limites do controle biométrico.** Eles não mudam as contagens acima, mas mudam o que se pode concluir delas.
@@ -316,7 +316,7 @@ Base: 497.835 seções do Brasil com comparecimento de 20 ou mais nos dois turno
 
 Perfil das 140 seções com variação de 30 pontos ou mais na biografia: 116 UE2013, 21 UE2015, 2 UE2020 e 1 UE2022; em 60 delas a urna do 2º turno não é a do 1º; 85 têm BU de urna de reserva (`reservaSecao`) no 2º turno; 1 é atípica de viradas, 3 são tardias e 5 viraram. A variação média da fatia do 13 nelas foi 2,66 pontos, contra 2,91 nas demais.
 
-Seções em que mais da metade dos cadastrados foi habilitada por ano de nascimento: 153 no 1º turno (130 UE2013, 21 UE2015) e 106 no 2º (80 UE2013, 26 UE2015). Por 10 mil urnas de cada modelo, no 1º turno: UE2013 119,4; UE2015 2,4; UE2020 e UE2022 0,05. 70 seções estão nos dois turnos; das 83 que só aparecem no 1º, em 41 a urna foi trocada para o 2º turno.
+Seções em que metade ou mais dos cadastrados foi habilitada por ano de nascimento: 153 no 1º turno (130 UE2013, 21 UE2015) e 106 no 2º (80 UE2013, 26 UE2015). Por 10 mil urnas de cada modelo, no 1º turno: UE2013 119,4; UE2015 2,4; UE2020 e UE2022 0,05. 70 seções estão nos dois turnos; das 83 que só aparecem no 1º, em 41 a urna foi trocada para o 2º turno.
 
 ### A biometria some no 2º turno (maiores subidas da biografia)
 
@@ -399,7 +399,7 @@ Pergunta: o aumento de comparecimento do 1º para o 2º turno tem cara de votos 
 | Seções com comparecimento de 98% ou mais dos aptos | 60 no 1º, 66 no 2º |
 | Seções com 100% de comparecimento | 15 no 1º, 12 no 2º |
 
-Dentro de cada município (diferença de cada seção para a média do município, por eleitor apto), cada eleitor a mais habilitado **sem digital** acompanha +0,103 voto no 13 e +0,073 no 22 (59% e 41%); cada eleitor a mais habilitado **por digital** acompanha +0,307 no 13 e +0,201 no 22 (60% e 40%). O eleitor extra sem digital divide o voto na mesma proporção do eleitor extra com digital, que é bem mais difícil de simular (não impossível: ver os limites no [resumo](#resumo)). Se houvesse votos inseridos sem digital a favor de um candidato, a primeira divisão seria puxada para ele e se afastaria da segunda.
+Dentro de cada município (diferença de cada seção para a média do município, por eleitor apto), cada eleitor a mais habilitado **sem digital** acompanha +0,103 voto no 13 e +0,073 no 22 (59% e 41%); cada eleitor a mais habilitado **por digital** acompanha +0,307 no 13 e +0,201 no 22 (60% e 40%). O eleitor extra sem digital divide o voto na mesma proporção do eleitor extra com digital, que é bem mais difícil de simular (não impossível: ver os limites no [resumo](#resumo)). Se houvesse votos inseridos sem digital a favor de um candidato, a primeira divisão seria puxada para ele e se afastaria da segunda. São duas regressões separadas; como as duas variações andam em sentidos opostos (correlação de -0,58), a conta conjunta dá valores maiores por eleitor (0,52 e 0,35 voto), com a mesma divisão de 60% a 40%.
 
 As 62 seções em que a parcela sem digital subiu 15 pontos ou mais tiveram a fatia do 13 subindo de 49,98% para 52,66% (+2,7 pontos), igual ao país (48,98% para 51,78%, +2,8 pontos); 58 delas usam UE2013 ou UE2015, o mesmo padrão de leitor que não reconhece da seção 6.
 

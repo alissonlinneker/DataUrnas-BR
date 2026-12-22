@@ -135,7 +135,7 @@ Trocar boletins ou mexer na soma deixaria diferença entre o boletim assinado, o
 - o cenário 1d não ganha nem perde força: os dados seriam iguais com ou sem ele;
 - não ter como descartar não é indício de que aconteceu.
 
-As pesquisas de véspera não decidem. Davam o 22 com 50,8% a 51% dos votos válidos, e o resultado foi 48,21%. O erro, de cerca de 2,8 pontos, é menor que outros já vistos no Brasil ([detalhes](virada-2026-probabilidades.md#4-pesquisas-de-véspera)).
+As pesquisas de véspera não decidem. Davam o 22 com 50,8% a 51% dos votos válidos, e o resultado foi 48,21%. O erro, de cerca de 2,8 pontos, está entre os maiores já vistos num 2º turno presidencial, e sozinho não prova nada ([detalhes](virada-2026-probabilidades.md#4-pesquisas-de-véspera)).
 
 ## O que resolveria a dúvida
 

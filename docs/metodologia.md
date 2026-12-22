@@ -4,7 +4,7 @@ Este documento descreve como o DataUrnas-BR transforma os arquivos públicos da 
 
 ## Princípios
 
-1. **Fonte única:** só são usados arquivos publicados pelo TSE. Nenhum dado é corrigido, imputado ou estimado.
+1. **Fonte dos votos:** votos e integridade usam só arquivos publicados pelo TSE. Estimativas e fontes externas (IBGE, leituras de QR Code, imprensa) aparecem em estudos à parte, sempre identificadas.
 2. **Indicador, não conclusão:** cada achado vira uma ocorrência com código e severidade. A severidade expressa a importância de investigar, não a probabilidade de fraude; o [grupo de leitura](#grupos-de-leitura) diz o que o achado pode indicar sobre manipulação.
 3. **Falha de leitura não é evidência:** quando um arquivo está ausente ou não pode ser decodificado, o projeto registra que a verificação não foi possível (códigos E01 e E02), sem tratar isso como adulteração.
 4. **Reconciliação com o oficial:** a soma dos BUs é comparada com a totalização do TSE. Divergência é reportada; concordância também.
@@ -75,7 +75,7 @@ Para o 1º turno de 2026 a conferência é feita em todas as seções, numa etap
 
 MD5 e SHA-256 não fazem parte do mecanismo da urna: ficam no catálogo para facilitar conferências com outras fontes. Uma seção é considerada divergente quando algum SHA-512 difere do assinado, a assinatura é inválida ou os votos não conferem. Um arquivo que a urna assinou e que não aparece na publicação vai para `divergencias.jsonl` (categoria `arquivo_ausente_tse`); um arquivo listado no `aux.json` que responde HTTP 404 fica no catálogo com `disponivel = false` e no registro `ocorrencias_publicacao.jsonl`, sem derrubar a seção. A cobertura é o número de seções verificadas dividido pelas seções instaladas do resultado oficial.
 
-**Resultado (concluído em 14/10/2026):** 499.207 seções verificadas de 499.207 instaladas; 1.497.620 SHA-512 iguais ao assinado e nenhum divergente; 499.207 assinaturas válidas (Ed521 399.222, ECDSA P-521 99.985) e nenhuma inválida; votos do BU assinado iguais aos do BU coletado em todas; nenhum erro pendente. Um RDV assinado e não publicado (MA, município 07846, zona 0074, seção 0228) e 2.658 imagens do BU listadas e indisponíveis, todas em seções com status "Recebida". A auditoria do BU e do log de 2026 não registrou nenhuma ocorrência do grupo 1. O resultado está na página **Integridade dos arquivos (2026)** do painel e no [relatório de integridade](relatorio-integridade-2026.md), que traz também o passo a passo para conferir uma seção à mão.
+**Resultado (concluído em 14/10/2026):** 499.207 seções verificadas de 499.207 instaladas; 1.497.620 SHA-512 iguais ao assinado e nenhum divergente; 499.207 assinaturas válidas (Ed521 399.222, ECDSA P-521 99.985) e nenhuma inválida; votos do BU assinado iguais aos do BU coletado em todas; nenhum erro pendente. Um RDV assinado não publicado no portal por seção (MA, município 07846, zona 0074, seção 0228), que depois apareceu no pacote oficial [igual ao assinado](ma-republicacao-2026.md), e 2.658 imagens do BU listadas e indisponíveis, todas em seções com status "Recebida". A auditoria do BU e do log de 2026 não registrou nenhuma ocorrência do grupo 1. O resultado está na página **Integridade dos arquivos (2026)** do painel e no [relatório de integridade](relatorio-integridade-2026.md), que traz também o passo a passo para conferir uma seção à mão.
 
 **2º turno.** O SHA-512 do BU, a assinatura de todos os arquivos e a cadeia de certificados até a AC intermediária foram conferidos nas 499.207 seções: 5.487.289 assinaturas de hardware válidas e nenhuma inválida ([certificados do 2º turno](certificados-2turno-2026.md)).
 
@@ -93,11 +93,11 @@ Os certificados das AC estão em `data/certificados/ac/` (AC URNA, AC UE2020 e A
 
 Resultados em todas as 499.207 seções verificadas: 499.179 certificados distintos (um certificado de urna de apuração do exterior assina 29 BUs do sistema de apuração), nenhuma urna com dois certificados, nenhum certificado em urnas diferentes, pares emissor e número de série tão distintos quanto os certificados, CN no padrão `UEAO` + 8 dígitos em todas e igual ao número interno da urna registrado na carga do BU em 499.193 (as 14 restantes, com hash e assinatura válidos, estão listadas no relatório); UE2013 e UE2015 com AC URNA e ECDSA P-521, UE2020 com AC UE2020 e UE2022 com AC UE2022, ambos com Ed521, sem exceção. **Amostra da cadeia:** `--todas --fracao 0.05` escolhe as seções cujo SHA-256 da chave `uf/cd_mun/zona/secao` fica abaixo do limiar correspondente a 5%, o que dá uma amostra determinística e proporcional em todas as UFs; nas 24.846 seções sorteadas, todos os certificados de urna estavam válidos no dia da eleição e tiveram a assinatura conferida pela AC emissora, sem nenhuma falha de rede.
 
-**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há 54 certificados de urna emitidos depois disso (um deles, de UE2013, em 03/08/2026) cuja assinatura confere com a chave dessa AC. O script registra os dois fatos como observação (`ac_emissora_fora_da_validade_no_dia` e `certificado_emitido_fora_da_validade_da_ac`; no modo completo, `ac_valida_na_eleicao = false`). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada certificado de urna confere com a chave da AC.
+**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há 54 certificados de urna emitidos depois disso, de 20/07 a 19/10/2026, cuja assinatura confere com a chave dessa AC. O script registra os dois fatos como observação (`ac_emissora_fora_da_validade_no_dia` e `certificado_emitido_fora_da_validade_da_ac`; no modo completo, `ac_valida_na_eleicao = false`). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada certificado de urna confere com a chave da AC.
 
 **Modo completo.** `python scripts/ele2026/analisar_certificados.py --todas` lê o `-vota.vsc` de cada seção com status `ok` de `secoes_2026.parquet`, em fluxo e sem gravar o arquivo bruto: usa o hash já conhecido e o nome padrão do arquivo, e recorre ao `-aux.json` quando falta o hash ou o caminho direto responde 404. A concorrência padrão é 8, com taxa adaptativa que reduz ao receber 429; a verificação Ed521 (cerca de 0,2 s por certificado em Python puro) roda num pool de processos. Cada lote vira uma parte em `certificados_partes/`, e uma nova execução retoma das seções que faltam. A saída é `certificados.parquet`, uma linha por seção (`uf`, `cd_mun`, `zona`, `secao`, `cert_sha256`, `emissor`, `serial`, `not_before`, `not_after`, `valido_na_eleicao`, `cadeia_ok`, `nivel_cadeia`, `motivo` e campos auxiliares), e o bloco `todas` de `certificados_resumo.json`, com a cobertura e a situação (`em andamento` até cobrir todas as seções ou a amostra pedida com `--fracao`; ao terminar a amostra de 5%, `concluído (amostra de 5%)`).
 
-**Assinatura de software (CEPESC).** Cada `.vsc` traz também uma assinatura de software (algoritmo 3, usuário SEVIN) feita com o algoritmo de governo do CEPESC, que não é publicado. Ela é lida, mas não pode ser verificada com informação pública. A função `formato_mldsa87` (`src/dataurnas/parsers/signature.py`) só reconhece que o formato segue o ML-DSA-87, um padrão pós-quântico; isso não diz se a assinatura é válida ([detalhes](hash-software-urna-2026.md)). A conferência do projeto se apoia na assinatura de hardware de cada urna.
+**Assinatura de software (CEPESC).** Cada `.vsc` traz também uma assinatura de software (algoritmo 3, usuário SEVIN) feita com o algoritmo de governo do CEPESC, que não é publicado. Ela é lida, mas não pode ser verificada com informação pública. A função `formato_mldsa87` (`src/dataurnas/parsers/signature.py`) só reconhece que o formato é da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), pós-quântica; isso não diz se a assinatura é válida ([detalhes](hash-software-urna-2026.md)). A conferência do projeto se apoia na assinatura de hardware de cada urna.
 
 ## Consistência do BU
 
@@ -131,6 +131,7 @@ A base de 2022 em `data/parquet` foi compilada antes de o leitor abrir o log ani
 
 - **Conferência com arquivos reais:** numa amostra de 31 seções com 0 voto no log, de 8 UFs e dos dois turnos, as 31 tinham log aninhado. Com o leitor corrigido, 30 passam a ter no log exatamente o comparecimento do BU, e a outra tem 132 de 138. Em 14 seções com A03 (votos no log diferentes do BU), 13 eram de urna de reserva com log aninhado, e as 13 passam a coincidir com o BU.
 - **Sentido do efeito:** os reinícios (C06) de 2022 estão subestimados. Nas 31 seções da amostra, 9 passam a ter reinício. A abertura da urna que entrou no lugar também conta como reinício. A04, A05 e os demais códigos do log também deixaram de ser avaliados nessas seções. A contagem de A03 (5.047) está superestimada: na amostra, quase toda ela vem da leitura parcial do log.
+- **A01 e M06:** as 30.572 ocorrências A01 de 2022 são anteriores ao desconto do voto em trânsito e são todas explicadas por ele. Já M06 e a coluna `pct_biometria` de 2022 contam os liberados à mão duas vezes no denominador (ver M06 [abaixo](#indicadores-estatísticos-por-seção)). As duas coisas só mudam na próxima compilação da base.
 - **O que não muda:** votos, comparecimento e totais, que vêm do BU. A base de 2026 já foi feita com o leitor que abre o log aninhado.
 
 A amostra mostra a causa, mas não dá uma estimativa nacional: foi escolhida por UF e tipo de urna, não por sorteio proporcional.
@@ -167,7 +168,7 @@ O fuso é resolvido por município quando há exceção conhecida (`analyzer/tim
 | I03 | informativa | Nulos acima de 15% dos votos de um cargo | 3 |
 | I04 | informativa | Brancos acima de 10% dos votos de um cargo | 3 |
 | I05 | informativa | Abstenção acima de 40% | 3 |
-| M06 | média | Mais de 30% dos eleitores liberados sem biometria | 3 |
+| M06 | média | Liberados à mão acima de 30% da soma de `LibCodigo` e `CompBiometrico`. Em 2022 o segundo campo já inclui os liberados à mão, então o limite real é de 43% dos eleitores com biometria | 3 |
 
 ## Análises agregadas
 
@@ -185,7 +186,7 @@ Ressalva importante: votos por seção não seguem Benford por natureza, porque 
 
 ### Reinícios e votação
 
-Teste qui-quadrado de independência entre ocorrência de reinício e distribuição de votos por candidato, com V de Cramér, segmentado por UF e modelo de urna.
+Teste qui-quadrado de independência entre ocorrência de reinício e distribuição de votos por candidato, em nível nacional, e diferença em pontos por UF. Com mais de 100 milhões de votos, o teste acusa qualquer diferença, por menor que seja; o que importa é o tamanho dela. O índice de confiança do painel desconta pontos por esse teste, o que deve ser lido com essa ressalva.
 
 ### Comparação entre turnos
 
