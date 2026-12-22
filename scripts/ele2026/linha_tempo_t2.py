@@ -62,6 +62,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import http.client
 import importlib.util
 import json
 import logging
@@ -505,8 +506,11 @@ def carregar_indice(dirs: list[Path]) -> list[dict]:
     out = []
     for r in por_chave.values():
         nome = f"{(r.get('dg') or '').replace('/', '')}_{(r.get('hg') or '').replace(':', '')}_{r.get('idg')}"
-        bruto = Path(r["_dir"]) / r["abr"] / f"{nome}.json.gz"
-        r.update(extrair_bruto(bruto))
+        # versionar_t2.py adds the SHA-256 to the name when another body already
+        # holds the usual one: the plain name may belong to the other version
+        pasta = Path(r["_dir"]) / r["abr"]
+        proprio = pasta / f"{nome}_{(r.get('sha256') or '')[:12]}.json.gz"
+        r.update(extrair_bruto(proprio if proprio.exists() else pasta / f"{nome}.json.gz"))
         out.append(r)
     return out
 
@@ -1034,7 +1038,7 @@ def baixar_municipios(abrs: list[str], destino: Path, taxa: float, maximo: int) 
                 cont[f"http_{e.code}"] += 1
                 body = None
                 break
-            except (urllib.error.URLError, TimeoutError) as e:
+            except (OSError, http.client.HTTPException) as e:   # includes a body cut short
                 cont["erro_rede"] += 1
                 log.warning("%s: %s", abr, e)
                 body = None
@@ -1309,11 +1313,13 @@ def main(argv: Optional[list[str]] = None) -> int:
     regress = [v for v in versoes if v["regressoes"]]
     soma_int = [v for v in versoes if v["diferenca_soma_interna"]]
     comp_v = Counter(v["bu_comparacao"] for v in versoes)
+    aviso = ENC.aviso_cobertura({(ln["uf"], ln["cd_mun"], ln["zona"], ln["secao"])
+                                 for ln in com_bu})
     resumo = {
         "gerado_em": datetime.now().astimezone().isoformat(timespec="seconds"),
         "diretorios_parts": [str(p) for p in parts],
         "diretorios_totais": [str(p) for p in tots],
-        "observacao": ("Dados parciais: a coleta continua. Recebimento = dr/hr do aux.json "
+        "observacao": ((f"{aviso} " if aviso else "") + "Recebimento = dr/hr do aux.json "
                        "(Brasília, ver verificacao_fuso_recebimento). Emissão = horário do BU "
                        "convertido do fuso do município. Totais versionados só a partir de "
                        "19h34; antes disso não há versão gravada. Descritivo, sem inferência "

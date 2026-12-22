@@ -6,6 +6,8 @@ import importlib.util
 from datetime import datetime
 from pathlib import Path
 
+import pyarrow as pa
+import pyarrow.parquet as pq
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -137,7 +139,8 @@ def _reg(**kw):
 
 
 def test_montar_linha_acre():
-    ln = M.montar_linha(_reg(), _campos(), VOTOS, None, {"01066": "RIO BRANCO"})
+    c = _campos(hora_abertura="20261025T060001")   # 8:00 Brasília
+    ln = M.montar_linha(_reg(), c, VOTOS, None, {"01066": "RIO BRANCO"})
     assert ln["fuso_utc"] == -5
     assert M.fmt(ln["encerramento_bsb_dt"]) == "2026-10-25 17:06:12"
     assert ln["faixa"] == "ate_17h10"
@@ -157,6 +160,49 @@ def test_inconsistencias_apontadas():
     assert "comparecimento_maior_que_aptos" in inc
     assert "soma_votos_difere_comparecimento" in inc
     assert "recebimento_antes_emissao" in inc
+
+
+@pytest.mark.parametrize(("uf", "cd", "abertura", "codigo"), [
+    ("pe", "30015", "090001", None),        # Fernando de Noronha: 8:00 Brasília
+    ("pe", "30015", "100001", "bsb"),
+    ("ac", "01066", "060001", None),
+    ("mt", "90670", "080001", "bsb"),       # 9:00 Brasília, one hour late
+    ("sp", "71072", "080001", None),
+    ("sp", "71072", "090001", "bsb"),
+    ("zz", "29564", "080001", None),        # abroad there is no conversion
+    ("zz", "29564", "090001", "local"),
+])
+def test_abertura_conferida_no_horario_de_brasilia(uf, cd, abertura, codigo):
+    c = _campos(hora_abertura=f"20261025T{abertura}", hora_encerramento="20261025T190000",
+                data_hora_emissao="20261025T190100")
+    ln = M.montar_linha(_reg(uf=uf, cd_mun=cd, hr_recebimento="23:00:00"), c, VOTOS, None, {})
+    achado = [i for i in ln["inconsistencias"].split(",") if i.startswith("abertura")]
+    assert achado == ([f"abertura_fora_de_06h_09h_{codigo}"] if codigo else [])
+
+
+def test_aviso_de_cobertura_so_quando_falta_secao(tmp_path, monkeypatch):
+    ref = tmp_path / "secoes_2026.parquet"
+    secoes = [("ac", "01066", "0004", "0164"), ("zz", "29564", "0001", "0091")]
+    pq.write_table(pa.Table.from_pylist(
+        [dict(zip(("uf", "cd_mun", "zona", "secao"), s, strict=True), status="ok")
+         for s in secoes] + [{"uf": "ac", "cd_mun": "01066", "zona": "0004", "secao": "0999",
+                              "status": "agregada"}]), ref)
+    monkeypatch.setattr(M, "SECOES_T1", ref)
+    ac = M.montar_linha(_reg(), _campos(), VOTOS, None, {})
+    zz = M.montar_linha(_reg(uf="zz", cd_mun="29564", zona="0001", secao="0091"), _campos(),
+                        VOTOS, None, {})
+    ruim = M.montar_linha(_reg(uf="zz", cd_mun="29564", zona="0001", secao="0091"), None, None,
+                          "ValueError: x", {})
+
+    def observacao(exterior):
+        return M.montar_resumo([M.finalizar(ac)], [M.finalizar(ln) for ln in exterior],
+                               [], [], [], 0)["observacao"]
+
+    assert observacao([zz]).startswith("Horários do BU")
+    for falta in ([], [ruim]):
+        assert observacao(falta).startswith("Dados parciais: 1 das 2 seções")
+    monkeypatch.setattr(M, "SECOES_T1", tmp_path / "nao_existe.parquet")
+    assert observacao([zz]).startswith("Cobertura não conferida")
 
 
 def test_bu_ilegivel_nao_some():

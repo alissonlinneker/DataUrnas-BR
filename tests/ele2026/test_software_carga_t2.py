@@ -279,5 +279,30 @@ def test_main_ponta_a_ponta(sw, tmp_path):
     assert "recorte_encerramento" not in res
 
 
+@pytest.mark.parametrize("falta", [False, True])
+def test_resumo_so_se_declara_parcial_se_faltar_secao(sw, tmp_path, monkeypatch, falta):
+    pytest.importorskip("cryptography")
+    ident = {"uf": "ac", "cd_mun": "01066", "zona": "0004",
+             "coletado_em": "2026-10-25T20:00:00-0300", "hash": "h1", "st_secao": "Recebida"}
+    d = tmp_path / "t2" / "bus" / "parts"
+    _parte(d / "versoes-1.parquet", [
+        {**ident, "secao": "0077", "tipo": "bu", "sha512": "a", "conteudo": BU_FIX.read_bytes()},
+        # section counted by the Sistema de Apuração: no machine software, but not missing
+        {**ident, "secao": "0079", "tipo": "busa", "sha512": "b", "conteudo": b"x"},
+    ])
+    ref = tmp_path / "secoes_2026.parquet"
+    pq.write_table(pa.Table.from_pylist(
+        [{"uf": "ac", "cd_mun": "01066", "zona": "0004", "secao": s, "status": "ok"}
+         for s in ("0077", "0079", *(["0080"] if falta else []))]), ref)
+    monkeypatch.setitem(sw.aviso_cobertura.__globals__, "SECOES_T1", ref)
+    nada = str(tmp_path / "nao_existe.parquet")
+    assert sw.main(["--dir", str(d), "--saida", str(tmp_path / "o"), "--encerramento", nada,
+                    "--t1", nada]) == 0
+    res = json.loads((tmp_path / "o" / "resumo.json").read_text(encoding="utf-8"))
+    assert res["parcial"] is falta and res["secoes_com_bu_do_sa"] == 1
+    assert res["observacao"] == ("Dados parciais: 1 das 3 seções com BU no 1º turno não têm BU do "
+                                 "2º turno nas partes lidas." if falta else None)
+
+
 def test_main_sem_partes(sw, tmp_path):
     assert sw.main(["--dir", str(tmp_path), "--saida", str(tmp_path / "o")]) == 1
