@@ -211,14 +211,20 @@ def test_rdv_sa_blocos_repetidos_somados_conferem():
     assert r["presidente"][("nominal", 13)] == 130
 
 
-def test_rdv_sa_blocos_que_nao_fecham_marcam_estrutura():
+def test_rdv_que_nao_fecha_com_o_bu_do_sa_fica_so_no_grupo_2():
+    """One paper ballot more in the BU of the SA: votes, records and blocks that
+    do not add up are the same difference, and none of them is group 1."""
     bu = _bu_sa(282, {**BU_SA[(6257, 1)]["votos"], ("nominal", 13): 131},
                 BU_SA[(6257, 5)]["votos"])
     r = R.comparar_rdv_bu(_rdv_sa(BLOCOS_SA), bu, IDENT_SA, origem_bu="busa", pleito=3220)
-    cats = [a["categoria"] for a in r["achados"]]
-    assert cats[0] == "rdv_estrutura"
-    assert "rdv_bu_diverge_sa" in cats
+    assert {(a["categoria"], a["grupo"]) for a in r["achados"]} == {("rdv_bu_diverge_sa", 2)}
+    pres = next(a for a in r["achados"] if a["cargo"] == "Presidente" and "registros_rdv" in a)
+    assert (pres["registros_rdv"], pres["comparecimento_bu"]) == (281, 282)
+    # The BU of a voting machine has no such explanation
+    r = R.comparar_rdv_bu(_rdv_sa(BLOCOS_SA), bu, IDENT_SA, pleito=3220)
+    assert r["achados"][0]["categoria"] == "rdv_estrutura"
     assert any("blocos do SA" in p for p in r["achados"][0]["detalhes"])
+    assert "rdv_registros_diverge" in {a["categoria"] for a in r["achados"]}
 
 
 def test_rdv_urna_com_eleicao_repetida_continua_estrutura():

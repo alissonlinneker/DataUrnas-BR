@@ -13,7 +13,7 @@ from ..parsers.log import LogParser
 from ..parsers.signature import SignatureParser
 from .integrity import ConsistencyAnalyzer, IntegrityAnalyzer
 from .log_analyzer import LogAnalyzer
-from .statistical import StatisticalAnalyzer, VoteAggregator
+from .statistical import StatisticalAnalyzer, VoteAggregator, contar_biometria
 
 logger = logging.getLogger(__name__)
 
@@ -215,7 +215,7 @@ class BatchAnalyzer:
                 lambda: {"aptos": 0, "comparecimento": 0, "secoes": 0}
             ),
             "biometria_por_uf": defaultdict(
-                lambda: {"lib_codigo": 0, "comp_biometrico": 0}
+                lambda: {"lib_codigo": 0, "comp_biometrico": 0, "com_biometria": 0}
             ),
             "timing": {
                 "aberturas": [],
@@ -383,6 +383,7 @@ class BatchAnalyzer:
             "secao": bu.secao,
             "tipo_urna": bu.tipo_urna,
             "versao": bu.versao_votacao,
+            "spec_version": bu.spec_version,
             "emissao": bu.data_hora_emissao,
             "lib_codigo": bu.qtd_eleitores_lib_codigo,
             "comp_biometrico": bu.qtd_eleitores_comp_biometrico,
@@ -555,8 +556,11 @@ class BatchAnalyzer:
                 results["eleitores_por_uf"][uf]["comparecimento"] += max_comp
 
             # Biometria
-            results["biometria_por_uf"][uf]["lib_codigo"] += bu_info.get("lib_codigo", 0)
-            results["biometria_por_uf"][uf]["comp_biometrico"] += bu_info.get("comp_biometrico", 0)
+            lib, comp_bio = bu_info["lib_codigo"], bu_info["comp_biometrico"]
+            _, total_bio = contar_biometria(lib, comp_bio, bu_info["spec_version"])
+            results["biometria_por_uf"][uf]["lib_codigo"] += lib
+            results["biometria_por_uf"][uf]["comp_biometrico"] += comp_bio
+            results["biometria_por_uf"][uf]["com_biometria"] += total_bio
 
         # Timing
         timing = section_result.get("log_timing")
@@ -593,11 +597,11 @@ class BatchAnalyzer:
         """Calcula percentual de liberação por código (sem biometria) por UF."""
         bio_pct = {}
         for uf, dados in results["biometria_por_uf"].items():
-            total = dados["lib_codigo"] + dados["comp_biometrico"]
+            total = dados["com_biometria"]
             if total > 0:
                 bio_pct[uf] = {
                     "pct_biometria": round(
-                        (dados["comp_biometrico"] / total) * 100, 2
+                        ((total - dados["lib_codigo"]) / total) * 100, 2
                     ),
                     "pct_codigo": round(
                         (dados["lib_codigo"] / total) * 100, 2
