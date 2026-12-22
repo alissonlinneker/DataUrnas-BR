@@ -112,6 +112,7 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **Prova:** [o que os testes públicos deixam de fora](testes-publicos-seguranca.md).
 
 <a id="6-biometria-que-aceita-digital-errada-e-liberação-sem-responsável-alta"></a>
+<a id="6-biometria-que-aceitou-digital-errada-no-teste-e-liberação-sem-mesário-identificado-alta"></a>
 
 ## 6. Voto liberado sem mesário identificado no log (alta)
 
