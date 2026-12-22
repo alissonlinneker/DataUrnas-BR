@@ -18,20 +18,35 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 > [!CAUTION]
 > ## Alerta grave: falhas de controle na eleição de 2026
 >
-> Uma adulteração feita na origem, dentro do software da urna, **não seria percebida por quem só tem os dados públicos**, e não existe registro do voto feito fora desse software para recontar. Além disso:
+> ### Prazo para agir: 07/01/2027
+> É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, partidos e OAB, pedirem a verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01.
 >
-> - **Geração de chaves e compilação excluídas dos testes públicos:** está escrito nos seis editais de 2016 a 2025, inclusive no que valeu para 2026. Esses pontos estão por trás dos **998.414 boletins** dos dois turnos. A comissão avaliadora de 2019 pediu para incluir oito itens, entre eles a geração de chaves, e o relatório de 2021 registra: "O TSE não atendeu esta recomendação". **[Ver os documentos](docs/testes-publicos-seguranca.md)**
-> - **Certificado vencido:** um quinto dos boletins (199.942) depende de uma autoridade certificadora vencida desde 18/07/2026. Pela regra mais branda de validação, que só exige autoridade válida na emissão, o problema se reduz a 98 boletins. Segundo a imprensa, o TSE confirmou o uso e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. **[Ver a análise](docs/ac-urna-vencida-2026.md)**
-> - **Emissões sem registro público:** 54 certificados de urna têm data posterior ao vencimento. Na faixa deles há 892 lacunas de numeração, que podem ser rotina, mas só o registro de emissão esclarece.
-> - **Biometria que aceitou a digital errada:** no teste oficial, em SC, MA, DF e CE, a urna liberou o voto com a digital do operador como se fosse a do eleitor. Na eleição, em cerca de um terço das liberações manuais da amostra, o log não permite saber qual mesário autorizou.
-> - **Teste de integridade com casos sem explicação:** os relatórios do TCU registram divergência em ao menos 120 urnas nos dois turnos. Quase todas foram atribuídas a erro de digitação, mas 4 ficaram sem conclusão, e os arquivos do teste são vedados ao público. **[Ver os relatórios](docs/teste-integridade-tcu-2026.md)**
-> - **Urnas antigas trituradas em novembro:** segundo a Justiça Eleitoral, são dos modelos 2010 e 2011, e as de 2026 seguem lacradas. Não localizamos lista pública de números de série.
+> **[Envie a representação ao Ministério Público Eleitoral (texto pronto)](docs/pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas)** · [Checklist do que preservar e publicar](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido) · [Pedidos de informação ao TSE](docs/pedidos-lai-tse-2026.md)
 >
-> **Não encontramos prova de que alguém tenha usado essas falhas:** nenhum voto, boletim ou soma alterados. As duas coisas são verdade ao mesmo tempo. **[O resultado poderia ter sido outro? Veja as simulações](docs/cenarios-inversao-2026.md)**
+> ### O que está provado e o que não está
+> **Provado:** uma adulteração feita na origem, dentro do software da urna, **não seria percebida por quem só tem os dados públicos**, e há controles que falharam ou não foram explicados.
 >
-> **Prazo para agir: 07/01/2027.** É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01.
+> **Não provado:** que alguém tenha usado essas falhas. **Nenhum voto, boletim ou soma alterados foi encontrado.** Quem citar este alerta deve citar as duas frases.
 >
-> **[Texto para enviar ao Ministério Público Eleitoral](docs/pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas)** · **[Ler as 10 falhas, com evidência, gravidade e limites](docs/falhas-de-controle-2026.md)** · **[Checklist](docs/ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido)** · **[Textos para pedir respostas ao TSE](docs/pedidos-lai-tse-2026.md)**
+> ### As 10 falhas
+>
+> | Gravidade | Falha | Dimensão |
+> |---|---|---|
+> | 🔴 **Crítica** | **[Não dá para provar qual software rodou em cada urna](docs/falhas-de-controle-2026.md#1-os-dados-públicos-não-permitem-provar-qual-software-rodou-crítica)** só com os dados públicos | 998.414 boletins (100%) |
+> | 🔴 **Crítica** | **[Não existe recontagem do voto fora do software da urna](docs/falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)** | 998.414 boletins (100%) |
+> | 🔴 **Crítica** | **[Geração de chaves e compilação excluídas dos testes públicos](docs/testes-publicos-seguranca.md)** nos seis editais de 2016 a 2025. A comissão de 2019 pediu para incluir as chaves; o relatório de 2021 registra: "O TSE não atendeu esta recomendação" | 998.414 boletins (100%) |
+> | 🟠 **Alta** | **[Certificado de autoridade vencido em 18/07/2026 e usado nos dois turnos](docs/ac-urna-vencida-2026.md)**. Segundo a imprensa, o TSE confirmou o uso e afirmou que não identificou comprometimento dos arquivos | 199.942 boletins (20%); 98 pela regra mais branda de validação |
+> | 🟠 **Alta** | **[Sem registro público do que essa autoridade emitiu](docs/falhas-de-controle-2026.md#4-sem-registro-público-do-que-a-autoridade-emitiu-alta)** | 54 certificados com data posterior ao vencimento; 892 números de série sem registro, o que pode ser rotina |
+> | 🟠 **Alta** | **[Voto liberado sem que o log identifique o mesário](docs/falhas-de-controle-2026.md#6-biometria-que-aceitou-digital-errada-no-teste-e-liberação-sem-mesário-identificado-alta)**. Não são votos falsos: a causa pode ser mesário que não registrou a digital | Cerca de 3,0 milhões de liberações no 1º turno e 2,7 milhões no 2º, estimadas por amostra |
+> | 🟠 **Alta** | **[Biometria aceitou a digital errada no teste oficial](docs/teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto)**: a digital do operador valeu como a do eleitor | Casos em SC, MA, DF e CE; frequência na eleição desconhecida |
+> | 🟠 **Alta** | **[Teste de integridade com divergências sem explicação](docs/teste-integridade-tcu-2026.md)** e arquivos vedados ao público | Ao menos 120 urnas com divergência, quase todas por erro de digitação; 4 sem conclusão |
+> | 🟠 **Alta** | **[Urnas antigas trituradas sem lista pública de números de série](docs/ac-urna-vencida-2026.md#as-urnas-destruídas)** | Modelos 2010 e 2011, segundo a Justiça Eleitoral; as de 2026 seguem lacradas |
+> | 🔵 **Média** | **[Hashes oficiais do software sem assinatura digital](docs/hash-software-urna-2026.md)** | Todas as listas que obtivemos |
+> | 🔵 **Média** | **[Pacotes de resultados trocados sem aviso](docs/reconferencia-dezembro-2026.md)** | 22/10 e 03/11; nenhum voto mudou |
+>
+> A gravidade é avaliação deste projeto. A biometria reúne duas linhas da tabela e conta como uma falha só.
+>
+> **[Ler as 10 falhas, com evidência e limites](docs/falhas-de-controle-2026.md)** · **[O resultado poderia ter sido outro? Veja as simulações](docs/cenarios-inversao-2026.md)**
 >
 > Auditoria independente de dados públicos, não orientação jurídica.
 
