@@ -91,14 +91,14 @@ Os certificados de urna dos modelos UE2013 e UE2015 são emitidos pela AC URNA. 
 | Validade | 22/07/2011 a 18/07/2026 |
 | SHA-256 do certificado (DER) | `dc20a4c3b8aef01794b80efe8e143e1fbf719707e00bb0d4ba8865191dc2731d` |
 
-Esse certificado venceu antes da eleição (04/10/2026). Mesmo assim, a assinatura dos certificados de urna emitidos pela AC URNA confere com a chave pública dele, inclusive a de um dos 54 certificados de urna emitidos depois do vencimento: seção SP, Marília (município 66818), zona 0400, seção 0141, certificado emitido em 03/08/2026. Na amostra de 24.846 seções em que a cadeia foi validada, as 4.957 seções com urna UE2013 ou UE2015 têm certificado conferido pela AC URNA, cuja validade publicada não cobre o dia da eleição. Segundo reportagens de 16 e 17/12/2026, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado não foi renovado nem substituído. A hipótese de renovação não publicada, que constava aqui, foi retirada. Números dos dois turnos em [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
+Esse certificado venceu antes da eleição (04/10/2026). Mesmo assim, a assinatura dos certificados de urna emitidos pela AC URNA confere com a chave pública dele, inclusive a de um dos 54 certificados de urna emitidos depois do vencimento: seção SP, Marília (município 66818), zona 0400, seção 0141, certificado emitido em 03/08/2026. Na amostra de 24.846 seções em que a cadeia foi validada, as 4.957 seções com urna UE2013 ou UE2015 têm certificado conferido pela AC URNA, cuja validade publicada não cobre o dia da eleição. Segundo reportagens de 16 e 17/12/2026, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado não foi renovado nem substituído e que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. A hipótese de renovação não publicada, que constava aqui, foi retirada. Números dos dois turnos em [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
 
 **Pedidos:**
 
 1. Publicar o ato que autorizou o uso do certificado vencido, com data e responsável.
 2. Publicar o registro de emissão da AC URNA para todas as séries acima de 3452474, a última vista antes do vencimento (série, urna, data e motivo). Entre o primeiro e o último certificado tardio vistos há 946 séries, e só 54 aparecem em boletins.
 3. Publicar os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2, cujos resumos SHA-512 constam do resumo digital oficial, para permitir a validação da cadeia até a raiz.
-4. Preservar as urnas UE2013 e UE2015 usadas em 2026, a começar pelas que usaram os 54 certificados emitidos após o vencimento. É urgente: o art. 272 da Resolução TSE 23.751/2026 mantém urnas e mídias lacradas só até 12/01/2027.
+4. Preservar as urnas UE2013 e UE2015 usadas em 2026, a começar pelas que usaram os 54 certificados emitidos após o vencimento. É urgente: as entidades fiscalizadoras só podem pedir verificação das urnas até 07/01/2027 (Res. TSE 23.673/2021, art. 51), e o art. 272 da Resolução TSE 23.751/2026 mantém urnas e mídias lacradas só até 12/01/2027, com remoção permitida a partir de 13/01.
 5. Publicar a lista de números de série das urnas descartadas e o laudo de destruição.
 
 ## 5. Certificado da urna diferente do número interno registrado na carga do BU
