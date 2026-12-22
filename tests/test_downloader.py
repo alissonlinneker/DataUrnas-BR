@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 import httpx
 import pytest
 
+from dataurnas.downloader import ele2026
 from dataurnas.downloader.client import (
     DownloadResult,
     TSEClient,
@@ -139,6 +140,17 @@ async def test_fetch_json_4xx_nao_transitorio_nao_repete():
         with pytest.raises(httpx.HTTPStatusError):
             await c.fetch_json("https://tse.test/x.json")
     assert len(handler.calls) == 1
+
+
+async def test_coletor_de_2026_nao_espera_depois_da_ultima_tentativa(monkeypatch):
+    sleeps = Sleeps()
+    monkeypatch.setattr(ele2026.asyncio, "sleep", sleeps)
+    f = ele2026.HttpFetcher(retries=3, http2=False)
+    f.clients = [httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(503)))]
+    with pytest.raises(RuntimeError, match="após 3 tentativas"):
+        await f.get("https://tse.test/x.json")
+    await f.close()
+    assert len(sleeps.calls) == 2
 
 
 # ------------------------------------------------------------- download_file
