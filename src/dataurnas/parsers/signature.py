@@ -30,9 +30,11 @@ def _resolve_signed_file(data_dir: Path, filename) -> Path | None:
     if candidate.is_file():
         return candidate
 
-    # Fallback: arquivo baixado com prefixo/sufixo diferente do nome assinado
+    # Fallback: arquivo baixado com prefixo diferente do nome assinado. The end
+    # must be equal: "x.bu.part" (interrupted download) and "x.busa" are other
+    # files, and hashing them would accuse a file that was never read
     for entry in sorted(data_dir.iterdir()):
-        if entry.is_file() and name in entry.name:
+        if entry.is_file() and entry.name.endswith(name):
             return entry
     return None
 
