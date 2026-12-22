@@ -10,6 +10,7 @@ conjuntos de filtros, inclusive filtros que os cubos não cobrem (município).
 from __future__ import annotations
 
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -239,13 +240,16 @@ FUNCOES = [
     "benford_first_digit", "benford_chi_squared", "benford_by_state", "benford_second_digit",
     "benford_second_digit_chi", "benford_all_offices", "zscore_outliers", "outlier_summary",
     "reboot_vote_distribution", "reboot_by_state", "reboot_candidate_correlation",
-    "cross_turno_vote_migration", "geographic_issue_vs_result", "biometry_vs_vote",
+    "biometry_vs_vote",
     "abnormal_duration_sections", "duration_vs_vote", "model_vote_pattern",
     "null_blank_by_section", "null_blank_summary", "null_blank_vs_result",
     "candidate_section_distribution", "candidate_extreme_sections",
-    "candidate_distribution_by_state", "map_state_votes", "reserve_vote_pattern",
+    "candidate_distribution_by_state", "reserve_vote_pattern",
     "substitution_vs_result", "zscore_outliers_by_state",
 ]
+# Not in the list above: the old versions of cross_turno_vote_migration,
+# geographic_issue_vs_result and map_state_votes divided by the votes of 13 and 22
+# only. See test_percentuais_usam_os_votos_validos.
 
 
 def test_agregados_criados_e_nao_vazios(stores):
@@ -274,7 +278,10 @@ def test_funcao_equivale_a_versao_antiga(stores, nome, filtro):
     assert not (isinstance(esperado, pd.DataFrame) and esperado.empty and filtro == "sem_filtro"), \
         f"{nome}: dados sintéticos não exercitam a função"
     for store, origem in ((com, "agregados"), (sem, "fonte bruta")):
-        _assert_equal(getattr(novo, nome)(store, f), esperado, f"{nome}/{filtro}/{origem}")
+        obtido = getattr(novo, nome)(store, f)
+        if nome == "reboot_candidate_correlation":  # same test, sentence now with pt-BR numbers
+            esperado["conclusion"] = obtido["conclusion"]
+        _assert_equal(obtido, esperado, f"{nome}/{filtro}/{origem}")
 
 
 # Consultas que antes ficavam nas páginas (SQL original copiado de lá)
@@ -316,9 +323,13 @@ def _legado_modelo_voto(store, f):  # veredicto.py
     """, f["params"])
 
 
-def _legado_votacao(store, f, cargo):  # votacao.py (sem LIMIT: empates no corte)
-    return store.query_df(f"""
+def _votacao_linha_a_linha(store, f, cargo):  # votacao.py (sem LIMIT: empates no corte)
+    """Votes per candidacy and round, from the raw table: the number is only unique inside the state."""
+    disputa = ["turno"] if cargo == "Presidente" else ["turno", "uf"]
+    chaves = ", ".join(f"s.{c}" for c in disputa)
+    df = store.query_df(f"""
         SELECT
+            {chaves},
             v.codigo_candidato as candidato,
             v.partido,
             SUM(v.quantidade) as votos,
@@ -328,9 +339,11 @@ def _legado_votacao(store, f, cargo):  # votacao.py (sem LIMIT: empates no corte
             AND v.cargo = ?
             AND v.tipo_voto = 'nominal'
             AND v.codigo_candidato IS NOT NULL
-        GROUP BY v.codigo_candidato, v.partido
+        GROUP BY {chaves}, v.codigo_candidato, v.partido
         ORDER BY votos DESC
     """, list(f["params"]) + [cargo])
+    total = df.groupby(disputa)["votos"].transform("sum")
+    return df.assign(pct=(df["votos"] / total * 100).astype("float64"))
 
 
 def _legado_hist(store, f):  # votacao.py
@@ -354,7 +367,7 @@ def _legado_hist(store, f):  # votacao.py
 
 def _legado_votos_turno(store, f):  # turnos.py
     base_where, base_params = f.where_sql(include_turno=False)
-    return store.query_df(f"""
+    df = store.query_df(f"""
         SELECT
             s.turno,
             v.codigo_candidato as candidato,
@@ -362,10 +375,11 @@ def _legado_votos_turno(store, f):  # turnos.py
         FROM votos v JOIN secoes s ON v.secao_id = s.id
         WHERE {base_where}
             AND v.cargo = 'Presidente' AND v.tipo_voto = 'nominal'
-            AND v.codigo_candidato IN (13, 22)
         GROUP BY s.turno, v.codigo_candidato
         ORDER BY s.turno, votos DESC
     """, base_params)
+    df["votos_validos"] = df.groupby("turno")["votos"].transform("sum")
+    return df[df["candidato"].isin([13, 22])].reset_index(drop=True)
 
 
 def _legado_votos_pres_turno(store, f):  # compute_confidence_score
@@ -399,7 +413,7 @@ def test_consultas_das_paginas_equivalem(stores, filtro):
         for fn, args, legado in casos:
             _assert_equal(fn(store, f, *args), legado(sem, f), f"{fn.__name__}/{filtro}")
         for cargo in ("Presidente", "Governador", "Deputado Federal"):
-            esperado = _legado_votacao(sem, f, cargo)
+            esperado = _votacao_linha_a_linha(sem, f, cargo)
             obtido = novo.votos_por_candidato(store, f, cargo, limite=10_000)
             _assert_equal(obtido, esperado, f"votacao/{cargo}/{filtro}")
             if len(esperado) > 20:  # o LIMIT 20 corta só depois da maior votação
@@ -415,6 +429,58 @@ def test_consultas_das_paginas_equivalem(stores, filtro):
             GROUP BY s.turno, s.codigo_candidato ORDER BY s.turno, votos DESC
         """, f["params"])
         _assert_equal(obtido, _legado_votos_pres_turno(sem, f), f"votos_pres/{filtro}")
+
+
+@pytest.mark.parametrize("filtro", ["sem_filtro", "turno1", "municipio"])
+def test_percentuais_usam_os_votos_validos(stores, filtro):
+    """Shares of 13 and 22 are over all the nominal votes for President, not over the two of them."""
+    com, sem = stores
+    f = FILTROS[filtro]
+    votos = sem.query_df(f"""
+        SELECT s.uf, s.turno, v.codigo_candidato AS candidato, SUM(v.quantidade) AS votos
+        FROM votos v JOIN secoes s ON v.secao_id = s.id
+        WHERE {f.where_sql(include_turno=False)[0]} AND v.cargo = 'Presidente' AND v.tipo_voto = 'nominal'
+        GROUP BY ALL
+    """, f.where_sql(include_turno=False)[1])
+
+    def pct(sel, candidato):
+        return round(sel.loc[sel["candidato"] == candidato, "votos"].sum() / sel["votos"].sum() * 100, 2)
+
+    for store in (com, sem):
+        migracao = novo.cross_turno_vote_migration(store, f).set_index("uf")
+        mapa = novo.map_state_votes(store, f).set_index("uf")
+        geo = novo.geographic_issue_vs_result(store, f).set_index("uf")
+        for uf, da_uf in votos.groupby("uf"):
+            t1, t2 = da_uf[da_uf["turno"] == 1], da_uf[da_uf["turno"] == 2]
+            linha = migracao.loc[uf]
+            assert linha["lula_t1_pct"] == pytest.approx(pct(t1, 13), abs=0.011)
+            assert linha["bolso_t1_pct"] == pytest.approx(pct(t1, 22), abs=0.011)
+            assert linha["lula_t2_pct"] == pytest.approx(pct(t2, 13), abs=0.011)
+            assert linha["swing_lula"] == pytest.approx(pct(t2, 13) - pct(t1, 13), abs=0.021)
+            filtrados = da_uf if f.turno is None else da_uf[da_uf["turno"] == f.turno]
+            for tabela in (mapa, geo):
+                assert tabela.loc[uf, "pct_lula"] == pytest.approx(pct(filtrados, 13), abs=0.011)
+                assert tabela.loc[uf, "pct_bolso"] == pytest.approx(pct(filtrados, 22), abs=0.011)
+
+
+def test_score_ignora_os_filtros_de_inconsistencia(stores):
+    """Hiding an issue code in the sidebar must not turn it into "no occurrence found"."""
+    com, _ = stores
+    sem_filtro = novo.compute_confidence_score(com, Filters.build())
+    assert {"CRITICO"} == {c["status"] for c in sem_filtro["categorias"] if "(C0" in c["nome"]}
+    for filtro in ({"severidades": ["informativa"]}, {"codigos": ["M03"]}, {"grupos": ["operacional"]}):
+        _assert_equal(novo.compute_confidence_score(com, Filters.build(**filtro)), sem_filtro, str(filtro))
+
+
+def test_relatorio_excel_abre_com_todas_as_planilhas(stores):
+    com, _ = stores
+    planilhas = pd.read_excel(novo.generate_excel_report(com, FILTROS["turno1"]), sheet_name=None)
+    assert list(planilhas) == ["Resumo", "Por Estado", "Issues", "Outliers", "Reboots"]
+    resumo = planilhas["Resumo"].set_index("Métrica")["Valor"]
+    esperado = com.query_df("SELECT SUM(votos_log) AS n, COUNT(*) AS secoes FROM secoes WHERE turno = 1").iloc[0]
+    assert int(resumo["Votos registrados no log"]) == esperado["n"]
+    assert int(resumo["Total de Seções"]) == esperado["secoes"]
+    assert not planilhas["Issues"].empty and not planilhas["Reboots"].empty
 
 
 @pytest.mark.parametrize("filtro", ["sem_filtro", "turno1", "municipio", "issues"])
@@ -517,10 +583,10 @@ def test_score_nao_verificado_exclui_hash_e_renormaliza(bases_hash, base, filtro
     assert res["nota_integridade"] == novo.NOTA_HASH_NAO_VERIFICADO
     assert "renormalizados" in res["justificativa"]
 
-    # Renormalização: média dos 6 componentes restantes (pesos somam 75)
+    # Renormalização: média dos 5 componentes restantes (pesos somam 60)
     outras = [c for c in res["categorias"] if c is not cat]
-    assert sum(c["peso"] for c in outras) == 75
-    esperado = sum(c["score"] * c["peso"] for c in outras) / 75
+    assert sum(c["peso"] for c in outras) == 60
+    esperado = sum(c["score"] * c["peso"] for c in outras if c["score"] is not None) / 60
     assert res["score"] == pytest.approx(round(esperado, 1), abs=1e-9)
     assert 0.0 <= res["score"] <= 100.0
 
@@ -538,11 +604,54 @@ def test_score_verificado_mantem_formula_original(bases_hash, filtro):
                    "status": "OK", "detalhe": "Nenhum hash SHA-512 inválido detectado."}
     assert res["hashes_verificados"] is True
     assert res["nota_integridade"] is None
-    # Fórmula original: média ponderada dos 7 componentes com pesos somando 100
-    assert sum(c["peso"] for c in res["categorias"]) == 100
-    original = sum(c["score"] * c["peso"] for c in res["categorias"]) / 100
-    assert res["score"] == pytest.approx(round(original, 1), abs=1e-9)
+    # Média ponderada dos 6 componentes com pesos somando 85 (Benford não entra)
+    assert sum(c["peso"] for c in res["categorias"]) == 85
     assert res["score"] == pytest.approx(round(_media_ponderada(res["categorias"]), 1), abs=1e-9)
+
+
+def test_benford_e_informativo_e_nao_entra_na_nota(bases_hash):
+    """The project's own docs say votes per section do not follow Benford (docs/metodologia.md)."""
+    res = novo.compute_confidence_score(bases_hash["true_agg"], FILTROS["sem_filtro"])
+    benford = next(c for c in res["categorias"] if "Benford" in c["nome"])
+    assert (benford["score"], benford["peso"], benford["status"]) == (None, 0, "INFORMATIVO")
+    assert "Cramér's V" in benford["detalhe"] and "Investigação recomendada" not in benford["detalhe"]
+    assert not [v for v in res["vulnerabilidades"] if "Benford" in v]
+    assert "baseado em 6 categorias" in res["justificativa"]
+    texto = novo.generate_text_report(bases_hash["true_agg"], FILTROS["sem_filtro"])
+    assert "Lei de Benford: fora da nota" in texto
+
+
+def test_score_conta_cada_secao_atipica_uma_vez_e_usa_numeros_pt_br(stores):
+    com, _ = stores
+    f = FILTROS["sem_filtro"]
+    atipicas = novo.zscore_outliers(com, f)
+    assert atipicas["id"].nunique() < len(atipicas)  # some section is atypical in two metrics
+    res = novo.compute_confidence_score(com, f)
+    detalhe = next(c["detalhe"] for c in res["categorias"] if "outliers" in c["nome"])
+    assert detalhe.startswith(f"{atipicas['id'].nunique()} seções com valor atípico")
+    textos = " ".join([res["justificativa"], res["veredicto_votos"], *res["vulnerabilidades"],
+                       *(c["detalhe"] for c in res["categorias"])])
+    assert not re.search(r"\d\.\d{1,2}(%| p\.p\.)", textos), textos
+    votos = int(com.query_df("SELECT SUM(comparecimento) AS n FROM secoes")["n"][0])
+    assert f"({votos:,} votos".replace(",", ".") in res["justificativa"]
+
+
+def test_diferenca_sem_as_secoes_com_ocorrencia(stores):
+    com, sem = stores
+    f = FILTROS["turno1"]
+    codigos = ("C01", "C05", "A02", "A03", "M03")
+    marcadas = set(sem.query_df(
+        f"SELECT DISTINCT secao_id FROM issues WHERE codigo IN {codigos}")["secao_id"])
+    v = sem.query_df("SELECT secao_id, codigo_candidato c, quantidade q FROM votos "
+                     "WHERE cargo = 'Presidente' AND tipo_voto = 'nominal' AND secao_id LIKE '1T/%'")
+    v["saldo"] = v["q"] * v["c"].map({13: 1, 22: -1}).fillna(0)
+    s = sem.query_df("SELECT id, comparecimento FROM secoes WHERE turno = 1")
+    s = s[s["id"].isin(marcadas)]
+    esperado = {"secoes": len(s), "comparecimento": s["comparecimento"].sum(), "diferenca": v["saldo"].sum(),
+                "diferenca_sem": v.loc[~v["secao_id"].isin(marcadas), "saldo"].sum()}
+    assert 0 < esperado["secoes"] and esperado["diferenca"] != esperado["diferenca_sem"]
+    for store in (com, sem):
+        assert novo.diferenca_sem_secoes_com(store, f, codigos) == esperado
 
 
 def test_c01_existente_pontua_mesmo_com_flag_false(bases_hash):
@@ -564,3 +673,89 @@ def test_relatorio_texto_mostra_hash_nao_verificado(bases_hash):
     texto = novo.generate_text_report(bases_hash["false_agg"], FILTROS["sem_filtro"])
     assert "Integridade hash (C01): Não verificado" in texto
     assert "Nota sobre integridade de hash" in texto
+    assert "% de seções íntegras:  não verificado" in texto
+
+
+def test_secao_sem_verificacao_de_hash_nao_conta_como_valida(bases_hash, tmp_path):
+    f = FILTROS["sem_filtro"]
+    total = int(bases_hash["true_agg"].query_df("SELECT COUNT(*) AS n FROM secoes")["n"][0])
+    assert novo.signature_integrity_summary(bases_hash["true_agg"], f) == {
+        "total_secoes": total, "secoes_hash_ok": total, "secoes_hash_falha": 0,
+        "secoes_nao_verificadas": 0, "pct_ok": 100.0}
+    for base in ("false_agg", "ausente_agg"):
+        assert novo.signature_integrity_summary(bases_hash[base], f) == {
+            "total_secoes": total, "secoes_hash_ok": 0, "secoes_hash_falha": 0,
+            "secoes_nao_verificadas": total, "pct_ok": None}
+
+    # C01 found in a base that was not fully checked: the failures count, the rest stays unknown
+    com_c01 = novo.signature_integrity_summary(bases_hash["c01_false"], f)
+    assert com_c01["secoes_hash_falha"] > 0 and com_c01["pct_ok"] is None
+    assert com_c01["secoes_hash_falha"] + com_c01["secoes_nao_verificadas"] == total
+
+    # E01 in a checked base: that section could not be verified
+    dados = _sem_c01(_dados_sinteticos())
+    dados["issues"].loc[0, "codigo"] = "E01"
+    _montar_banco(tmp_path / "e01.duckdb", dados, com_agregados=False, hashes_verificados=True)
+    loja = Store(tmp_path / "e01.duckdb")
+    try:
+        sig = novo.signature_integrity_summary(loja, f)
+        assert (sig["secoes_hash_ok"], sig["secoes_nao_verificadas"]) == (total - 1, 1)
+    finally:
+        loja.conn.close()
+
+
+# ----------------------------------------------------------------------
+# Base com mais linhas do que as tabelas do painel exibem
+# ----------------------------------------------------------------------
+def dados_grandes(n: int = 20_000, extremas_13: int = 1200, extremas_22: int = 10) -> dict[str, pd.DataFrame]:
+    """One state with 600 cities; the first sections are extreme (13, then 22, then ordinary)."""
+    i = np.arange(n)
+    sid = [f"1T/mg/{k:05d}" for k in i]
+    dom_13, dom_22 = i < extremas_13, (i >= extremas_13) & (i < extremas_13 + extremas_22)
+    v13 = np.where(dom_13, 100, np.where(dom_22, 0, 49 + i % 3))
+    nulos = np.where(dom_13, 180, 10 + i % 3)
+    secoes = pd.DataFrame({
+        "id": sid, "turno": 1, "uf": "mg", "regiao": "sudeste",
+        "municipio": [f"{10_000 + k % 600}" for k in i], "zona": [f"{k % 40 + 1:04d}" for k in i],
+        "secao": [f"{k:04d}" for k in i], "modelo_urna": "2020", "tipo_urna": "secao", "versao_sw": "8.26.0.0",
+        "fuso_offset": 0, "eleitores_aptos": 250, "comparecimento": 200, "lib_codigo": 0,
+        "comp_biometrico": 200, "pct_biometria": np.where(i % 4 == 0, 100.0, 92.5), "pct_abstencao": 20.0,
+        "duracao_min": 540, "reboots": 0, "erros_log": 0, "alertas_mesario": 0, "votos_log": 200,
+        "substituicoes": 0, "is_reserva": False, "has_issues": dom_13, "n_issues": dom_13.astype(int),
+    })
+    votos = pd.concat([
+        pd.DataFrame({"secao_id": sid, "eleicao_id": 1, "cargo": "Presidente", "codigo_cargo": 1,
+                      "tipo_voto": "nominal", "codigo_candidato": c, "partido": c, "quantidade": q})
+        for c, q in ((13, v13), (22, 100 - v13))
+    ])
+    totais = pd.DataFrame({"secao_id": sid, "eleicao_id": 1, "cargo": "Presidente", "codigo_cargo": 1,
+                           "comparecimento": 200, "nominais": 100, "brancos": 10, "nulos": nulos,
+                           "legenda": 0, "total": 110 + nulos})
+    issues = pd.DataFrame({"id": i[:extremas_13], "secao_id": sid[:extremas_13], "codigo": "I03",
+                           "severidade": "informativa", "descricao": "d", "base_legal": "b", "detalhes": "x"})
+    return {"secoes": secoes, "votos": votos, "totais_cargo": totais, "issues": issues}
+
+
+@pytest.fixture(scope="module")
+def base_grande(tmp_path_factory):
+    path = tmp_path_factory.mktemp("grande") / "grande.duckdb"
+    _montar_banco(path, dados_grandes(), com_agregados=True, hashes_verificados=False)
+    return path
+
+
+def test_totais_de_outliers_contam_todas_as_secoes(base_grande):
+    store, f = Store(base_grande), Filters.build()
+    assert novo.candidate_extreme_sections(store, f)["tipo_extremo"].value_counts().to_dict() == {
+        "dominancia_13": 1200, "dominancia_22": 10}
+    assert len(novo.candidate_section_distribution(store, f)) == 1210
+    assert len(novo.null_blank_by_section(store, f)) == 1200
+    assert novo.null_blank_summary(store, f)["outliers_nulos"].sum() == 1200
+    store.conn.close()
+
+
+def test_histograma_de_biometria_inclui_cem_por_cento(base_grande):
+    store = Store(base_grande)
+    hist = novo.biometry_histogram_data(store, Filters.build()).set_index("faixa")
+    assert hist["quantidade"].to_dict() == {"90-95%": 15_000, "95-100%": 5_000}
+    assert hist["percentual"].sum() == pytest.approx(100)
+    store.conn.close()

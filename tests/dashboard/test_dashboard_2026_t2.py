@@ -158,6 +158,9 @@ def test_paginas_2026_rodam_sem_excecao(modulo, titulo):
     assert not at.exception, [e.value for e in at.exception]
     assert titulo in " ".join(m.value for m in at.markdown)
     assert not [w.value for w in at.warning if "Não foi possível" in w.value]
+    # The election is over and the collection is complete: no text of a count in progress
+    vencidos = ("lidera com", "enquanto a coleta roda")
+    assert not [c.value for c in at.caption if any(v in c.value for v in vencidos)]
 
 
 def test_alerta_conta_as_falhas_do_documento():
