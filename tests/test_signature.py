@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from dataurnas.analyzer.batch import BatchAnalyzer
-from dataurnas.analyzer.integrity import IntegrityAnalyzer
+from dataurnas.analyzer.integrity import IntegrityAnalyzer, auditar_conjunto
 from dataurnas.models import SpecVersion
 from dataurnas.parsers import ed521, signature
 from dataurnas.parsers.asn1_helper import get_compiler
@@ -173,6 +173,52 @@ def test_verificar_vsc_arquivo_so_na_parte_sw():
     assert any(nome in f and "parte SW" in f for f in r["falhas"])
     assert todos["assinatura_valida"] is False and todos["falhas"] == r["falhas"]
     assert any("inexistente.dat" in m for m in r["motivos"])
+
+
+def _conjunto_com_duas_assinaturas(bu: bytes) -> dict:
+    """Two real signature files, and only the second one lists the BU."""
+    ac, am = (FIXTURES_2026 / f"vsc_{n}.bin" for n in ("ac_m01066_z0004_s0077",
+                                                       "am_m02550_z0001_s0645"))
+    return {"token": "T", "data_hora": "04/10/2026 18:34:08", "arquivos": [
+        ("sa", "o03220am0255000010645-sa.vsc", am.read_bytes()),
+        ("bu", "o03220ac0106600040077-bu.dat", bu),
+        ("vota", "o03220ac0106600040077-vota.vsc", ac.read_bytes()),
+    ]}
+
+
+def test_auditar_conjunto_junta_os_hashes_de_todas_as_assinaturas():
+    bu = (FIXTURES_2026 / "bu_ac_m01066_z0004_s0077.bin").read_bytes()
+    r = auditar_conjunto({}, _conjunto_com_duas_assinaturas(bu))
+    # rdv.dat and log.jez of both lists were not given
+    assert {d["categoria"] for d in r["divergencias"]} == {"arquivo_ausente_tse"}
+    assert len(r["divergencias"]) == 2 + 3
+    assert [x["hash_confere"] for x in r["linhas"]] == [None, True, None]
+    assert r["verificacao"]["assinatura_valida"] is True
+    assert r["verificacao"]["motivos"] == []
+
+
+def test_auditar_conjunto_aponta_a_assinatura_que_falhou():
+    bu = (FIXTURES_2026 / "bu_ac_m01066_z0004_s0077.bin").read_bytes()
+    conjunto = _conjunto_com_duas_assinaturas(bu[:-1] + b"x")
+    tp, nome, _ = conjunto["arquivos"][0]
+    conjunto["arquivos"][0] = (tp, nome, b"ilegivel")
+    r = auditar_conjunto({}, conjunto)
+    divs = [(d["categoria"], d["arquivo"]) for d in r["divergencias"]
+            if d["categoria"] != "arquivo_ausente_tse"]
+    assert divs == [("hash_diverge", "o03220ac0106600040077-bu.dat"),
+                    ("assinatura_invalida", "o03220am0255000010645-sa.vsc")]
+    assert r["verificacao"]["assinatura_valida"] is False
+
+
+def test_nome_assinado_pela_urna_e_pelo_sa_confere_com_um_dos_dois(monkeypatch):
+    """The RDV of the urn and that of the Sistema de Apuração have the same name."""
+    listas = iter([hashlib.sha512(b"rdv da urna").digest(), hashlib.sha512(b"rdv do sa").digest()])
+    monkeypatch.setattr(signature, "verificar_vsc", lambda raw, nomes: {
+        "assinatura_valida": True, "hashes": {"x-rdv.dat": next(listas)},
+        "assinaturas_arquivos": {}, "motivos": [], "falhas": []})
+    r = auditar_conjunto({}, {"token": "T", "data_hora": "", "arquivos": [
+        ("vota", "x-vota.vsc", b""), ("sa", "x-sa.vsc", b""), ("rdv", "x-rdv.dat", b"rdv do sa")]})
+    assert r["divergencias"] == []
 
 
 def test_verificar_vsc_aponta_bytes_sobrando():
