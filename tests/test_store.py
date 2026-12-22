@@ -73,6 +73,15 @@ def test_build_sem_bu_preserva_o_banco(store, raw_tree, tmp_path):
     assert _counts(store)["secoes"] == 3
 
 
+def test_build_sem_bu_decodificado_preserva_o_banco(store, raw_tree):
+    store.build_from_raw(raw_dir=raw_tree)
+    for bu in raw_tree.rglob("*.bu"):
+        bu.write_bytes(b"lixo")
+    with pytest.raises(ValueError, match="nenhum BU decodificado"):
+        store.build_from_raw(raw_dir=raw_tree)
+    assert store.query("SELECT SUM(comparecimento) AS n FROM secoes")[0]["n"] == 3 * 235
+
+
 def test_build_interrompido_preserva_o_banco(store, raw_tree, monkeypatch):
     store.build_from_raw(raw_dir=raw_tree)
 
@@ -119,6 +128,20 @@ def test_rebuild_db_nunca_sobrescreve_backup(tmp_path):
     assert mod.proximo_backup(base) == base
     base.write_bytes(b"bom")
     assert mod.proximo_backup(base) == tmp_path / "b-2.duckdb"
+
+
+def test_download_and_build_para_a_thread_quando_a_pasta_e_recusada(raw_tree):
+    path = Path(__file__).parent.parent / "scripts" / "download_and_build.py"
+    spec = importlib.util.spec_from_file_location("download_and_build", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    sec = raw_tree / "sp" / "71072" / "0001" / "0001"
+    (sec / "o03220sp7107200010001-bu.dat").write_bytes(b"x")
+    builder = mod.RealtimeBuilder.__new__(mod.RealtimeBuilder)  # no database, no thread
+    builder._analyzer, builder._done = BatchAnalyzer(raw_dir=raw_tree), False
+    with pytest.raises(ValueError, match="2026"):
+        builder.compile_remaining_from_disk()
+    assert builder._done is True
 
 
 def test_lote_com_erro_e_desfeito(store, raw_tree):

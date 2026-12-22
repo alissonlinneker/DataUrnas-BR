@@ -313,16 +313,15 @@ class DuckDBStore:
 
         The new database is built in a side file that replaces the current one
         only when it is complete, so an empty raw folder or an interrupted run
-        never destroys the existing data. Raises ValueError if no section
-        could be compiled or if raw_dir holds 2026 files.
+        never destroys the existing data. Raises ValueError if no BU could be
+        decoded or if find_bu_files refuses raw_dir (2026 or mixed elections).
         """
-        from ..analyzer.batch import BatchAnalyzer, recusar_2026
+        from ..analyzer.batch import BatchAnalyzer
 
         analyzer = BatchAnalyzer(raw_dir=raw_dir, verify_hashes=verify_hashes)
         bu_files = analyzer.find_bu_files()
         if not bu_files:
             raise ValueError(f"nenhum arquivo BU em {raw_dir}; o banco atual foi mantido")
-        recusar_2026(bu_files)
         logger.info("Processando %d arquivos BU para DuckDB...", len(bu_files))
 
         novo_path = self._db_path.with_name(self._db_path.name + ".rebuild")
@@ -334,9 +333,13 @@ class DuckDBStore:
                 gravados, erros = novo.build_from_bu_files(
                     analyzer, bu_files, batch_size=batch_size)
                 novo.registrar_verificacao_hashes(analyzer.verify_hashes)
-            if not gravados:
+                # A section with an undecoded BU (E02) is stored too, without turnout
+                decodificados = novo.query(
+                    "SELECT COUNT(*) AS n FROM secoes WHERE comparecimento > 0")[0]["n"]
+            if not decodificados:
                 raise ValueError(
-                    f"nenhuma seção compilada ({erros} erros); o banco atual foi mantido")
+                    f"nenhum BU decodificado ({gravados} seções, {erros} erros); "
+                    "o banco atual foi mantido")
             self._conn.close()
             try:
                 os.replace(novo_path, self._db_path)
@@ -359,13 +362,12 @@ class DuckDBStore:
         Sections stored without a readable BU or log are compiled again (see
         ids_completos).
         """
-        from ..analyzer.batch import BatchAnalyzer, recusar_2026
+        from ..analyzer.batch import BatchAnalyzer
 
         existing = self.existing_ids()
         logger.info("DuckDB tem %d seções existentes", len(existing))
         analyzer = BatchAnalyzer(raw_dir=raw_dir, verify_hashes=verify_hashes)
         bu_files = analyzer.find_bu_files()
-        recusar_2026(bu_files)
         gravados, erros = self.build_from_bu_files(
             analyzer, bu_files, batch_size=batch_size, skip_ids=self.ids_completos(),
         )
