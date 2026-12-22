@@ -303,7 +303,8 @@ def validar(rdv: RegistroDigitalVoto, pleito: Optional[int] = None,
                 probs.append(f"{campo} {getattr(rdv, campo)} difere do caminho ({int(val)})")
     # Blocos repetidos do Sistema de Apuração (origem "sa") são normais: um
     # por urna ou mídia, somados em cargos_agregados(). Lá a repetição só vira
-    # problema se a soma não fechar com o BU (analyzer.rdv_recontagem).
+    # problema se a soma não fechar com o BU da urna (analyzer.rdv_recontagem);
+    # com o BU do próprio SA, a diferença sai como rdv_bu_diverge_sa.
     vistos_e: set[int] = set()
     for e in rdv.eleicoes:
         if e.id_eleicao in vistos_e and e.origem != "sa":
