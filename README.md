@@ -108,7 +108,7 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 | 7 | Log eleitor a eleitor x BU | 2.997 seções, dois turnos | Votos no log = comparecimento em todas; 0 votos fora do horário | [RDV x BU x log](docs/rdv-log-2026.md) |
 | 8 | Encerramento tardio (prorrogação até 19h) e impacto na margem | 497.897 seções; logs de 21.317 | 5.129 votos depois das 17h nas tardias e 34.747 no total (todos os logs, com o exterior); retirando todos do 13, a margem fica em 4.395.444 | [Encerramento tardio](docs/encerramento-tardio-2turno-2026.md) |
 | 9 | BUs emitidos mais de 1 h depois do encerramento | 368 seções e 368 controles | 0 votos depois do encerramento, 0 reabertura | [Consistência dos BUs](docs/auditoria-consistencia-bu-2026.md) |
-| 10 | Viradas por seção do 1º para o 2º turno, com modelo de 2022 | 497.897 seções | 31.341 viradas para o 13 contra 32.604 esperadas | [Viradas](docs/viradas-1t-2t-2026.md) |
+| 10 | Viradas por seção do 1º para o 2º turno, com modelo de 2022 | 497.897 seções | 31.341 viradas para o 13 contra 32.604 previstas pelo modelo (4% a menos) | [Viradas](docs/viradas-1t-2t-2026.md) |
 | 11 | Estatística forense com 2022 de controle | todas as seções, 2022 e 2026 | Nenhum padrão típico de fraude; alguns indicadores são maiores que em 2022 (entre eles, seções com 95% ou mais de comparecimento e de voto no vencedor, 64 contra 31; zonas com desvio concentrado, 48 contra 27), com explicação no documento | [Forense estatística](docs/forense-estatistica-2026.md) |
 | 12 | Efeito do modelo de urna, troca, recarga, reserva e contingência | 499 mil seções | Nenhum efeito capaz de inverter o resultado | [Efeito da urna](docs/efeito-urna-2026.md) |
 | 13 | Biometria 1º x 2º turno e votos sem digital | 497.895 seções; logs de 2.997 | Variações de décimos de ponto; voto sem digital não favorece nenhum candidato | [Biometria](docs/biometria-1t-2t-2026.md) |
@@ -209,7 +209,7 @@ A soma dos BUs do 2º turno é igual ao último total do Brasil em 13, 22, branc
 #### Outras verificações do 2º turno
 
 - **Encerramento tardio:** a votação foi prorrogada até 19h por decisão do STF ([prorrogação](docs/prorrogacao-votacao-2turno-2026.md)). Nas 7.580 seções tardias com log, 5.129 votos foram computados depois das 17h; a leitura de todos os logs contou 34.747 votos depois das 17h, com o exterior. Mesmo retirando todos do 13, a margem fica em 4.395.444 ([encerramento tardio](docs/encerramento-tardio-2turno-2026.md)).
-- **Viradas por seção:** 31.341 seções passaram do 22 para o 13 entre os turnos, contra 32.604 esperadas pelo modelo de 2022 ([viradas](docs/viradas-1t-2t-2026.md)).
+- **Viradas por seção:** 31.341 seções passaram do 22 para o 13 entre os turnos, contra 32.604 previstas pelo modelo de 2022, 4% a menos ([viradas](docs/viradas-1t-2t-2026.md)).
 - **Equipamento e preparação:** nenhum efeito de modelo, troca, recarga, reserva ou contingência capaz de inverter o resultado ([efeito da urna](docs/efeito-urna-2026.md)); 99,83% das cargas conferem com os logs GEDAI ([GEDAI](docs/gedai-2turno-2026.md)).
 - **Dados abertos:** nenhuma divergência de voto entre os produtos do portal do TSE e os BUs assinados; as divergências são de registro de urna e de marcas de controle ([dados abertos](docs/confronto-dados-abertos-2026.md)).
 - **Base de análise:** as versões publicadas foram guardadas e indexadas num banco ClickHouse ([banco](docs/banco-clickhouse.md)).
@@ -267,10 +267,10 @@ Comparecimento mais abstenção dá 423 a menos que o eleitorado apto: são os e
 Fonte: TSE, [Resultados](https://resultados.tse.jus.br/oficial/), eleição 6257, pleito 3220. Percentuais dos válidos conforme o próprio TSE.
 
 <p align="center">
-  <img src="docs/assets/2026-comparecimento.svg" alt="Gráfico de halteres com o comparecimento por UF no 1º turno de 2022 e de 2026: no Brasil (sem o exterior) passou de 79,3% para 79,2%; as maiores altas foram em Rondônia (+2,9 pontos) e Maranhão (+2,4) e as maiores quedas em Mato Grosso do Sul e Distrito Federal (cerca de 1,9 ponto)" width="100%">
+  <img src="docs/assets/2026-comparecimento.svg" alt="Gráfico de halteres com o comparecimento por UF no 1º turno de 2022 e de 2026: no Brasil (sem o exterior) ficou em 79,2% nos dois anos; as maiores altas foram em Rondônia (+2,9 pontos) e Maranhão (+2,5) e as maiores quedas em Mato Grosso do Sul (1,8 ponto) e Rio Grande do Sul (1,6)" width="100%">
 </p>
 
-Na comparação com o 1º turno de 2022 (sem o exterior), o comparecimento ficou praticamente estável: 79,3% em 2022 e 79,2% em 2026. Subiu em 11 UFs, caiu em 14 e variou menos de 0,1 ponto em 2 (Tocantins e Pernambuco). Os números de 2022 vêm dos boletins de urna por seção compilados pelo projeto; os de 2026, dos totais oficiais por UF.
+Na comparação com o 1º turno de 2022 (sem o exterior), o comparecimento ficou estável: 79,2% em 2022 e em 2026. Subiu em 12 UFs, caiu em 12 e variou menos de 0,1 ponto em 3 (Amazonas, Paraíba e Pernambuco). Até 21/12/2026 este texto trazia 79,3% em 2022, com 11 altas, 14 quedas e 2 UFs estáveis: o eleitorado de 2022 não somava todos os eleitores em trânsito. Os números de 2022 vêm dos boletins de urna por seção compilados pelo projeto; os de 2026, dos totais oficiais por UF.
 
 #### O que já foi verificado
 
@@ -379,6 +379,8 @@ A maior parte das ocorrências é informativa (proporção elevada de brancos ou
 ### Logs do 2º turno
 
 Os arquivos `.logjez` do 2º turno **acumulam os eventos do 1º turno**: a urna não limpa o log entre os turnos. O parser filtra os eventos pela data do turno (02/10/2022 ou 30/10/2022). Sem esse filtro, 96% das seções do 2º turno exibiriam falsos reinícios, horário de abertura errado e contagem de votos no log duplicada.
+
+**Limitação dos logs de 2022.** Quando a urna é trocada, o pacote do TSE traz também o log da urna substituída. A base de 2022 distribuída foi compilada antes de o leitor abrir esse arquivo: 19.354 das 941.987 seções aparecem com 0 voto no log, e em outras só o log da segunda urna foi lido. Por isso os reinícios (C06) de 2022 estão subestimados, e as divergências entre log e BU (A03, 5.047) estão superestimadas. Numa amostra de 31 dessas seções, as 31 tinham o log aninhado; com o leitor corrigido, 30 coincidem com o comparecimento do BU. Votos e totais não mudam, porque vêm do BU, e a base de 2026 não é afetada. Detalhes em [docs/metodologia.md](docs/metodologia.md#limitação-da-base-de-2022-distribuída).
 
 ---
 
@@ -540,7 +542,7 @@ Nas duas eleições entra aqui `arquivo_ausente_tse`: arquivo que a urna assinou
 | I04 | Informativa | Brancos acima de 10% dos votos de um cargo | |
 | I05 | Informativa | Abstenção acima de 40% | |
 | I06 | Informativa | Urna de reserva ou tipo diferente de seção | |
-| E01 | Informativa | Assinatura ou arquivo assinado não verificável (ausente ou ilegível); não é evidência de adulteração | |
+| E01 | Informativa | Assinatura, arquivo assinado ou log não verificável (ausente ou ilegível); não é evidência de adulteração | |
 
 Abertura tardia, encerramento antecipado e reinícios afetam o acesso ao voto ou o andamento da seção, não a contagem dos votos registrados. As análises agregadas do painel (Lei de Benford e outliers estatísticos) também pertencem a este grupo: votos por seção não seguem Benford por natureza e seções atípicas existem em qualquer eleição, de modo que os dois testes têm alta taxa de falso positivo em dados eleitorais.
 
@@ -687,6 +689,8 @@ dataurnas db stats
 ```
 
 Use `dataurnas --help` ou `dataurnas <comando> --help` para todas as opções. O download completo de 2022 ocupa cerca de 181 GB.
+
+> A API de resultados não serve mais os arquivos de urna de 2022 (HTTP 404); eles continuam nos pacotes por UF do portal de dados abertos ([integridade de 2022](docs/integridade-2022.md)). Para 2026, use os scripts de `scripts/ele2026/`: a CLI recusa 2026 para não misturar as duas eleições na mesma pasta e no mesmo banco.
 
 Concorrência e taxa de requisições do downloader têm padrão conservador e podem ser ajustadas por ambiente:
 

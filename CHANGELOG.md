@@ -30,6 +30,16 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Referência oficial do 2º turno de 2022: válidos 118.552.353 (antes 118.556.778), brancos 1.769.678 (antes 1.958.988), nulos 3.930.765 (antes 3.736.630) e abstenção 32.200.558 (antes 32.201.215). Nenhuma página exibia esses campos.
 - Painel de 2022: a página de reinícios não falha mais em recorte pequeno, os municípios aparecem com nome e o cache em disco é refeito quando o banco muda.
 - Painel: o veredicto de 2026 mostra o prazo de 07/01/2027 e o mesmo texto do documento, com teste que compara os dois.
+- Eleitorado de 2022 por seção: vinha da primeira eleição do BU, e não da de Presidente. Em 19.153 seções do 1º turno faltavam 201.149 eleitores em trânsito. O comparecimento de 2022 passa de 79,3% para 79,2%; em relação a 2026, são 12 UFs em alta, 12 em queda e 3 estáveis (antes 11, 14 e 2). `scripts/ele2022/corrigir_aptos.py` recalcula os números sem baixar nada.
+- Log de 2022 com troca de urna: o leitor do 7z abria só um arquivo do pacote e ignorava o log da urna substituída. Agora lê todos, como já fazia em 2026. A base de 2022 distribuída ainda não foi refeita: 19.354 seções aparecem com 0 voto no log, os reinícios de 2022 estão subestimados e as divergências A03 superestimadas. Votos não mudam.
+- Log ilegível passa a gerar E01, e os campos do log ficam nulos em vez de zero.
+- Verificação de hashes por pasta: confere os dois turnos, e assinatura ausente ou ilegível gera E01 em vez de aprovação. O comando informa quantos arquivos conferiu.
+- `verificar_vsc`: arquivo listado só na parte de software da assinatura deixa de contar como assinado; bytes fora da estrutura são apontados; chave Ed521 de ordem baixa é recusada.
+- BU de simulado ou treinamento era lido como oficial; agora fica fora dos totais, com E02.
+- `dataurnas db build` monta o banco num arquivo à parte e só troca no fim: pasta vazia ou execução interrompida não apagam mais a base. O backup de `rebuild_db.py` nunca é sobrescrito.
+- Download: grava o conjunto totalizado quando há mais de um, recusa nome de arquivo com caminho e não compila seção incompleta. A carga incremental refaz seções sem BU ou log legível.
+- A CLI recusa arquivos de 2026 com mensagem que indica os scripts corretos.
+- O limite de descompactação do log vale para o pacote inteiro, incluindo os arquivos aninhados.
 - Data da versão 0.3.0: 02/11/2026, a da etiqueta e da release, e não 30/10/2026.
 - Verificação 15 do veredicto: 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à totalização da própria seção, ligada na maioria dos casos a relógio de urna adiantado.
 - Revisão dos documentos de 2026: hora da totalização final (23:26:38), contagem completa dos votos depois das 17h (34.747), pior caso do efeito do modelo de urna (477.208 votos), escopo da linha do tempo, indicadores forenses maiores que em 2022, relógio adiantado na zona 0053 de MT no 1º turno e erro de assinatura em que a votação seguiu (SP 71072/0389/0154).
