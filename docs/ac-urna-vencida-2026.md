@@ -6,7 +6,9 @@ Análise de 18/12/2026, revista em 21/12/2026, motivada por duas reportagens de 
 
 **A posição do TSE.** Segundo as mesmas reportagens, o tribunal afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. O Aliados Brasil registra que a resposta não trouxe documentação técnica adicional. O que este projeto conferiu é compatível com parte dessa afirmação: as assinaturas dos arquivos são válidas.
 
-**A fonte é a imprensa.** Este projeto não teve acesso ao e-mail original nem encontrou nota pública do TSE sobre o assunto. As conclusões abaixo saem dos arquivos assinados pelas urnas, não das reportagens.
+**Há também uma manifestação pública.** A página [Fato ou Boato, da Justiça Eleitoral](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens), lista uma checagem de 18/12/2026 com o título "É mentira que data do certificado digital coloque em risco a segurança das eleições". O resumo diz: "Certificado da AC URNA v1 é uma camada adicional de segurança; vencimento não compromete resultados ou a segurança". Lemos só o título e o resumo, em índice de busca, porque o site recusou o acesso. Não sabemos se o texto completo informa quando o vencimento foi percebido.
+
+**Sobre o e-mail da Ouvidoria, a fonte é a imprensa.** Este projeto não teve acesso ao original. As conclusões abaixo saem dos arquivos assinados pelas urnas, não das reportagens.
 
 ## Resposta curta
 
@@ -15,7 +17,9 @@ Análise de 18/12/2026, revista em 21/12/2026, motivada por duas reportagens de 
 3. **Ela enfraquece um controle, mas não há sinal de uso indevido.** De cada 10 certificados da AC URNA vistos em 2026, 9 já estavam em boletins de 2022, antes do vencimento. Nenhuma urna aparece com dois certificados, e não foi detectada mudança de voto entre os turnos nos locais comparáveis.
 4. **Há uma pergunta para o TSE.** Entre o primeiro e o último certificado tardio vistos há 946 números de série, e só 54 aparecem em boletins. Os outros 892 são lacunas de numeração: podem ser certificados não usados ou números que nunca foram emitidos.
 5. **As urnas trituradas, segundo a imprensa, são dos modelos 2010 e 2011.** Nenhuma urna desses modelos aparece nos boletins de 2026. Não localizamos lista pública de números de série que permita confirmar quais aparelhos foram destruídos.
-6. **Nada disso prova fraude, e nada disso prova que não houve.** Os dados públicos não permitem verificar o software que rodou em cada urna.
+6. **As urnas dessa autoridade foram preparadas depois do vencimento.** No 2º turno, as 99.957 receberam carga entre 15/09 e 25/10/2026, ao menos 59 dias depois. Houve oportunidade de tratar o caso, e nenhum registro público mostra aviso ([linha do tempo](#o-uso-poderia-ter-sido-barrado)).
+7. **O TSE tinha a data e o plano de uso quase dois anos antes.** Que alguém tenha percebido, ou agido de propósito, não está provado ([o que se sabe](#o-tse-sabia-foi-de-propósito)).
+8. **Nada disso prova fraude, e nada disso prova que não houve.** Os dados públicos não permitem verificar o software que rodou em cada urna.
 
 ## Correção de um texto anterior deste projeto
 
@@ -119,6 +123,59 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 - Para inverter o resultado só com essas urnas, seria preciso ter desviado 8,88 pontos percentuais, em média, em todas elas.
 - Sem contar nenhum voto delas, o 13 ainda fica à frente por 3.316.317 votos.
 
+## O uso poderia ter sido barrado?
+
+**Sim, em mais de um momento.** O certificado venceu em 18/07/2026, às 18h59 de Brasília. Tudo o que importa para a eleição veio depois.
+
+| Data | O que ocorreu | Dias após o vencimento |
+|---|---|---:|
+| 18/07/2026 | A AC URNA vence | 0 |
+| 20/07/2026 | Primeiro dos 54 certificados de urna com data posterior ao vencimento | 2 |
+| 31/08 a 04/09/2026 | [Compilação](https://www.tse.jus.br/comunicacao/noticias/2026/Agosto/comeca-hoje-31-cerimonia-de-compilacao-assinatura-digital-e-lacracao-dos-sistemas-das-eleicoes-2026) e [lacração](https://www.tse.jus.br/comunicacao/noticias/2026/Setembro/sistemas-das-eleicoes-gerais-de-2026-sao-assinados-digitalmente-e-lacrados-pelo-tse) dos sistemas | 44 a 48 |
+| **15/09 a 25/10/2026** | **Carga das 99.957 urnas dessa autoridade usadas no 2º turno. Todas depois do vencimento** | **59 a 99** |
+| 04/10/2026 | 1º turno: 99.985 boletins dessa autoridade | 78 |
+| 25/10/2026 | 2º turno: 99.957 boletins dessa autoridade | 99 |
+
+- **2º turno:** a data de carga está no próprio boletim assinado, nas 99.957 seções.
+- **1º turno:** a carga depois do vencimento está provada em 98.025 dos 99.985 boletins. Em 1.959, o que existe é a leitura no sistema de preparação, entre 16/09 e 03/10, que pode ser posterior à carga. Uma seção ficou sem data.
+- **Nenhum registro público mostra aviso.** Lemos 18,7 milhões de linhas dos sistemas de preparação das 28 UFs e os logs de 183 urnas do 2º turno. Não há mensagem sobre certificado vencido, cadeia ou revogação, nem nas urnas das autoridades válidas. Silêncio no log não prova que a checagem não existe: emissão, recepção e totalização não têm log público.
+- **O código de exemplo do TSE também não confere a data.** No pacote oficial de formatos, a função `valida_certificado` verifica só a assinatura ([cópia pública](https://github.com/doccaz/urnas-br/blob/main/docv2/python/lib/mr_util.py)). É indício, não prova, de como funciona o sistema oficial.
+
+**O vencimento não impede compilar o código.** A AC URNA identifica as urnas UE2013 e UE2015 e entra na assinatura dos boletins. Não encontramos sinal de que ela assine o software, que usa outra chave.
+
+### Dava para renovar?
+
+**No plano matemático, sim, sem trocar chave nem certificado das urnas.** Em laboratório, com uma autoridade de teste de mesmo formato, um certificado renovado com a mesma chave fez as assinaturas antigas voltarem a passar na conferência. Se fosse preciso gravar o certificado novo nas urnas, isso caberia na carga, que ocorreu depois do vencimento.
+
+- **Detalhe prático:** o certificado da urna aponta para o número de série 3 da autoridade. Com um número novo, o OpenSSL recusa e o Java aceita. Conferimos um certificado real de cada modelo.
+- **Limite:** o validador do TSE e a autoridade raiz não são públicos. Não sabemos se havia outro impedimento.
+- **Substituir essas urnas não era simples:** eram 99.957 seções no 2º turno, contra [48.815 urnas de contingência](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/boletim-de-urna-2o-turno/18-00/relatorio_quadro_geral_quantitativos) no país. Isso não prova que a falta de urnas motivou o uso.
+
+## O TSE sabia? Foi de propósito?
+
+| Pergunta | Resposta | Prova |
+|---|---|---|
+| O TSE tinha a data? | **Provado** | Está no certificado que a cadeia do próprio TSE emitiu em 2011 e que o tribunal distribuiu em 25/09/2024, no pacote de formatos |
+| O uso dessas urnas em 2026 estava planejado? | **Provado** | Estudo técnico do Pregão 90005/2026, de 29 e 30/10/2024: "optou-se por estender sua utilização até o pleito de 2026" (UE2013), e as UE2015 têm "previsão de última utilização nas Eleições 2026" ([contratação no PNCP](https://pncp.gov.br/api/consulta/v1/orgaos/00509018000113/compras/2026/107)) |
+| Esse estudo tratou do vencimento? | **Provado que não** | O texto não cita certificado digital, criptografia nem a AC URNA |
+| Alguém percebeu antes da eleição? | **Não provado** | Nenhum documento encontrado liga o vencimento ao plano de uso |
+| Houve decisão formal antes da eleição? | **Não provado** | "Caráter excepcional" vem da imprensa, sem data, ato ou autor |
+| Foi de propósito? | **Não provado, e sem nenhum indício encontrado** | Ser fácil de monitorar mostra que deveriam saber. Não mostra que sabiam, nem que quiseram |
+
+**O que se pode afirmar:** o TSE tinha a data e o plano de uso nas próprias mãos quase dois anos antes, e o estudo que decidiu usar essas urnas não tratou do vencimento. É falha de gestão documentada. Dizer que foi deliberado exigiria documento que não encontramos.
+
+**O que mudaria essa resposta:** um parecer ou uma exceção com data anterior a 04/10/2026 provaria conhecimento e decisão. Um primeiro registro só em novembro favoreceria a falta de percepção. O [Pedido 7](pedidos-lai-tse-2026.md#pedido-7-quem-soube-do-vencimento-e-quando) pede esses documentos.
+
+## A eleição poderia ter ocorrido assim?
+
+Não somos advogados. Isto é leitura de texto legal, não parecer.
+
+- **Norma que proibisse:** não encontramos. As resoluções 23.673, 23.751 e 23.760 não tratam da validade do certificado da urna. Também não encontramos norma que autorize o uso. Falta ler a política de segurança da informação de 09/06/2026 (Res. 23.763), que não conseguimos abrir.
+- **Contraste:** a mesma Res. 23.673 (art. 22, § 1º) manda conferir a validade do certificado das **entidades fiscalizadoras**. Sobre o da urna, silencia.
+- **Boa prática:** contrariada nos 54 certificados emitidos depois do vencimento, que falham nos dois modelos de validação.
+- **Nulidade:** certificado vencido não aparece nas hipóteses dos arts. 220 a 222 do [Código Eleitoral](https://www2.camara.leg.br/legin/fed/lei/1960-1969/lei-4737-15-julho-1965-356297-normaatualizada-pl.html), e o art. 219 exige demonstração de prejuízo. O art. 224 só prevê nova eleição se a nulidade atingir mais da metade dos votos; os boletins dessa autoridade são cerca de 20% do comparecimento. Não encontramos decisão do TSE sobre certificado vencido.
+- **O que não depende de anular votos:** pedir documentos, verificar e preservar as urnas e apurar responsabilidade administrativa.
+
 ## As urnas destruídas
 
 As duas reportagens que motivaram esta análise não falam de destruição de urnas. O recolhimento das urnas antigas começou em fevereiro de 2026, antes da eleição. Segundo o TSE, as usadas em 2026 seguem lacradas e servidores do tribunal acompanham o descarte. Outras reportagens registram, entre 9 e 13/11/2026, uma etapa de **trituração** em Guarulhos (SP) de urnas dos modelos 2010 e 2011 ([Jornal Mais Bragança](https://jornalmaisbraganca.com.br/2026/11/17/justica-eleitoral-inicia-descarte-de-urnas-eletronicas-antigas-em-guarulhos/), [Aos Fatos](https://www.aosfatos.org/noticias/tse-urnas-eleicoes-2026/)). Nenhuma fonte encontrada menciona queima ou incineração. Os projetos básicos dos contratos não foram lidos, portanto isso não prova que não houve.
@@ -194,7 +251,8 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 |---|---|---|
 | **07/01/2027** | Último dia para as entidades fiscalizadoras pedirem verificação dos sistemas depois da eleição, com fatos, indícios e plano de trabalho | [Res. 23.673/2021](https://web.archive.org/web/20261220142126/https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021), art. 51; [calendário, Res. 23.760/2026](https://web.archive.org/web/20261210193208/https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-760-de-2-de-marco-de-2026) |
 | 12/01/2027 | Último dia dos lacres obrigatórios nas urnas e nas mídias de carga e de votação. É também o último dia para as entidades pedirem relatórios e cópias de arquivos com cadeia de custódia | Res. 23.751/2026, art. 272; Res. 23.673/2021, art. 48; [Justiça Eleitoral](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-urnas-usadas-nas-eleicoes-2026-estejam-sendo-destruidas) |
-| 13/01/2027 | Os lacres podem ser removidos e as mídias, formatadas, se o conteúdo não for objeto de processo judicial | Calendário, Res. 23.760/2026 |
+| 13/01/2027 | Os lacres podem ser removidos e as mídias, formatadas, se o conteúdo não for objeto de processo **judicial** | Calendário, Res. 23.760/2026 |
+| 13/01/2027 | Cópias de segurança e meios de armazenamento podem ser descartados, e os sistemas, desinstalados, se não houver **procedimento administrativo** nem processo judicial sobre a votação | Calendário, Res. 23.760/2026; Res. 23.673/2021, art. 82 |
 
 **Quem pode pedir a verificação** (Res. 23.673/2021, art. 6º): partidos, federações e coligações, OAB, Ministério Público, Defensoria Pública, Congresso Nacional, CGU, Polícia Federal, SBC, Confea, CNJ, CNMP, TCU e outras entidades e universidades habilitadas pela norma. **O cidadão não está na lista.** O caminho dele é provocar uma dessas entidades a tempo, por exemplo com a [representação ao Ministério Público Eleitoral](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas).
 
@@ -211,6 +269,7 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 - [ ] O ato que autorizou o uso da AC URNA vencida: data, responsável e justificativa técnica.
 - [ ] A regra de validação adotada: a autoridade precisa estar válida na conferência ou só na emissão? E por que os 98 boletins com certificado tardio foram aceitos?
 - [ ] A data em que o TSE identificou o vencimento, e a justificativa para não renovar.
+- [ ] Os alertas, chamados e processos internos sobre o vencimento, e a informação dada às entidades fiscalizadoras na cerimônia de lacração, 48 dias depois dele.
 - [ ] A razão de a geração de chaves e a compilação ficarem [fora dos testes públicos](testes-publicos-seguranca.md), apesar da recomendação da comissão avaliadora.
 - [ ] O registro de emissão da AC URNA para todas as séries acima de 3452474: série, urna, data, operador e motivo.
 - [ ] O motivo de cada uma das 54 emissões com data posterior ao vencimento.
