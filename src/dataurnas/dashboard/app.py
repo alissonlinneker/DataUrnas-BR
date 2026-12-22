@@ -49,7 +49,8 @@ def main() -> None:
     persist_widget_state()
     ui.inject_css()
     st.logo(str(ASSETS / "logo.svg"), size="large", link=ui.REPO_URL)
-    page = st.navigation(build_navigation(), position="sidebar", expanded=False)
+    # expanded: collapsed, 16 of the 26 pages stay behind a button with an English label
+    page = st.navigation(build_navigation(), position="sidebar", expanded=True)
     page.run()
     ui.footer()
 
