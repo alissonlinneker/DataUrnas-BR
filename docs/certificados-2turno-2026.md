@@ -146,7 +146,7 @@ Certificados distintos: 499.179; chaves públicas distintas: 499.179; pares emis
 | AC URNA | UE2013 | 12.455 | 30/07/2013 a 19/10/2026 | 08/04/2027 a 15/01/2038 | 5000: 12.405, 4222: 7, 4182: 6, 4838: 4 | 18/07/2026 |
 | AC URNA | UE2015 | 87.502 | 14/06/2016 a 18/10/2026 | 21/02/2030 a 15/01/2038 | 5000: 87.374, 4185: 14, 4222: 12, 4882: 12 | 18/07/2026 |
 
-**Certificados que passam da validade da autoridade.** São todos os da AC URNA (99.957 seções) e 2.248 da AC UE2020, emitidos desde 31/10/2023. Na AC UE2022 não há nenhum. O desenho de 5.000 dias, portanto, não é exclusivo da autoridade vencida.
+**Certificados que passam da validade da autoridade.** São todos os da AC URNA (99.957 seções) e 2.248 da AC UE2020, emitidos desde 31/10/2023. Na AC UE2022 não há nenhum. O desenho de 5.000 dias, portanto, não é exclusivo da autoridade vencida. Os certificados emitidos desde 03/06/2024 pelas três autoridades vencem todos no mesmo instante, 31/12/2037 às 23h UTC, o que explica as durações menores da tabela. Esse teto não acompanha a validade da autoridade. O motivo não é público.
 
 **Extensões.** Conjuntos encontrados: `authorityKeyIdentifier,basicConstraints,cRLDistributionPoints,certificatePolicies,keyUsage,subjectKeyIdentifier` (499.207). Extensões fora do conjunto esperado (basicConstraints, keyUsage, subjectKeyIdentifier, authorityKeyIdentifier, cRLDistributionPoints, certificatePolicies): nenhum. Extensões marcadas como críticas: nenhuma: 499.207. basicConstraints com CA: não: 499.207. keyUsage: digital_signature,key_encipherment,data_encipherment: 499.207.
 

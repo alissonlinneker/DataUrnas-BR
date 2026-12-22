@@ -75,8 +75,11 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **O que o TSE disse, segundo a imprensa:** a Ouvidoria confirmou que o certificado não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. A resposta não trouxe documentação técnica adicional, segundo o [Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros). Este projeto não teve acesso ao e-mail original e conferiu que as assinaturas são válidas.
 - **Quantos boletins falham depende da regra.** Se toda a cadeia precisa estar válida na conferência (RFC 5280), falham os 199.942. Se basta a autoridade estar válida quando emitiu o certificado da urna (modelo de cadeia), falham 98. Não encontramos documento que informe a regra do TSE. Os 98 falham nas duas.
 - **O que reduz a preocupação:** 90,7% dos certificados dessa autoridade vistos em 2026 já estavam em boletins de 2022, com o mesmo SHA-256. Eles não foram criados depois do vencimento.
-- **O que não se sabe:** quando o TSE percebeu e por que não renovou. Sem essa resposta, a causa não é conhecida.
+- **Fato: as urnas foram preparadas depois do vencimento.** As 99.957 urnas dessa autoridade usadas no 2º turno receberam carga entre 15/09 e 25/10/2026, ao menos 59 dias depois. A lacração dos sistemas foi 48 dias depois. Nenhum registro público lido traz aviso de vencimento ([linha do tempo](ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado)).
+- **Fato: a data e o plano de uso eram conhecidos.** O TSE distribuiu esse certificado em 2024, com a data dentro. No mês seguinte, um estudo técnico do tribunal previu as UE2013 e UE2015 em 2026 e não tratou do vencimento.
+- **O que não se sabe:** se alguém ligou os dois fatos antes da eleição e por que não houve renovação. Ser fácil de monitorar mostra que deveriam saber. **Que tenha sido de propósito não está provado, e não encontramos indício disso** ([o que se sabe](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito)).
 - **Consequência:** a validade da autoridade não funcionou como barreira para os 98 boletins. Quem controla a chave de uma autoridade poderia criar a identidade de uma urna que passa na conferência da cadeia (inferência técnica, não fato observado). Isso vale para qualquer autoridade, vencida ou não, e o risco já existia antes do vencimento. Não há indício de uso indevido.
+- **A manifestação pública do TSE:** uma checagem de 18/12/2026 na página [Fato ou Boato](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens) diz, no resumo, que o certificado "é uma camada adicional de segurança; vencimento não compromete resultados ou a segurança". Só o título e o resumo foram lidos.
 - **Limite:** os arquivos não têm carimbo de tempo de terceiro. A data de emissão é a declarada pela autoridade, e a hora da assinatura vem do relógio da urna.
 - **Prova:** [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
 
@@ -185,7 +188,7 @@ Não encontramos, na notícia, afirmação sobre esse tema que os arquivos prove
 
 1. **Até 07/01/2027:** as entidades fiscalizadoras podem pedir a verificação das urnas, com fatos, indícios e plano de trabalho (Res. TSE 23.673/2021, art. 51).
 2. **O quanto antes:** qualquer cidadão pode enviar a [representação ao Ministério Público Eleitoral](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas), que é uma dessas entidades.
-3. **Até 12/01/2027:** os lacres são obrigatórios. A partir de 13/01 podem ser removidos, e as mídias, formatadas, salvo se o conteúdo for objeto de processo judicial.
+3. **Até 12/01/2027:** os lacres são obrigatórios. A partir de 13/01 podem ser removidos, e as mídias, formatadas, salvo se o conteúdo for objeto de processo judicial. Já o descarte de cópias de segurança e a desinstalação dos sistemas também ficam suspensos por procedimento administrativo sobre a votação (Res. TSE 23.673/2021, art. 82).
 
 O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido) lista o que precisa ser preservado e publicado.
 
@@ -197,3 +200,4 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 - A falha 10 passa a citar também a troca de 22/10. A versão anterior usava como prova a comparação com o manifesto de 05/11, que é posterior às trocas.
 - A falha 1 cita a verificação dos arts. 51 e 52, e a falha 5, o que o TSE declarou sobre a compilação.
 - Falha 6: a estimativa passa de 3,2 e 2,8 milhões para 3,0 e 2,7 milhões. Os valores anteriores não correspondiam à fração publicada da amostra.
+- Falha 3 (22/12/2026): entram a data de carga das urnas, posterior ao vencimento, o estudo técnico de 2024 e a checagem publicada pela Justiça Eleitoral em 18/12, que a versão anterior não conhecia.

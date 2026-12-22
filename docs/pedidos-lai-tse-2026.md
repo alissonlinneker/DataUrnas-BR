@@ -86,6 +86,25 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > 3. Os relatórios ou registros das entidades que inspecionaram o código-fonte de 2026.
 > 4. Informação sobre a existência de mecanismo que permita provar, depois da eleição, qual software estava em execução em cada urna.
 
+## Pedido 7: quem soube do vencimento, e quando
+
+> Com base na Lei 12.527/2011, solicito cópia, com data e autoria, dos documentos abaixo sobre a AC URNA (número de série 3, emitida pela AC RAIZ UE, válida até 18/07/2026):
+>
+> 1. O documento `DPC-PC-ACRAIZUE.pdf`, citado no próprio certificado, em todas as versões, e a declaração de práticas de certificação da AC URNA.
+> 2. Número e íntegra dos processos SEI, chamados, e-mails institucionais e atas, de 01/01/2023 a 27/11/2026, que tratem de validade, vencimento, renovação ou substituição da AC URNA.
+> 3. Inventário de certificados digitais do TSE, com a data de inclusão da AC URNA, e os alertas de vencimento emitidos.
+> 4. Procedimento de uso de recursos criptográficos previsto no art. 9º da Portaria TSE 263/2024 e a informação sobre a aplicação do art. 26 dessa portaria à AC URNA.
+> 5. Registro de incidente de segurança ou de exceção aprovada sobre o vencimento ou, se não houver, a declaração de que não existe.
+> 6. Documentos do processo SEI 2024.00.000001830-5, ou de outro que tenha decidido o uso das UE2013 e UE2015 em 2026, que tratem dos certificados dessas urnas.
+> 7. Roteiro e resultado dos testes e simulados feitos com UE2013 e UE2015 entre 18/07/2026 e 04/10/2026, com o tratamento dado à validade da cadeia.
+> 8. Registros de auditoria da AC URNA (acionamentos, função do operador e mensagens de validade) entre 01/07/2026 e 25/10/2026.
+> 9. Comunicação do vencimento às entidades fiscalizadoras antes ou durante a cerimônia de 31/08 a 04/09/2026 ou, se não houve, a declaração de que não houve.
+> 10. Data da primeira consulta à área técnica sobre o vencimento e a tramitação interna da resposta da Ouvidoria de protocolo 83750013171342.
+>
+> Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
+
+**Como ler a resposta.** Parecer ou exceção com data anterior a 04/10/2026 indica conhecimento e decisão, e a justificativa passa a ser o que importa. Alerta sem decisão indica omissão da área técnica. Primeiro registro só depois da eleição favorece a falta de percepção. Nenhum deles, sozinho, prova intenção de prejudicar.
+
 ## Representação ao Ministério Público Eleitoral: verificação e preservação das urnas
 
 **É o texto mais urgente desta página.** O Ministério Público é uma das entidades que podem pedir a verificação das urnas depois da eleição, e o prazo dele acaba em **07/01/2027**. Envie com antecedência, porque alguém precisa ler, decidir e montar um plano de trabalho.
@@ -105,7 +124,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > **Fatos**
 >
 > 1. Os certificados das urnas dos modelos 2013 e 2015 foram emitidos pela autoridade certificadora AC URNA, cujo próprio certificado venceu em 18/07/2026. Ela está na cadeia de 199.942 boletins dos dois turnos. Quase todos os 101.756 certificados de urna foram emitidos antes dessa data, e 90,7% do total já aparecia em boletins de 2022.
-> 2. Há 54 certificados de urna com data de emissão posterior ao vencimento. Eles foram usados em 98 boletins, que foram totalizados.
+> 2. Há 54 certificados de urna com data de emissão posterior ao vencimento. Eles foram usados em 98 boletins, que foram totalizados. As 99.957 urnas dessa autoridade usadas no 2º turno receberam carga entre 15/09 e 25/10/2026, depois do vencimento.
 > 3. Os arquivos públicos não permitem provar qual programa estava em execução em cada urna.
 > 4. Relatórios do Teste de Integridade, publicados pelo TSE, registram quatro divergências sem explicação concluída: AP zona 4 seção 68, AP zona 6 seção 134 e RR zona 4 seção 25, no 1º turno, e PA zona 73 seção 807, no 2º turno.
 > 5. Segundo a imprensa, a Ouvidoria do TSE confirmou em 27/11/2026 que o certificado da AC URNA não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Não tive acesso à resposta original.
@@ -114,13 +133,13 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > **Prazos**
 >
 > 1. 07/01/2027: último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação após o pleito (Resolução TSE 23.673/2021, arts. 6º, III, e 51, § 1º; calendário da Resolução TSE 23.760/2026).
-> 2. 12/01/2027: último dia de lacre obrigatório das urnas e mídias (Resolução TSE 23.751/2026, art. 272). A partir de 13/01/2027, os lacres podem ser removidos e as mídias, formatadas, salvo se o conteúdo for objeto de processo judicial.
+> 2. 12/01/2027: último dia de lacre obrigatório das urnas e mídias (Resolução TSE 23.751/2026, art. 272). A partir de 13/01/2027, os lacres podem ser removidos e as mídias, formatadas, salvo se o conteúdo for objeto de processo judicial. O descarte de cópias de segurança e a desinstalação dos sistemas também ficam suspensos por procedimento administrativo sobre a votação (Resolução TSE 23.673/2021, art. 82).
 >
 > **Pedidos**
 >
 > 1. Que o Ministério Público Eleitoral avalie requerer, **até 07/01/2027**, a verificação prevista nos arts. 51 e 52 da Resolução TSE 23.673/2021, com o plano de trabalho exigido, nos sistemas instalados nas urnas. Sugiro incluir as urnas dos 54 certificados do fato 2 e uma amostra sorteada dos quatro modelos, com exibição dos logs e reimpressão do boletim.
 > 2. Que avalie requerer a preservação das urnas, memórias e mídias usadas nas Eleições 2026, com prioridade para as dos modelos 2013 e 2015, dos registros do sistema que emitiu os certificados e do material do Teste de Integridade, até que os fatos sejam esclarecidos.
-> 3. Que avalie requisitar ao TSE o ato que autorizou o uso do certificado vencido, a regra de validação adotada na recepção dos boletins e o registro de emissões da AC URNA posteriores a 18/07/2026.
+> 3. Que avalie requisitar ao TSE o ato que autorizou o uso do certificado vencido, a regra de validação adotada na recepção dos boletins, o registro de emissões da AC URNA posteriores a 18/07/2026 e os alertas, chamados e processos internos que mostrem quando o vencimento foi identificado, com a preservação desses registros.
 > 4. Que eu seja informado do número do procedimento e das providências adotadas.
 >
 > **O que não afirmo.** Não afirmo que houve fraude. O relatório citado declara não ter encontrado voto, boletim ou soma alterados. O pedido é para que a verificação prevista em norma seja avaliada no prazo e para que a prova física continue disponível até que as perguntas sejam respondidas.
