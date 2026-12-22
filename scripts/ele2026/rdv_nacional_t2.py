@@ -10,7 +10,7 @@ Etapas (subcomandos):
   lista      exporta do ClickHouse as seções do 2º turno com o hash do pacote
              (roda no servidor de análise; grava lista.parquet).
   baixar     baixa o -rdv.dat das seções das UFs pedidas, um processo por IP,
-             taxa adaptativa (recua em 429). Pula seções já baixadas e as da
+             taxa adaptativa (recua em 429). Pula seções já com o RDV e as da
              amostra (--amostra). Layout igual ao da amostra:
              <brutos>/t2/<uf>/<mun>-<zona>-<secao>-<hash16>/{rdv, ok.json}.
   processar  por UF: grava o BU e o .vsc do ClickHouse ao lado do RDV e aplica a
@@ -78,7 +78,7 @@ def _registros(df) -> list[dict]:
 async def _baixar(regs: list[dict], brutos: Path, taxa: float, taxa_max: float) -> None:
     from dataurnas.downloader import ele2026 as E
 
-    pend = [r for r in regs if not (A.dir_bruto(brutos, r) / "ok.json").exists()]
+    pend = [r for r in regs if not A.baixado(A.dir_bruto(brutos, r))]
     log.info("%d seções, %d pendentes", len(regs), len(pend))
     f = E.HttpFetcher(concurrency=24, retries=8, rate=taxa, rate_max=taxa_max, http2=False)
     erros = brutos / "erros.jsonl"
@@ -145,31 +145,51 @@ def cmd_baixar(args: argparse.Namespace) -> None:
     asyncio.run(_baixar(_registros(df), brutos, args.taxa, args.taxa_max))
 
 
-def _conteudos_uf(uf: str) -> dict[tuple[str, str, str, str], dict[str, tuple[str, bytes]]]:
-    """BU (ou BUSA) e .vsc da versão final de cada seção da UF, do ClickHouse."""
+def _conteudos_uf(uf: str) -> dict[tuple[str, str, str, str, str], dict[str, tuple[str, bytes]]]:
+    """BU e .vsc de cada pacote (seção + hash) da UF, do ClickHouse.
+
+    The key includes the package hash: the RDV comes from the package in
+    lista.parquet, and the BU and the signature must come from the same one. In
+    each package the pair is bu/vota (machine) or, without a machine BU,
+    busa/sa (Sistema de Apuração), never one file of each.
+    """
     import io
 
     import pandas as pd
 
     sql = f"""
-    SELECT v.uf, v.cd_mun, v.zona, v.secao, v.tipo, v.nome, c.conteudo
-    FROM (SELECT uf, cd_mun, zona, secao, tipo, argMax(nome, coletado_em) nome,
+    SELECT v.uf, v.cd_mun, v.zona, v.secao, v.hash, v.tipo, v.nome, c.conteudo
+    FROM (SELECT uf, cd_mun, zona, secao, hash, tipo, argMax(nome, coletado_em) nome,
                  argMax(sha512, coletado_em) sha512
           FROM dataurnas.versoes_arquivo
           WHERE uf = '{uf}' AND tipo IN ('bu', 'busa', 'vota', 'sa')
-          GROUP BY uf, cd_mun, zona, secao, tipo) v
+          GROUP BY uf, cd_mun, zona, secao, hash, tipo) v
     JOIN (SELECT sha512, any(conteudo) conteudo FROM dataurnas.arquivos_conteudo
           WHERE tipo IN ('bu', 'busa', 'vota', 'sa') GROUP BY sha512) c USING sha512
     FORMAT Parquet SETTINGS output_format_parquet_string_as_string = 0"""
     df = pd.read_parquet(io.BytesIO(ch(sql)))
-    out: dict = {}
+    pacotes: dict = {}
     txt = lambda v: v.decode() if isinstance(v, bytes) else v  # noqa: E731
     for r in df.itertuples(index=False):
-        tipo = txt(r.tipo)
-        tp = {"busa": "bu", "sa": "vota"}.get(tipo, tipo)
-        chave = (txt(r.uf), txt(r.cd_mun), txt(r.zona), txt(r.secao))
-        out.setdefault(chave, {})[tp] = (txt(r.nome), bytes(r.conteudo))
+        chave = (txt(r.uf), txt(r.cd_mun), txt(r.zona), txt(r.secao), txt(r.hash))
+        pacotes.setdefault(chave, {})[txt(r.tipo)] = (txt(r.nome), bytes(r.conteudo))
+    out: dict = {}
+    for chave, arqs in pacotes.items():
+        par = ("bu", "vota") if "bu" in arqs else ("busa", "sa")
+        out[chave] = {tp: arqs[t] for tp, t in zip(("bu", "vota"), par, strict=True) if t in arqs}
     return out
+
+
+def _uf_pronta(alvo: Path, regs: list[dict]) -> bool:
+    """True if the UF was processed with the packages of the current list and no
+    section lacked a file. Otherwise the whole UF is done again."""
+    import pandas as pd
+
+    if not alvo.exists():
+        return False
+    df = pd.read_parquet(alvo, columns=["chave", "hash", "ausentes"])
+    return bool(df["ausentes"].isna().all()) and (
+        set(zip(df["chave"], df["hash"], strict=True)) == {(r["chave"], r["hash"]) for r in regs})
 
 
 def cmd_processar(args: argparse.Namespace) -> None:
@@ -187,13 +207,14 @@ def cmd_processar(args: argparse.Namespace) -> None:
     (saida / "uf").mkdir(parents=True, exist_ok=True)
     for uf, grupo in lista.groupby("uf"):
         alvo = saida / "uf" / f"{uf}.parquet"
-        if alvo.exists():
+        regs = _registros(grupo)
+        if _uf_pronta(alvo, regs):
             continue
         cont = _conteudos_uf(uf)
         tarefas = []
-        for r in _registros(grupo):
+        for r in regs:
             d = A.dir_bruto(brutos, r)
-            if not (d / "ok.json").exists():
+            if not A.baixado(d):
                 d = A.dir_bruto(amostra, r)
             dt = A.dir_bruto(tmp, r)
             dt.mkdir(parents=True, exist_ok=True)
@@ -203,8 +224,8 @@ def cmd_processar(args: argparse.Namespace) -> None:
                 if m["nomes"].get("rdv"):
                     shutil.copy(d / m["nomes"]["rdv"], dt / m["nomes"]["rdv"])
                     meta["nomes"]["rdv"] = m["nomes"]["rdv"]
-            for tp, (nm, conteudo) in cont.get((r["uf"], r["cd_mun"], r["zona"], r["secao"]),
-                                               {}).items():
+            for tp, (nm, conteudo) in cont.get((r["uf"], r["cd_mun"], r["zona"], r["secao"],
+                                                r["hash"]), {}).items():
                 (dt / nm).write_bytes(conteudo)
                 meta["nomes"][tp] = nm
             meta["ausentes"] = [tp for tp in ("rdv", "bu", "vota") if tp not in meta["nomes"]]
@@ -212,13 +233,15 @@ def cmd_processar(args: argparse.Namespace) -> None:
             tarefas.append((r, str(dt), None))
         with ProcessPoolExecutor(max_workers=args.workers) as ex:
             res = list(ex.map(A._rdv_um, tarefas, chunksize=64))
-        pd.DataFrame([x["secao"] for x in res]).to_parquet(alvo, index=False)
         cargos = [c for x in res for c in x["cargos"]]
         if cargos:
             pd.DataFrame(cargos).to_parquet(saida / "uf" / f"{uf}_cargos.parquet", index=False)
-        shutil.rmtree(tmp, ignore_errors=True)
         df = pd.DataFrame([x["secao"] for x in res])
-        log.info("%s: %d seções, presidente_confere=%s", uf, len(df),
+        df.to_parquet(alvo.with_suffix(".tmp"), index=False)
+        alvo.with_suffix(".tmp").replace(alvo)   # last: its presence marks the UF as done
+        shutil.rmtree(tmp, ignore_errors=True)
+        log.info("%s: %d seções, %d com arquivo ausente, presidente_confere=%s", uf, len(df),
+                 int(df["ausentes"].notna().sum()),
                  df.get("presidente_confere", pd.Series(dtype=object)).value_counts(dropna=False).to_dict())
 
 
