@@ -100,6 +100,31 @@ def test_verificacao_ponta_a_ponta(tmp_path):
     assert por_arquivo == {"o00406-1.rdv": "C01", "o00406-1.imgbu": "E01"}
 
 
+def test_arquivo_assinado_que_o_tse_nao_publica_nao_vira_e01(tmp_path):
+    """The 2022 signature lists 7 files (.jufa, .wsqbio...) that are never published."""
+    vscmr = FIXTURES_2026.parents[1] / "ele2022/fixtures/vscmr_1t_ac_m01007_z0009_s0001.bin"
+    nome = "o00406-0100700090001"
+    (tmp_path / f"{nome}.vscmr").write_bytes(vscmr.read_bytes())
+    issues, conferidos = IntegrityAnalyzer().check_section_hashes(tmp_path)
+    assert conferidos == 0
+    assert {i.codigo for i in issues} == {"E01"}
+    assert [i.detalhes["arquivo"] for i in issues] == [
+        f"{nome}.bu", f"{nome}.rdv", f"{nome}.imgbu", f"{nome}.logjez"]
+
+
+def test_arquivo_ausente_nao_e_trocado_por_outro_de_nome_parecido(tmp_path):
+    """A leftover .part or a .busa must not be hashed in place of the missing file."""
+    (tmp_path / "o00406-1.rdv.part").write_bytes(b"pedaco")
+    (tmp_path / "o00406-1.busa").write_bytes(b"outro")
+    (tmp_path / "o00406-1.vscmr").write_bytes(make_vscmr_2022({
+        "o00406-1.rdv": hashlib.sha512(b"rdv").digest(),
+        "o00406-1.bu": hashlib.sha512(b"bu").digest(),
+    }))
+    issues, conferidos = IntegrityAnalyzer().check_section_hashes(tmp_path)
+    assert conferidos == 0
+    assert [i.codigo for i in issues] == ["E01", "E01"]
+
+
 def test_hashes_dos_dois_turnos_sao_conferidos(tmp_path):
     for pleito in ("406", "407"):
         (tmp_path / f"o00{pleito}-1.bu").write_bytes(b"adulterado")

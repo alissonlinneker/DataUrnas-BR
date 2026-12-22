@@ -95,6 +95,10 @@ class IntegrityAnalyzer:
 
         for result in results:
             if not result.encontrado:
+                # The urn also signs files that the TSE never publishes: they
+                # are not in any folder, and their absence says nothing
+                if not result.arquivo.endswith(SUFIXOS_PUBLICADOS + SUFIXOS_PUBLICADOS_V1):
+                    continue
                 issues.append(
                     Issue(
                         codigo=CODIGO_NAO_VERIFICAVEL,
