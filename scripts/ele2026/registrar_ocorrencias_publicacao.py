@@ -31,6 +31,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 if str(RAIZ / "src") not in sys.path:
     sys.path.insert(0, str(RAIZ / "src"))
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
+
+from coleta_comum import fechar_linha_cortada, ler_jsonl  # noqa: E402
 
 from dataurnas.config import TSE_BASE_URL  # noqa: E402
 from dataurnas.downloader import ele2026 as E  # noqa: E402
@@ -148,12 +153,7 @@ def atualizar(turno: int = 1) -> int:
     """Lê os logs e acrescenta ao registro as ocorrências novas. Devolve quantas entraram."""
     c = _T1 if turno == 1 else caminhos(turno)
     saida = c["saida"]
-    existentes: dict[tuple, dict] = {}
-    if saida.exists():
-        for linha in saida.read_text(encoding="utf-8").splitlines():
-            if linha.strip():
-                o = json.loads(linha)
-                existentes[chave(o)] = o
+    existentes: dict[tuple, dict] = {chave(o): o for o in ler_jsonl(saida)}
     novas = []
     # relê a lista de logs a cada chamada (--acompanhar pega logs novos)
     for log in caminhos(turno)["logs"]:
@@ -164,6 +164,7 @@ def atualizar(turno: int = 1) -> int:
                 novas.append(enriquecer(o, c["pleito"]))
     if novas:
         saida.parent.mkdir(parents=True, exist_ok=True)
+        fechar_linha_cortada(saida)
         with saida.open("a", encoding="utf-8") as fh:
             for o in novas:
                 fh.write(json.dumps(o, ensure_ascii=False) + "\n")

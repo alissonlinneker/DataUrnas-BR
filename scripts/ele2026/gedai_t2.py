@@ -73,6 +73,8 @@ MUNICIPIOS_DESTAQUE = {
     "36854": "Lauro de Freitas",
     "35157": "Feira de Santana",
 }
+# Compared with ">": from 17:30:01 on, 7,611 sections. The closing time study counts
+# from the minute 17:31 on, 7,581 (see LIMITE_TARDE_MIN in certificados_t2.py).
 CORTE_TARDIA_MIN = 30.0  # 17:30 de Brasília
 MAX_EXEMPLOS = 30
 ENCODING_LOG = "latin-1"

@@ -27,7 +27,8 @@ Subcommands:
                votos_<year>_<t>_<uf>.parquet   nominal votes per candidate for
                                                President and Governor
                erros_<year>_<t>_<uf>.json      members that failed
-             Year/round/UF triples already written are skipped. With --sa only
+             Year/round/UF triples already written are skipped, unless a
+             download of theirs failed. With --sa only
              the Sistema de Apuração BUs (-busa.dat / .busa) are read, into
              files with the suffix _sa; run it too, otherwise the 2026 abroad
              contingency sections and 2 MG sections are missing.
@@ -298,6 +299,17 @@ def membros(url: str, sufixo: str) -> tuple[list[dict], str | None]:
     return out, f.last_modified
 
 
+def ja_extraida(saida: Path, base: str) -> bool:
+    """True if the UF was extracted without losing any member to the network.
+
+    Decoding errors do not count: they would be the same with the same bytes.
+    """
+    erros = saida / f"erros_{base}.json"
+    return ((saida / f"cargos_{base}.parquet").exists() and erros.exists()
+            and not any(e["erro"].startswith("download:")
+                        for e in json.loads(erros.read_text())["erros"]))
+
+
 def cmd_extrair(a: argparse.Namespace) -> None:
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -308,7 +320,7 @@ def cmd_extrair(a: argparse.Namespace) -> None:
     with ThreadPoolExecutor(a.conns) as tex, ProcessPoolExecutor(a.workers) as pex:
         for uf in ufs:
             base = f"{a.ano}_{a.turno}_{uf.lower()}" + ("_sa" if a.sa else "")
-            if (saida / f"cargos_{base}.parquet").exists():
+            if ja_extraida(saida, base):
                 continue
             t0 = time.time()
             url = URL.format(ano=a.ano, t=a.turno, uf=uf)

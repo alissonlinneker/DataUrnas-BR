@@ -34,7 +34,7 @@ import hashlib
 import io
 import json
 import re
-import urllib.request
+import sys
 import zipfile
 import zlib
 from collections import Counter
@@ -43,6 +43,12 @@ from pathlib import Path
 
 import pyarrow as pa
 import pyarrow.parquet as pq
+
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
+
+from conferir_acervo_bu import baixar_range, cabecalho  # noqa: E402
 
 URL = ("https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/arqurnatot/"
        "bu_imgbu_logjez_rdv_vscmr_2026_2t_{uf}.zip")
@@ -53,14 +59,16 @@ NOME_RE = re.compile(r"^o03221([a-z]{2})(\d{5})(\d{4})(\d{4})-(.+)$")
 
 
 class HttpRangeFile(io.RawIOBase):
-    """Read-only seekable file backed by HTTP Range requests."""
+    """Read-only seekable file backed by HTTP Range requests.
+
+    Retries and the wait after a 403, a 429 or a dropped connection are those of
+    conferir_acervo_bu.py: asking again at once would only extend the block.
+    """
 
     def __init__(self, url: str) -> None:
         self.url, self.pos = url, 0
-        req = urllib.request.Request(url, method="HEAD")
-        with urllib.request.urlopen(req, timeout=60) as r:
-            self.size = int(r.headers["Content-Length"])
-            self.last_modified = r.headers.get("Last-Modified")
+        info = cabecalho(url)
+        self.size, self.last_modified = info["tamanho"], info["last_modified"]
 
     def seekable(self) -> bool:
         return True
@@ -80,16 +88,7 @@ class HttpRangeFile(io.RawIOBase):
             n = self.size - self.pos
         if n == 0 or self.pos >= self.size:
             return b""
-        end = min(self.size, self.pos + n) - 1
-        req = urllib.request.Request(self.url, headers={"Range": f"bytes={self.pos}-{end}"})
-        for tentativa in range(5):
-            try:
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    data = r.read()
-                break
-            except OSError:
-                if tentativa == 4:
-                    raise
+        data = baixar_range(self.url, self.pos, min(self.size, self.pos + n) - 1)
         self.pos += len(data)
         return data
 

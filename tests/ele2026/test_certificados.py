@@ -431,14 +431,17 @@ def test_coletar_todas_retomavel_sem_rede(A, tmp_path):
     assert por.loc["0077", "cadeia_ok"] and por.loc["0077", "origem"] == "direto"
     assert por.loc["0645", "emissor"] == "AC URNA" and por.loc["0645", "origem"] == "aux"
     assert pd.isna(por.loc["0001", "cert_sha256"]) and por.loc["0001", "motivo"] == "aux sem hash"
-    # retomada: só a seção que falhou é tentada de novo
+    # retomada: só são tentadas de novo a seção que falhou e a que não tinha o .vsc
     f2 = FakeFetcher(dict(resp, **{url_s4: VSC_AC.read_bytes()}))
     st2 = asyncio.run(A.coletar_todas(sec, f2, tabela, AC_REPO, processos=0,
                                       tarefas=2, log=logs.append))
-    assert st2["ja_feitas"] == 3 and st2["processadas"] == 1 and f2.urls == [url_s4]
+    aux_s3 = E.url_aux("rr", "03018", "0001", "0001")
+    assert st2["ja_feitas"] == 2 and st2["processadas"] == 2
+    assert {url_s4, aux_s3} < set(f2.urls) and len(f2.urls) == 3
     df = A.consolidar(tabela)
-    assert len(df) == 4 and A.chaves_feitas(A.partes_de(tabela)) == {
-        tuple(r) for r in sec[A.CHAVE].itertuples(index=False, name=None)}
+    todas = {tuple(r) for r in sec[A.CHAVE].itertuples(index=False, name=None)}
+    assert len(df) == 4 and A.chaves_feitas(A.partes_de(tabela)) == todas - {
+        ("rr", "03018", "0001", "0001")}
 
     res = A.resumir_tabela(df, total_ok=10)
     assert res["situacao"] == "em andamento" and res["cobertura_pct"] == 40.0
@@ -450,6 +453,14 @@ def test_coletar_todas_retomavel_sem_rede(A, tmp_path):
     assert res["chaves_em_urnas_diferentes"] == 0
     assert res["por_emissor_e_modelo"]["AC URNA"]["UE2015"]["ac_valida_na_eleicao"] == {
         "False": 1}
+    assert A.resumir_tabela(df, total_ok=4)["situacao"] == "em andamento"   # 0001 is pending
+    # the late .vsc is found: nothing is pending and its row replaces the first one
+    f3 = FakeFetcher({aux_s3: json.dumps(aux_am).replace("am02550", "rr03018").encode(),
+                      E.url_arquivo("rr", "03018", "0001", "0001", "dd44",
+                                    "o03220rr0301800010645-vota.vsc"): VSC_AM.read_bytes()})
+    asyncio.run(A.coletar_todas(sec, f3, tabela, AC_REPO, processos=0, log=logs.append))
+    df = A.consolidar(tabela)
+    assert len(df) == 4 and df["cert_sha256"].notna().all()
     assert A.resumir_tabela(df, total_ok=4)["situacao"] == "concluído"
 
 

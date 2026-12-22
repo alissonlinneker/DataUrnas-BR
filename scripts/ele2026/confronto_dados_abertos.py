@@ -94,6 +94,10 @@ def _get(url: str, ritmo: Ritmo, destino: Path | None = None, tentativas: int = 
                             break
                         h.update(b)
                         f.write(b)
+                # a connection closed early ends this loop without any error
+                esperado = r.headers.get("Content-Length")
+                if esperado and tmp.stat().st_size != int(esperado):
+                    raise OSError(f"{tmp.stat().st_size} bytes de {esperado}")
                 tmp.rename(destino)
                 return r.status, h.hexdigest()
         except urllib.error.HTTPError as e:
@@ -118,6 +122,20 @@ def _sha512_arquivo(p: Path) -> str:
     return h.hexdigest()
 
 
+def _ler_manifesto(man: Path) -> dict[str, dict]:
+    """Last record of each URL in manifesto.jsonl. A line cut by an interrupted
+    run is skipped: its file is downloaded again."""
+    feitos: dict[str, dict] = {}
+    for ln in man.read_text().splitlines() if man.exists() else []:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            print(f"linha ilegível em {man.name}, ignorada", flush=True)
+            continue
+        feitos[r["url"]] = r
+    return feitos
+
+
 def cmd_baixar(a) -> None:
     brutos = Path(a.brutos).expanduser()
     brutos.mkdir(parents=True, exist_ok=True)
@@ -136,13 +154,11 @@ def cmd_baixar(a) -> None:
     (brutos / "ckan.json").write_text(json.dumps(pacotes, ensure_ascii=False, indent=1))
     urls = sorted(set(urls), key=lambda u: (os.path.basename(u).split("_")[0], u))
     print(f"{len(urls)} arquivos a baixar", flush=True)
-    feitos = {}
     man = brutos / "manifesto.jsonl"
-    if man.exists():
-        for ln in man.read_text().splitlines():
-            r = json.loads(ln)
-            feitos[r["url"]] = r
+    feitos = _ler_manifesto(man)
     with open(man, "a") as fm:
+        if fm.tell() and not man.read_bytes().endswith(b"\n"):
+            fm.write("\n")   # the next record must not join a line cut by an interruption
         for i, u in enumerate(urls, 1):
             nome = os.path.basename(u)
             dest = brutos / nome
@@ -164,12 +180,17 @@ def cmd_baixar(a) -> None:
                     continue
                 print(f"[{i}/{len(urls)}] {nome} {dest.stat().st_size:,} B "
                       f"{time.time() - t0:.0f}s", flush=True)
+            # without a published hash the file is accepted only when the TSE answered
+            # that there is none (404), not when the request for it failed
             reg = {"url": u, "arquivo": nome, "tamanho": dest.stat().st_size,
                    "sha512": calc, "sha512_publicado": publicado,
                    "sha512_confere": (publicado == calc) if publicado else None,
-                   "ok": True, "baixado_em": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+                   "ok": publicado == calc if publicado else st == 404,
+                   "baixado_em": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
             if publicado and publicado != calc:
                 print(f"  SHA-512 NÃO CONFERE: {nome}", flush=True)
+                # kept for inspection, out of reach of "extrair" (*.zip)
+                dest.replace(dest.with_name(f"{nome}.nao_confere"))
             fm.write(json.dumps(reg) + "\n")
             fm.flush()
     print("fim", flush=True)
@@ -189,7 +210,8 @@ def _descompactar(brutos: Path, destino: Path, filtro) -> list[Path]:
                 if not m.lower().endswith(".csv") or not filtro(z.name, m):
                     continue
                 alvo = destino / z.stem / os.path.basename(m)
-                if not alvo.exists():
+                # a CSV older than its zip came from a previous download
+                if not alvo.exists() or alvo.stat().st_mtime < z.stat().st_mtime:
                     alvo.parent.mkdir(parents=True, exist_ok=True)
                     with zf.open(m) as fi, open(str(alvo) + ".tmp", "wb") as fo:
                         while True:
@@ -882,11 +904,13 @@ def cmd_confrontar(a) -> None:
 
     if a.brutos:
         b = Path(a.brutos).expanduser()
-        man = [json.loads(x) for x in (b / "manifesto.jsonl").read_text().splitlines()]
+        man = list(_ler_manifesto(b / "manifesto.jsonl").values())
         r["arquivos"] = {
             "n": len(man),
+            "falharam": [m["url"] for m in man if not m.get("ok")],
             "sha512_confere": sum(1 for m in man if m.get("sha512_confere") is True),
-            "sem_sha512_publicado": [m["arquivo"] for m in man if m.get("sha512_publicado") is None],
+            "sem_sha512_publicado": [m["arquivo"] for m in man
+                                     if "arquivo" in m and m["sha512_publicado"] is None],
             "nao_confere": [m["arquivo"] for m in man if m.get("sha512_confere") is False],
             "bytes": sum(m.get("tamanho", 0) for m in man),
         }

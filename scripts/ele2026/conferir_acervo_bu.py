@@ -60,6 +60,7 @@ import argparse
 import csv
 import gzip
 import hashlib
+import http.client
 import io
 import json
 import re
@@ -426,7 +427,8 @@ def _repetir(url: str, pedir: Callable[[], T]) -> T:
             time.sleep(espera * 6)
         except ArquivoMudou:
             raise
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
+            # IncompleteRead (connection closed in the middle) is not an OSError
             if tentativa == 11:
                 raise
             _log(f"{type(e).__name__} {e}, retrying in {espera}s")

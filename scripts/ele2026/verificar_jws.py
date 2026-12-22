@@ -47,6 +47,12 @@ import time
 import urllib.parse
 from pathlib import Path
 
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
+
+from coleta_comum import fechar_linha_cortada, ler_jsonl  # noqa: E402
+
 BASE = "https://resultados.tse.jus.br/oficial/ele2026"
 ELEICAO = {1: "6257", 2: "6258"}
 CARGO = 1
@@ -244,12 +250,8 @@ def cmd_baixar(a: argparse.Namespace) -> int:
         quero = set(Path(a.lista).read_text(encoding="utf-8").split())
         abrs = [x for x in abrs if x in quero]
     manifesto = saida / "manifesto.jsonl"
-    feitos = set()
-    if manifesto.exists():
-        for ln in manifesto.read_text(encoding="utf-8").splitlines():
-            r = json.loads(ln)
-            if r.get("status") == 200:
-                feitos.add(r["abr"])
+    fechar_linha_cortada(manifesto)
+    feitos = {r["abr"] for r in ler_jsonl(manifesto) if r.get("status") == 200}
     intervalo = 1.0 / a.rps
     pend = [x for x in abrs if x not in feitos]
     print(f"turno {a.turno} ({a.formato}): {len(abrs)} abrangências, {len(pend)} a baixar "
@@ -370,12 +372,8 @@ def carregar_totais(dirs: list[str]) -> tuple[dict, dict]:
     por_abr: dict[str, dict[str, str]] = {}
     for d in dirs:
         d = os.path.expanduser(d)
-        idx = os.path.join(d, "indice.jsonl")
-        if os.path.exists(idx):
-            with open(idx, encoding="utf-8") as fh:
-                for ln in fh:
-                    r = json.loads(ln)
-                    por_sha[r["sha256"]] = (r["abr"], str(r.get("idg")))
+        for r in ler_jsonl(Path(d) / "indice.jsonl"):
+            por_sha[r["sha256"]] = (r["abr"], str(r.get("idg")))
         for p in glob.glob(os.path.join(d, "*", "*.json.gz")):
             abr = os.path.basename(os.path.dirname(p))
             idg = os.path.basename(p)[:-8].rsplit("_", 1)[-1]
@@ -432,13 +430,7 @@ def verificar_um(path: Path, pub) -> dict:
 def cmd_verificar(a: argparse.Namespace) -> int:
     pub = chave_publica()
     base = Path(a.dir) / f"t{a.turno}"
-    man = {}
-    mp = base / "manifesto.jsonl"
-    if mp.exists():
-        for ln in mp.read_text(encoding="utf-8").splitlines():
-            x = json.loads(ln)
-            if x.get("status") == 200:
-                man[x["abr"]] = x
+    man = {x["abr"]: x for x in ler_jsonl(base / "manifesto.jsonl") if x.get("status") == 200}
     por_sha, por_abr = carregar_totais(a.totais or [])
     arquivos = sorted(base.glob("*/*.jws"))
     cont: dict[str, int] = {}
@@ -496,7 +488,10 @@ def cmd_verificar(a: argparse.Namespace) -> int:
             fo.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(json.dumps({"turno": a.turno, "arquivos": len(arquivos), **cont},
                      ensure_ascii=False))
-    return 0
+    ruins = ("abrangencia_nao_confere", "controle_negativo_FALHOU", "json_publicado_DIFERENTE",
+             "json_DIFERENTE")
+    return 0 if arquivos and cont.get("valida") == len(arquivos) and not any(
+        k in cont for k in ruins) else 1
 
 
 # ---------------------------------------------------------------------------
@@ -517,12 +512,19 @@ CAMPOS = (("secoes", "si"), ("aptos", "eleitores_instaladas"),
 
 def cmd_confrontar(a: argparse.Namespace) -> int:
     """TSV do ClickHouse com cabeçalho: abr, secoes, aptos, comparecimento,
-    abstencao, votos_13, votos_22, brancos, nulos[, outros]."""
+    abstencao, votos_13, votos_22, brancos, nulos, outros.
+
+    Zero divergences only means something if everything was compared. The exit
+    code is 1 on a divergence and also on an empty input, a field missing on
+    either side, a .jws whose signature or scope did not check, or a scope with
+    BUs and no .jws. A cut line in --verif raises: that file must be complete."""
     bu = {}
     with open(a.bu, encoding="utf-8") as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             bu[r["abr"]] = r
-    n_div = 0
+    n_div = invalidos = 0
+    nao_comparados: dict[str, int] = {}
+    sem_jws = set(bu)
     niveis: dict[str, int] = {}
     with open(a.verif, encoding="utf-8") as fv, open(a.saida, "w", newline="",
                                                     encoding="utf-8") as fo:
@@ -533,22 +535,27 @@ def cmd_confrontar(a: argparse.Namespace) -> int:
             abr = v["abr"]
             niv = "br" if abr == "br" else ("uf" if len(abr) == 2 else "municipio")
             niveis[niv] = niveis.get(niv, 0) + 1
+            invalidos += v.get("assinatura") != "valida" or not v.get("abrangencia_confere")
+            sem_jws.discard(abr)
             b = bu.get(abr)
             if b is None:
                 # abrangência sem nenhum BU (por exemplo, cidade do exterior sem
                 # seção instalada): a soma dos BUs é zero em todos os campos
                 b = {cb: "0" for cb, _ in CAMPOS}
-            v["outros_mais_vnt"] = (v.get("outros") or 0) + (v.get("vnt") or 0)
+            if v.get("outros") is not None:
+                v["outros_mais_vnt"] = v["outros"] + (v.get("vnt") or 0)
             for cb, cj in CAMPOS:
-                if cb not in b or b[cb] in ("", None) or v.get(cj) is None:
+                if b.get(cb) in ("", None) or v.get(cj) is None:
+                    nao_comparados[cb] = nao_comparados.get(cb, 0) + 1
                     continue
                 x, y = int(v[cj]), int(b[cb])
                 if x != y:
                     w.writerow([abr, cb, x, y, x - y])
                     n_div += 1
-    print(json.dumps({"abrangencias": niveis, "divergencias": n_div},
-                     ensure_ascii=False))
-    return 0
+    print(json.dumps({"abrangencias": niveis, "divergencias": n_div,
+                      "campos_nao_comparados": nao_comparados, "jws_invalidos": invalidos,
+                      "abrangencias_com_bu_sem_jws": sorted(sem_jws)}, ensure_ascii=False))
+    return 1 if n_div or invalidos or nao_comparados or sem_jws or not niveis else 0
 
 
 def main() -> int:

@@ -6,6 +6,8 @@ cidades do exterior). Grava em data/parquet/2026/ (1º turno) ou
 data/parquet/2026/t2/ (2º turno, --turno 2):
   candidatos.parquet, resultado_uf.parquet, resultado_municipio.parquet,
   resumo_br.json
+Se faltar alguma UF ou município, nada é gravado e o código de saída é 2: os
+arquivos de uma coleta completa anterior ficam como estavam.
 
 Uso:
   python3 scripts/ele2026/fetch_resultados.py [--concorrencia 16]
@@ -57,7 +59,6 @@ async def main(args: argparse.Namespace) -> int:
             return 1
         candidatos = E.parse_candidatos(br)
         numeros = [c["numero"] for c in candidatos]
-        write_parquet(candidatos, out / "candidatos.parquet")
 
         cm = await f.get_json(E.url_municipios(eleicao=eleicao, ciclo=ciclo))
         municipios = list(E.iter_municipios(cm))
@@ -73,7 +74,6 @@ async def main(args: argparse.Namespace) -> int:
                 log.warning("sem resultado para UF %s", uf)
                 continue
             uf_rows.append(E.resultado_row(d, numeros, uf=uf))
-        write_parquet(uf_rows, out / "resultado_uf.parquet")
         ufs_faltando = sorted(set(ESTADOS + ["zz"]) - {r["uf"] for r in uf_rows})
 
         # Municípios
@@ -100,6 +100,14 @@ async def main(args: argparse.Namespace) -> int:
                 continue
             ident = {k: m[k] for k in ("uf", "cd_mun", "cd_ibge", "nome", "capital")}
             mun_rows.append(E.resultado_row(d, numeros, **ident))
+        if faltando or ufs_faltando:
+            # nothing is written: a partial collection must not replace a complete one
+            log.error("coleta incompleta, nenhum arquivo gravado. UFs sem resultado: %s; "
+                      "%d municípios sem resultado: %s",
+                      ufs_faltando, len(faltando), faltando[:10])
+            return 2
+        write_parquet(candidatos, out / "candidatos.parquet")
+        write_parquet(uf_rows, out / "resultado_uf.parquet")
         write_parquet(mun_rows, out / "resultado_municipio.parquet")
 
         tot = E.parse_totais(br)
@@ -132,10 +140,6 @@ async def main(args: argparse.Namespace) -> int:
         (out / "resumo_br.json").write_text(
             json.dumps(resumo, ensure_ascii=False, indent=2), encoding="utf-8")
         log.info("resumo: %s", json.dumps(resumo["checagem"]))
-        if faltando or ufs_faltando:
-            log.warning("UFs sem resultado: %s; %d municípios sem resultado: %s",
-                        ufs_faltando, len(faltando), faltando[:10])
-            return 2
         return 0
     finally:
         await f.close()

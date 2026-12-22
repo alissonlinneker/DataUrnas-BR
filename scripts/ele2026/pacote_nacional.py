@@ -44,6 +44,7 @@ Usage (analysis server):
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import math
 import os
@@ -488,7 +489,7 @@ def velocidade(uf: str, turno: int, n: int = 4 << 20) -> float:
         with urllib.request.urlopen(req, timeout=60) as r:
             got = len(r.read())
         return got / 1e6 / max(time.time() - t0, 1e-3)
-    except OSError:
+    except (OSError, http.client.HTTPException):
         return 0.0
 
 
