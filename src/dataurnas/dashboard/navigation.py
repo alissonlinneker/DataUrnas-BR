@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 
 import streamlit as st
@@ -50,7 +51,10 @@ def pagina_2022(render_fn: Callable, nome: str) -> Callable[[], None]:
             )
             return
         filtros = render_sidebar(store)
-        if st.sidebar.button("Limpar cache e recarregar", help="Descarta resultados em cache e refaz as consultas"):
+        # The cache is shared by every visitor: on the public Space (SPACE_ID is set
+        # by the host) one click would make everyone wait for the heavy analyses.
+        if not os.environ.get("SPACE_ID") and st.sidebar.button(
+                "Limpar cache e recarregar", help="Descarta resultados em cache e refaz as consultas"):
             clear_caches()
             st.rerun()
         ui.header(

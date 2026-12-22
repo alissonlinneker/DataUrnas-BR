@@ -9,12 +9,12 @@ Levantamento feito em 27/10/2026 no servidor de processamento, só com arquivos 
 **Não.** Nenhum arquivo público por seção traz o hash dos programas da urna.
 
 - O `.vsc` assina e lista o SHA-512 de **11 arquivos de resultado** da seção (BU, RDV, log, imagens, biometria, `hash.dat`, `mr.ver`). Nenhum programa (`.vst`) está na lista.
-- O log registra que a urna **verificou** a assinatura de 25 pacotes de software na carga e de 28 itens a cada inicialização, sempre com o texto `[SUCESSO]`. O log não traz o hash de nenhum deles: só o nome do pacote e o resultado.
+- O log registra que a urna **verificou** a assinatura de 25 pacotes de software na carga e de 28 itens a cada inicialização. Os pacotes de programa terminam sempre em `[SUCESSO]`; houve falhas em arquivos de dado ou de mídia ([lista](#falhas-de-verificação-registradas)). O log não traz o hash de nenhum deles: só o nome do pacote e o resultado.
 - O BU traz a **versão** (`10.23.0.0 - Praia da Barra do Cahy`) e o **código de carga**, mas nenhum hash do software ou da carga.
 
 O que dá para conferir publicamente é a consistência: a mesma versão, os mesmos pacotes verificados e o mesmo resultado em todas as urnas da amostra. O que não dá para conferir é se os bytes dos programas eram os lacrados. Essa conferência só existe fora dos arquivos públicos: na lista de hashes que a própria urna emite sob demanda e nas cerimônias do TSE.
 
-Por isso este ponto é a [falha de controle nº 1](falhas-de-controle-2026.md#1-não-dá-para-provar-qual-software-rodou-crítica) do alerta deste projeto. Ele se soma a outro: a compilação dos programas e a geração das chaves ficam [fora dos testes públicos](testes-publicos-seguranca.md). É um limite da conferência, não um indício de que o programa foi trocado.
+Por isso este ponto é a [falha de controle nº 1](falhas-de-controle-2026.md#1-os-dados-públicos-não-permitem-provar-qual-software-rodou-crítica) do alerta deste projeto. Ele se soma a outro: a compilação dos programas e a geração das chaves ficam [fora dos testes públicos](testes-publicos-seguranca.md). É um limite da conferência, não um indício de que o programa foi trocado.
 
 ## Fontes usadas
 
@@ -94,9 +94,11 @@ Essa assinatura prova que os arquivos de resultado foram assinados por um equipa
 
 O descritor é o mesmo em todas as urnas, dos quatro modelos: usuário `SEVIN`, serial `20260708`, conjunto de chaves `202607021654`. O nome SEVIN também aparece no log, na mensagem de erro `Falha ao validar assinatura SEVIN` ligada a pacotes da mídia de votação (ver adiante), e é o nome da pasta do TSE onde ficam os certificados no resumo digital do sistema HOLOCRON (`D:\Aplic\SEVIN\Holocron\certificados`, citado em `scripts/ele2026/analisar_certificados.py`). Pelo descritor da especificação, o serial é a data de geração do conjunto de chaves; o identificador `202607021654` lê-se como 02/07/2026 16:54. Por isso a chave de software é, ao que tudo indica, **uma chave do TSE comum a todas as urnas desta eleição**, distribuída com a carga. De onde exatamente ela vem dentro da urna não é dito nos arquivos públicos; o log mostra um pacote `/dsk/fe/estatico/chave/avusrchave.vst` (na carga) e `/dsk/fi/estatico/chave/avusrchave.vst` (a cada inicialização) verificado com sucesso, o que é compatível com essa hipótese, mas não a prova.
 
-**Formato pós-quântico (19/12/2026).** O final dessas assinaturas segue o formato do ML-DSA-87 (FIPS 204, família Dilithium): 636 de 636 assinaturas de 2026 testadas, das 53 seções com certificado tardio, contra 0 de 200.000 sequências aleatórias de controle. As 24 assinaturas de 2022 das amostras de teste do projeto seguem o mesmo formato. Isso sustenta a afirmação do TSE de que há assinatura pós-quântica nos arquivos da urna, mas prova só o formato: sem a chave pública não dá para verificar nenhuma delas. A assinatura de hardware, que identifica cada urna, usa curvas elípticas (ECDSA P-521 ou Ed521) e **não** é pós-quântica. O reconhecimento está em `dataurnas.parsers.signature.formato_mldsa87`.
+**Formato pós-quântico (19/12/2026).** O final dessas assinaturas segue o formato da família Dilithium, nível 5, que inclui o Dilithium5 e o ML-DSA-87 (FIPS 204): 636 de 636 assinaturas de 2026 testadas, das 53 seções com certificado tardio, contra 0 de 200.000 sequências aleatórias de controle. As 24 assinaturas de 2022 das amostras de teste do projeto seguem o mesmo formato. Isso sustenta a afirmação do TSE de que há assinatura pós-quântica nos arquivos da urna, mas prova só o formato: sem a chave pública não dá para verificar nenhuma delas. A assinatura de hardware, que identifica cada urna, usa curvas elípticas (ECDSA P-521 ou Ed521) e **não** é pós-quântica. O reconhecimento está em `dataurnas.parsers.signature.formato_mldsa87`.
 
-O conteúdo da assinatura continua opaco. Nas 6.005.636 assinaturas de software examinadas (a do conteúdo e a de cada arquivo, em todas as linhas `vota` e `sa`, com as cópias entre pastas), todas têm 4.765 bytes e começam pelos mesmos 8 bytes ASCII `24.01.03`; o resto varia de uma assinatura para outra. Não há certificado nem chave pública embutidos: numa amostra de 583 `.vsc`, só 20 das 4.765 posições de byte são iguais em todas as assinaturas, o que exclui um bloco comum como um certificado ou uma chave. O TSE identifica o algoritmo como CEPESC e não publica a chave pública para conferir essa parte; o formato segue o ML-DSA-87, sem confirmação oficial do algoritmo. Por isso **essa assinatura não pode ser verificada** por quem está fora do TSE; só o SHA-512 do conteúdo da parte de software é conferível (e confere em todas).
+**Limite do teste:** ele lê só os 83 bytes finais, iguais nas duas versões, portanto não separa o Dilithium5 do ML-DSA-87. O tamanho não resolve a dúvida: são 4.765 bytes, contra 4.627 no ML-DSA-87 e 4.595 no [Dilithium5](https://pq-crystals.org/dilithium/), e a diferença não tem explicação pública. A [norma final](https://csrc.nist.gov/pubs/fips/204/final) é de agosto de 2024, portanto as assinaturas de 2022 não podem segui-la.
+
+O conteúdo da assinatura continua opaco. Nas 6.005.636 assinaturas de software examinadas (a do conteúdo e a de cada arquivo, em todas as linhas `vota` e `sa`, com as cópias entre pastas), todas têm 4.765 bytes e começam pelos mesmos 8 bytes ASCII `24.01.03`; o resto varia de uma assinatura para outra. Não há certificado nem chave pública embutidos: numa amostra de 583 `.vsc`, só 20 das 4.765 posições de byte são iguais em todas as assinaturas, o que exclui um bloco comum como um certificado ou uma chave. O TSE identifica o algoritmo como CEPESC e não publica a chave pública para conferir essa parte; o formato segue a família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), sem confirmação oficial do algoritmo. Por isso **essa assinatura não pode ser verificada** por quem está fora do TSE; só o SHA-512 do conteúdo da parte de software é conferível (e confere em todas).
 
 ### O que dá para afirmar a partir do `.vsc`
 
@@ -189,10 +191,10 @@ A zerésima não é publicada como arquivo; o log só registra que o relatório 
 |---|---|---|
 | Os arquivos de resultado (BU, RDV, log) são os que a urna assinou? | **Sim** | SHA-512 e assinatura de hardware do `.vsc`, cadeia até a AC do modelo (feito em `docs/certificados-2turno-2026.md`) |
 | Qual versão de software a urna declarou? | **Sim**, como texto | `versaoVotacao` no BU e `Versão da aplicação` no log: `10.23.0.0 - Praia da Barra do Cahy` em todas |
-| A urna diz ter verificado a assinatura dos seus pacotes? | **Sim**, como registro | log: 25 pacotes na carga e 28 etapas a cada inicialização, todos `[SUCESSO]`, mesmo conjunto em todos os modelos |
+| A urna diz ter verificado a assinatura dos seus pacotes? | **Sim**, como registro | log: 25 pacotes na carga e 28 etapas a cada inicialização, mesmo conjunto em todos os modelos. Todos os pacotes de programa em `[SUCESSO]`; as falhas em arquivos de dado ou de mídia estão [listadas](#falhas-de-verificação-registradas) |
 | Versão de firmware (UEFI) | **Sim**, nas UE2020 e UE2022 | log: `IYEA24_P` (UE2020) e `IYEA26_P` (UE2022), uniforme |
 | Hash dos programas que rodaram, para comparar com os resumos digitais lacrados | **Não** | nenhum arquivo público por seção traz esse hash |
-| Assinatura de software (SEVIN, CEPESC) | **Não** | chave pública não publicada; o formato segue o ML-DSA-87, sem confirmação oficial do algoritmo |
+| Assinatura de software (SEVIN, CEPESC) | **Não** | chave pública não publicada; o formato segue a família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), sem confirmação oficial do algoritmo |
 | A chave de hardware só assina se o software for o lacrado | **Não** | o `.vsc` não traz medição de inicialização nem atestado do TPM |
 | Conteúdo de `-hash.dat` e `-mr.ver` | **Não** | listados no `.vsc` com SHA-512, mas não publicados |
 
@@ -239,7 +241,9 @@ O bloqueio do site recusa clientes sem os cabeçalhos de navegador; nenhum proxy
 
 ### (a) Pacotes verificados no log contra a lista do modelo
 
-Mesma amostra da seção 2 (6.732 logs; por modelo declarado no log: UE2022 2.639, UE2020 2.446, UE2015 1.195, UE2013 452). As 276.748 linhas `Verificação de assinatura de aplicação/dado por etapa` da carga terminam todas em `[SUCESSO]`, assim como as da inicialização. O resultado é o mesmo nos quatro modelos.
+Mesma amostra da seção 2 (6.732 logs; por modelo declarado no log: UE2022 2.639, UE2020 2.446, UE2015 1.195, UE2013 452). As 276.748 linhas `Verificação de assinatura de aplicação/dado por etapa` da carga terminam todas em `[SUCESSO]`, assim como as da inicialização que tratam de pacotes de programa. Entre as 28 etapas da inicialização, a do `infomidia.vsc`, que é dado de mídia, terminou em `[ERRO]` em `RJ/60011/0125/0335` e `RJ/60011/0123/0054`. O conjunto verificado é o mesmo nos quatro modelos.
+
+**Correção de 21/12/2026:** este documento e o de [cadeia de confiança](cadeia-de-confianca-2026.md) diziam que os 28 itens tinham sucesso em todas as amostras. Isso contradizia a tabela de falhas acima, e vale só para os pacotes de programa.
 
 **Carga (SCUE, 25 pacotes de aplicação, os mesmos em todos os logs):**
 

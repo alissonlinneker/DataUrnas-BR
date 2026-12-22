@@ -89,8 +89,8 @@ def tab_modelos(store, f):
             show_chart(fig)
 
             st.caption(
-                "Variações entre modelos refletem distribuição geográfica. "
-                "Modelos mais antigos predominam no Norte/Nordeste; mais novos no Sul/Sudeste."
+                "A tabela não compara seções equivalentes: a diferença entre modelos não mede, sozinha, "
+                "efeito do equipamento."
             )
         else:
             st.info("Sem dados de padrão de votação por modelo.")

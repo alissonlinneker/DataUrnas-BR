@@ -48,10 +48,10 @@ TSE_2022: dict[int, dict] = {
         "data": "30/10/2022",
         "eleitores_aptos": 156_454_011,
         "comparecimento": 124_252_796,
-        "abstencao": 32_201_215,
-        "votos_validos": 118_556_778,
-        "brancos": 1_958_988,
-        "nulos": 3_736_630,
+        "abstencao": 32_200_558,
+        "votos_validos": 118_552_353,
+        "brancos": 1_769_678,
+        "nulos": 3_930_765,
         "pct_abstencao": 20.59,
         "candidatos": {
             13: {"nome": "Luiz Inácio Lula da Silva", "curto": "Lula", "partido": "PT",
@@ -183,11 +183,30 @@ INTEGRIDADE_CATEGORIAS: dict[str, tuple[str, str, str]] = {
                             "A lista de hashes não foi assinada pela chave do certificado que a acompanha."),
     "hash_assinado_ausente": ("Arquivo publicado sem hash assinado no .vsc", GRUPO_ADULTERACAO,
                               "Um BU, RDV ou log publicado deveria estar coberto pela assinatura da urna."),
-    "arquivo_ausente_tse": ("Arquivo listado no .vsc, mas não publicado pelo TSE", GRUPO_ADULTERACAO,
-                            "A urna assinou um arquivo que não aparece na publicação oficial."),
+    # A missing file is a publication gap: there is no content to compare, so it
+    # cannot support a conclusion about tampering. Same rule for 2022 and 2026.
+    "arquivo_ausente_tse": ("Arquivo assinado pela urna e ausente da publicação do TSE", GRUPO_INVESTIGAR,
+                            "É uma lacuna de publicação: sem o arquivo não há conteúdo a conferir, e a falta "
+                            "dele não mostra alteração."),
+    "arquivo_ausente_localizado": ("Arquivo que faltava na publicação por seção, localizado no pacote oficial "
+                                   "e igual ao assinado", GRUPO_OPERACIONAL,
+                                   "A lacuna foi resolvida: o SHA-512 do arquivo é o que a urna assinou."),
     "votos_divergem": ("Votos do BU assinado diferem do BU da coleta de resultados", GRUPO_INVESTIGAR,
                        "Compara duas leituras do BU; a diferença pode vir de versão republicada ou de contingência."),
 }
+
+# 2022 sections whose log was not read when the database was compiled
+# (docs/metodologia.md): their zero reboots mean "unknown", not "none".
+NOTA_LOG_2022 = (
+    "Número mínimo: em 19.354 das 941.987 seções da base de 2022 o log não foi lido na compilação (elas "
+    "aparecem com 0 voto no log), e os reinícios delas ficaram de fora. Votos e totais não mudam."
+)
+
+NOTA_AUSENTES_2022 = (
+    "Sem filtro de seção ou de inconsistência, o grupo 2 inclui os arquivos que a urna assinou e que não estão "
+    "no pacote de dados abertos do TSE (173 nos dois turnos, 162 deles do exterior). É lacuna de publicação: "
+    "o conteúdo não pode ser conferido, e a falta não mostra alteração."
+)
 
 # Recontagem do RDV x BU e linha do tempo do log (2026), mesmos nomes de
 # analyzer/rdv_recontagem.CATEGORIAS

@@ -37,8 +37,8 @@ No próprio servidor, pelo cliente do contêiner:
 ~/dataurnas-ch/app/scripts/ch/ch.sh "SELECT count() FROM bu_secao FINAL"
 ~/dataurnas-ch/app/scripts/ch/ch.sh < consulta.sql
 # ou, sem o atalho:
-docker exec -it dataurnas-clickhouse clickhouse-client --user dataurnas \
-  --password "$(cat ~/dataurnas-ch/.senha)" --database dataurnas
+CLICKHOUSE_PASSWORD="$(cat ~/dataurnas-ch/.senha)" docker exec -it -e CLICKHOUSE_PASSWORD \
+  dataurnas-clickhouse clickhouse-client --user dataurnas --database dataurnas
 ```
 
 Do Mac, por túnel SSH (as portas não ficam expostas na rede):

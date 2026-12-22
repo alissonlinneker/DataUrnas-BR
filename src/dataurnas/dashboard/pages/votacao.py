@@ -11,16 +11,22 @@ from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct
 from dataurnas.dashboard.components.tables import show_df
 
 
+# Name of office 8 in the distributed 2022 database, compiled before the code had a label
+CARGO_DISTRITAL_NA_BASE = "Cargo 8"
+
+
 def tab_votacao(store, f):
     """Aba de Votação."""
     st.subheader("Resultado da Votação")
 
     cargo_sel = st.selectbox("Cargo", [
         "Presidente", "Governador", "Senador",
-        "Deputado Federal", "Deputado Estadual",
+        "Deputado Federal", "Deputado Estadual", "Deputado Distrital",
     ])
 
     votos_df = analysis.votos_por_candidato(store, f, cargo_sel)
+    if votos_df.empty and cargo_sel == "Deputado Distrital":  # DF, under the raw office code
+        votos_df = analysis.votos_por_candidato(store, f, CARGO_DISTRITAL_NA_BASE)
 
     if not votos_df.empty:
         total_nominais = votos_df["votos"].sum()
@@ -50,6 +56,7 @@ def tab_votacao(store, f):
         ORDER BY t.cargo
     """, f["params"])
     if not nb_df.empty:
+        nb_df["cargo"] = nb_df["cargo"].replace(CARGO_DISTRITAL_NA_BASE, "Deputado Distrital")
         show_df(nb_df, width="stretch")
 
 
