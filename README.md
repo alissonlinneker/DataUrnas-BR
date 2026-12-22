@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="DataUrnas-BR: auditoria independente dos arquivos públicos da urna eletrônica" width="100%">
+  <img src="docs/assets/banner.png" alt="DataUrnas-BR: auditoria independente dos arquivos públicos da urna eletrônica. Quadro com as 10 falhas de controle da eleição de 2026 (3 críticas, 5 altas e 2 médias), 998.414 boletins lidos, 0 divergências na recontagem do RDV, 199.942 boletins com certificado vencido e prazo de 07/01/2027 para pedir a verificação das urnas. Nenhum voto alterado foi encontrado" width="100%">
 </p>
 
 <p align="center">

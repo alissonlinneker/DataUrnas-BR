@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -988,8 +989,8 @@ _CAPA_FUNDO = """<defs>
 <circle cx="2" cy="2" r="1.6" fill="#FFFFFF" fill-opacity="0.06"/>
 </pattern>
 </defs>
-<rect width="1280" height="640" fill="url(#bg)"/>
-<rect width="1280" height="640" fill="url(#dots)"/>"""
+<rect width="1280" height="{altura}" fill="url(#bg)"/>
+<rect width="1280" height="{altura}" fill="url(#dots)"/>"""
 
 # Logo (same drawing as docs/assets/logo.svg) on a translucent tile for dark backgrounds
 _CAPA_LOGO = """<rect x="4" y="10" width="56" height="44" rx="9" fill="#FFFFFF" fill-opacity="0.08"/>
@@ -1008,13 +1009,13 @@ _CAPA_LOGO = """<rect x="4" y="10" width="56" height="44" rx="9" fill="#FFFFFF" 
 <rect x="10" y="47" width="16" height="2.5" rx="1.25" fill="#56B4E9" opacity=".6"/>"""
 
 
-def _capa(titulo: str, descricao: str, corpo: list[str]) -> str:
+def _capa(titulo: str, descricao: str, corpo: list[str], altura: int = 640) -> str:
     return "\n".join([
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" '
-        'role="img" aria-labelledby="t d">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="{altura}" '
+        f'viewBox="0 0 1280 {altura}" role="img" aria-labelledby="t d">',
         f'<title id="t">{escape(titulo)}</title>',
         f'<desc id="d">{escape(descricao)}</desc>',
-        _CAPA_FUNDO,
+        _CAPA_FUNDO.replace("{altura}", str(altura)),
         *corpo,
         "</svg>",
     ]) + "\n"
@@ -1032,86 +1033,218 @@ def _pilula(x: float, y: float, rot: str, size: float, destaque: bool) -> tuple[
     return svg, w
 
 
-def banner() -> str:
-    corpo = [
-        # Decorative chart, kept from the original identity
-        '<g><rect x="852" y="200" width="340" height="340" rx="28" fill="#FFFFFF" fill-opacity="0.05" '
-        'stroke="#FFFFFF" stroke-opacity="0.12"/>',
-        '<rect x="884" y="380" width="34" height="130" rx="6" fill="#0072B2"/>'
-        '<rect x="930" y="330" width="34" height="180" rx="6" fill="#56B4E9"/>'
-        '<rect x="976" y="400" width="34" height="110" rx="6" fill="#009E73"/>'
-        '<rect x="1022" y="290" width="34" height="220" rx="6" fill="#0072B2"/>'
-        '<rect x="1068" y="350" width="34" height="160" rx="6" fill="#56B4E9"/>'
-        '<rect x="1114" y="250" width="34" height="260" rx="6" fill="#E69F00"/>',
-        '<polyline points="901,356 947,306 993,376 1039,266 1085,326 1131,226" fill="none" '
-        'stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="4" stroke-linejoin="round" '
-        'stroke-linecap="round"/>',
-        '<g fill="#FFFFFF">' + "".join(f'<circle cx="{x}" cy="{y}" r="6"/>' for x, y in (
-            (901, 356), (947, 306), (993, 376), (1039, 266), (1085, 326), (1131, 226))) + "</g>",
-        '<line x1="872" y1="512" x2="1172" y2="512" stroke="#FFFFFF" stroke-opacity="0.35" '
-        'stroke-width="2"/></g>',
-        f'<g transform="translate(88 64) scale(2)">{_CAPA_LOGO}</g>',
-        f'<g font-family="{FONT}" fill="#FFFFFF">',
-        '<text x="96" y="300" font-size="88" font-weight="800" letter-spacing="-2">DataUrnas'
-        '<tspan fill="#56B4E9">-BR</tspan></text>',
-        text(98, 358, "Auditoria independente dos arquivos", size=31, weight=500, fill="#FFFFFF",
-             extra=' fill-opacity="0.92"'),
-        text(98, 398, "públicos da urna eletrônica", size=31, weight=500, fill="#FFFFFF",
-             extra=' fill-opacity="0.92"'),
-    ]
-    x = 96.0
-    for rot, destaque in (("2022: 941.987 seções", False), ("2026: Presidente, 1º e 2º turnos", True)):
-        svg, w = _pilula(x, 446, rot, 21, destaque)
-        corpo.append(svg)
-        x += w + 16
-    corpo.append(text(98, 548, "Código aberto · Dados públicos do TSE · Resultados reproduzíveis",
-                      size=20, weight=500, fill="#FFFFFF", extra=' fill-opacity="0.75"'))
-    corpo.append("</g>")
-    return _capa("DataUrnas-BR",
-                 "Auditoria independente dos arquivos públicos da urna eletrônica: eleições de 2022 "
-                 "(941.987 seções) e eleição presidencial de 2026, 1º e 2º turnos.", corpo)
+# Severity -> (label, plural, color). The label is always drawn, so color is never the only cue.
+GRAVIDADES = {
+    "crítica": ("CRÍTICA", "críticas", "#FF7A6B"),
+    "alta": ("ALTA", "altas", "#F0AE2B"),
+    "média": ("MÉDIA", "médias", LIGHT_BLUE),
+}
+
+# Short wording of each control failure for the covers. The number and the severity come from
+# the headings of docs/falhas-de-controle-2026.md.
+FALHAS_CURTAS = {
+    1: "Não dá para provar qual software rodou na urna",
+    2: "Sem recontagem do voto fora do software da urna",
+    3: "Certificado vencido usado nos dois turnos",
+    4: "Sem registro público dos certificados emitidos",
+    5: "Chaves e compilação fora dos testes públicos",
+    6: "Voto liberado sem mesário identificado no log",
+    7: "Teste de integridade com casos sem explicação",
+    8: "Urnas destruídas sem lista de números de série",
+    9: "Hashes oficiais sem assinatura digital",
+    10: "Pacotes de resultados trocados sem aviso",
+}
+
+# BUs signed under the expired AC URNA in both rounds (docs/ac-urna-vencida-2026.md)
+BUS_CERTIFICADO_VENCIDO = 199_942
+PRAZO_VERIFICACAO = "07/01/2027"
 
 
-def social_preview() -> str:
+def falhas_de_controle() -> list[tuple[int, str, str]]:
+    """(number, severity, short text) of every failure, most severe first."""
+    doc = (ROOT / "docs" / "falhas-de-controle-2026.md").read_text(encoding="utf-8")
+    achadas = re.findall(r"^## (\d+)\. .*\((crítica|alta|média)\)$", doc, re.M)
+    falhas = [(int(n), g, FALHAS_CURTAS[int(n)]) for n, g in achadas]
+    if {n for n, _, _ in falhas} != set(FALHAS_CURTAS):
+        raise ValueError("docs/falhas-de-controle-2026.md e FALHAS_CURTAS listam falhas diferentes")
+    ordem = list(GRAVIDADES)
+    return sorted(falhas, key=lambda f: (ordem.index(f[1]), f[0]))
+
+
+def _numeros_capa() -> dict:
+    """Published numbers shown on the covers, read from the versioned results."""
     rdv1 = _json(DIR_2026 / "rdv" / "resumo.json")["totais"]
     rdv2 = _json(DIR_2026_T2 / "rdv_nacional_resumo.json")
     assin = _json(DIR_2026_T2 / "certificados_resumo.json")["verificacoes"]["assinaturas_arquivos"]
-    secoes = int(rdv2["secoes"])
-    diverg = int(rdv1["rdv_diverge"]) + int(rdv2["presidente_diverge"])
+    manual = _json(DIR_2026 / "liberacao_manual" / "resumo.json")
+    return {
+        "bus": int(rdv1["secoes"]) + int(rdv2["secoes"]),
+        "divergencias": int(rdv1["rdv_diverge"]) + int(rdv2["presidente_diverge"]),
+        "assinaturas": int(assin["ok"]),
+        "invalidas": int(assin["falha"]),
+        "manual": [manual[f"ampliada_{t}"]["estimativa_nacional"][0] / 1e6 for t in (1, 2)],
+    }
+
+
+def _alerta(x: float, y: float, lado: float, cor: str) -> str:
+    """Warning triangle whose top-left corner is (x, y)."""
+    return (f'<g transform="translate({x} {y}) scale({lado / 48})">'
+            f'<path d="M24 5 L45 42 H3 Z" fill="{cor}" stroke="{cor}" stroke-width="5" '
+            'stroke-linejoin="round"/>'
+            f'<rect x="21.5" y="16" width="5" height="14" rx="2.5" fill="{NAVY}"/>'
+            f'<circle cx="24" cy="36" r="3" fill="{NAVY}"/></g>')
+
+
+def _selo(x: float, y: float, w: float, h: float, gravidade: str, size: float) -> str:
+    rot, _, cor = GRAVIDADES[gravidade]
+    return (rect(x, y, w, h, cor, rx=h / 2)
+            + text(x + w / 2, y + h / 2 + size * 0.36, rot, size=size, weight=800, fill="#071F33",
+                   anchor="middle"))
+
+
+def _contagem_gravidade(falhas: list[tuple[int, str, str]]) -> list[tuple[str, str]]:
+    """[("crítica", "3 críticas"), ...] in severity order."""
+    out = []
+    for g, (_, plural, _) in GRAVIDADES.items():
+        n = sum(1 for f in falhas if f[1] == g)
+        out.append((g, f"{n} {plural if n != 1 else g}"))
+    return out
+
+
+_VIDRO = ' fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"'
+
+
+def banner() -> str:
+    falhas = falhas_de_controle()
+    n = _numeros_capa()
+    vermelho = GRAVIDADES["crítica"][2]
+    laranja = GRAVIDADES["alta"][2]
     corpo = [
-        f'<g transform="translate(72 52) scale(1.6)">{_CAPA_LOGO}</g>',
+        f'<g transform="translate(58 40) scale(1.6)">{_CAPA_LOGO}</g>',
         f'<g font-family="{FONT}" fill="#FFFFFF">',
-        '<text x="190" y="128" font-size="72" font-weight="800" letter-spacing="-1.5">DataUrnas'
+        '<text x="62" y="216" font-size="74" font-weight="800" letter-spacing="-2">DataUrnas'
         '<tspan fill="#56B4E9">-BR</tspan></text>',
-        text(78, 216, "Auditoria independente das urnas eletrônicas", size=40, weight=700,
-             fill="#FFFFFF"),
+        text(64, 268, "Auditoria independente dos arquivos", size=28, weight=500, fill="#FFFFFF",
+             extra=' fill-opacity="0.92"'),
+        text(64, 304, "públicos da urna eletrônica", size=28, weight=500, fill="#FFFFFF",
+             extra=' fill-opacity="0.92"'),
     ]
-    svg, _ = _pilula(78, 248, "Eleição presidencial de 2026: 1º e 2º turnos", 24, True)
+    x = 64.0
+    for rot, destaque in (("2026: 1º e 2º turnos", True), ("2022: 941.987 seções", False)):
+        svg, w = _pilula(x, 332, rot, 19, destaque)
+        corpo.append(svg)
+        x += w + 14
+
+    # Deadline
+    corpo.append(rect(64, 408, 500, 142, "#FFFFFF", rx=18, extra=_VIDRO))
+    corpo.append(rect(64, 408, 8, 142, vermelho, rx=4))
+    corpo.append(text(94, 444, "PRAZO PARA AGIR", size=18, weight=800, fill=vermelho,
+                      extra=' letter-spacing="1"'))
+    corpo.append(text(94, 492, PRAZO_VERIFICACAO, size=46, weight=800, fill="#FFFFFF"))
+    corpo.append(text(94, 526, "Último dia para as entidades pedirem a verificação", size=18.5,
+                      weight=500, fill="#FFFFFF", extra=' fill-opacity="0.85"'))
+
+    # Control failures
+    corpo.append(rect(600, 40, 624, 510, "#FFFFFF", rx=22, extra=_VIDRO))
+    corpo.append(_alerta(624, 58, 48, laranja))
+    corpo.append(text(686, 95, f"{len(falhas)} falhas de controle em 2026", size=33, weight=800,
+                      fill="#FFFFFF"))
+    y = 124.0
+    for _, gravidade, rot in falhas:
+        corpo.append(_selo(626, y, 92, 27, gravidade, 14))
+        corpo.append(text(732, y + 20.5, rot, size=20, weight=600, fill="#FFFFFF"))
+        y += 41
+
+    # Numbers
+    cards = [
+        (fmt_int(n["bus"]), "boletins de urna lidos", "todos os publicados", LIGHT_BLUE),
+        (fmt_int(n["divergencias"]), "divergências", "na recontagem do RDV", "#2BC79A"),
+        (fmt_int(BUS_CERTIFICADO_VENCIDO), "boletins", "com certificado vencido", laranja),
+        (f"{fmt_num(n['manual'][0])} e {fmt_num(n['manual'][1])} mi", "liberações por turno",
+         "sem mesário no log, estimativa", laranja),
+    ]
+    cw, gap = 275, 20
+    for i, (num, rot, sub, cor) in enumerate(cards):
+        x = 64 + i * (cw + gap)
+        corpo.append(rect(x, 574, cw, 138, "#FFFFFF", rx=18, extra=_VIDRO))
+        corpo.append(rect(x, 574, 7, 138, cor, rx=3.5))
+        corpo.append(text(x + 24, 628, num, size=42, weight=800, fill="#FFFFFF"))
+        corpo.append(text(x + 24, 661, rot, size=20, weight=700, fill="#FFFFFF"))
+        corpo.append(text(x + 24, 689, sub, size=16.5, weight=500, fill="#FFFFFF",
+                          extra=' fill-opacity="0.82"'))
+    corpo.append(text(640, 757, "Nenhum voto alterado foi encontrado. As falhas impedem o público de "
+                      "provar qual software rodou.", size=20, weight=600, fill="#FFFFFF",
+                      anchor="middle", extra=' fill-opacity="0.92"'))
+    corpo.append("</g>")
+    contagem = ", ".join(r for _, r in _contagem_gravidade(falhas))
+    return _capa("DataUrnas-BR",
+                 "Auditoria independente dos arquivos públicos da urna eletrônica. Eleição "
+                 f"presidencial de 2026: {len(falhas)} falhas de controle ({contagem}), "
+                 f"{fmt_int(n['bus'])} boletins lidos e {fmt_int(n['divergencias'])} divergências na "
+                 f"recontagem do RDV. Prazo para pedir a verificação das urnas: {PRAZO_VERIFICACAO}. "
+                 "Nenhum voto alterado foi encontrado.", corpo, altura=790)
+
+
+def social_preview() -> str:
+    """Repository cover. X draws the link title over the bottom ~12%, so nothing essential goes there."""
+    falhas = falhas_de_controle()
+    n = _numeros_capa()
+    criticas = [f for f in falhas if f[1] == "crítica"]
+    corpo = [
+        f'<g transform="translate(48 26) scale(1.25)">{_CAPA_LOGO}</g>',
+        f'<g font-family="{FONT}" fill="#FFFFFF">',
+        '<text x="142" y="84" font-size="52" font-weight="800" letter-spacing="-1">DataUrnas'
+        '<tspan fill="#56B4E9">-BR</tspan></text>',
+    ]
+    rot = "Auditoria independente das urnas"
+    svg, w = _pilula(0, 42, rot, 22, False)
+    svg, _ = _pilula(1228 - w, 42, rot, 22, False)
     corpo.append(svg)
-    stats = [
-        (fmt_int(secoes), "seções verificadas", "em cada turno"),
-        (fmt_int(diverg), "divergências", "na recontagem do RDV"),
-        (fmt_num(assin["ok"] / 1e6, 2).rstrip("0").rstrip(",") + " mi", "assinaturas válidas",
-         f"{fmt_int(assin['falha'])} inválidas (2º turno)"),
-    ]
-    cw, gap = 360, 22
-    for i, (num, rot, sub) in enumerate(stats):
-        x = 78 + i * (cw + gap)
-        corpo.append(rect(x, 342, cw, 190, "#FFFFFF", rx=20,
-                          extra=' fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"'))
-        corpo.append(rect(x, 342, 8, 190, [LIGHT_BLUE, GREEN, ORANGE][i], rx=4))
-        corpo.append(text(x + 34, 428, num, size=66, weight=800, fill="#FFFFFF"))
-        corpo.append(text(x + 34, 474, rot, size=27, weight=700, fill="#FFFFFF"))
-        corpo.append(text(x + 34, 508, sub, size=22, weight=500, fill="#FFFFFF",
-                          extra=' fill-opacity="0.78"'))
-    corpo.append(text(78, 590, "Código aberto · Dados públicos do TSE · Resultados reproduzíveis",
-                      size=24, weight=500, fill="#FFFFFF", extra=' fill-opacity="0.78"'))
+    corpo.append(_alerta(50, 128, 68, GRAVIDADES["crítica"][2]))
+    corpo.append(text(136, 184, f"{len(falhas)} falhas de controle na eleição de 2026", size=52,
+                      weight=800, fill="#FFFFFF", extra=' letter-spacing="-1"'))
+    x = 52.0
+    for g, r in _contagem_gravidade(falhas):
+        cor = GRAVIDADES[g][2]
+        w = largura_texto(r, 24, True) + 36
+        corpo.append(rect(x, 216, w, 44, cor, rx=22))
+        corpo.append(text(x + w / 2, 247, r, size=24, weight=800, fill="#071F33", anchor="middle"))
+        x += w + 12
+    corpo.append(text(x + 10, 247, "Nenhum voto alterado foi encontrado", size=25, weight=600,
+                      fill="#FFFFFF"))
+
+    # Critical failures, in words
+    corpo.append(rect(52, 282, 676, 272, "#FFFFFF", rx=20, extra=_VIDRO))
+    corpo.append(rect(52, 282, 8, 272, GRAVIDADES["crítica"][2], rx=4))
+    curtas = {1: ("Software da urna sem prova pública", "O público não consegue provar o que rodou"),
+              2: ("Voto sem recontagem independente", "Todo registro do voto vem do software da urna"),
+              5: ("Chaves fora dos testes públicos", "A compilação do programa também ficou fora")}
+    for i, (num, _, _) in enumerate(criticas):
+        y = 322 + i * 84
+        corpo.append(text(86, y + 6, curtas[num][0], size=32, weight=800, fill="#FFFFFF"))
+        corpo.append(text(86, y + 40, curtas[num][1], size=24, weight=500, fill="#FFFFFF",
+                          extra=' fill-opacity="0.85"'))
+
+    # Other alerts, in numbers
+    for i, (num, l1, l2) in enumerate((
+            (fmt_int(BUS_CERTIFICADO_VENCIDO), "boletins com certificado vencido",
+             "Venceu em 18/07/2026, antes da eleição"),
+            (f"{fmt_num(n['manual'][0])} e {fmt_num(n['manual'][1])} milhões",
+             "liberações sem mesário identificado", "Estimativa por amostra, 1º e 2º turnos"))):
+        y = 282 + i * 140
+        corpo.append(rect(748, y, 480, 132, "#FFFFFF", rx=20, extra=_VIDRO))
+        corpo.append(rect(748, y, 8, 132, GRAVIDADES["alta"][2], rx=4))
+        corpo.append(text(780, y + 54, num, size=48, weight=800, fill="#FFFFFF"))
+        corpo.append(text(780, y + 86, l1, size=24, weight=700, fill="#FFFFFF"))
+        corpo.append(text(780, y + 114, l2, size=19, weight=500, fill="#FFFFFF",
+                          extra=' fill-opacity="0.85"'))
+    corpo.append(text(52, 600, "Dados públicos do TSE · Código aberto · Resultados reproduzíveis",
+                      size=21, weight=500, fill="#FFFFFF",
+                      extra=' fill-opacity="0.75"'))
     corpo.append("</g>")
     return _capa("DataUrnas-BR",
-                 f"Auditoria independente das urnas eletrônicas, eleição presidencial de 2026, 1º e 2º "
-                 f"turnos: {fmt_int(secoes)} seções verificadas em cada turno, {fmt_int(diverg)} "
-                 f"divergências na recontagem do RDV e {fmt_int(assin['ok'])} assinaturas válidas.",
-                 corpo)
+                 f"Auditoria independente das eleições de 2026: {len(falhas)} falhas de controle. "
+                 "Nenhum voto alterado foi encontrado.", corpo)
 
 
 def rasterizar(svg: Path, png: Path, zoom: float = 1.0) -> bool:
@@ -1176,7 +1309,7 @@ def main() -> int:
             continue
         destino = ASSETS / nome
         if isinstance(fonte, str):
-            ok = rasterizar(ASSETS / fonte, destino)
+            ok = rasterizar(ASSETS / fonte, destino, zoom=1.5)
         else:
             with tempfile.TemporaryDirectory() as tmp:
                 svg = Path(tmp) / destino.with_suffix(".svg").name
