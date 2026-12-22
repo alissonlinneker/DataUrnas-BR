@@ -189,8 +189,67 @@ substituída). Esses campos permitem o cruzamento direto com o GEDAI.
   internos e as linhas do log usam o horário local da estação.
 - Nenhum zip e nenhuma entrada tem comentário.
 - O `leiame.pdf` é o mesmo em todos os pacotes.
-- Todas as estações têm o par `.jez` e `.vsc`. A assinatura `.vsc` não foi
-  verificada neste trabalho.
+- Todas as estações têm o par `.jez` e `.vsc`. A assinatura foi verificada em
+  21/12/2026 (seção 4.1).
+
+### 4.1 Assinatura dos logs (21/12/2026)
+
+Os 112 pacotes foram baixados de novo do TSE e o SHA-512 de cada um confere com
+o publicado. Dentro deles, as assinaturas foram conferidas em todas as estações:
+
+| Pacote | UFs | Logs | Hash do log confere | Assinatura válida | Certificado válido na data |
+|---|---:|---:|---:|---:|---:|
+| 1º turno, 03/10 | 28 | 4.748 | 4.748 | 4.748 | 4.748 |
+| 1º turno, 04/10 | 28 | 4.760 | 4.760 | 4.760 | 4.760 |
+| 2º turno, 24/10 | 28 | 4.333 | 4.333 | 4.333 | 4.333 |
+| 2º turno, 25/10 | 28 | 4.360 | 4.360 | 4.360 | 4.360 |
+
+Nenhum dos 18.201 logs falhou. Isso mostra que cada log está igual ao que foi
+assinado com a chave que acompanha o arquivo. Não mostra quem criou a chave.
+
+**Como é a assinatura.** Cada `.vsc` traz duas:
+
+- **RSA de 2048 bits**, verificada aqui. Ela incide sobre o SHA-512 do log, com
+  PKCS#1 v1.5 e SHA-256.
+- **CEPESC**, do usuário `SEVIN`, conjunto de chaves `202607021654`. Não pode ser
+  verificada por fora, como nas urnas: o TSE não publica a chave.
+
+**O emissor `Coruscant_Assinatura`.** O que os arquivos mostram:
+
+| Campo | Valor |
+|---|---|
+| Titular, em todos | `chaveAssinaturaDesktop` |
+| Emissor, em todos | `Coruscant_Assinatura`, só com esse nome, sem órgão nem país |
+| Certificados distintos | 5.589, para 4.907 estações |
+| Início da validade | de 04/09/2026 19:00:32 a 24/10/2026 23:13:27 UTC |
+| Duração | 3 anos, em todos |
+| Algoritmo do emissor | OID `1.3.6.1.4.1.44588.2.1` (Ed521, o mesmo das AC UE2020 e UE2022) |
+| Identificador da chave do emissor | `538424b219bb0a99bf7b03b5951b1487e8d4d27ea0b532ddd8b2203756b657da` |
+| Número de série do certificado do emissor | 12 |
+
+- **A cadeia para aí.** O certificado do emissor não vem nos pacotes. O mesmo
+  identificador de chave em todos indica um emissor único, mas a assinatura dele
+  sobre os 5.589 certificados não pôde ser conferida.
+- **Não é nenhuma AC de urna que temos.** As chaves das AC UE2020 e UE2022 não
+  verificam esses certificados. A AC URNA usa outro algoritmo.
+- **Quem é, não se sabe.** Uma busca na web não encontrou o nome. Ele também não
+  aparece nas listas de hashes do TSE guardadas pelo projeto.
+- **Candidato, sem confirmação.** A lista do sistema HOLOCRON traz o arquivo
+  `ACHSM-DesktopJE-RegistroAssinatura.cer`, nome compatível com essa função. Só
+  o hash é público. Se o TSE publicar o arquivo, dá para testar.
+- **Certificado fora do padrão.** Titular e emissor terminam com um byte nulo,
+  que o tipo `PrintableString` não admite. A biblioteca `cryptography` recusa o
+  certificado por isso, e o script lê os campos direto do DER. O defeito não
+  afeta a conferência da assinatura.
+
+**Chaves por estação.** Em 697 das 4.907 estações, a chave mudou entre um pacote
+e outro, quase sempre entre os turnos (606 das 4.190 presentes em 04/10 e em
+24/10). O motivo não consta nos arquivos. Há 19 chaves usadas em mais de uma
+identificação de estação, sempre no mesmo computador: o serial TPM é igual e
+muda só o serial da instalação ou, em um caso no PA, o nome.
+
+**Pergunta ao TSE:** qual é o certificado de `Coruscant_Assinatura`, quem opera
+essa autoridade e por que ela não consta das cadeias publicadas?
 
 ## 5. O que a versão de 25/10 acrescenta à de 24/10
 
@@ -623,7 +682,8 @@ página do conjunto passou a listar os 112 recursos (seção 2).
 - Os logs publicados não cobrem todas as estações que geraram mídias ou leram
   correspondências (casos de Parauapebas, da zona 0339 de MG, de Juruá e das
   estações sem log publicado).
-- A assinatura `.vsc` dos logs e o hash por linha não foram verificados.
+- A assinatura RSA dos logs foi verificada em 21/12/2026 (seção 4.1). A cadeia do
+  certificado, a assinatura CEPESC e o hash por linha continuam sem verificação.
 - O horário de encerramento usado para marcar as seções tardias vem do BU
   (`v_bu_ultima`), não do log da urna.
 
@@ -668,6 +728,14 @@ BUs do Sistema de Apuração e seus códigos de carga:
 ```sql
 SELECT uf, cd_mun, zona, secao, codigo_carga, numero_interno_urna, recebimento
 FROM v_bu_ultima WHERE tipo_arquivo = 'busa' ORDER BY uf, cd_mun, zona, secao;
+```
+
+Assinatura dos logs (seção 4.1), com os 112 pacotes em uma pasta. O resumo está em
+`data/parquet/2026/t2/gedai_assinaturas_resumo.json`:
+
+```sh
+python scripts/ele2026/gedai_assinaturas.py --gedai <pasta> \
+    --saida data/parquet/2026/t2/gedai_assinaturas_resumo.json --workers 28
 ```
 
 Saídas: `arquivos.parquet`, `correspondencias.parquet`,

@@ -141,3 +141,6 @@ data/parquet/2026/t2/rdv_nacional/
 
 # Confronto dos produtos de dados abertos do TSE com os BUs, 2026
 data/parquet/2026/t2/dados_abertos/
+
+# Partial reads of the manual release sample, 2026 (the result is versioned)
+data/parquet/2026/liberacao_manual/parcial/

@@ -8,6 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Liberações manuais sem mesário identificado: 39,1% no 1º turno e 32,0% no 2º, em amostra de 5.000 seções por turno (antes 35,9% e 31,8%, com 500). A estimativa passa a 3,3 e 2,8 milhões (antes 3,0 e 2,7). A frase de que não havia efeito a favor de nenhum candidato foi retirada: há relação pequena com o voto no 13 no 1º turno.
 - **Prazo:** passa a ser 07/01/2027, último dia para as entidades fiscalizadoras pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51, e calendário da Res. 23.760/2026). Os documentos citavam só 12/01/2027, data dos lacres.
 - Certificado vencido da AC URNA: entram a posição do TSE relatada pela imprensa, os dois modelos de validação (199.942 boletins falham pela RFC 5280 e 98 pelo modelo de cadeia) e a prova de que 90,7% dos certificados já constavam de boletins de 2022. A ausência das 54 urnas nos boletins de 2022 deixa de ser tratada como anomalia, os 892 números de série passam a ser descritos como lacunas de numeração, e os certificados sem data passam de 1.827 para 1.732.
 - `docs/cadeia-de-confianca-2026.md` e `docs/hash-software-urna-2026.md` diziam que os 28 itens verificados na inicialização tinham sucesso em todas as amostras. Isso vale só para os pacotes de programa: houve falhas em arquivos de dado ou de mídia.
@@ -50,6 +51,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Capa do README e imagem de prévia do repositório com as 10 falhas de controle, a gravidade de cada uma e o prazo de 07/01/2027. O texto e os números saem dos documentos e dos resultados versionados.
+- Amostra reproduzível das liberações manuais sem mesário identificado (`scripts/ele2026/liberacao_manual_amostra.py`).
+- Inventário datado dos 946 arquivos de dados abertos de 2026, com comparador (`scripts/ele2026/inventario_tse.py`).
+- Verificação das assinaturas dos 18.201 logs de preparação do GEDAI-UE (`scripts/ele2026/gedai_assinaturas.py`). O emissor `Coruscant_Assinatura` não tem certificado público.
 - Reconferência de dezembro (`docs/reconferencia-dezembro-2026.md`): recontagem dos 998.414 BUs com um segundo leitor (`scripts/ele2026/recontagem_independente/`), totais baixados de novo, pacotes do 1º turno comparados com a versão de 07/10 (`scripts/ele2026/comparar_pacotes_arquivados.py`) e logs das 184 seções assinadas com atraso. O veredicto passa a 33 verificações.
 - Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2019, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
 - Alerta de falhas de controle com 10 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
