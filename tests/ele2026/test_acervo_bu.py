@@ -7,13 +7,18 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.server
 import importlib.util
 import io
+import json
 import shutil
 import subprocess
 import sys
 import tarfile
+import threading
+import warnings
 import zipfile
+import zlib
 from pathlib import Path
 
 import pytest
@@ -126,15 +131,175 @@ def test_ler_tar_zst(tmp_path):
     assert itens == {NOME_BU: BU, NOME_VSC: VSC}
 
 
+def _somas(d: Path) -> None:
+    (d / "SHA512SUMS").write_text("".join(
+        f"{C.sha512_arquivo(p)}  {p.name}\n" for p in sorted(d.iterdir())
+        if p.name.startswith(("acervo_bu_", "manifesto_bu_", "resumo_bu_"))))
+
+
+class _Tse:
+    """Local HTTP server with one zip, answering HEAD and Range like the TSE CDN."""
+
+    def __init__(self):
+        self.publicar({NOME_BU: BU, NOME_VSC: VSC})
+        self.gets = 0
+        self.trocar_apos = None   # number of GETs after which another zip is served
+        dono = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def _cab(self, status, corpo, **extra):
+                self.send_response(status)
+                self.send_header("ETag", dono.etag)
+                self.send_header("Content-Length", str(len(corpo)))
+                for k, v in extra.items():
+                    self.send_header(k.replace("_", "-"), v)
+                self.end_headers()
+
+            def do_HEAD(self):
+                self._cab(200, dono.corpo)
+
+            def do_GET(self):
+                dono.gets += 1
+                if dono.trocar_apos is not None and dono.gets > dono.trocar_apos:
+                    dono.etag = '"outro"'
+                if self.headers.get("If-Range") not in (None, dono.etag):
+                    self._cab(200, dono.corpo)
+                    self.wfile.write(dono.corpo)
+                    return
+                ini, fim = map(int, self.headers["Range"].removeprefix("bytes=").split("-"))
+                parte = dono.corpo[ini:fim + 1]
+                self._cab(206, parte,
+                          Content_Range=f"bytes {ini}-{ini + len(parte) - 1}/{len(dono.corpo)}")
+                self.wfile.write(parte)
+
+            def log_message(self, *a):
+                pass
+
+        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.srv.server_port}/{{t}}{{uf}}.zip"
+
+    def publicar(self, membros) -> None:
+        buf = io.BytesIO()
+        with warnings.catch_warnings(), zipfile.ZipFile(buf, "w") as z:
+            warnings.simplefilter("ignore")   # repeated names are one of the cases
+            for nome, raw in membros.items() if isinstance(membros, dict) else membros:
+                z.writestr(nome, raw)
+        self.corpo = buf.getvalue()
+        self.etag = f'"{hashlib.md5(self.corpo).hexdigest()}"'
+
+
+@pytest.fixture
+def tse(monkeypatch):
+    s = _Tse()
+    monkeypatch.setattr(C, "URL", s.url)
+    yield s
+    s.srv.shutdown()
+
+
+@pytest.fixture
+def acervo(tmp_path):
+    C.escrever_manifesto(tmp_path / "manifesto_bu_2026_1t.csv.gz", list(_manifesto().values()))
+    _somas(tmp_path)
+    return argparse.Namespace(acervo=str(tmp_path), tse=True, estado=str(tmp_path / "reg"),
+                              ufs="AC", turnos="1", workers=1, conexoes=2, saida="")
+
+
+def _registro(a) -> dict:
+    return json.loads((Path(a.estado) / "releitura_1t_AC.json").read_text())
+
+
+def test_releitura_registra_e_retoma_so_com_o_mesmo_etag(tse, acervo, capsys):
+    tse.publicar({NOME_BU: BU, NOME_VSC: VSC, "leiame.pdf": b"x",
+                  "o03220ac0106600040077-rdv.dat": b"y"})
+    assert C.cmd_conferir(acervo) == 0
+    r = _registro(acervo)
+    assert (r["esperados"], r["conferidos"], r["problemas"], r["membros_zip"]) == (2, 2, 0, 4)
+    assert r["etag"] == tse.etag and r["novos"] == r["ausentes"] == r["diferentes"] == 0
+    gets = tse.gets
+    assert C.cmd_conferir(acervo) == 0 and tse.gets == gets   # resumed with one HEAD only
+    assert '"1t": "1 de 28"' in capsys.readouterr().out
+    # closing the round needs the 28 UFs, even when every UF read so far is clean
+    assert C.cmd_conferir(argparse.Namespace(**{**vars(acervo), "ufs": ""})) == 1
+    # another version of the zip is read again; an empty record is never accepted
+    tse.publicar({NOME_BU: BU, NOME_VSC: VSC, "leiame.pdf": b"xx"})
+    assert C.cmd_conferir(acervo) == 0 and tse.gets > gets
+    (Path(acervo.estado) / "releitura_1t_AC.json").write_text(
+        json.dumps({**r, "etag": tse.etag, "esperados": 0, "conferidos": 0}))
+    gets = tse.gets
+    assert C.cmd_conferir(acervo) == 0 and tse.gets > gets
+
+
+def test_identificador_so_e_aceito_se_o_conteudo_for_o_proprio_nome():
+    nome = "-ZG1Qx9qy6AK1NkVsuHm2cIPlfhFL0n7K650Yp-buEg=.id"
+    certo, outro = _info(nome, zlib.crc32(nome.encode()), 47), _info(nome, 1, 47)
+    r = C.nomes_suspeitos([certo], 2, "AM")
+    assert r == {"fora_do_padrao": [], "nomes_repetidos": [], "identificadores": [nome]}
+    assert C.nomes_suspeitos([outro], 2, "AM")["fora_do_padrao"] == [nome]
+
+
+_ALTERADO = BU[:-1] + bytes([BU[-1] ^ 1])
+
+
+@pytest.mark.parametrize(("membros", "campo"), [
+    ([(NOME_BU, _ALTERADO), (NOME_VSC, VSC)], "diferentes"),
+    ([(NOME_BU, BU)], "ausentes"),
+    ([(NOME_BU, BU), (NOME_VSC, VSC), ("o03220ac0106600040078-bu.dat", BU)], "novos"),
+    ([(NOME_BU, BU), (NOME_VSC, VSC), ("sub/" + NOME_BU, BU)], "fora_do_padrao"),
+    ([(NOME_BU, BU), (NOME_VSC, VSC), ("o03220ac0106600040077-bu2.dat", BU)], "fora_do_padrao"),
+    ([(NOME_BU, BU), (NOME_VSC, VSC), ("o03221ac0106600040077-bu.dat", BU)], "fora_do_padrao"),
+    ([(NOME_BU, BU), (NOME_BU, BU), (NOME_VSC, VSC)], None),
+])
+def test_releitura_acusa_cada_diferenca(tse, acervo, membros, campo):
+    tse.publicar(membros)
+    assert C.cmd_conferir(acervo) == 1
+    r = _registro(acervo)
+    assert r["problemas"] >= 1
+    assert r[campo] == 1 if campo else "repeated" in r["erro"]
+    assert C.cmd_conferir(acervo) == 1   # a record with problems is not reused
+
+
+@pytest.mark.parametrize("n", [1, 2])
+def test_releitura_para_se_o_zip_mudar(tse, acervo, n):
+    tse.trocar_apos = n
+    assert C.cmd_conferir(acervo) == 1
+    assert "ArquivoMudou" in _registro(acervo)["erro"]
+
+
+def test_confrontar_exige_todos_os_pares_e_nenhum_nome_estranho(tse, acervo, monkeypatch):
+    d = Path(acervo.acervo)
+    a = argparse.Namespace(acervo=str(d), saida="", baixar=False)
+    (d / "resumo_bu_2026_1t.json").write_text(json.dumps(
+        {"fontes": [{"turno": 1, "uf": "AC", "etag": tse.etag}]}))
+    _somas(d)
+    assert C.cmd_confrontar(a) == 1   # 55 of the 56 pairs have no manifest rows
+    monkeypatch.setattr(C, "pares_pedidos", lambda *_: {(1, "AC")})
+    assert C.cmd_confrontar(a) == 0
+    tse.publicar({NOME_BU: BU, NOME_VSC: VSC, "sub/" + NOME_BU: BU})
+    (d / "resumo_bu_2026_1t.json").write_text(json.dumps(
+        {"fontes": [{"turno": 1, "uf": "AC", "etag": tse.etag}]}))
+    _somas(d)
+    assert C.cmd_confrontar(a) == 1
+
+
 def test_cmd_conferir_acervo(tmp_path):
     asset = "acervo_bu_2026_1t_AC.tar"
     _tar(tmp_path / asset, {NOME_BU: BU})
     C.escrever_manifesto(tmp_path / "manifesto_bu_2026_1t.csv.gz", list(_manifesto().values()))
-    (tmp_path / "SHA512SUMS").write_text(
-        f"{C.sha512_arquivo(tmp_path / asset)}  {asset}\n")
-    a = argparse.Namespace(acervo=str(tmp_path), tse=False, ufs="", turnos="1,2", workers=1,
+    _somas(tmp_path)
+    a = argparse.Namespace(acervo=str(tmp_path), tse=False, ufs=" ac", turnos="1", workers=1,
                            saida=str(tmp_path / "prob.csv"))
     assert C.cmd_conferir(a) == 0
+    # a selection the manifest does not cover is a failure, never a check of nothing
+    for ufs, turnos in (("RR", "1"), ("AC", "2"), ("AC, RR", "1"), ("", "1")):
+        assert C.cmd_conferir(argparse.Namespace(**{**vars(a), "ufs": ufs,
+                                                    "turnos": turnos})) == 1
+    for ufs, turnos in (("XX", "1"), ("AC,", "1"), ("AC", "3")):
+        with pytest.raises(SystemExit, match="unknown UF or round"):
+            C.cmd_conferir(argparse.Namespace(**{**vars(a), "ufs": ufs, "turnos": turnos}))
+    (tmp_path / "SHA512SUMS").rename(tmp_path / "x")
+    assert C.cmd_conferir(a) == 1
+    (tmp_path / "x").rename(tmp_path / "SHA512SUMS")
     alterado = BU[:-1] + bytes([BU[-1] ^ 1])
     _tar(tmp_path / asset, {NOME_BU: alterado})
     assert C.cmd_conferir(a) == 1

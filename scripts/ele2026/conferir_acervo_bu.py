@@ -26,8 +26,11 @@ Subcommands:
               verified again and the signed SHA-512 of the BU recomputed;
               when only the BU is at hand, its SHA-512 must equal the signed
               SHA-512 recorded in the manifest. Missing, extra and changed
-              files are listed.
-  confrontar  cheap comparison with the zips the TSE serves today: ETag,
+              files are listed. With --tse --estado DIR one JSON record per
+              round and UF is kept in DIR (ETag, counts, time of the read) and
+              a later run skips the pairs whose record is clean and whose zip
+              still has the same ETag and size.
+  confrontar cheap comparison with the zips the TSE serves today: ETag,
               Last-Modified and size of each zip, then CRC-32 and size of every
               bu/busa/vota/sa member against the manifest (central directory
               only, a few HTTP Range requests per zip). With --baixar the
@@ -37,7 +40,13 @@ Subcommands:
 Usage:
   python scripts/ele2026/conferir_acervo_bu.py conferir --acervo DIR
   python scripts/ele2026/conferir_acervo_bu.py conferir --acervo DIR --tse [--ufs AC,RR]
+  python scripts/ele2026/conferir_acervo_bu.py conferir --acervo DIR --tse --estado REG
   python scripts/ele2026/conferir_acervo_bu.py confrontar --acervo DIR [--saida diff.csv]
+
+The exit code is 0 only when every requested round and UF (all 28 UFs of both
+rounds by default) was checked and nothing differs. An unknown UF, a UF or
+round without rows in the manifest, an empty selection, a missing SHA512SUMS,
+a repeated member name and a member outside the published naming are failures.
 
 DIR holds the release assets (tar.zst files, the two manifests, the two
 resumo_bu_2026_*.json and SHA512SUMS); with --tse or confrontar only the
@@ -86,6 +95,9 @@ TIPOS = {"bu.dat": "bu", "busa.dat": "busa", "vota.vsc": "vota", "sa.vsc": "sa"}
 DADOS = ("bu", "busa")
 NOME_RE = re.compile(r"^o0322([01])([a-z]{2})(\d{5})(\d{4})(\d{4})-"
                      r"(bu\.dat|busa\.dat|vota\.vsc|sa\.vsc)$")
+# Published kinds that are not read here. Any other name in a zip is reported.
+OUTROS_TIPOS = {"rdv.dat", "log.jez", "logsa.jez", "imgbu.dat", "imgbusa.dat"}
+LEIAME = "leiame.pdf"
 
 # Manifest columns, in order.
 CAMPOS = ["turno", "uf", "cd_mun", "zona", "secao", "arquivo", "tipo", "tamanho", "crc32",
@@ -264,6 +276,11 @@ def _conferir_lote(args: tuple) -> tuple[list[dict], Counter, list[str]]:
     return probs, cont, vistos
 
 
+def _falhas(cont: Counter) -> int:
+    """Sections counted by _conferir_lote whose signature check failed."""
+    return sum(n for k, n in cont.items() if k.endswith("_falha"))
+
+
 # ---------------------------------------------------------------------------
 # Reading the archive
 # ---------------------------------------------------------------------------
@@ -332,6 +349,44 @@ def ler_sha512sums(path: Path) -> dict[str, str]:
             h, nome = linha.split(None, 1)
             out[nome.strip().lstrip("*")] = h
     return out
+
+
+def conferir_somas(d: Path, assets: Optional[set[str]] = None) -> list[dict]:
+    """Problems of the files of d against SHA512SUMS.
+
+    The manifests and summaries present in d are always checked. With assets
+    (the files about to be read), those and every other listed file are
+    checked too. A missing SHA512SUMS or an unlisted file is a problem.
+    """
+    p = d / "SHA512SUMS"
+    if not p.exists():
+        return [{"arquivo": p.name, "problema": "missing, file hashes not checked"}]
+    somas = ler_sha512sums(p)
+    nomes = {x.name for padrao in ("manifesto_bu_2026_*.csv.gz", "resumo_bu_2026_*.json")
+             for x in d.glob(padrao)}
+    if assets is not None:
+        nomes |= assets | set(somas)
+    erros = []
+    for nome in sorted(nomes):
+        if not (d / nome).exists():
+            erros.append({"arquivo": nome, "problema": "asset missing"})
+        elif nome not in somas:
+            erros.append({"arquivo": nome, "problema": "not listed in SHA512SUMS"})
+        elif sha512_arquivo(d / nome) != somas[nome]:
+            erros.append({"arquivo": nome, "problema": "asset SHA-512 differs from SHA512SUMS"})
+    return erros
+
+
+def pares_pedidos(ufs: str, turnos: str = "1,2") -> set[tuple[int, str]]:
+    """(round, UF) pairs asked for; all 28 UFs when ufs is empty.
+
+    Unknown names abort: a typo must not become a check of nothing.
+    """
+    us = {u.strip().upper() for u in ufs.split(",")} if ufs else set(UFS)
+    ts = {t.strip() for t in turnos.split(",")}
+    if us - set(UFS) or ts - {"1", "2"}:
+        raise SystemExit(f"unknown UF or round: {sorted((us - set(UFS)) | (ts - {'1', '2'}))}")
+    return {(int(t), u) for t in ts for u in us}
 
 
 def ler_manifestos(d: Path) -> dict[str, dict]:
@@ -439,13 +494,46 @@ class ZipRemoto(io.RawIOBase):
         return len(d)
 
 
+def nomes_suspeitos(membros: list[zipfile.ZipInfo], turno: int, uf: str) -> dict[str, list[str]]:
+    """Member names of one zip that the filter on NOME_RE would hide.
+
+    fora_do_padrao: names that are neither a published kind of a section of
+    this round and UF nor the readme (other folder, other suffix, other round
+    or UF). nomes_repetidos: names present more than once. identificadores:
+    <package token>.id files whose whole content is their own name, proven by
+    size and CRC-32; the 2nd round zips have 77 of them and they carry no data.
+    """
+    padrao = re.compile(rf"o0322{turno - 1}{uf.lower()}\d{{13}}-(.+)")
+    conhecidos = set(TIPOS) | OUTROS_TIPOS
+    ids = {i.filename for i in membros
+           if re.fullmatch(r"[A-Za-z0-9+-]{43}=\.id", i.filename)
+           and (i.file_size, i.CRC) == (len(i.filename), zlib.crc32(i.filename.encode()))}
+    nomes = [i.filename for i in membros]
+    return {"fora_do_padrao": sorted({n for n in nomes if n != LEIAME and n not in ids and not (
+                (m := padrao.fullmatch(n)) and m.group(1) in conhecidos)}),
+            "nomes_repetidos": sorted(n for n, k in Counter(nomes).items() if k > 1),
+            "identificadores": sorted(ids)}
+
+
 def membros_zip(turno: int, uf: str) -> tuple[dict, list[zipfile.ZipInfo]]:
-    """Source metadata and members of the read kinds of one round/UF zip."""
+    """Source metadata and members of the read kinds of one round/UF zip.
+
+    The metadata also lists the names left out by the filter that should not
+    be there (nomes_suspeitos).
+    """
     f = ZipRemoto(URL.format(t=turno, uf=uf))
-    z = zipfile.ZipFile(f)
+    try:
+        z = zipfile.ZipFile(f)
+    except zipfile.BadZipFile as e:
+        # zipfile reports a failed read as "not a zip file": show the real cause
+        if isinstance(e.__context__, OSError):
+            raise e.__context__ from None
+        raise
     infos = [i for i in z.infolist()
-             if (m := NOME_RE.match(i.filename)) and int(m.group(1)) == turno - 1]
-    return {**f.info, "membros_zip": len(z.infolist())}, infos
+             if (m := NOME_RE.match(i.filename)) and int(m.group(1)) == turno - 1
+             and m.group(2) == uf.lower()]
+    return {**f.info, "membros_zip": len(z.infolist()),
+            **nomes_suspeitos(z.infolist(), turno, uf)}, infos
 
 
 def membro(buf: bytes, base: int, info: zipfile.ZipInfo) -> bytes:
@@ -499,10 +587,17 @@ def baixar_par(turno: int, uf: str, conexoes: int = 4, chunk_mb: int = 8,
     """Source metadata, member bytes and zip dates of the read kinds of one zip.
 
     The ETag is read again at the end; a zip that changed during the read
-    raises ArquivoMudou.
+    raises ArquivoMudou. A zip without ETag or with a repeated member name is
+    refused with ValueError: the first cannot be pinned to one version, the
+    second would lose one of the copies in the result.
     """
     fonte, infos = membros_zip(turno, uf)
     url, etag, tamanho = fonte["url"], fonte["etag"], fonte["tamanho"]
+    if not etag:
+        raise ValueError(f"{url} has no ETag")
+    if len({i.filename for i in infos}) != len(infos):
+        raise ValueError(f"{url} has {len(fonte['nomes_repetidos'])} repeated member names, "
+                         f"e.g. {fonte['nomes_repetidos'][:3]}")
     plano = planejar(infos, chunk_mb << 20, gap_kb << 10)
     arquivos: dict[str, bytes] = {}
     lido = [0]
@@ -544,14 +639,49 @@ def data_zip(date_time: tuple) -> str:
 # conferir
 # ---------------------------------------------------------------------------
 
+def caminho_registro(estado: Path, turno: int, uf: str) -> Path:
+    return estado / f"releitura_{turno}t_{uf}.json"
+
+
+def gravar_registro(estado: Path, reg: dict) -> None:
+    """Write the record of one round/UF read, replacing the old one atomically."""
+    p = caminho_registro(estado, reg["turno"], reg["uf"])
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(reg, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(p)
+
+
+def registro_aproveitavel(estado: Path, turno: int, uf: str, esperados: int,
+                          manifesto_sha512: str) -> Optional[dict]:
+    """Record of an earlier read that still holds, or None to read the zip again.
+
+    It must be clean, cover exactly the files the same manifest lists, and the
+    zip must still have the ETag and size of that read (one HEAD request).
+    """
+    try:
+        reg = json.loads(caminho_registro(estado, turno, uf).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not (esperados > 0 and reg.get("esperados") == reg.get("conferidos") == esperados
+            and reg.get("problemas") == 0 and reg.get("secoes_assinatura_falha") == 0
+            and reg.get("etag") and reg.get("manifesto_sha512") == manifesto_sha512):
+        return None
+    hoje = cabecalho(URL.format(t=turno, uf=uf))
+    return reg if (hoje["etag"], hoje["tamanho"]) == (reg["etag"], reg["tamanho"]) else None
+
+
 def cmd_conferir(a: argparse.Namespace) -> int:
     d = Path(a.acervo).expanduser()
-    erros: list[dict] = []
+    pares = pares_pedidos(a.ufs, a.turnos)
     manifesto = ler_manifestos(d)
-    ufs = {u.upper() for u in a.ufs.split(",")} if a.ufs else None
-    turnos = {int(t) for t in a.turnos.split(",")}
-    alvo = {k: v for k, v in manifesto.items()
-            if int(v["turno"]) in turnos and (ufs is None or v["uf"] in ufs)}
+    alvo = {k: v for k, v in manifesto.items() if (int(v["turno"]), v["uf"]) in pares}
+    por_par: dict[tuple, set[str]] = defaultdict(set)
+    for k, v in alvo.items():
+        por_par[(int(v["turno"]), v["uf"])].add(k)
+    erros: list[dict] = [{"arquivo": f"{t}t {uf}", "problema": "no file in the manifest"}
+                         for t, uf in sorted(pares - set(por_par))]
+    limpos: set[tuple[int, str]] = set()   # pairs read (now or before) with no problem
+    aproveitados = 0                       # files covered by records of earlier runs
     cont: Counter = Counter()
     vistos: set[str] = set()
     pendentes: list = []
@@ -576,39 +706,83 @@ def cmd_conferir(a: argparse.Namespace) -> int:
             yield lote, {n: manifesto[n] for s in lote for n in s if n in manifesto}, asset
 
     if a.tse:
+        erros.extend(conferir_somas(d))
         fontes = {}
         for rp in sorted(d.glob("resumo_bu_2026_*.json")):
             for f in json.loads(rp.read_text()).get("fontes", []):
                 fontes[(int(f["turno"]), f["uf"])] = f
-        pares = sorted({(int(v["turno"]), v["uf"]) for v in alvo.values()})
+        estado = Path(a.estado).expanduser() if a.estado else None
+        if estado:
+            estado.mkdir(parents=True, exist_ok=True)
+        sha_manifesto = {t: sha512_arquivo(d / f"manifesto_bu_2026_{t}t.csv.gz")
+                         for t in {t for t, _ in por_par}}
         with ProcessPoolExecutor(a.workers) as ex:
-            for turno, uf in pares:
-                fonte, arquivos, _datas = baixar_par(turno, uf, a.conexoes)
+            for turno, uf in sorted(por_par):
+                do_par = por_par[(turno, uf)]
+                reg = estado and registro_aproveitavel(estado, turno, uf, len(do_par),
+                                                       sha_manifesto[turno])
+                if reg:
+                    _log(f"{turno}t {uf}: {reg['conferidos']} files read at {reg['lido_em']}, "
+                         "no problem, same ETag now")
+                    aproveitados += len(do_par)
+                    limpos.add((turno, uf))
+                    alvo = {k: v for k, v in alvo.items() if k not in do_par}
+                    continue
+                n0, falhas0 = len(erros), _falhas(cont)
+                try:
+                    fonte, arquivos, _datas = baixar_par(turno, uf, a.conexoes)
+                except (ArquivoMudou, ValueError, zipfile.BadZipFile) as e:
+                    erros.append({"arquivo": f"{turno}t {uf}",
+                                  "problema": f"zip not read: {type(e).__name__}: {e}"})
+                    _log(f"{turno}t {uf}: {erros[-1]['problema']}")
+                    if estado:
+                        gravar_registro(estado, {"turno": turno, "uf": uf, "problemas": 1,
+                                                 "erro": erros[-1]["problema"]})
+                    continue
                 antes = fontes.get((turno, uf), {})
-                if antes and antes.get("etag") != fonte["etag"]:
+                if antes.get("etag") != fonte["etag"]:
                     _log(f"{turno}t {uf}: zip ETag {fonte['etag']} differs from the archived "
                          f"{antes.get('etag')} (Last-Modified {fonte['last_modified']})")
+                for chave, texto in (("fora_do_padrao", "name outside the published naming"),
+                                     ("nomes_repetidos", "repeated name in the zip")):
+                    erros.extend({"arquivo": n, "problema": texto} for n in fonte[chave])
                 secoes = agrupar_secoes((n, arquivos[n]) for n in sorted(arquivos))
-                n0 = len(erros)
+                n1 = len(erros)
                 for args in lotes(secoes, None):
                     pendentes.append(ex.submit(_conferir_lote, args))
                     drenar(2 * a.workers)
                 drenar(0)
-                _log(f"{turno}t {uf}: {len(arquivos)} files, {len(erros) - n0} problems")
+                novos = set(arquivos) - do_par
+                diferentes = {e["arquivo"] for e in erros[n1:]} - novos
+                ausentes = do_par - set(arquivos)
+                falhas = _falhas(cont) - falhas0
+                n_prob = len(erros) - n0 + len(ausentes)   # listed at the end, file by file
+                if not n_prob and not falhas:
+                    limpos.add((turno, uf))
+                if estado:
+                    gravar_registro(estado, {
+                        "turno": turno, "uf": uf,
+                        **{k: fonte.get(k) for k in ("url", "etag", "last_modified", "tamanho",
+                                                     "membros_zip", "lido_em", "bytes_lidos",
+                                                     "requisicoes")},
+                        "etag_acervo": antes.get("etag"),
+                        "manifesto_sha512": sha_manifesto[turno],
+                        "esperados": len(do_par), "conferidos": len(arquivos),
+                        "novos": len(novos), "ausentes": len(ausentes),
+                        "diferentes": len(diferentes),
+                        "fora_do_padrao": len(fonte["fora_do_padrao"]),
+                        "nomes_repetidos": len(fonte["nomes_repetidos"]),
+                        "identificadores": len(fonte["identificadores"]),
+                        "secoes_assinatura_falha": falhas, "problemas": n_prob,
+                        "exemplos": erros[n0:n0 + 20] + [
+                            {"arquivo": n, "problema": "in manifest, not found"}
+                            for n in sorted(ausentes)[:20]]})
+                _log(f"{turno}t {uf}: {len(arquivos)} files, {n_prob} problems")
     else:
-        somas = d / "SHA512SUMS"
-        if somas.exists():
-            for nome, h in ler_sha512sums(somas).items():
-                p = d / nome
-                if not p.exists():
-                    erros.append({"arquivo": nome, "problema": "asset missing"})
-                elif sha512_arquivo(p) != h:
-                    erros.append({"arquivo": nome,
-                                  "problema": "asset SHA-512 differs from SHA512SUMS"})
-            _log(f"SHA512SUMS checked, {len(erros)} problems")
-        else:
-            _log("no SHA512SUMS in the directory, asset hashes not checked")
         assets = sorted({v["asset"] for v in alvo.values() if v["asset"]})
+        somas = conferir_somas(d, set(assets))
+        erros.extend(somas)
+        _log(f"SHA512SUMS checked, {len(somas)} problems")
         with ProcessPoolExecutor(a.workers) as ex:
             for nome in assets:
                 p = d / nome
@@ -623,8 +797,17 @@ def cmd_conferir(a: argparse.Namespace) -> int:
         alvo = {k: v for k, v in alvo.items() if v["asset"]}
     for nome in sorted(set(alvo) - vistos):
         erros.append({"arquivo": nome, "problema": "in manifest, not found"})
-    print(json.dumps({"arquivos_esperados": len(alvo), "arquivos_conferidos": len(vistos),
-                      **dict(sorted(cont.items())), "problemas": len(erros)}, indent=1))
+    if not alvo and not aproveitados:
+        erros.append({"arquivo": "", "problema": "nothing to check"})
+    resumo = {"arquivos_esperados": len(alvo) + aproveitados,
+              "arquivos_conferidos": len(vistos) + aproveitados,
+              **dict(sorted(cont.items())), "problemas": len(erros)}
+    if a.tse:
+        resumo["arquivos_de_leitura_anterior"] = aproveitados
+        resumo["ufs_sem_problema"] = {
+            f"{t}t": f"{sum(1 for p in limpos if p[0] == t)} de {len(UFS)}"
+            for t in sorted({t for t, _ in pares})}
+    print(json.dumps(resumo, indent=1))
     for e in erros[:50]:
         print("PROBLEM", e["arquivo"], e["problema"])
     if a.saida:
@@ -632,7 +815,7 @@ def cmd_conferir(a: argparse.Namespace) -> int:
             w = csv.DictWriter(f, fieldnames=["arquivo", "problema"])
             w.writeheader()
             w.writerows(erros)
-    return 1 if erros or any(k.endswith("_falha") for k in cont) else 0
+    return 1 if erros or _falhas(cont) else 0
 
 
 # ---------------------------------------------------------------------------
@@ -643,14 +826,18 @@ def confrontar_membros(infos: list[zipfile.ZipInfo], manifesto: dict[str, dict])
     """Classify each manifest file against the members of a zip served today.
 
     classes: igual (same CRC-32 and size), diferente, novo (member not in the
-    manifest) and ausente (manifest file no longer in the zip).
+    manifest), repetido (name already seen in the zip) and ausente (manifest
+    file no longer in the zip).
     """
     out, vistos = [], set()
     for i in infos:
         m = manifesto.get(i.filename) or {}
+        repetido = i.filename in vistos
         vistos.add(i.filename)
         crc = f"{i.CRC:08x}"
-        if not m:
+        if repetido:
+            classe = "repetido"
+        elif not m:
             classe = "novo"
         elif m["crc32"] == crc and int(m["tamanho"]) == i.file_size:
             classe = "igual"
@@ -680,9 +867,15 @@ def cmd_confrontar(a: argparse.Namespace) -> int:
     por_par: dict[tuple, dict] = defaultdict(dict)
     for k, v in manifesto.items():
         por_par[(int(v["turno"]), v["uf"])][k] = v
-    linhas, zips = [], []
+    problemas = conferir_somas(d)
+    problemas += [{"arquivo": f"{t}t {uf}", "problema": "no file in the manifest"}
+                  for t, uf in sorted(pares_pedidos("") - set(por_par))]
+    linhas, zips, n_ids = [], [], 0
     for (turno, uf), do_par in sorted(por_par.items()):
         info, infos = membros_zip(turno, uf)
+        n_ids += len(info["identificadores"])
+        problemas += [{"arquivo": n, "problema": f"{turno}t {uf}: {chave}"}
+                      for chave in ("fora_do_padrao", "nomes_repetidos") for n in info[chave]]
         antes = fontes.get((turno, uf), {})
         zips.append({"turno": turno, "uf": uf, "etag_acervo": antes.get("etag"),
                      "etag_tse": info["etag"], "last_modified_acervo": antes.get("last_modified"),
@@ -700,11 +893,16 @@ def cmd_confrontar(a: argparse.Namespace) -> int:
                   "same" if info["etag"] == antes["etag"] else "CHANGED")
         _log(f"{turno}t {uf}: ETag {estado}; {dict(c)}")
         linhas.extend({"turno": turno, "uf": uf, **r} for r in rows)
-    resumo = {"classes": dict(Counter(r["classe"] for r in linhas)),
+    resumo = {"zips": len(zips), "classes": dict(Counter(r["classe"] for r in linhas)),
               "zips_com_etag_diferente": [f"{z['turno']}t {z['uf']}" for z in zips
                                           if z["etag_acervo"]
-                                          and z["etag_acervo"] != z["etag_tse"]]}
+                                          and z["etag_acervo"] != z["etag_tse"]],
+              "zips_sem_etag_registrado": [f"{z['turno']}t {z['uf']}" for z in zips
+                                           if not (z["etag_acervo"] and z["etag_tse"])],
+              "identificadores": n_ids, "problemas": len(problemas)}
     print(json.dumps(resumo, indent=1, ensure_ascii=False))
+    for p in problemas[:50]:
+        print("PROBLEM", p["arquivo"], p["problema"])
     if a.saida:
         campos = ["turno", "uf", "arquivo", "classe", "crc32_acervo", "crc32_tse",
                   "tamanho_acervo", "tamanho_tse", "data_zip_acervo", "data_zip_tse",
@@ -713,7 +911,10 @@ def cmd_confrontar(a: argparse.Namespace) -> int:
             w = csv.DictWriter(f, fieldnames=campos)
             w.writeheader()
             w.writerows(r for r in linhas if r["classe"] != "igual")
-    return 1 if resumo["zips_com_etag_diferente"] or set(resumo["classes"]) - {"igual"} else 0
+            w.writerows({"arquivo": p["arquivo"], "classe": p["problema"]} for p in problemas)
+    ok = (set(resumo["classes"]) == {"igual"} and not problemas
+          and not resumo["zips_com_etag_diferente"] and not resumo["zips_sem_etag_registrado"])
+    return 0 if ok else 1
 
 
 def main() -> int:
@@ -724,7 +925,9 @@ def main() -> int:
     p.add_argument("--acervo", required=True, help="directory with the release assets")
     p.add_argument("--tse", action="store_true",
                    help="read the files from the TSE zips instead of the tar.zst assets")
-    p.add_argument("--ufs", default="", help="only these UFs (comma separated)")
+    p.add_argument("--estado", default="",
+                   help="with --tse: directory of the per round/UF records, to resume")
+    p.add_argument("--ufs", default="", help="only these UFs (comma separated; default all 28)")
     p.add_argument("--turnos", default="1,2")
     p.add_argument("--conexoes", type=int, default=4, help="max concurrent requests (TSE: 4)")
     p.add_argument("--workers", type=int, default=4)
