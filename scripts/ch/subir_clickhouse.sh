@@ -89,8 +89,10 @@ docker run -d --name "$NOME" --restart unless-stopped \
 
 for _ in $(seq 1 60); do
   if curl -fsS http://127.0.0.1:18123/ping >/dev/null 2>&1; then
-    curl -fsS -u "dataurnas:$(cat "$BASE/.senha")" \
-      'http://127.0.0.1:18123/?query=SELECT%20version()'
+    # curl reads the user and password from stdin: ps never shows them (printf is a
+    # shell builtin, and the generated password has only letters and digits)
+    printf 'user = "dataurnas:%s"\n' "$(cat "$BASE/.senha")" |
+      curl -fsS -K - 'http://127.0.0.1:18123/?query=SELECT%20version()'
     exit 0
   fi
   sleep 1

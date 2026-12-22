@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Confere se a soma dos BUs por seção bate com o resultado oficial da UF.
 
-Compara, por UF presente em secoes_2026.parquet:
+Compara, por UF (as 27 e o exterior, ou só as de --ufs):
   - votos por candidato (BU) x vap do resultado_uf.parquet
   - brancos, nulos, comparecimento e votos nominais
   - número de seções com BU x seções totalizadas
@@ -11,7 +11,8 @@ Com --turno 2 lê os Parquet do 2º turno em data/parquet/2026/t2/.
 Uso:
   python3 scripts/ele2026/reconcile.py [--ufs ac,rr]
   python3 scripts/ele2026/reconcile.py --turno 2
-Sai com código 1 se houver divergência.
+Sai com código 1 se houver divergência ou se alguma UF faltar nas seções ou no
+resultado oficial.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import duckdb  # noqa: E402
 
+from dataurnas.config import ESTADOS  # noqa: E402
 from dataurnas.downloader import ele2026 as E  # noqa: E402
 
 
@@ -37,16 +39,23 @@ def reconciliar(base: Path, ufs: list[str] | None = None) -> tuple[list[dict], b
     cand = str(base / "candidatos.parquet")
     ufs_bu = [r[0] for r in con.execute(
         f"SELECT DISTINCT uf FROM read_parquet('{sec}') ORDER BY 1").fetchall()]
-    if ufs:
-        ufs_bu = [u for u in ufs_bu if u in ufs]
+    # every UF asked for (all 28 by default) must be on both sides: a UF missing
+    # from the sections or from the official result is a failure, not a skip
+    ufs = ufs or sorted(e.lower() for e in ESTADOS + ["zz"])
+    ufs_res = {r[0] for r in con.execute(
+        f"SELECT DISTINCT uf FROM read_parquet('{res_uf}')").fetchall()}
     numeros = [r[0] for r in con.execute(
         f"SELECT numero FROM read_parquet('{cand}') ORDER BY votos DESC").fetchall()]
     linhas, ok_geral = [], True
-    for uf in ufs_bu:
+    for uf in ufs:
+        if uf not in ufs_bu or uf not in ufs_res:
+            ok_geral = False
+            linhas.append({"uf": uf, "item": "uf_ausente (1 = presente)",
+                           "soma_bu": int(uf in ufs_bu), "oficial": int(uf in ufs_res),
+                           "diferenca": int(uf in ufs_bu) - int(uf in ufs_res), "ok": False})
+            continue
         oficial = con.execute(
             f"SELECT * FROM read_parquet('{res_uf}') WHERE uf = ?", [uf]).fetchdf()
-        if oficial.empty:
-            continue
         of = oficial.iloc[0]
         bu = con.execute(f"""
             SELECT count(*) FILTER (WHERE status = 'ok') AS secoes_bu,
@@ -89,7 +98,7 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     ap.add_argument("--turno", type=int, choices=E.TURNOS, default=1,
                     help="turno da eleição: 1 ou 2 (padrão: 1)")
     ap.add_argument("--ufs", default="",
-                    help="UFs separadas por vírgula (padrão: todas as presentes nos dados)")
+                    help="UFs separadas por vírgula (padrão: as 27 UFs e o exterior)")
     ap.add_argument("--base", default=None,
                     help="diretório com os Parquet de 2026 (padrão: data/parquet/2026 no "
                          "1º turno, data/parquet/2026/t2 no 2º)")

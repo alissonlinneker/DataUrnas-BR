@@ -272,10 +272,14 @@ def test_secoes_do_aux_e_processar_turno_2(rdv_mod):
     assert r["tempo"]["votos_turno_anterior"] == 2
 
 
-def test_processar_turno_1_sem_aux_continua_sem_arquivos(rdv_mod):
+def test_processar_turno_1_aux_sem_conjunto_e_aux_com_404(rdv_mod):
     s = {**IDENT, "hash": None, "arquivos": None, "n_conjuntos": None}
-    r = asyncio.run(rdv_mod.processar(FakeFetcher({}), None, s))
+    aux = E.url_aux(*(IDENT[k] for k in ("uf", "cd_mun", "zona", "secao")))
+    r = asyncio.run(rdv_mod.processar(FakeFetcher({aux: b'{"hashes": []}'}), None, s))
     assert r["secao"]["status"] == "sem_arquivos"
+    # a 404 may be temporary: it stays out of the checkpoint, as in the 2nd round
+    with pytest.raises(RuntimeError, match="aux.json"):
+        asyncio.run(rdv_mod.processar(FakeFetcher({}), None, s))
 
 
 def test_carregar_catalogo_local_sem_manifesto(rdv_mod, tmp_path):

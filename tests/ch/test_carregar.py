@@ -272,6 +272,48 @@ def test_ciclo_incremental_e_idempotente(tmp_path, workers):
     assert banco.n("versoes_arquivo") == 5
 
 
+def test_jsonl_reescrito_maior_e_lido_do_inicio(tmp_path):
+    a = _coleta(tmp_path / "a")
+    banco = BancoFalso()
+    M.ciclo(banco, {"a": a}, workers=1, eleicao=ELEICAO_FIXTURE)
+    novas = [json.dumps({"abr": abr, "sha256": f"n{i}", "nota": "x" * 300})
+             for i, abr in enumerate(("ac", "sp"))]
+    (a / "totais" / "indice.jsonl").write_text("\n".join(novas) + "\n")
+    r = M.ciclo(banco, {"a": a}, workers=1, eleicao=ELEICAO_FIXTURE)
+    assert r["jsonl_linhas"] == 2 and r["jsonl_ilegiveis"] == 0
+    assert {x["abr"] for x in banco.tabelas["totais_versoes"]} == {"br", "ac", "sp"}
+
+
+def test_codigo_de_saida_do_ciclo(tmp_path):
+    ok = {"fontes": 1, "partes_erro": 0, "jsonl_ilegiveis": 0}
+    assert M.codigo_saida(ok) == 0
+    assert all(M.codigo_saida({**ok, k: v}) == 1
+               for k, v in (("fontes", 0), ("partes_erro", 1), ("jsonl_ilegiveis", 1)))
+
+
+def test_linha_ilegivel_e_acusada_em_todo_ciclo_ate_ser_corrigida(tmp_path):
+    a = _coleta(tmp_path / "a")
+    p = a / "totais" / "indice.jsonl"
+    boa = p.read_text()
+    p.write_text('{"abr": "ac", CORTADA\n' + boa)
+    banco = BancoFalso()
+    for _ in range(2):
+        r = M.ciclo(banco, {"a": a}, workers=1, eleicao=ELEICAO_FIXTURE)
+        assert r["jsonl_ilegiveis"] == 1 and M.codigo_saida(r) == 1
+    p.write_text(boa)
+    for _ in range(2):
+        r = M.ciclo(banco, {"a": a}, workers=1, eleicao=ELEICAO_FIXTURE)
+        assert M.codigo_saida(r) == 0
+    assert r["pendentes"] == 0
+
+
+def test_senha_do_banco_nunca_vai_na_linha_de_comando():
+    for p in (RAIZ / "scripts" / "ch").iterdir():
+        if p.suffix in (".sh", ".sql"):
+            for ln in p.read_text(encoding="utf-8").splitlines():
+                assert "--password" not in ln and "curl -fsS -u" not in ln, (p.name, ln)
+
+
 def test_parte_corrompida_vira_erro_e_e_tentada_de_novo(tmp_path):
     base = tmp_path / "c"
     p = base / "bus" / "parts" / "versoes-ruim.parquet"

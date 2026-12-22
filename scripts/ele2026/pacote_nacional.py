@@ -180,6 +180,20 @@ def comparar_a(img: dict, bu: dict) -> list[str]:
     return out
 
 
+def comparar_sa(img: dict, bu: dict) -> list[str]:
+    """comparar_a for a counting system section (-imgbusa.dat x -busa.dat).
+
+    That print has no turnout or enablement lines in the header, so header
+    fields absent from the image are not differences. The President block is
+    always printed: without it, or with any of its figures missing on either
+    side, the section does not match.
+    """
+    if not img.get("img_blocos_presidente") or bu.get("bu_candidatos") is None:
+        return ["sem_bloco_presidente"]
+    return [x for x in comparar_a(img, bu)
+            if not (x.startswith("cab_") and img.get("img_" + x) is None)]
+
+
 # ---------------------------------------------------------------------------
 # B. Voter by voter log
 # ---------------------------------------------------------------------------
@@ -414,20 +428,32 @@ def processar_secao(args: tuple) -> tuple[dict, Counter]:
 # ---------------------------------------------------------------------------
 
 def baixar(uf: str, turno: int, destino: Path) -> Path:
-    """Stream one UF zip into destino (RAM disk), resuming on errors."""
+    """Stream one UF zip into destino (RAM disk), resuming on errors.
+
+    The partial file carries the ETag in its name and every request is pinned
+    to it with If-Range, so bytes of two versions of the zip are never joined:
+    a zip that changes during the download raises RuntimeError.
+    """
     url = URL.format(t=turno, uf=uf)
     alvo = destino / Path(url).name
-    parcial = alvo.with_suffix(".part")
     with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=60) as r:
-        total = int(r.headers["Content-Length"])
+        total, etag = int(r.headers["Content-Length"]), r.headers.get("ETag")
+    if not etag:
+        raise RuntimeError(f"{url} has no ETag")
+    parcial = destino / f"{alvo.stem}.{re.sub(r'[^0-9A-Za-z-]', '', etag)}.part"
+    for antigo in set(destino.glob(f"{alvo.stem}.*part")) - {parcial}:
+        antigo.unlink()   # left over from another version of the zip
     espera = 5
     while True:
         feito = parcial.stat().st_size if parcial.exists() else 0
         if feito >= total:
             break
-        req = urllib.request.Request(url, headers={"Range": f"bytes={feito}-"})
+        req = urllib.request.Request(url, headers={"Range": f"bytes={feito}-", "If-Range": etag})
         try:
             with urllib.request.urlopen(req, timeout=120) as r, open(parcial, "ab") as f:
+                if r.status != 206 or r.headers.get("ETag") not in (None, etag):
+                    raise RuntimeError(f"{url} changed during the download (HTTP {r.status}, "
+                                       f"ETag {r.headers.get('ETag')}, expected {etag})")
                 while True:
                     bloco = r.read(8 << 20)
                     if not bloco:
@@ -445,6 +471,8 @@ def baixar(uf: str, turno: int, destino: Path) -> Path:
             _log(f"{uf} {turno}t: {type(e).__name__} {e}, resuming in {espera}s")
             time.sleep(espera)
             espera = min(espera * 2, 120)
+    if parcial.stat().st_size != total:
+        raise RuntimeError(f"{parcial.name}: {parcial.stat().st_size} bytes, expected {total}")
     parcial.rename(alvo)
     return alvo
 
@@ -489,6 +517,8 @@ def processar_uf(uf: str, turno: int, saida: Path, tmp: Path, ex: ProcessPoolExe
     _log(f"{uf} {turno}t: downloaded {mb:.0f} MB in {time.time() - t0:.0f}s")
     try:
         tarefas = tarefas_zip(path, turno)
+        if not tarefas:
+            raise RuntimeError(f"{path.name} has no section of round {turno}")
         linhas, ev_ocorr, ev_secoes = [], Counter(), Counter()
         t1 = time.time()
         for i, (row, ev) in enumerate(ex.map(processar_secao, tarefas, chunksize=16), 1):
@@ -514,7 +544,7 @@ def processar_uf(uf: str, turno: int, saida: Path, tmp: Path, ex: ProcessPoolExe
         path.unlink(missing_ok=True)
 
 
-def cmd_sa(a: argparse.Namespace) -> None:
+def cmd_sa(a: argparse.Namespace) -> int:
     """A for the counting system sections (paper or mixed ballots).
 
     These sections have -busa.dat and -imgbusa.dat instead of -bu.dat and
@@ -524,9 +554,10 @@ def cmd_sa(a: argparse.Namespace) -> None:
     import pandas as pd
 
     sys.path.insert(0, str(ROOT / "scripts" / "ele2026"))
-    from confronto_pacote_t2 import HttpRangeFile
+    from conferir_acervo_bu import ZipRemoto
 
     saida = Path(a.saida).expanduser()
+    exigir_pares(saida)
     linhas = []
     for arq in sorted(saida.glob("secoes_*_*.parquet")):
         d = pd.read_parquet(arq, columns=CHAVES + ["turno", "tem_bu"])
@@ -534,7 +565,7 @@ def cmd_sa(a: argparse.Namespace) -> None:
         if d.empty:
             continue
         uf, turno = d["uf"].iloc[0], int(d["turno"].iloc[0])
-        z = zipfile.ZipFile(HttpRangeFile(URL.format(t=turno, uf=uf.upper())))
+        z = zipfile.ZipFile(ZipRemoto(URL.format(t=turno, uf=uf.upper())))
         nomes = set(z.namelist())
         for r in d.to_dict("records"):
             base = f"o0322{turno - 1}{r['uf']}{r['cd_mun']}{r['zona']}{r['secao']}-"
@@ -552,18 +583,29 @@ def cmd_sa(a: argparse.Namespace) -> None:
             cand = bu.get("bu_candidatos") or {}
             row["bu_v13"], row["bu_v22"] = cand.get(13, 0), cand.get(22, 0)
             # the counting system print has no turnout or enablement lines in the
-            # header: only fields the image actually prints are compared
-            div = ([x for x in comparar_a(img, bu) if img.get("img_" + x) is not None]
-                   if bu and img else ["arquivo_ausente"])
+            # header: comparar_sa accepts their absence, and only theirs
+            div = comparar_sa(img, bu) if bu and img else ["arquivo_ausente"]
             row["a_divergencias"], row["a_confere"] = ",".join(div), not div
             linhas.append(row)
         _log(f"sa {uf} {turno}t: {len(d)} sections")
+    if not linhas:
+        _log("sa: no counting system section found, nothing compared")
+        return 1
     pd.DataFrame(linhas).to_parquet(saida / "sa_secoes.parquet", index=False)
-    _log(f"sa: {len(linhas)} sections, divergent "
-         f"{sum(1 for r in linhas if not r['a_confere'])}")
+    n_div = sum(1 for r in linhas if not r["a_confere"])
+    _log(f"sa: {len(linhas)} sections, divergent {n_div}")
+    return 1 if n_div else 0
 
 
-def cmd_processar(a: argparse.Namespace) -> None:
+def exigir_pares(saida: Path) -> None:
+    """Abort unless saida has the sections file of all 28 UFs in both rounds."""
+    faltam = [f"{t}t {uf}" for t in DATA for uf in UFS
+              if not (saida / f"secoes_{uf.lower()}_{t}.parquet").exists()]
+    if faltam:
+        raise SystemExit(f"{len(faltam)} UF/round pairs missing: {', '.join(faltam)}")
+
+
+def cmd_processar(a: argparse.Namespace) -> int:
     saida = Path(a.saida).expanduser()
     tmp = Path(a.tmp)
     saida.mkdir(parents=True, exist_ok=True)
@@ -581,14 +623,17 @@ def cmd_processar(a: argparse.Namespace) -> None:
         _log("speed MB/s: " + " ".join(f"{u}{t}:{v:.1f}" for (u, t), v in vel.items()))
         jobs = sorted(jobs, key=lambda j: -vel.get(j, 0))
     sem = threading.Semaphore(a.downloads)
+    falhas = 0
     with ProcessPoolExecutor(a.workers) as ex, ThreadPoolExecutor(a.paralelo) as th:
         futs = [th.submit(processar_uf, u, t, saida, tmp, ex, sem) for u, t in jobs]
-        for f in futs:
+        for (u, t), f in zip(jobs, futs, strict=True):
             try:
                 f.result()
             except Exception as e:  # noqa: BLE001
-                _log(f"job failed: {type(e).__name__}: {e}")
-    _log("processar: done")
+                falhas += 1
+                _log(f"job failed: {u} {t}t: {type(e).__name__}: {e}")
+    _log(f"processar: {len(jobs) - falhas} of {len(jobs)} jobs done, {falhas} failed")
+    return 1 if falhas or not jobs else 0
 
 
 # ---------------------------------------------------------------------------
@@ -652,9 +697,17 @@ def cmd_relatorio(a: argparse.Namespace) -> None:
 
     saida = Path(a.saida).expanduser()
     repo = Path(a.repo).expanduser()
+    exigir_pares(saida)
     repo.mkdir(parents=True, exist_ok=True)
     df = pd.concat([pd.read_parquet(p) for p in sorted(saida.glob("secoes_*_*.parquet"))],
                    ignore_index=True)
+    # sections without -bu.dat were counted by the counting system: they must
+    # all be in the output of the sa subcommand
+    sp = saida / "sa_secoes.parquet"
+    n_sa = len(pd.read_parquet(sp, columns=["turno"])) if sp.exists() else 0
+    if n_sa != int((~df["tem_bu"]).sum()):
+        raise SystemExit(f"{int((~df['tem_bu']).sum())} sections without -bu.dat and {n_sa} "
+                         "in sa_secoes.parquet: run the sa subcommand")
     ev = pd.concat([pd.read_parquet(p) for p in sorted(saida.glob("eventos_*_*.parquet"))],
                    ignore_index=True)
     df["chave"] = df["uf"] + "/" + df["cd_mun"] + "/" + df["zona"] + "/" + df["secao"]
@@ -876,7 +929,7 @@ def cmd_relatorio(a: argparse.Namespace) -> None:
                      ensure_ascii=False, default=str)[:20000])
 
 
-def main() -> None:
+def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -896,8 +949,9 @@ def main() -> None:
     ps = sub.add_parser("sa")
     ps.add_argument("--saida", default="~/dataurnas-pacote-nacional")
     a = ap.parse_args()
-    {"processar": cmd_processar, "relatorio": cmd_relatorio, "sa": cmd_sa}[a.cmd](a)
+    return {"processar": cmd_processar, "relatorio": cmd_relatorio,
+            "sa": cmd_sa}[a.cmd](a) or 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

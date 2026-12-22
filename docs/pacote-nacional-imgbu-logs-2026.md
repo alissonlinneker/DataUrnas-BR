@@ -98,7 +98,7 @@ O `-bu.dat` é decodificado pelo parser do projeto (`parsers/bu.py`). Os campos 
 | Habilitação biométrica, biográfica, sem biometria | `detalhamentoComparecimento` (três campos) |
 | Código identificação UE | `numeroInternoUrna` da carga |
 
-As seções do Sistema de Apuração não têm `-bu.dat` nem `-imgbu.dat`; para elas foram lidos `-busa.dat` e `-imgbusa.dat` por HTTP Range (subcomando `sa`). A impressão do Sistema de Apuração não traz comparecimento nem habilitações no cabeçalho; só os campos impressos entram.
+As seções do Sistema de Apuração não têm `-bu.dat` nem `-imgbu.dat`; para elas foram lidos `-busa.dat` e `-imgbusa.dat` por HTTP Range (subcomando `sa`). A impressão do Sistema de Apuração não traz comparecimento nem habilitações no cabeçalho, e só a falta dessas linhas é aceita. O bloco de Presidente, com candidatos, brancos, nulos, nominais, total e aptos, é obrigatório: sem ele, a seção não confere.
 
 ### B. Log eleitor a eleitor
 
@@ -151,6 +151,18 @@ Swing de uma seção = fatia do 13 entre 13 e 22 no 2º turno menos a mesma fati
 | Comparecimento (urnas + apuração) | 125.275.835 | 128.236.074 |
 
 Das 60 seções do Sistema de Apuração, 58 são do exterior (29 por turno) e 2 de MG no 1º turno (41238/0039/0168 e 50075/0047/0041).
+
+**Reconferência de 21/12/2026.** Até essa data, o script aceitava como igual uma imagem do Sistema de Apuração em que os votos não tivessem sido lidos. A comparação foi refeita com a regra corrigida, sobre os campos já extraídos das 60 imagens em 03/11 e guardados no servidor de análise. Os números não mudaram:
+
+| Lido das imagens | 1º turno | 2º turno |
+|---|---:|---:|
+| Imagens com bloco de Presidente | 31 de 31 | 29 de 29 |
+| Seções iguais ao BU em todos os campos de voto | 31 | 29 |
+| 13 | 624 | 445 |
+| 22 | 552 | 353 |
+| Total apurado | 1.348 | 831 |
+
+Três imagens trazem zero voto, impresso no bloco e igual ao BU: exterior 29564/0001/0091 nos dois turnos e 30686/0001/0443 no 2º. As imagens não foram baixadas de novo.
 
 ## B. Resultado: log eleitor a eleitor
 

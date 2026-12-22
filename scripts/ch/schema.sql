@@ -1,9 +1,10 @@
 -- Esquema do banco ClickHouse do projeto (auditoria dos arquivos públicos de 2026
 -- e comparação com 2022). Idempotente: pode ser reaplicado a qualquer momento.
 --
--- Aplicar no servidor:
---   docker exec -i dataurnas-clickhouse clickhouse-client --user dataurnas \
---     --password "$(cat ~/dataurnas-ch/.senha)" --multiquery < scripts/ch/schema.sql
+-- Aplicar no servidor (a senha vai pelo ambiente, sem aparecer no ps):
+--   CLICKHOUSE_PASSWORD="$(cat ~/dataurnas-ch/.senha)" docker exec -i \
+--     -e CLICKHOUSE_PASSWORD dataurnas-clickhouse clickhouse-client \
+--     --user dataurnas --multiquery < scripts/ch/schema.sql
 --
 -- Convenções
 -- * uf em minúsculas ('sp'), cd_mun com 5 dígitos ('71072'), zona com 4 ('0001')

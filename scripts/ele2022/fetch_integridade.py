@@ -634,7 +634,9 @@ async def run(args: argparse.Namespace) -> int:
         dst.write_text("\n".join(erros) + "\n", encoding="utf-8")
         log.warning("erros gravados em %s; rode de novo para refazer", dst.name)
     if not args.sem_consolidar:
-        consolidar(out, args.versao_catalogo)
+        resumo = consolidar(out, args.versao_catalogo)
+        if not resumo or resumo["pacotes_com_secao_faltando"]:
+            return 2
     return 0 if not erros else 2
 
 
@@ -651,12 +653,11 @@ def _sha256(path: Path) -> str:
 
 
 def _escrever_catalogo(con, turno: int, uf: str, out: Path) -> list[Path]:
-    """arquivos_t<turno>_<uf>.parquet; dividido em partes se passar de 90 MB."""
+    """arquivos_t<turno>_<uf>.parquet; dividido em partes se passar de 90 MB.
+
+    Os arquivos antigos só saem depois que os novos estão completos no disco."""
     base = f"arquivos_t{turno}_{uf}"
-    for p in out.glob(f"{base}.parquet"):
-        p.unlink()
-    for p in out.glob(f"{base}_parte*.parquet"):
-        p.unlink()
+    antigos = {*out.glob(f"{base}.parquet"), *out.glob(f"{base}_parte*.parquet")}
     dst = out / f"{base}.parquet"
     sel = (f"SELECT * EXCLUDE (_lote) FROM a WHERE turno = {int(turno)} AND uf = '{uf}' "
            "ORDER BY cd_mun, zona, secao, nome")
@@ -664,18 +665,22 @@ def _escrever_catalogo(con, turno: int, uf: str, out: Path) -> list[Path]:
     tam = os.path.getsize(f"{dst}.tmp")
     if tam <= LIMITE_BYTES:
         os.replace(f"{dst}.tmp", dst)
+        for p in antigos - {dst}:
+            p.unlink()
         return [dst]
     os.remove(f"{dst}.tmp")
     n = con.execute(f"SELECT count(*) FROM a WHERE turno = {int(turno)} AND uf = '{uf}'"
                     ).fetchone()[0]
     partes = -(-tam // ALVO_PARTE)
     por = -(-n // partes)
-    nomes = []
-    for i in range(partes):
-        p = out / f"{base}_parte{i + 1}.parquet"
-        con.execute(f"COPY ({sel} LIMIT {por} OFFSET {i * por}) TO '{p}' "
+    nomes = [out / f"{base}_parte{i + 1}.parquet" for i in range(partes)]
+    for i, p in enumerate(nomes):
+        con.execute(f"COPY ({sel} LIMIT {por} OFFSET {i * por}) TO '{p}.tmp' "
                     "(FORMAT PARQUET, COMPRESSION ZSTD)")
-        nomes.append(p)
+    for p in nomes:
+        os.replace(f"{p}.tmp", p)
+    for p in antigos - set(nomes):
+        p.unlink()
     return nomes
 
 
@@ -808,7 +813,15 @@ def consolidar(out: Path, versao_catalogo: Optional[str] = None) -> Optional[dic
             if k and k not in feitas:
                 pendentes.add(k)
     esperados = 2 * len(TODAS_UFS)
-    completo = (len(pacotes) == esperados and not pendentes
+    # seções gravadas x seções listadas no zip: um processo interrompido deixa
+    # o pacote registrado com só parte das seções
+    gravadas = {(int(t), uf): int(n) for t, uf, n in con.execute(
+        "SELECT turno, uf, count(*) FROM s WHERE status_secao <> 'ausente_pacote' GROUP BY 1, 2"
+        ).fetchall()}
+    faltando = {f"{p['turno']}T/{p['uf']}": [gravadas.get((p["turno"], p["uf"]), 0), p["secoes"]]
+                for p in pacotes.values()
+                if not p["secoes"] or gravadas.get((p["turno"], p["uf"]), 0) != p["secoes"]}
+    completo = (len(pacotes) == esperados and not pendentes and not faltando
                 and ocorr_cat["pacote_indisponivel"] == 0)
     resumo = {
         "gerado_em": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -840,6 +853,7 @@ def consolidar(out: Path, versao_catalogo: Optional[str] = None) -> Optional[dic
         "completo": completo,
         "pacotes_processados": len(pacotes),
         "pacotes_esperados": esperados,
+        "pacotes_com_secao_faltando": faltando,  # [gravadas, listadas no zip]
         "totais": totais,
         "por_turno": por_turno,
         "por_tipo_arquivo": por_tipo,
@@ -901,6 +915,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     if any(t not in (1, 2) for t in a.turnos):
         ap.error("--turnos aceita 1 e 2")
     a.ufs = [u.strip().lower() for u in a.ufs.split(",") if u.strip()]
+    if not a.ufs or not a.turnos:
+        ap.error("--ufs ou --turnos sem nenhum valor")
     a.taxa = min(a.taxa, TAXA_TETO)
     a.workers = max(1, min(a.workers, 3))
     return a
@@ -927,6 +943,6 @@ if __name__ == "__main__":
     args = parse_args()
     configurar_log(args.log)
     if args.so_consolidar:
-        consolidar(Path(args.saida), args.versao_catalogo)
-        sys.exit(0)
+        resumo = consolidar(Path(args.saida), args.versao_catalogo)
+        sys.exit(0 if resumo and resumo["completo"] else 2)
     sys.exit(asyncio.run(run(args)))
