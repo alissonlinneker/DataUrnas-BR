@@ -252,6 +252,12 @@ FUNCOES = [
 # only. See test_percentuais_usam_os_votos_validos.
 
 
+# These now compare a section only with the ones of its own round
+LINHAS_POR_TURNO = {"zscore_outliers", "zscore_outliers_by_state", "null_blank_by_section",
+                    "candidate_section_distribution"}
+RESUMOS_POR_TURNO = {"outlier_summary", "null_blank_summary"}
+
+
 def test_agregados_criados_e_nao_vazios(stores):
     com, sem = stores
     assert aggregates.available_tables(com) == frozenset(aggregates.AGGREGATE_TABLES)
@@ -274,7 +280,12 @@ def test_cubo_usado_so_quando_filtro_permite(stores):
 def test_funcao_equivale_a_versao_antiga(stores, nome, filtro):
     com, sem = stores
     f = FILTROS[filtro]
-    esperado = getattr(legacy, nome)(sem, f)
+    if f.turno is None and nome in RESUMOS_POR_TURNO:
+        pytest.skip("counts the rows of the functions above, checked there")
+    if f.turno is None and nome in LINHAS_POR_TURNO:
+        esperado = pd.concat([getattr(legacy, nome)(sem, f.with_turno(t)) for t in (1, 2)], ignore_index=True)
+    else:
+        esperado = getattr(legacy, nome)(sem, f)
     assert not (isinstance(esperado, pd.DataFrame) and esperado.empty and filtro == "sem_filtro"), \
         f"{nome}: dados sintéticos não exercitam a função"
     for store, origem in ((com, "agregados"), (sem, "fonte bruta")):
@@ -470,6 +481,28 @@ def test_score_ignora_os_filtros_de_inconsistencia(stores):
     assert {"CRITICO"} == {c["status"] for c in sem_filtro["categorias"] if "(C0" in c["nome"]}
     for filtro in ({"severidades": ["informativa"]}, {"codigos": ["M03"]}, {"grupos": ["operacional"]}):
         _assert_equal(novo.compute_confidence_score(com, Filters.build(**filtro)), sem_filtro, str(filtro))
+
+
+def test_reinicio_sem_log_lido_fica_nao_verificado(stores, monkeypatch):
+    """No log read: neither "no restart" nor a score for it."""
+    com, _ = stores
+    monkeypatch.setattr(novo, "_LOG_LIDO", "FALSE")
+    f = Filters.build(turno=1)
+    sem_reinicio = f.__class__(turno=1, conditions=(("s.reboots = 0", ()),))
+    cat = next(c for c in novo.compute_confidence_score(com, sem_reinicio)["categorias"] if "reboots" in c["nome"])
+    assert (cat["score"], cat["status"]) == (None, "NAO_VERIFICADO")
+    cat = next(c for c in novo.compute_confidence_score(com, f)["categorias"] if "reboots" in c["nome"])
+    assert cat["score"] is not None
+
+
+def test_veredicto_de_recorte_nao_fala_do_resultado(stores):
+    com, _ = stores
+    f = Filters.build(turno=1, ufs=["sp"], tipo_urna="Reserva")
+    texto = novo.compute_confidence_score(com, f)["veredicto_auditoria"]
+    assert "só para as seções filtradas" in texto and "NÃO encontrou" not in texto
+    relatorio = novo.generate_text_report(com, f)
+    assert "Filtros: Turno: 1; UF: SP; Só urnas de reserva" in relatorio
+    assert "não provam fraude nem lisura" in relatorio
 
 
 def test_relatorio_excel_abre_com_todas_as_planilhas(stores):

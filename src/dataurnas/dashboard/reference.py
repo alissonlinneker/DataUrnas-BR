@@ -238,6 +238,10 @@ NOTA_CORRELACAO = (
     "seções equivalentes. Correlação aqui não indica manipulação, e a falta dela também não a descarta."
 )
 
+# What the "Lula (%)" and "Bolsonaro (%)" of a table are a share of
+NOTA_BASE_13_22 = "Percentuais de Lula e Bolsonaro sobre a soma dos votos dos dois, e não sobre os votos válidos."
+NOTA_BASE_TOTAL = "Percentuais sobre todos os votos, com brancos e nulos."
+
 # Rates per state, model or type leave those sections out of the denominator
 NOTA_TAXA_LOG = "As taxas e médias de eventos do log usam só as seções cujo log foi lido."
 

@@ -9,7 +9,7 @@ from dataurnas.dashboard.components.charts import C_BLUE, C_GREY, C_VERMILLION, 
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct
 from dataurnas.dashboard.components.tables import show_df, show_top
-from dataurnas.dashboard.reference import CARGO_DISTRITAL_NA_BASE, NOTA_CORRELACAO, TSE_2022
+from dataurnas.dashboard.reference import CARGO_DISTRITAL_NA_BASE, NOTA_BASE_13_22, NOTA_CORRELACAO, TSE_2022
 
 
 def tab_votacao(store, f):
@@ -152,6 +152,7 @@ def tab_nulos_brancos(store, f):
         nb_result_df = analysis.null_blank_vs_result(store, f)
         if not nb_result_df.empty:
             show_df(nb_result_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(
@@ -252,6 +253,7 @@ def tab_distribuicao_candidato(store, f):
         state_df = analysis.candidate_distribution_by_state(store, f)
         if not state_df.empty:
             show_df(state_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(
@@ -294,11 +296,11 @@ def tab_distribuicao_candidato(store, f):
             n_dom_22 = int((extreme_df["tipo_extremo"] == "dominancia_22").sum())
 
             col1, col2 = st.columns(2)
-            col1.metric("Dominância 13 (Lula >= 95%)", f"{fmt_int(n_dom_13)}")
-            col2.metric("Dominância 22 (Bolsonaro >= 95%)", f"{fmt_int(n_dom_22)}")
+            col1.metric("Dominância 13 (95% ou mais)", f"{fmt_int(n_dom_13)}")
+            col2.metric("Dominância 22 (95% ou mais)", f"{fmt_int(n_dom_22)}")
 
             st.warning(
-                f"Encontradas {fmt_int(len(extreme_df))} seções com 95% ou mais para um dos dois "
+                f"Encontradas {fmt_int(len(extreme_df))} seções com 95% ou mais dos votos dados a 13 e 22 para um dos dois "
                 f"({fmt_int(n_dom_13)} para o 13 e {fmt_int(n_dom_22)} para o 22). Seções com poucos eleitores "
                 f"tendem a apresentar esse padrão naturalmente."
             )

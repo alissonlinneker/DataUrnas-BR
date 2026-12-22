@@ -8,7 +8,7 @@ from dataurnas.dashboard.components.charts import C_BLUE, C_GREEN, C_VERMILLION,
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int
 from dataurnas.dashboard.components.tables import show_df, show_top
-from dataurnas.dashboard.reference import NOTA_CORRELACAO
+from dataurnas.dashboard.reference import NOTA_BASE_13_22, NOTA_CORRELACAO
 
 # The full list of sections with a restart (over 100,000 rows) took more than a minute to reach the browser
 LIMITE_TABELA = 500
@@ -101,6 +101,7 @@ def tab_biometria_timing(store, f):
         bio_vote_df = analysis.biometry_vs_vote(store, f)
         if not bio_vote_df.empty:
             show_df(bio_vote_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(

@@ -202,6 +202,12 @@ def tab_integridade(store, f):
     col4.metric("Não Verificadas", f"{fmt_int(sig['secoes_nao_verificadas'])}")
     col5.metric("% Íntegras", f"{fmt_pct(sig['pct_ok'], 2)}")
 
+    if sig["pct_ok"] is not None:
+        st.caption(
+            "Contam os arquivos que o TSE publicou. Em 10 seções desta base, um arquivo assinado pela urna não está "
+            "no pacote do TSE e não pôde ser conferido."
+        )
+
     st.markdown("---")
 
     if sig["pct_ok"] is None:

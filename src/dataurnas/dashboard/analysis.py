@@ -13,16 +13,18 @@ Cada função recebe (store, f) onde:
 import math
 import re
 import textwrap
+import threading
 from datetime import datetime
 from io import BytesIO
 
 import numpy as np
 import pandas as pd
+from openpyxl import Workbook
 from scipy import stats
 
 from dataurnas.dashboard import aggregates as _agg
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_num, fmt_pct, severidade_label
-from dataurnas.dashboard.reference import ISSUE_DESCRICOES, oficial_resumo
+from dataurnas.dashboard.reference import GRUPO_ADULTERACAO, ISSUE_DESCRICOES, codigos_do_grupo, oficial_resumo
 
 # Incrementar quando o resultado de alguma análise mudar de semântica: o valor
 # entra na chave do cache em disco do dashboard (state._run_analysis).
@@ -587,15 +589,15 @@ def zscore_outliers(store, f, threshold=3.0) -> pd.DataFrame:
 
     all_outliers = []
     for col_name, metric_label in metrics:
-        # O z-score usa média e desvio de todas as seções filtradas; só as
+        # O z-score usa média e desvio das seções filtradas do mesmo turno; só as
         # linhas acima do limiar saem do banco
         df = store.query_df(f"""
             SELECT * FROM (
                 SELECT
                     s.id, s.uf, s.municipio, s.zona, s.secao,
                     s.{col_name} AS value,
-                    (s.{col_name} - AVG(s.{col_name}) OVER())
-                        / NULLIF(STDDEV(s.{col_name}) OVER(), 0) AS zscore
+                    (s.{col_name} - AVG(s.{col_name}) OVER(PARTITION BY s.turno))
+                        / NULLIF(STDDEV(s.{col_name}) OVER(PARTITION BY s.turno), 0) AS zscore
                 FROM secoes s
                 WHERE {f['where']} AND s.{col_name} IS NOT NULL
             ) WHERE ABS(zscore) > ?
@@ -1518,7 +1520,7 @@ def null_blank_by_section(store, f) -> pd.DataFrame:
         "pct_nulos", "pct_brancos", "zscore_nulos", "zscore_brancos",
     ]
 
-    # Média e desvio padrão amostral por cargo são calculados no banco sobre
+    # Média e desvio padrão amostral por turno e cargo são calculados no banco sobre
     # todas as linhas filtradas; só candidatas a outlier (|z| perto de 3 ou
     # mais) são trazidas, e o z-score final é arredondado aqui como antes.
     df = store.query_df(f"""
@@ -1526,6 +1528,7 @@ def null_blank_by_section(store, f) -> pd.DataFrame:
             SELECT
                 t.secao_id,
                 s.uf,
+                s.turno,
                 t.cargo,
                 t.comparecimento,
                 t.nulos,
@@ -1538,16 +1541,17 @@ def null_blank_by_section(store, f) -> pd.DataFrame:
         ),
         est AS (
             SELECT
+                turno,
                 cargo,
                 AVG(pct_nulos) AS mean_nulos,
                 STDDEV_SAMP(pct_nulos) AS std_nulos,
                 AVG(pct_brancos) AS mean_brancos,
                 STDDEV_SAMP(pct_brancos) AS std_brancos
             FROM base
-            GROUP BY cargo
+            GROUP BY turno, cargo
         )
         SELECT b.*, e.mean_nulos, e.std_nulos, e.mean_brancos, e.std_brancos
-        FROM base b JOIN est e ON b.cargo = e.cargo
+        FROM base b JOIN est e ON b.cargo = e.cargo AND b.turno = e.turno
         WHERE (e.std_nulos > 0 AND ABS(b.pct_nulos - e.mean_nulos) > 2.999 * e.std_nulos)
            OR (e.std_brancos > 0 AND ABS(b.pct_brancos - e.mean_brancos) > 2.999 * e.std_brancos)
         ORDER BY b.cargo, b.secao_id
@@ -1714,12 +1718,13 @@ def candidate_section_distribution(store, f) -> pd.DataFrame:
         "votos_13", "votos_22", "pct_lula", "zscore",
     ]
 
-    # Média e desvio amostral por UF calculados no banco sobre todas as seções;
+    # Média e desvio amostral por turno e UF calculados no banco sobre todas as seções;
     # só as candidatas a outlier saem do banco e o z-score final é feito aqui
     df = store.query_df(f"""
         WITH base AS MATERIALIZED (
             SELECT
                 s.id AS secao_id,
+                s.turno,
                 s.uf,
                 s.municipio,
                 s.zona,
@@ -1731,12 +1736,12 @@ def candidate_section_distribution(store, f) -> pd.DataFrame:
             WHERE {f['where']} AND ({_P13} + {_P22}) > 0
         ),
         est AS (
-            SELECT uf, AVG(pct_lula) AS mean_pct, STDDEV_SAMP(pct_lula) AS std_pct
+            SELECT turno, uf, AVG(pct_lula) AS mean_pct, STDDEV_SAMP(pct_lula) AS std_pct
             FROM base
-            GROUP BY uf
+            GROUP BY turno, uf
         )
         SELECT b.*, e.mean_pct, e.std_pct
-        FROM base b JOIN est e ON b.uf = e.uf
+        FROM base b JOIN est e ON b.uf = e.uf AND b.turno = e.turno
         WHERE e.std_pct > 0 AND ABS(b.pct_lula - e.mean_pct) > 2.999 * e.std_pct
         ORDER BY b.uf, b.secao_id
     """, f["params"])
@@ -1767,7 +1772,7 @@ def candidate_section_distribution(store, f) -> pd.DataFrame:
 
 
 def candidate_extreme_sections(store, f) -> pd.DataFrame:
-    """Seções onde um candidato (13 ou 22) tem >= 95% ou <= 5% dos votos válidos.
+    """Seções onde um candidato (13 ou 22) tem >= 95% ou <= 5% dos votos dados a esses dois.
 
     Returns:
         DataFrame com: secao_id, uf, municipio, comparecimento,
@@ -2557,10 +2562,10 @@ def zscore_outliers_by_state(store, f, threshold=3.0) -> pd.DataFrame:
                     s.id AS secao_id,
                     s.uf,
                     s.{col_name} AS valor,
-                    AVG(s.{col_name}) OVER(PARTITION BY s.uf) AS media_uf,
-                    STDDEV(s.{col_name}) OVER(PARTITION BY s.uf) AS std_uf,
-                    (s.{col_name} - AVG(s.{col_name}) OVER(PARTITION BY s.uf))
-                        / NULLIF(STDDEV(s.{col_name}) OVER(PARTITION BY s.uf), 0) AS zscore
+                    AVG(s.{col_name}) OVER(PARTITION BY s.turno, s.uf) AS media_uf,
+                    STDDEV(s.{col_name}) OVER(PARTITION BY s.turno, s.uf) AS std_uf,
+                    (s.{col_name} - AVG(s.{col_name}) OVER(PARTITION BY s.turno, s.uf))
+                        / NULLIF(STDDEV(s.{col_name}) OVER(PARTITION BY s.turno, s.uf), 0) AS zscore
                 FROM secoes s
                 WHERE {f['where']} AND s.{col_name} IS NOT NULL
             ) WHERE ABS(zscore) > ?
@@ -2699,6 +2704,18 @@ def biometry_histogram_data(store, f) -> pd.DataFrame:
 # 18. Exportação de Relatórios
 # ============================================================
 
+# One report at a time: the full 1st round has hundreds of thousands of rows
+_EXCEL_LOCK = threading.Lock()
+
+
+def _planilha(wb: Workbook, nome: str, df: pd.DataFrame) -> None:
+    """Appends the table as a sheet, row by row: the workbook does not keep the cells in memory."""
+    ws = wb.create_sheet(nome)
+    ws.append(list(df.columns))
+    for linha in df.astype(object).where(df.notna(), None).itertuples(index=False, name=None):
+        ws.append(linha)
+
+
 def generate_excel_report(store, f) -> BytesIO:
     """Gera relatório Excel em memória (BytesIO) com múltiplas planilhas.
 
@@ -2714,7 +2731,8 @@ def generate_excel_report(store, f) -> BytesIO:
     """
     output = BytesIO()
 
-    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+    with _EXCEL_LOCK:
+        wb = Workbook(write_only=True)
         # --- Planilha 1: Resumo ---
         resumo_df = store.query_df(f"""
             SELECT
@@ -2776,11 +2794,11 @@ def generate_excel_report(store, f) -> BytesIO:
             "Métrica": ["Data de Geração", "Filtros Aplicados"],
             "Valor": [
                 datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                f"Turno: {f.get('turno') or 'Ambos'} | WHERE: {f['where']}",
+                f.get("descricao") or "não informados",
             ],
         })
         resumo_final = pd.concat([kpis, meta], ignore_index=True)
-        resumo_final.to_excel(writer, sheet_name="Resumo", index=False)
+        _planilha(wb, "Resumo", resumo_final)
 
         # --- Planilha 2: Por Estado ---
         por_estado_df = store.query_df(f"""
@@ -2811,7 +2829,7 @@ def generate_excel_report(store, f) -> BytesIO:
                 "pct_comparecimento", "total_reboots", "secoes_com_reboot",
                 "secoes_com_issues", "media_biometria", "media_duracao_min",
             ])
-        por_estado_df.to_excel(writer, sheet_name="Por Estado", index=False)
+        _planilha(wb, "Por Estado", por_estado_df)
 
         # --- Planilha 3: Issues ---
         issues_df = store.query_df(f"""
@@ -2842,7 +2860,7 @@ def generate_excel_report(store, f) -> BytesIO:
                 "secao_id", "codigo", "severidade", "descricao",
                 "uf", "municipio", "zona", "secao",
             ])
-        issues_df.to_excel(writer, sheet_name="Issues", index=False)
+        _planilha(wb, "Issues", issues_df)
 
         # --- Planilha 4: Outliers ---
         try:
@@ -2853,7 +2871,7 @@ def generate_excel_report(store, f) -> BytesIO:
                 "metric", "value", "zscore",
             ])
 
-        outliers_df.to_excel(writer, sheet_name="Outliers", index=False)
+        _planilha(wb, "Outliers", outliers_df)
 
         # --- Planilha 5: Reboots ---
         reboots_df = store.query_df(f"""
@@ -2883,7 +2901,8 @@ def generate_excel_report(store, f) -> BytesIO:
                 "hora_encerramento", "duracao_min", "comparecimento",
                 "erros_log",
             ])
-        reboots_df.to_excel(writer, sheet_name="Reboots", index=False)
+        _planilha(wb, "Reboots", reboots_df)
+        wb.save(output)
 
     output.seek(0)
     return output
@@ -2908,7 +2927,9 @@ def generate_text_report(store, f) -> str:
     lines.append(sep)
     lines.append("RELATÓRIO DE AUDITORIA ELEITORAL - ELEIÇÕES 2022")
     lines.append(f"Gerado em: {datetime.now().strftime('%d/%m/%Y %H:%M:%S')}")
-    lines.append(f"Turno: {f.get('turno') or 'Ambos'}")
+    for line in textwrap.wrap(f"Filtros: {f.get('descricao') or 'não informados'}", width=72):
+        lines.append(line)
+    lines.append("Os indicadores são sinais para investigação: não provam fraude nem lisura.")
     lines.append(sep)
     lines.append("")
 
@@ -3196,7 +3217,6 @@ def compute_confidence_score(store, f) -> dict:
     s = summary.iloc[0]
     total_secoes = int(s["secoes"])
     total_comp = int(s["comparecimento"])
-    secoes_com_reboot = int(s["secoes_com_reboot"])
 
     # Votos para Presidente, separados por turno
     src = _agg.cube_source(store, f["where"], "agg_votos_nominais")
@@ -3355,9 +3375,16 @@ def compute_confidence_score(store, f) -> dict:
     # ----------------------------------------------------------
     # Categoria 4: Impacto de reboots
     # ----------------------------------------------------------
-    pct_reboot = secoes_com_reboot / total_secoes * 100 if total_secoes > 0 else 0
+    # Over the sections whose log was read, as in the other pages; None if none was
+    pct_reboot = store.query_df(
+        f"SELECT {pct_secoes_com_evento('reboots')} AS pct FROM secoes s WHERE {f['where']}", f["params"],
+    ).iloc[0]["pct"]
 
-    if pct_reboot == 0:
+    if pd.isna(pct_reboot):
+        cat4_score = None
+        cat4_status = "NAO_VERIFICADO"
+        cat4_detalhe = "Não verificado: nenhum log das seções selecionadas foi lido."
+    elif pct_reboot == 0:
         cat4_score = 100.0
         cat4_status = "OK"
         cat4_detalhe = "Nenhum reboot durante a votação."
@@ -3379,7 +3406,7 @@ def compute_confidence_score(store, f) -> dict:
     # Verificar se reboots favorecem candidato
     try:
         reboot_corr = reboot_candidate_correlation(store, f)
-        if reboot_corr.get("p_value") is not None and reboot_corr["p_value"] <= 0.05:
+        if reboot_corr.get("p_value") is not None and reboot_corr["p_value"] <= 0.05 and cat4_score is not None:
             cat4_score = max(cat4_score - 20, 0)
             cat4_detalhe += (
                 f" Distribuição de votos difere significativamente em seções com reboot "
@@ -3390,7 +3417,7 @@ def compute_confidence_score(store, f) -> dict:
 
     categorias.append({
         "nome": "Impacto reboots",
-        "score": round(cat4_score, 1),
+        "score": None if cat4_score is None else round(cat4_score, 1),
         "peso": 15,
         "status": cat4_status,
         "detalhe": cat4_detalhe,
@@ -3589,21 +3616,29 @@ def compute_confidence_score(store, f) -> dict:
         veredicto_votos += f" Comparação feita turno a turno com o oficial ({detalhes})."
 
     # Veredicto de auditoria
-    if score >= 85:
+    n_grupo1 = sum(int(issue_counts.get(c, 0)) for c in codigos_do_grupo(GRUPO_ADULTERACAO))
+    if n_grupo1:
         veredicto_auditoria = (
-            "A auditoria NÃO encontrou evidências de fraude ou manipulação "
-            "que comprometam o resultado."
+            f"Há {fmt_int(n_grupo1)} ocorrência(s) do grupo 1 (indício direto de adulteração), "
+            "que exigem investigação caso a caso."
+        )
+    elif score >= 85:
+        veredicto_auditoria = (
+            "Os arquivos públicos não mostram indício direto de adulteração (grupo 1). Isso não prova "
+            "que não houve: uma alteração feita dentro da urna, antes da assinatura, não apareceria neles."
         )
     elif score >= 60:
         veredicto_auditoria = (
-            "Foram encontradas inconsistências que merecem investigação, "
-            "mas isoladamente não são suficientes para questionar o resultado."
+            "Não há indício direto de adulteração (grupo 1), mas há inconsistências que merecem investigação."
         )
     else:
         veredicto_auditoria = (
             "Inconsistências significativas identificadas. "
             "Recomenda-se auditoria completa e independente."
         )
+
+    if recorte:
+        veredicto_auditoria += " A avaliação vale só para as seções filtradas, não para o resultado da eleição."
 
     # Justificativa
     n_criticos = sum(1 for c in categorias if c["status"] == "CRITICO")

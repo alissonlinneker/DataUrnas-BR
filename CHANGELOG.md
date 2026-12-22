@@ -9,9 +9,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Corrigido
 
 - Base de 2022: saem 30.572 ocorrências A01 (voto em trânsito) e 691 A05 (erro de fuso do projeto no oeste do Amazonas), e M06 passa de 3.221 para 22.638 com o denominador certo. O total vai de 511.121 para 499.294 ocorrências. Votos e comparecimento não mudam.
-- Painel de 2022, contas erradas: a variação dos candidatos entre turnos passa a usar todos os votos válidos (13 com +2,47 pontos e 22 com +5,90; antes -1,95 e +1,95). As seções com 95% ou mais para um candidato são 5.781 para o 13 e 53 para o 22 (antes 500 e 0, porque a lista vinha cortada). As seções atípicas em nulos ou brancos são 30.581 (antes 1.000).
+- Painel de 2022, contas erradas: a variação dos candidatos entre turnos passa a usar todos os votos válidos (13 com +2,47 pontos e 22 com +5,90; antes -1,95 e +1,95). As seções com 95% ou mais dos votos dados a 13 e 22 para um dos dois são 5.781 para o 13 e 53 para o 22 (antes 500 e 0, porque a lista vinha cortada). As seções atípicas em nulos ou brancos são 28.587 (antes 1.000), cada uma comparada com as do seu turno.
 - Painel de 2022: sai a linha do tempo de reinícios, que desenhava horários inexistentes na base. A frase sobre a capacidade de as ocorrências mudarem o resultado passa a ser montada da conta e diz o que ela não alcança.
-- Painel de 2022: a Lei de Benford sai da nota de confiança e fica só como informação. A nota do 1º turno passa de 73 para 85,6, por causa dessa mudança e da base corrigida.
+- Painel de 2022: a Lei de Benford sai da nota de confiança e fica só como informação. A nota do 1º turno passa de 73 para 85,6 só por essa saída. O painel deixa de concluir sobre "o resultado": diz que não há indício direto de adulteração nos arquivos públicos e que isso não prova que não houve.
 - Painel: "nenhuma ocorrência" e "100% válido" só aparecem quando a conferência foi feita. O relatório em Excel volta a funcionar. A página inicial mostra o alerta das 13 falhas e o prazo de 07/01/2027.
 - Analisador: troca de urna deixa de contar como reinício. As bases distribuídas são anteriores a essa correção (ver `docs/metodologia.md`).
 - Base de 2022: 21 seções que encerraram com urna de reserva passam a ser marcadas assim (28.008, antes 27.987).
@@ -47,7 +47,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Forense: a contagem de grupos com p < 0,001 no último dígito, que daria zero com qualquer dado, foi trocada pelo menor p e por correção para muitos testes.
 - Dados abertos: o campo `QT_ELEI_BIOM_SEM_HABILITACAO` do BU na web corresponde aos habilitados por ano de nascimento do BU, sem divergência. O texto dizia que não correspondia a nenhum campo.
 - Painel: arquivo assinado pela urna e não publicado pelo TSE passa do grupo 1 (indício direto de adulteração) para o grupo 2, em 2022 e 2026, porque a falta do arquivo não mostra alteração. O painel de 2026 contava 1 indício e passa a 0: o RDV do MA está no pacote oficial e confere com a assinatura da urna. O painel de 2022 passa a contar os 173 arquivos ausentes, que não mostrava.
-- Painel de 2022: a taxa de reinícios passa a contar seções, e não eventos: 15,5% no 1º turno (antes 19,8%) e 13,6% no 2º (antes 16,9%).
+- Painel de 2022: a taxa de reinícios passa a contar seções, e não eventos: 15,8% no 1º turno (antes 19,8%) e 13,9% no 2º (antes 16,9%), entre as seções com log lido.
 - Painel de 2022: retirada a afirmação falsa de que os modelos antigos predominam no Norte e no Nordeste e a UE2020 no Sul e no Sudeste.
 - Painel de 2022: com filtro de estado, modelo ou tipo de urna, o resultado do recorte não é mais comparado com o nacional, o que gerava um alerta falso de desvio.
 - Referência oficial do 2º turno de 2022: válidos 118.552.353 (antes 118.556.778), brancos 1.769.678 (antes 1.958.988), nulos 3.930.765 (antes 3.736.630) e abstenção 32.200.558 (antes 32.201.215). Nenhuma página exibia esses campos.

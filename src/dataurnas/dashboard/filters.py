@@ -89,6 +89,18 @@ class Filters(Mapping):
             issue_conds.append(_in("i.codigo", codigos))
         return cls(turno=turno, conditions=tuple(conds), issue_conditions=tuple(issue_conds))
 
+    def descricao(self) -> str:
+        """Active filters with their values, for the exported reports."""
+        rotulos = {"s.uf": "UF", "s.regiao": "Região", "s.municipio": "Município (código TSE)",
+                   "s.modelo_urna": "Modelo", "i.severidade": "Severidade", "i.codigo": "Ocorrência"}
+        fixos = {"s.is_reserva = FALSE": "Só urnas normais", "s.is_reserva = TRUE": "Só urnas de reserva",
+                 "s.has_issues = TRUE": "Só seções com ocorrência", "FALSE": "Nenhuma ocorrência"}
+        partes = [f"Turno: {self.turno or 'ambos'}"]
+        for sql, valores in (*self.conditions, *self.issue_conditions):
+            partes.append(f"{rotulos.get(sql.split()[0], sql)}: {', '.join(str(v).upper() for v in valores)}"
+                          if valores else fixos.get(sql, sql))
+        return "; ".join(partes)
+
     def with_turno(self, turno: int | None) -> Filters:
         return replace(self, turno=turno, _cache={})
 
@@ -138,6 +150,7 @@ class Filters(Mapping):
                 turno=self.turno,
                 base_where=base_where,
                 base_params=base_params,
+                descricao=self.descricao(),
             )
         return self._cache
 

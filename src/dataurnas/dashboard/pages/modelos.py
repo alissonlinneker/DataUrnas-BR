@@ -4,7 +4,7 @@ import streamlit as st
 import plotly.graph_objects as go
 
 from dataurnas.dashboard.analysis import media_com_log_lido
-from dataurnas.dashboard.reference import NOTA_TAXA_LOG
+from dataurnas.dashboard.reference import NOTA_BASE_TOTAL, NOTA_TAXA_LOG
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_ORANGE, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
@@ -70,6 +70,7 @@ def tab_modelos(store, f):
             # "UE2009" and not "2009": a numeric axis would show years that are not models
             vote_pattern_df["modelo"] = "UE" + vote_pattern_df["modelo"]
             show_df(vote_pattern_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_TOTAL)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(

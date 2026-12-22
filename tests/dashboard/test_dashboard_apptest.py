@@ -133,12 +133,13 @@ def test_veredicto_filtrado_nao_compara_com_o_resultado_nacional(monkeypatch, ba
 
 def test_veredicto_taxa_de_reboot_conta_secoes(monkeypatch, banco_2022, dados_2022):
     s = dados_2022["secoes"].query("turno == 1")
+    s = s[(s["reboots"] > 0) | (s["votos_log"] > 0) | (s["comparecimento"] == 0)]   # log read
     pct = f"{(s['reboots'] > 0).mean() * 100:.1f}%".replace(".", ",")
     por_evento = f"{s['reboots'].sum() / len(s) * 100:.1f}%".replace(".", ",")
     assert pct != por_evento
     at = _abrir_2022(monkeypatch, banco_2022, "veredicto", "tab_veredicto", turno="1º Turno")
-    linhas = [m.value for m in at.markdown if " reboots" in m.value and "das seções" in m.value]
-    assert linhas and all(f"({pct} das seções)" in ln for ln in linhas)
+    linhas = [m.value for m in at.markdown if " reboots em " in m.value and "log lido" in m.value]
+    assert linhas and all(f"({pct} das" in ln for ln in linhas)
 
 
 def test_cache_das_analises_muda_com_o_banco(banco_2022, tmp_path):
@@ -222,8 +223,8 @@ def test_votacao_percentual_sobre_todos_os_votos_do_cargo(monkeypatch, banco_202
 def test_distribuicao_conta_as_secoes_extremas_antes_do_corte(monkeypatch, banco_grande):
     at = _abrir_2022(monkeypatch, banco_grande, "votacao", "tab_distribuicao_candidato")
     metricas = _metricas(at)
-    assert metricas["Dominância 13 (Lula >= 95%)"] == "1.200"
-    assert metricas["Dominância 22 (Bolsonaro >= 95%)"] == "10"
+    assert metricas["Dominância 13 (95% ou mais)"] == "1.200"
+    assert metricas["Dominância 22 (95% ou mais)"] == "10"
     assert metricas["Seções Outliers (z-score > 3)"] == "1.210"
     assert _tabela(at, "tipo_extremo")["tipo_extremo"].value_counts().to_dict() == {
         "13 com 95% ou mais": 500, "22 com 95% ou mais": 10}
@@ -363,6 +364,26 @@ def test_veredicto_calcula_o_cenario_sem_os_grupos_1_e_2(monkeypatch, banco_2022
     assert f"{abs(restantes[13] - restantes[22]):,}".replace(",", ".") in textos[0]
     assert not any("NÃO teriam capacidade" in s.value for s in at.success)
     assert any("os dados públicos não permitem descartar" in c.value for c in at.caption)
+
+
+@pytest.mark.parametrize(("retiradas", "sem", "frase"), [
+    ("todas", 0, "não sobra voto para comparar"), (1, 0, "ficariam empatados"), (1, -5, "o 22 passaria à frente")])
+def test_veredicto_sem_voto_restante_nao_aponta_vencedor(monkeypatch, banco_2022, retiradas, sem, frase):
+    from dataurnas.dashboard import analysis, state
+
+    def impacto(store, f, codigos):
+        n = int(store.query_df(f"SELECT COUNT(*) AS n FROM secoes s WHERE {f['where']}", f["params"])["n"][0])
+        return {"secoes": n if retiradas == "todas" else 1, "comparecimento": 9, "diferenca": 7, "diferenca_sem": sem}
+
+    monkeypatch.setattr(analysis, "diferenca_sem_secoes_com", impacto)
+    state.clear_caches()
+    try:
+        at = _abrir_2022(monkeypatch, banco_2022, "veredicto", "tab_veredicto", turno="1º Turno", ufs=["mg"])
+    finally:
+        state.clear_caches()
+    textos = [x.value for x in (*at.info, *at.warning)]
+    assert sum(frase in x for x in textos) == 1
+    assert sem < 0 or not any("passaria à frente" in x for x in textos)
 
 
 def test_veredicto_usa_um_so_adjetivo_para_a_taxa_de_reboot(monkeypatch, banco_2022):
