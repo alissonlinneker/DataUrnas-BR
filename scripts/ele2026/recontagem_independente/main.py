@@ -182,6 +182,11 @@ def selftest(nome, b, uf, t):
             'voto_alterado': check(nome, b[:i] + bytes([b[i] ^ 1]) + b[i + 1:], uf, t)[0]['flags']}
 
 
+def control_ok(c):
+    """True when both corruptions raised a flag that the intact file does not have."""
+    return c is not None and all(set(c[k]) - set(c['intacto']) for k in ('byte_extra', 'voto_alterado'))
+
+
 def work(path):
     """Stream one tar.zst, decode every member, write parquet shards, drop the tar."""
     t, uf = re.search(r'_(\d)t_(\w\w)\.tar\.zst$', path).groups()
@@ -216,3 +221,6 @@ if __name__ == '__main__':
             print(tag, n, flush=True)
     print('total', sum(x['arquivos'] for x in S.values()))
     json.dump(S, open(f'{OUT}/etapa1.json', 'w'), indent=1, ensure_ascii=False)
+    missed = sorted(tag for tag, x in S.items() if not x['arquivos'] or not control_ok(x['controle']))
+    if missed:
+        sys.exit(f'empty package or corruption control not caught: {missed}')
