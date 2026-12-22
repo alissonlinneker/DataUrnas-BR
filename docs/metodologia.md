@@ -162,7 +162,7 @@ A amostra mostra a causa, mas não dá uma estimativa nacional: foi escolhida po
 | AM, MT, MS, RO, RR | UTC-4 | -1 h |
 | Demais | UTC-3 | 0 |
 
-O fuso é resolvido por município quando há exceção conhecida (`analyzer/timezones.py`): os 11 municípios do oeste do Amazonas (Amaturá, Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna, Itamarati, Jutaí, São Paulo de Olivença e Tabatinga) seguem UTC-5, e Fernando de Noronha (PE) segue UTC-2. A base de 2022 distribuída foi compilada antes dessas exceções e usa o fuso da UF em todas as seções; elas passam a valer numa recompilação a partir dos dados brutos.
+O fuso é resolvido por município quando há exceção conhecida (`analyzer/timezones.py`): os 11 municípios do oeste do Amazonas (Amaturá, Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna, Itamarati, Jutaí, São Paulo de Olivença e Tabatinga) seguem UTC-5, e Fernando de Noronha (PE) segue UTC-2. A base de 2022 distribuída já usa o fuso certo no oeste do Amazonas (984 seções, corrigidas em 22/12/2026). As seções de Fernando de Noronha seguem no horário de Brasília até uma recompilação a partir dos dados brutos.
 
 ## Indicadores estatísticos por seção
 
@@ -193,7 +193,7 @@ Teste qui-quadrado de independência entre ocorrência de reinício e distribui�
 
 ### Comparação entre turnos
 
-Variação do comparecimento por UF entre as seções presentes nos dois turnos, migração de votos por UF e seções presentes em apenas um turno.
+Variação do comparecimento por UF entre as seções presentes nos dois turnos, variação da votação dos candidatos por UF e seções presentes em apenas um turno.
 
 ### Circunscrição dos números de candidato
 

@@ -63,7 +63,7 @@ Resultado oficial do 2º turno (totalização final de 25/10/2026 às 23:26:38):
 
 ## Como os dados são obtidos
 
-1. `fetch_resultados.py` lê os arquivos de resultado do TSE para o Brasil, cada UF e cada município, e grava os três primeiros Parquet mais `resumo_br.json`. Ao final confere que a soma dos votos válidos por UF e por município é igual ao total nacional.
+1. `fetch_resultados.py` lê os arquivos de resultado do TSE para o Brasil, cada UF e cada município, e grava os três primeiros Parquet mais `resumo_br.json`. Ao final confere que a soma dos votos válidos por UF e por município é igual ao total nacional. Se faltar alguma UF ou município, não grava nada e sai com erro.
 2. `fetch_secoes.py` percorre a configuração de seções de cada UF. Para cada seção lê o `aux.json`, escolhe o hash totalizado, baixa o BU (da urna ou, na falta, do Sistema de Apuração) e, opcionalmente, o arquivo de assinatura para obter o modelo da urna. O BU é decodificado em memória por um pool de processos; nada é gravado em `data/raw`. Seções agregadas e não instaladas recebem uma linha com o `status` correspondente.
 3. `reconcile.py` compara, por UF, a soma dos BUs com `resultado_uf.parquet`: votos por candidato, brancos, nulos, comparecimento, votos nominais e número de seções. Sai com código 1 se houver divergência.
 

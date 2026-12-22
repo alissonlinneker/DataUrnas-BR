@@ -9,6 +9,16 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Corrigido
 
 - Base de 2022: saem 30.572 ocorrências A01 (voto em trânsito) e 691 A05 (erro de fuso do projeto no oeste do Amazonas), e M06 passa de 3.221 para 22.638 com o denominador certo. O total vai de 511.121 para 499.294 ocorrências. Votos e comparecimento não mudam.
+- Painel de 2022, contas erradas: a variação dos candidatos entre turnos passa a usar todos os votos válidos (13 com +2,47 pontos e 22 com +5,90; antes -1,95 e +1,95). As seções com 95% ou mais para um candidato são 5.781 para o 13 e 53 para o 22 (antes 500 e 0, porque a lista vinha cortada). As seções atípicas em nulos ou brancos são 30.581 (antes 1.000).
+- Painel de 2022: sai a linha do tempo de reinícios, que desenhava horários inexistentes na base. A frase sobre a capacidade de as ocorrências mudarem o resultado passa a ser montada da conta e diz o que ela não alcança.
+- Painel de 2022: a Lei de Benford sai da nota de confiança e fica só como informação. A nota do 1º turno passa de 73 para 85,6, por causa dessa mudança e da base corrigida.
+- Painel: "nenhuma ocorrência" e "100% válido" só aparecem quando a conferência foi feita. O relatório em Excel volta a funcionar. A página inicial mostra o alerta das 13 falhas e o prazo de 07/01/2027.
+- Analisador: troca de urna deixa de contar como reinício. As bases distribuídas são anteriores a essa correção (ver `docs/metodologia.md`).
+- Base de 2022: 21 seções que encerraram com urna de reserva passam a ser marcadas assim (28.008, antes 27.987).
+- Coletores: arquivo que falhou volta a ser pedido, conferência que não comparou tudo sai com erro, coleta parcial não sobrescreve a completa e registro cortado não impede o reinício. Os dados publicados foram conferidos e nenhum número muda.
+- Relatórios de integridade e ilustrações: as frases saem da contagem dos dados. A imagem de 2022 deixa de dizer "cobertura completa".
+- ClickHouse: `v_bu_ultima` prefere o pacote totalizado, `v_comparacao_t1_t2` só compara seções com dados nos dois turnos, e seções sem voto entram em `v_votos_t2_secao`.
+- `confrontar_bu_externo.py`: QR Code danificado não interrompe os demais, e sem a cadeia do TSE a assinatura não conta como autêntica.
 - 1º turno de 2026: saem 88 ocorrências falsas de encerramento antes do horário (A05), por erro de fuso em quatro municípios do Amazonas. As 153 seções foram refeitas; votos não mudam.
 - Certificados do 2º turno: 85 certificados do 1º turno foram usados em outra seção, e não 104.
 - Forense: a inclinação do voto no 13 sobre o comparecimento no 1º turno de 2026 é -0,204, e não -0,178, que era a do 22 com o sinal trocado.
