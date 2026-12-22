@@ -1,4 +1,5 @@
-FROM python:3.11-slim
+# Digest of the multi-platform index of python:3.11-slim (Dependabot updates it)
+FROM python:3.11-slim@sha256:d53230baf257e695b3d3096b8bfe47bb24ebde171eb74b9d3c5164cf017849cf
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -14,9 +15,11 @@ RUN useradd --create-home --uid 1000 app \
     && chown app:app /app /app/data /app/data/db
 WORKDIR /app
 
-# Dependências primeiro (camada reaproveitada entre builds)
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+# Dependências primeiro (camada reaproveitada entre builds).
+# requirements-image.txt has exact versions and hashes, generated from
+# requirements.txt: the same commit always installs the same packages.
+COPY requirements-image.txt .
+RUN pip install --require-hashes -r requirements-image.txt
 
 # Código e dados distribuídos (lista explícita; o .dockerignore cobre o resto).
 # data/parquet inclui agregados/, os agg_* pré-calculados com manifesto: o
