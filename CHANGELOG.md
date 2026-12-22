@@ -8,6 +8,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Ilustração do veredicto: as verificações 32 e 33, que terminam com pergunta aberta, deixam de ter selo verde.
+- Ordem de chegada: a tabela de trocas de liderança passa a informar que o número depende do desempate entre seções do mesmo segundo.
 - Virada: o erro das pesquisas de véspera passa a ser comparado com outros 2ºs turnos, e está entre os maiores. Entra o quinto apoio a Flávio (Wilson Grassi) e o limite da regressão sobre a troca direta entre finalistas.
 - Liberações manuais sem mesário identificado: 39,1% no 1º turno e 32,0% no 2º, em amostra de 5.000 seções por turno (antes 35,9% e 31,8%, com 500). A estimativa passa a 3,3 e 2,8 milhões (antes 3,0 e 2,7). A frase de que não havia efeito a favor de nenhum candidato foi retirada: há relação pequena com o voto no 13 no 1º turno.
 - **Prazo:** passa a ser 07/01/2027, último dia para as entidades fiscalizadoras pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51, e calendário da Res. 23.760/2026). Os documentos citavam só 12/01/2027, data dos lacres.
@@ -70,6 +72,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Documentos oficiais (`docs/documentos-oficiais-2026.md`): cofres de chaves sem suporte, sistemas adaptados em 25/10, módulo de divulgação fora da lista de hashes, caderno de votação em Pernambuco e correções do teste público de 2025.
 - Resposta à manifestação do TSE sobre o certificado vencido (`docs/resposta-tse-certificado-2026.md`) e pedidos de informação 7, 8 e 9.
 - Limites de detecção (`docs/limites-deteccao-2026.md`, `scripts/ele2026/poder_deteccao.py`): quais formatos de alteração os testes estatísticos enxergam e quais nenhum enxerga, com o 2º turno de 2022 contra o de 2026 na mesma seção.
+- Releitura byte a byte concluída nos dois turnos: 1.996.828 BUs e assinaturas servidos pelo TSE entre 19 e 22/12 com o SHA-512 igual ao do acervo de 05/11, sem diferença, ausência ou arquivo novo.
 - Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
 - As pendências para o TSE passam de 12 para 13.
 
