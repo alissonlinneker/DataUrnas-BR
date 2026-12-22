@@ -20,7 +20,8 @@ bus
   vira alerta.
 
 Saída em data/versoes/2026/t2/ (ignorada pelo git):
-  totais/<abr>/<dg>_<hg>_<idg>.json.gz, totais/indice.jsonl
+  totais/<abr>/<dg>_<hg>_<idg>.json.gz, totais/indice.jsonl (com _<sha256[:12]>
+  no nome se outro corpo já ocupar esse nome)
   bus/parts/*.parquet (aux, BU e votos por versão), bus/estado.jsonl
   alertas.jsonl (uma linha por alerta, também no log)
 
@@ -115,14 +116,15 @@ def resumo_totais(d: dict) -> dict:
 
 
 def regressoes(ant: dict, novo: dict) -> list[str]:
-    """Quedas entre duas versões da mesma abrangência (deveriam só subir)."""
+    """Quedas entre duas versões da mesma abrangência (deveriam só subir).
+    Campo ou candidato que some da versão nova conta como queda (-> None)."""
     out = []
     for k in ("st", "tv", "vb", "tvn"):
-        if ant.get(k) is not None and novo.get(k) is not None and novo[k] < ant[k]:
-            out.append(f"{k}: {ant[k]} -> {novo[k]}")
+        if ant.get(k) is not None and (novo.get(k) is None or novo[k] < ant[k]):
+            out.append(f"{k}: {ant[k]} -> {novo.get(k)}")
     for n, q in (ant.get("cand") or {}).items():
         q2 = (novo.get("cand") or {}).get(n)
-        if q2 is not None and q2 < q:
+        if q2 is None or q2 < q:
             out.append(f"candidato {n}: {q} -> {q2}")
     return out
 
@@ -154,7 +156,15 @@ class Totais:
         nome = f"{(r['dg'] or '').replace('/', '')}_{(r['hg'] or '').replace(':', '')}_{r['idg']}"
         sub = self.dir / abr
         sub.mkdir(exist_ok=True)
-        (sub / f"{nome}.json.gz").write_bytes(gzip.compress(body, 6))
+        destino = sub / f"{nome}.json.gz"
+        if destino.exists() and gzip.decompress(destino.read_bytes()) != body:
+            # another body under the same date, time and idg: keep both. The
+            # usual name stays with the first one, read by linha_tempo_t2.py
+            # and verificar_jws.py
+            self.alertas.registrar("totais_mesma_idg_outro_corpo", abr=abr, idg=r["idg"],
+                                   sha256_novo=sha)
+            destino = sub / f"{nome}_{sha[:12]}.json.gz"
+        destino.write_bytes(gzip.compress(body, 6))
         if ant:
             quedas = regressoes(ant[1], r)
             if quedas:
@@ -361,16 +371,24 @@ class Bus:
         for (hv, nome), reg in list(self.estado.arqs.get(key, {}).items()):
             url = E.url_arquivo(uf, mun, zona, secao, hv, nome, **URL)
             h = await self.f.head(url)
-            self.cont["conferidos"] += 1
             if h is None:
+                self.cont["conferidos"] += 1
                 self.alertas.registrar("arquivo_removido", secao=key, hash=hv, nome=nome,
                                        md5=reg["md5"])
                 continue
             etag = (h.get("etag") or "").strip('"')
-            if not etag or "-" in etag or etag == reg["md5"]:
+            if not etag or "-" in etag:
+                self.cont["sem_md5"] = self.cont.get("sem_md5", 0) + 1
                 continue  # ETag de upload em partes não é o MD5: nada a comparar
+            self.cont["conferidos"] += 1
+            if etag == reg["md5"]:
+                continue
             raw = await self.f.get(url)
-            if raw is None or hashlib.md5(raw).hexdigest() == reg["md5"]:
+            if raw is None:
+                self.alertas.registrar("arquivo_alterado_indisponivel", secao=key, hash=hv,
+                                       nome=nome, md5=reg["md5"], etag_novo=etag)
+                continue
+            if hashlib.md5(raw).hexdigest() == reg["md5"]:
                 continue
             self.cont["alterados"] += 1
             sha = self._guardar(ident, reg["tipo"], raw, hash=hv, nome=nome,

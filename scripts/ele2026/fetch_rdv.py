@@ -508,6 +508,10 @@ async def run(args: argparse.Namespace) -> int:
                     secoes = await secoes_do_aux(f, uf, p)
             else:
                 secoes = await secoes_do_aux(f, uf, p)
+            if not secoes:
+                log.error("sem lista de seções para %s", uf)
+                erros.append(f"{uf}:sem_cs")
+                continue
             if refazer is not None:
                 secoes = [s for s in secoes
                           if E.secao_key(s["uf"], s["cd_mun"], s["zona"], s["secao"]) in refazer]
@@ -579,39 +583,47 @@ async def run(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 def _copiar(con, sel: str, dst: Path) -> list[str]:
-    """COPY para Parquet ZSTD; divide em _parteN se passar de 90 MB."""
-    for p in dst.parent.glob(f"{dst.stem}*.parquet"):
-        p.unlink()
+    """COPY para Parquet ZSTD; divide em _parteN se passar de 90 MB.
+
+    Os arquivos antigos só saem depois que os novos estão completos no disco."""
+    antigos = set(dst.parent.glob(f"{dst.stem}*.parquet"))
     tmp = f"{dst}.tmp"
     con.execute(f"COPY ({sel}) TO '{tmp}' (FORMAT PARQUET, COMPRESSION ZSTD)")
     tam = os.path.getsize(tmp)
     if tam <= LIMITE_BYTES:
         os.replace(tmp, dst)
+        for p in antigos - {dst}:
+            p.unlink()
         return [dst.name]
     os.remove(tmp)
     n = con.execute(f"SELECT count(*) FROM ({sel})").fetchone()[0]
     partes = -(-tam // ALVO_PARTE)
     por = -(-n // partes)
-    nomes = []
-    for i in range(partes):
-        p = dst.with_name(f"{dst.stem}_parte{i + 1}.parquet")
-        con.execute(f"COPY ({sel} LIMIT {por} OFFSET {i * por}) TO '{p}' "
+    novos = [dst.with_name(f"{dst.stem}_parte{i + 1}.parquet") for i in range(partes)]
+    for i, p in enumerate(novos):
+        con.execute(f"COPY ({sel} LIMIT {por} OFFSET {i * por}) TO '{p}.tmp' "
                     "(FORMAT PARQUET, COMPRESSION ZSTD)")
-        nomes.append(p.name)
+    for p in novos:
+        os.replace(f"{p}.tmp", p)
+    for p in antigos - set(novos):
+        p.unlink()
+    nomes = [p.name for p in novos]
     log.info("%s dividido em %d partes (%d MB)", dst.name, partes, tam >> 20)
     return nomes
 
 
 def consolidar(out: Path, base_votos: Optional[Path] = None,
                dst_auditoria: Optional[Path] = None,
-               auditoria_publicada: Optional[Path] = None, turno: int = 1) -> None:
+               auditoria_publicada: Optional[Path] = None, turno: int = 1) -> bool:
+    """Junta as partes nos Parquet finais e grava resumo.json. Devolve True só
+    se as 28 UFs estiverem presentes e não houver erro pendente."""
     import duckdb
 
     p = contexto_turno(turno)
     parts = out / "parts"
     if not any(parts.glob("secoes-*.parquet")):
         log.warning("nenhuma parte para consolidar")
-        return
+        return False
     con = duckdb.connect()
     con.execute(f"""CREATE TEMP TABLE s AS
         SELECT * FROM read_parquet('{parts / "secoes-*.parquet"}', union_by_name = true)
@@ -759,6 +771,9 @@ def consolidar(out: Path, base_votos: Optional[Path] = None,
             k = ln.split(":", 1)[0].strip()
             if k.count("/") == 3 and k not in feitas:
                 pendentes.add(k)
+            elif ln.strip() == f"{k}:sem_cs" and k not in por_uf:
+                pendentes.add(k)  # UF inteira sem lista de seções
+    ufs_faltando = sorted(set(TODAS_UFS) - set(por_uf))
     resumo = {
         "gerado_em": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "turno": p["turno"], "pleito": p["pleito"], "eleicao": p["eleicao"],
@@ -813,12 +828,17 @@ def consolidar(out: Path, base_votos: Optional[Path] = None,
         "n_divergencias_rdv": len(divergencias),
         "divergencias_rdv": divergencias[:500],
         "erros_pendentes": len(pendentes),
+        "ufs_faltando": ufs_faltando,
         "execucoes": execucoes,
     }
     (out / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1,
                                                 default=str), encoding="utf-8")
     log.info("consolidado: %d seções, %d divergências RDV, arquivos %s",
              totais.get("secoes", 0), len(divergencias), arquivos)
+    if pendentes or ufs_faltando:
+        log.warning("incompleto: %d erros pendentes, UFs faltando: %s", len(pendentes),
+                    ufs_faltando)
+    return not pendentes and not ufs_faltando
 
 
 def consolidar_auditoria(con, parts: Path, dst: Path, publicada: Optional[Path],
@@ -983,6 +1003,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
         if getattr(a, k) is None:
             setattr(a, k, v)
     a.ufs = [u.strip().lower() for u in a.ufs.split(",") if u.strip()]
+    if not a.ufs:
+        ap.error("--ufs sem nenhuma UF")
     return a
 
 
@@ -1005,7 +1027,8 @@ if __name__ == "__main__":
     args = parse_args()
     configurar_log(args.log)
     if args.so_consolidar:
-        consolidar(Path(args.saida), Path(args.base_votos), Path(args.saida_auditoria),
-                   Path(args.auditoria_publicada), args.turno)
-        sys.exit(0)
+        completo = consolidar(Path(args.saida), Path(args.base_votos),
+                              Path(args.saida_auditoria), Path(args.auditoria_publicada),
+                              args.turno)
+        sys.exit(0 if completo else 2)
     sys.exit(asyncio.run(run(args)))

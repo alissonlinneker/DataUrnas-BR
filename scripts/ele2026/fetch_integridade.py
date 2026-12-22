@@ -194,7 +194,9 @@ class Writer:
             self.issues.append(dict(zip(
                 ("secao_id", "codigo", "severidade", "descricao", "base_legal", "detalhes"),
                 i, strict=True)))
-        self.keys.append(key)
+        # sem_arquivos may be a passing 404 of the aux.json: the row is written but
+        # the section stays out of the checkpoint, so the next run tries again
+        self.keys.append("" if sec["status_secao"] == "sem_arquivos" else key)
         if len(self.keys) >= self.lote:
             self.flush()
 
@@ -218,7 +220,7 @@ class Writer:
             pq.write_table(t, tmp, compression="zstd")
             tmp.replace(dst)
         with open(self.ckpt, "a", encoding="utf-8") as fh:
-            fh.write("\n".join(self.keys) + "\n")
+            fh.write("".join(f"{k}\n" for k in self.keys if k))
             fh.flush()
             os.fsync(fh.fileno())
         log.info("lote %s gravado: %d seções, %d arquivos", lote, len(self.keys),
@@ -370,6 +372,8 @@ async def run(args: argparse.Namespace) -> int:
                         continue
                     for d in r["divergencias"]:
                         divs.registrar(d)
+                    if r["secao"]["status_secao"] == "sem_arquivos":
+                        erros.append(f"{key}:sem_arquivos ({r['secao']['motivo']})")
                     w.add(key, r["secao"], r["linhas"], r.get("secao_log"),
                           r.get("issues"))
                     n_uf += 1
@@ -406,9 +410,10 @@ async def run(args: argparse.Namespace) -> int:
 
 
 def _escrever_uf(con, uf: str, out: Path) -> list[str]:
-    """Grava arquivos_<uf>.parquet; divide em partes se passar de 90 MB."""
-    for p in out.glob(f"arquivos_{uf}*.parquet"):
-        p.unlink()
+    """Grava arquivos_<uf>.parquet; divide em partes se passar de 90 MB.
+
+    Os arquivos antigos só saem depois que os novos estão completos no disco."""
+    antigos = set(out.glob(f"arquivos_{uf}*.parquet"))
     dst = out / f"arquivos_{uf}.parquet"
     sel = (f"SELECT * EXCLUDE (_lote) FROM a WHERE uf = '{uf}' "
            "ORDER BY cd_mun, zona, secao, data_hora_tse, nome")
@@ -416,17 +421,22 @@ def _escrever_uf(con, uf: str, out: Path) -> list[str]:
     tam = os.path.getsize(f"{dst}.tmp")
     if tam <= LIMITE_BYTES:
         os.replace(f"{dst}.tmp", dst)
+        for p in antigos - {dst}:
+            p.unlink()
         return [dst.name]
     os.remove(f"{dst}.tmp")
     n = con.execute(f"SELECT count(*) FROM a WHERE uf = '{uf}'").fetchone()[0]
     partes = -(-tam // ALVO_PARTE)
     por = -(-n // partes)
-    nomes = []
-    for i in range(partes):
-        p = out / f"arquivos_{uf}_parte{i + 1}.parquet"
-        con.execute(f"COPY ({sel} LIMIT {por} OFFSET {i * por}) TO '{p}' "
+    novos = [out / f"arquivos_{uf}_parte{i + 1}.parquet" for i in range(partes)]
+    for i, p in enumerate(novos):
+        con.execute(f"COPY ({sel} LIMIT {por} OFFSET {i * por}) TO '{p}.tmp' "
                     "(FORMAT PARQUET, COMPRESSION ZSTD)")
-        nomes.append(p.name)
+    for p in novos:
+        os.replace(f"{p}.tmp", p)
+    for p in antigos - set(novos):
+        p.unlink()
+    nomes = [p.name for p in novos]
     log.info("arquivos_%s dividido em %d partes (%d MB no total)", uf, partes, tam >> 20)
     return nomes
 
@@ -472,9 +482,10 @@ def consolidar_auditoria(con, out: Path, dst_dir: Path, prefixo_id: str = "1T/")
     return {"secoes_log": int(n_log), "issues_por_codigo": por_codigo}
 
 
-def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) -> None:
+def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) -> bool:
     """Junta as partes (mantendo o lote mais recente de cada seção) nos
-    Parquet finais e grava resumo.json."""
+    Parquet finais e grava resumo.json. Devolve True só se as 28 UFs estiverem
+    presentes e não houver erro pendente."""
     import duckdb
 
     p = E.parametros_turno(turno)
@@ -482,7 +493,7 @@ def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) 
     parts = out / "parts"
     if not any(parts.glob("secoes-*.parquet")):
         log.warning("nenhuma parte para consolidar")
-        return
+        return False
     con = duckdb.connect()
     con.execute(f"""
         CREATE TEMP TABLE s AS
@@ -578,7 +589,10 @@ def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) 
             k = ln.split(":", 1)[0].strip()
             if k.count("/") == 3 and k not in feitas:
                 pendentes.add(k)
+            elif ln.strip() == f"{k}:sem_cs" and k not in ufs:
+                pendentes.add(k)  # UF inteira sem lista de seções
     erros_pend = len(pendentes)
+    ufs_faltando = sorted(set(TODAS_UFS) - set(ufs))
     resumo = {
         "gerado_em": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "pleito": p["pleito"], "ciclo": p["ciclo"],
@@ -614,6 +628,7 @@ def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) 
         "divergencias_por_categoria": por_categoria,
         "divergencias": divergencias,
         "erros_pendentes": erros_pend,
+        "ufs_faltando": ufs_faltando,
         "auditoria_bu_log": auditoria,
         "execucoes": execucoes,
     }
@@ -621,6 +636,9 @@ def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) 
                                      encoding="utf-8")
     log.info("consolidado: secoes.parquet (%d seções), %d arquivos Parquet por UF, "
              "%d divergências", totais["secoes"], len(arquivos_parquet), len(divergencias))
+    if erros_pend or ufs_faltando:
+        log.warning("incompleto: %d erros pendentes, UFs faltando: %s", erros_pend, ufs_faltando)
+    return not erros_pend and not ufs_faltando
 
 
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
@@ -672,6 +690,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     if a.log is None:
         a.log = str(ROOT / "data" / f"{p['prefixo_log']}integridade.log")
     a.ufs = [u.strip().lower() for u in a.ufs.split(",") if u.strip()]
+    if not a.ufs:
+        ap.error("--ufs sem nenhuma UF")
     return a
 
 
@@ -694,6 +714,6 @@ if __name__ == "__main__":
     args = parse_args()
     configurar_log(args.log)
     if args.so_consolidar:
-        consolidar(Path(args.saida), Path(args.saida_auditoria), args.turno)
-        sys.exit(0)
+        sys.exit(0 if consolidar(Path(args.saida), Path(args.saida_auditoria), args.turno)
+                 else 2)
     sys.exit(asyncio.run(run(args)))
