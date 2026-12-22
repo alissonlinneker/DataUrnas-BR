@@ -1,13 +1,14 @@
 """Análise em lote de todas as seções baixadas."""
 
 import logging
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Optional
 
-from ..config import ELECTIONS, RAW_DIR
-from ..models import BoletimUrna, Issue, IssueSeverity, TipoVoto
-from ..parsers.bu import BUParser
+from ..config import ELE2026, ELECTIONS, RAW_DIR
+from ..models import BoletimUrna, Fase, Issue, IssueSeverity, TipoVoto
+from ..parsers.bu import BUParseError, BUParser
 from ..parsers.log import LogParser
 from ..parsers.signature import SignatureParser
 from .integrity import ConsistencyAnalyzer, IntegrityAnalyzer
@@ -24,7 +25,36 @@ _PLEITO_DATAS = {
     "452": "06/10/2024",
     "453": "27/10/2024",
     "3220": "04/10/2026",
+    "3221": "25/10/2026",
 }
+
+# Pleito prefix of the file name: "o00406-9701..." (2022) or "o03221ac0100..." (2026)
+_PLEITO_NOME = re.compile(r"^o0*(\d+)(?=[-a-z])")
+
+_PLEITOS_2026 = {ELE2026["pleito_1t"], ELE2026["pleito_2t"]}
+
+MENSAGEM_2026 = (
+    "Os arquivos de 2026 não são tratados por este comando: a base e as pastas de "
+    "data/raw identificam a seção só por turno, UF, município, zona e seção, e 2026 "
+    "se misturaria com 2022. Use os scripts de scripts/ele2026/: fetch_resultados.py, "
+    "fetch_secoes.py, versionar_t2.py e fetch_integridade.py (ver docs/dados-2026.md)."
+)
+
+
+def _recusar_mistura(bu_files: list[Path]) -> None:
+    """Raise ValueError if any BU belongs to 2026 or if there is more than one year.
+
+    The section id has no year, so the sections of two elections would collide.
+    """
+    pleitos = {BatchAnalyzer.extract_pleito_from_filename(f) for f in bu_files}
+    if pleitos & _PLEITOS_2026:
+        raise ValueError(MENSAGEM_2026)
+    anos = {_PLEITO_DATAS[p][-4:] for p in pleitos if p in _PLEITO_DATAS}
+    if len(anos) > 1:
+        raise ValueError(
+            f"Há arquivos de mais de uma eleição na mesma pasta ({', '.join(sorted(anos))}): "
+            "a base identifica a seção só por turno, UF, município, zona e seção, e elas se "
+            "misturariam. Use uma pasta e um banco por eleição.")
 
 
 def _pleito_turnos() -> dict[str, int]:
@@ -40,6 +70,19 @@ def _pleito_turnos() -> dict[str, int]:
 
 def _soma_tipo(votos, tipo: TipoVoto) -> int:
     return sum(v.quantidade for v in votos if v.tipo_voto == tipo)
+
+
+def aptos_da_secao(eleicoes: list[dict]) -> int:
+    """Eligible voters of the section: those of the election that has President.
+
+    Voters in transit may be eligible for President only, so the state
+    election of the same BU has fewer of them, and the order of the elections
+    in the file is not fixed. Without President, the largest value is used.
+    """
+    for eleicao in eleicoes:
+        if any(cargo["codigo"] == 1 for cargo in eleicao["cargos"]):
+            return eleicao["aptos"]
+    return max((eleicao["aptos"] for eleicao in eleicoes), default=0)
 
 
 def _tag_issues(issues: list[Issue], result: dict) -> list[Issue]:
@@ -77,13 +120,18 @@ class BatchAnalyzer:
         return sorted(sections)
 
     def find_bu_files(self, uf: Optional[str] = None) -> list[Path]:
-        """Encontra todos os arquivos BU individuais (um por turno/secao)."""
+        """Encontra todos os arquivos BU individuais (um por turno/secao).
+
+        Raises ValueError for 2026 files and for a folder with more than one
+        election year.
+        """
         base = self._raw_dir
         if uf:
             base = base / uf.lower()
 
         bu_files = sorted(base.rglob("*.bu"))
         bu_files.extend(sorted(base.rglob("*-bu.dat")))
+        _recusar_mistura(bu_files)
         return bu_files
 
     @staticmethod
@@ -92,12 +140,10 @@ class BatchAnalyzer:
 
         Ex: 'o00406-9701200170097.bu' -> '406'
             'o00407-9701200170097.bu' -> '407'
+            'o03221ac0100700090001-bu.dat' -> '3221'
         """
-        name = bu_path.name
-        if name.startswith("o00"):
-            # Formato v1: o00{pleito}-{resto}.bu
-            return name[3:].split("-")[0]
-        return ""
+        m = _PLEITO_NOME.match(bu_path.name)
+        return m.group(1) if m else ""
 
     @staticmethod
     def pleito_to_turno(pleito: str) -> int:
@@ -252,9 +298,9 @@ class BatchAnalyzer:
         self._analyze_log(section_dir, file_prefix, bu, turno_date, result)
 
         if self._verify_hashes:
-            result["issues"].extend(
-                _tag_issues(self._integrity.verify_section_hashes(section_dir), result)
-            )
+            # Only the signature of this BU: the other round has its own result
+            issues, _ = self._integrity.check_section_hashes(section_dir, file_prefix)
+            result["issues"].extend(_tag_issues(issues, result))
 
         return result
 
@@ -307,6 +353,9 @@ class BatchAnalyzer:
         """Executa parse() do BU, preenche result e roda as análises do BU."""
         try:
             bu = parse()
+            if bu.fase is not Fase.OFICIAL:
+                # Rehearsal and training files must never enter the totals
+                raise BUParseError(f"BU de fase não oficial: {bu.fase.name.lower()}")
         except Exception as e:
             logger.error("Erro ao parsear BU %s: %s", nome, e)
             result["issues"].append(
@@ -357,6 +406,7 @@ class BatchAnalyzer:
                     "legenda": legenda,
                 })
             result["bu"]["eleicoes"].append(el_info)
+        result["bu"]["aptos"] = aptos_da_secao(result["bu"]["eleicoes"])
 
         result["issues"].extend(_tag_issues(self._consistency.full_analysis(bu), result))
         result["issues"].extend(_tag_issues(self._statistical.analyze_bu(bu), result))
@@ -406,10 +456,24 @@ class BatchAnalyzer:
 
     def _analyze_log_com(self, analisar, nome: str, result: dict) -> None:
         """Executa analisar() (análise do log) e preenche result."""
+        erro = "nenhuma entrada legível do dia do turno"
         try:
             log_result = analisar()
         except Exception as e:
             logger.warning("Erro ao analisar log %s: %s", nome, e)
+            log_result = None
+            erro = f"{type(e).__name__}: {e}"[:300]
+        if log_result is None or not log_result["lido"]:
+            # log_events stays None: "not read" must not look like zero events
+            result["issues"].extend(_tag_issues([
+                Issue(
+                    codigo="E01",
+                    severidade=IssueSeverity.INFO,
+                    descricao="Log da urna não lido: horários, reinícios e votos no log desconhecidos",
+                    uf="", municipio="", zona="", secao="",
+                    detalhes={"arquivo": nome, "erro": erro},
+                )
+            ], result))
             return
 
         events = log_result["events"]
@@ -474,11 +538,10 @@ class BatchAnalyzer:
         # Votos e eleitores (corrigido: sem double-counting)
         bu_info = section_result.get("bu")
         if bu_info:
-            # Aptos: pegar da primeira eleição (e o mesmo caderno)
+            # Aptos: da eleição de Presidente (ver aptos_da_secao)
             eleicoes = bu_info.get("eleicoes", [])
             if eleicoes:
-                # Usar aptos da primeira eleição (mesmo caderno para todos os cargos)
-                results["eleitores_por_uf"][uf]["aptos"] += eleicoes[0]["aptos"]
+                results["eleitores_por_uf"][uf]["aptos"] += bu_info["aptos"]
                 results["eleitores_por_uf"][uf]["secoes"] += 1
 
                 # Comparecimento: usar o maior valor de comparecimento

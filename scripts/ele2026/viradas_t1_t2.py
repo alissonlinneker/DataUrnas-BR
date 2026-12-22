@@ -483,6 +483,18 @@ def _dp(p: pd.Series) -> float:
     return float(np.sqrt((p * (1 - p)).sum()))
 
 
+def _dp_municipio(g: pd.DataFrame, lider: str, virada: str) -> float | None:
+    """Standard deviation of (observed - expected) flips with municipalities as the unit.
+
+    Sections of one municipality move together, so `_dp`, which treats them as
+    independent, is too small. This one still leaves out the error of the 2022 model
+    itself: it says how much the total depends on which municipalities are in it."""
+    x = g[(g["lider_1"] == lider) & g["p_virada"].notna()]
+    d = ((x["virada"] == virada) - x["p_virada"]).groupby([x["uf"], x["cd_mun"]]).sum()
+    k = len(d)
+    return float(np.sqrt(k / (k - 1) * ((d - d.mean()) ** 2).sum())) if k > 1 else None
+
+
 def resumir_grupo(g: pd.DataFrame) -> dict:
     n = len(g)
     lid22 = int((g["lider_1"] == "22").sum())
@@ -501,6 +513,8 @@ def resumir_grupo(g: pd.DataFrame) -> dict:
         "esperado_13_22": _r(g.loc[g["lider_1"] == "13", "p_virada"].sum(), 1),
         "esperado_22_13_dp": _r(_dp(g.loc[g["lider_1"] == "22", "p_virada"]), 1),
         "esperado_13_22_dp": _r(_dp(g.loc[g["lider_1"] == "13", "p_virada"]), 1),
+        "diferenca_22_13_dp_municipio": _r(_dp_municipio(g, "22", "22->13"), 1),
+        "diferenca_13_22_dp_municipio": _r(_dp_municipio(g, "13", "13->22"), 1),
         "esperado_faixa_22_13": _r(g.loc[g["lider_1"] == "22", "p_faixa"].sum(), 1),
         "esperado_faixa_13_22": _r(g.loc[g["lider_1"] == "13", "p_faixa"].sum(), 1),
         "margem_viradas_media": _r(vir["margem_t1"].mean() if len(vir) else None, 2),

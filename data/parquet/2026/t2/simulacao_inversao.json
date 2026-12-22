@@ -15,11 +15,22 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 4.4,
-      "swing_medio_pp": 4.684,
-      "swing_dp_pp": 2.605,
-      "secoes_z_maior_4": 667,
-      "secoes_z_maior_6": 86,
-      "curtose_excesso": 1.83
+      "dp_da_troca_pp": 0.598,
+      "dp_que_sobraria_pp": 2.292,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.103,
+        "swing_dp_pp": 2.584,
+        "secoes_z_maior_4": 666,
+        "secoes_z_maior_6": 86,
+        "curtose_excesso": 1.84
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.805,
+        "swing_dp_pp": 2.287,
+        "secoes_z_maior_4": 664,
+        "secoes_z_maior_6": 82,
+        "curtose_excesso": 1.92
+      }
     },
     {
       "cenario": "50% das seções, sorteadas",
@@ -27,11 +38,22 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 8.9,
-      "swing_medio_pp": 4.685,
-      "swing_dp_pp": 3.221,
-      "secoes_z_maior_4": 125,
-      "secoes_z_maior_6": 16,
-      "curtose_excesso": 0.18
+      "dp_da_troca_pp": 1.991,
+      "dp_que_sobraria_pp": 1.282,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.103,
+        "swing_dp_pp": 3.211,
+        "secoes_z_maior_4": 151,
+        "secoes_z_maior_6": 27,
+        "curtose_excesso": 0.29
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.806,
+        "swing_dp_pp": 2.29,
+        "secoes_z_maior_4": 669,
+        "secoes_z_maior_6": 84,
+        "curtose_excesso": 1.96
+      }
     },
     {
       "cenario": "25% das seções, sorteadas",
@@ -39,11 +61,22 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 17.8,
-      "swing_medio_pp": 4.684,
-      "swing_dp_pp": 4.181,
-      "secoes_z_maior_4": 1008,
-      "secoes_z_maior_6": 17,
-      "curtose_excesso": 0.23
+      "dp_da_troca_pp": 3.341,
+      "dp_que_sobraria_pp": null,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.105,
+        "swing_dp_pp": 4.181,
+        "secoes_z_maior_4": 1773,
+        "secoes_z_maior_6": 25,
+        "curtose_excesso": 0.4
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.805,
+        "swing_dp_pp": 2.297,
+        "secoes_z_maior_4": 715,
+        "secoes_z_maior_6": 90,
+        "curtose_excesso": 1.85
+      }
     },
     {
       "cenario": "10% das seções, sorteadas",
@@ -51,11 +84,22 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 44.5,
-      "swing_medio_pp": 4.682,
-      "swing_dp_pp": 6.237,
-      "secoes_z_maior_4": 43079,
-      "secoes_z_maior_6": 32998,
-      "curtose_excesso": 6.2
+      "dp_da_troca_pp": 5.735,
+      "dp_que_sobraria_pp": null,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.102,
+        "swing_dp_pp": 6.259,
+        "secoes_z_maior_4": 45749,
+        "secoes_z_maior_6": 31538,
+        "curtose_excesso": 6.56
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.805,
+        "swing_dp_pp": 2.32,
+        "secoes_z_maior_4": 695,
+        "secoes_z_maior_6": 85,
+        "curtose_excesso": 1.79
+      }
     },
     {
       "cenario": "5% das seções, sorteadas",
@@ -63,11 +107,22 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 89.0,
-      "swing_medio_pp": 4.689,
-      "swing_dp_pp": 8.659,
-      "secoes_z_maior_4": 24816,
-      "secoes_z_maior_6": 23391,
-      "curtose_excesso": 18.87
+      "dp_da_troca_pp": 8.302,
+      "dp_que_sobraria_pp": null,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.103,
+        "swing_dp_pp": 8.667,
+        "secoes_z_maior_4": 25492,
+        "secoes_z_maior_6": 24626,
+        "curtose_excesso": 19.47
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.804,
+        "swing_dp_pp": 2.356,
+        "secoes_z_maior_4": 555,
+        "secoes_z_maior_6": 71,
+        "curtose_excesso": 1.8
+      }
     },
     {
       "cenario": "1% das seções, sorteadas",
@@ -80,16 +135,45 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 17.8,
-      "swing_medio_pp": 4.745,
-      "swing_dp_pp": 3.479,
-      "secoes_z_maior_4": 1356,
-      "secoes_z_maior_6": 34,
-      "curtose_excesso": 1.16
+      "dp_da_troca_pp": 3.291,
+      "dp_que_sobraria_pp": null,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.02,
+        "swing_dp_pp": 4.676,
+        "secoes_z_maior_4": 3391,
+        "secoes_z_maior_6": 147,
+        "curtose_excesso": 2.14
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.869,
+        "swing_dp_pp": 2.345,
+        "secoes_z_maior_4": 677,
+        "secoes_z_maior_6": 83,
+        "curtose_excesso": 1.84
+      }
     },
     {
       "cenario": "10% das seções mais favoráveis ao 13 no 1º turno",
       "secoes_alteradas": 49801,
-      "viavel": false
+      "viavel": true,
+      "votos_movidos": 2215096,
+      "votos_por_secao_alterada": 44.5,
+      "dp_da_troca_pp": 6.022,
+      "dp_que_sobraria_pp": null,
+      "so_no_2_turno": {
+        "swing_medio_pp": 0.903,
+        "swing_dp_pp": 7.085,
+        "secoes_z_maior_4": 31347,
+        "secoes_z_maior_6": 11104,
+        "curtose_excesso": 5.37
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.887,
+        "swing_dp_pp": 2.351,
+        "secoes_z_maior_4": 683,
+        "secoes_z_maior_6": 85,
+        "curtose_excesso": 1.87
+      }
     },
     {
       "cenario": "só o Nordeste",
@@ -97,11 +181,45 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 15.7,
-      "swing_medio_pp": 4.632,
-      "swing_dp_pp": 3.538,
-      "secoes_z_maior_4": 699,
-      "secoes_z_maior_6": 68,
-      "curtose_excesso": 1.58
+      "dp_da_troca_pp": 2.924,
+      "dp_que_sobraria_pp": null,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.106,
+        "swing_dp_pp": 4.219,
+        "secoes_z_maior_4": 616,
+        "secoes_z_maior_6": 79,
+        "curtose_excesso": 1.76
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.855,
+        "swing_dp_pp": 2.34,
+        "secoes_z_maior_4": 726,
+        "secoes_z_maior_6": 92,
+        "curtose_excesso": 2.02
+      }
+    },
+    {
+      "cenario": "só o Sudeste",
+      "secoes_alteradas": 203237,
+      "viavel": true,
+      "votos_movidos": 2215096,
+      "votos_por_secao_alterada": 10.9,
+      "dp_da_troca_pp": 2.249,
+      "dp_que_sobraria_pp": 0.745,
+      "so_no_2_turno": {
+        "swing_medio_pp": 1.126,
+        "swing_dp_pp": 2.964,
+        "secoes_z_maior_4": 696,
+        "secoes_z_maior_6": 88,
+        "curtose_excesso": 1.83
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.774,
+        "swing_dp_pp": 2.254,
+        "secoes_z_maior_4": 683,
+        "secoes_z_maior_6": 89,
+        "curtose_excesso": 2.07
+      }
     },
     {
       "cenario": "25% menores seções",
@@ -109,11 +227,22 @@
       "viavel": true,
       "votos_movidos": 2215096,
       "votos_por_secao_alterada": 17.5,
-      "swing_medio_pp": 5.365,
-      "swing_dp_pp": 5.21,
-      "secoes_z_maior_4": 11507,
-      "secoes_z_maior_6": 194,
-      "curtose_excesso": 1.35
+      "dp_da_troca_pp": 4.644,
+      "dp_que_sobraria_pp": null,
+      "so_no_2_turno": {
+        "swing_medio_pp": 0.403,
+        "swing_dp_pp": 5.526,
+        "secoes_z_maior_4": 6151,
+        "secoes_z_maior_6": 124,
+        "curtose_excesso": 1.11
+      },
+      "nos_dois_turnos": {
+        "swing_medio_pp": 2.794,
+        "swing_dp_pp": 2.267,
+        "secoes_z_maior_4": 444,
+        "secoes_z_maior_6": 45,
+        "curtose_excesso": 1.15
+      }
     }
   ]
 }

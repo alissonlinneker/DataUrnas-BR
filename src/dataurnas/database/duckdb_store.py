@@ -1,6 +1,7 @@
 """Camada de persistência DuckDB para dados eleitorais."""
 
 import logging
+import os
 from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Optional
@@ -145,6 +146,21 @@ class DuckDBStore:
     def existing_ids(self) -> set[str]:
         """IDs de seções já presentes no banco."""
         return {r[0] for r in self._conn.execute("SELECT id FROM secoes").fetchall()}
+
+    def ids_completos(self) -> set[str]:
+        """IDs that an incremental load can skip.
+
+        Leaves out sections whose BU was not decoded (E02) and sections with
+        turnout but no vote in the log, which is what a missing or unreadable
+        log looks like (NULL now, 0 in databases built before that). A folder
+        downloaded without logs is therefore parsed again on every load.
+        """
+        return {r[0] for r in self._conn.execute(
+            "SELECT id FROM secoes "
+            "WHERE NOT (COALESCE(votos_log, 0) = 0 AND COALESCE(comparecimento, 0) > 0) "
+            "AND id NOT IN (SELECT secao_id FROM issues "
+            "WHERE codigo = 'E02' AND secao_id IS NOT NULL)"
+        ).fetchall()}
 
     def insert_rows(self, batch: Iterable[SectionRows]) -> int:
         """Insere (ou substitui) um lote de seções em uma única transação.
@@ -293,15 +309,45 @@ class DuckDBStore:
     def build_from_raw(
         self, raw_dir: Path = RAW_DIR, batch_size: int = 500, verify_hashes: bool = False,
     ) -> int:
-        """Popula o banco do zero re-analisando todos os dados brutos."""
+        """Popula o banco do zero re-analisando todos os dados brutos.
+
+        The new database is built in a side file that replaces the current one
+        only when it is complete, so an empty raw folder or an interrupted run
+        never destroys the existing data. Raises ValueError if no BU could be
+        decoded or if find_bu_files refuses raw_dir (2026 or mixed elections).
+        """
         from ..analyzer.batch import BatchAnalyzer
 
-        self.clear()
         analyzer = BatchAnalyzer(raw_dir=raw_dir, verify_hashes=verify_hashes)
         bu_files = analyzer.find_bu_files()
+        if not bu_files:
+            raise ValueError(f"nenhum arquivo BU em {raw_dir}; o banco atual foi mantido")
         logger.info("Processando %d arquivos BU para DuckDB...", len(bu_files))
-        _, erros = self.build_from_bu_files(analyzer, bu_files, batch_size=batch_size)
-        self.registrar_verificacao_hashes(analyzer.verify_hashes)
+
+        novo_path = self._db_path.with_name(self._db_path.name + ".rebuild")
+        novo_wal = novo_path.with_name(novo_path.name + ".wal")
+        for sobra in (novo_path, novo_wal):  # left by an interrupted run
+            sobra.unlink(missing_ok=True)
+        try:
+            with DuckDBStore(novo_path) as novo:
+                gravados, erros = novo.build_from_bu_files(
+                    analyzer, bu_files, batch_size=batch_size)
+                novo.registrar_verificacao_hashes(analyzer.verify_hashes)
+                # A section with an undecoded BU (E02) is stored too, without turnout
+                decodificados = novo.query(
+                    "SELECT COUNT(*) AS n FROM secoes WHERE comparecimento > 0")[0]["n"]
+            if not decodificados:
+                raise ValueError(
+                    f"nenhum BU decodificado ({gravados} seções, {erros} erros); "
+                    "o banco atual foi mantido")
+            self._conn.close()
+            try:
+                os.replace(novo_path, self._db_path)
+            finally:
+                self._conn = duckdb.connect(str(self._db_path))
+        finally:
+            for sobra in (novo_path, novo_wal):
+                sobra.unlink(missing_ok=True)
 
         count, t1, t2 = self._contagem_turnos()
         logger.info("DuckDB populado: %d seções (1T: %d, 2T: %d, %d erros)",
@@ -311,7 +357,11 @@ class DuckDBStore:
     def build_incremental(
         self, raw_dir: Path = RAW_DIR, batch_size: int = 500, verify_hashes: bool = False,
     ) -> int:
-        """Compila apenas BUs novos (não presentes no banco), sem reparsear os demais."""
+        """Compila apenas BUs novos (não presentes no banco), sem reparsear os demais.
+
+        Sections stored without a readable BU or log are compiled again (see
+        ids_completos).
+        """
         from ..analyzer.batch import BatchAnalyzer
 
         existing = self.existing_ids()
@@ -319,7 +369,7 @@ class DuckDBStore:
         analyzer = BatchAnalyzer(raw_dir=raw_dir, verify_hashes=verify_hashes)
         bu_files = analyzer.find_bu_files()
         gravados, erros = self.build_from_bu_files(
-            analyzer, bu_files, batch_size=batch_size, skip_ids=existing,
+            analyzer, bu_files, batch_size=batch_size, skip_ids=self.ids_completos(),
         )
         self.registrar_verificacao_hashes(
             analyzer.verify_hashes, incremental=True, secoes_anteriores=len(existing),

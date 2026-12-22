@@ -17,6 +17,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Assinatura de software descrita como da família Dilithium, nível 5, porque o teste não separa o Dilithium5 do ML-DSA-87.
 - Relatório do CE no Teste de Integridade: retirada uma menção a risco de fraude que vinha de reconhecimento de texto e não pôde ser conferida.
 - Ordem de envio: os "vales" de 2022 eram atribuídos a lotes de um mesmo município. Eram efeito do desempate por UF e município entre seções do mesmo segundo. As janelas de 10 e 30 minutos passam a ser publicadas.
+- Comparecimento entre turnos: 2026 teve mais quedas fortes que 2022 (42 contra 18 seções com 30 pontos ou mais), e não menos. O texto anterior usava os aptos errados de 2022.
 - Virada e probabilidades: a chance de virada pela margem do 1º turno passa de "perto de 50%" para 30% a 48%, conforme o modelo.
 - Cenários de inversão: o "mínimo de urnas" usava a média por urna. O mínimo real é 8.478 urnas com 100% dos votos trocados (antes 17.210) e 18.071 com 50% (antes 34.419).
 - Biometria: o controle de 2022 do voto sem digital deixava de fora os liberados à mão. A parcela de 2022 passa de 16,00% e 16,07% para 24,7% e 24,1%. O limite de 200 mil votos passa a valer só para inserção concentrada em 20% das seções.
@@ -30,9 +31,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Referência oficial do 2º turno de 2022: válidos 118.552.353 (antes 118.556.778), brancos 1.769.678 (antes 1.958.988), nulos 3.930.765 (antes 3.736.630) e abstenção 32.200.558 (antes 32.201.215). Nenhuma página exibia esses campos.
 - Painel de 2022: a página de reinícios não falha mais em recorte pequeno, os municípios aparecem com nome e o cache em disco é refeito quando o banco muda.
 - Painel: o veredicto de 2026 mostra o prazo de 07/01/2027 e o mesmo texto do documento, com teste que compara os dois.
-- Eleitorado de 2022 por seção: vinha da primeira eleição do BU, e não da de Presidente. Em 19.153 seções do 1º turno faltavam 201.149 eleitores em trânsito. O comparecimento de 2022 passa de 79,3% para 79,2%; em relação a 2026, são 12 UFs em alta, 12 em queda e 3 estáveis (antes 11, 14 e 2). A coluna de aptos da base distribuída (`data/parquet/secoes.parquet`) foi corrigida, com a abstenção que depende dela; votos e comparecimento não mudam. `scripts/ele2022/corrigir_aptos.py` recalcula os números sem baixar nada.
+- Eleitorado de 2022 por seção: vinha da primeira eleição do BU, e não da de Presidente. Em 19.153 seções do 1º turno faltavam 201.149 eleitores em trânsito. O comparecimento de 2022 passa de 79,3% para 79,2%; em relação a 2026, são 12 UFs em alta, 12 em queda e 3 estáveis (antes 11, 14 e 2). A coluna de aptos da base distribuída (`data/parquet/secoes.parquet`) foi corrigida, com a abstenção que depende dela; votos e comparecimento não mudam. `scripts/ele2022/corrigir_aptos.py` recalcula os números sem baixar nada; para comparar com os valores antigos, aponte `--dados` para uma cópia com o `secoes.parquet` do commit `0c99507`.
 - Log de 2022 com troca de urna: o leitor do 7z abria só um arquivo do pacote e ignorava o log da urna substituída. Agora lê todos, como já fazia em 2026. A base de 2022 distribuída ainda não foi refeita: 19.354 seções aparecem com 0 voto no log, os reinícios de 2022 estão subestimados e as divergências A03 superestimadas. Votos não mudam.
-- Log ilegível passa a gerar E01, e os campos do log ficam nulos em vez de zero.
+- Log ilegível, ou sem nenhuma linha do dia do turno, passa a gerar E01, e os campos do log ficam nulos em vez de zero.
 - Verificação de hashes por pasta: confere os dois turnos, e assinatura ausente ou ilegível gera E01 em vez de aprovação. O comando informa quantos arquivos conferiu.
 - `verificar_vsc`: arquivo listado só na parte de software da assinatura deixa de contar como assinado; bytes fora da estrutura são apontados; chave Ed521 de ordem baixa é recusada.
 - BU de simulado ou treinamento era lido como oficial; agora fica fora dos totais, com E02.
@@ -60,6 +61,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Cadeia de confiança (`docs/cadeia-de-confianca-2026.md`) e mapa de verificações (`docs/mapa-verificacoes-2026.md`).
 - Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
 - Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
+- Limites de detecção (`docs/limites-deteccao-2026.md`, `scripts/ele2026/poder_deteccao.py`): quais formatos de alteração os testes estatísticos enxergam e quais nenhum enxerga, com o 2º turno de 2022 contra o de 2026 na mesma seção.
 - Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
 - As pendências para o TSE passam de 12 para 13.
 

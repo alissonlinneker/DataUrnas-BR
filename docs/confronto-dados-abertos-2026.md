@@ -58,6 +58,7 @@ produto e conta como zero):
 | detalhe x `votacao_secao` | 1º e 2º | 499.206 / 499.205 | nominais, brancos, nulos | 0 |
 | BU na web x BU | 1º | 499.206 | aptos, comparecimento, abstenção, votos por candidato, brancos, nulos, total, número da urna, código de carga, abertura, encerramento, emissão do BU | 0 |
 | BU na web x BU (feito em 19/12/2026, seção 4.8) | 2º | 499.205 | aptos, comparecimento, votos no 13 e no 22, brancos, nulos, total, número da urna, código de carga, abertura, encerramento, emissão do BU | 0 |
+| BU na web x BU, biometria (feito em 22/12/2026, seção 3.5) | 1º e 2º | 497.895 / 497.897 | eleitores liberados pelo ano de nascimento | 0 |
 | correspondência efetivada x BU | 1º | 499.207 | número da urna, código de carga | 0 |
 | correspondência efetivada x BU (feito em 19/12/2026, seção 4.7) | 2º | 499.207 | número da urna, código de carga | 0 |
 
@@ -147,10 +148,24 @@ turno. Iguais ao segundo em 432.671 seções do 1º turno (86,7%; 486.873 com at
 5 s) e em 246.395 do 2º (49,4%; mediana da diferença de 1 s, máximo de 54.812 s).
 Não é tratado como divergência.
 
-O campo `QT_ELEI_BIOM_SEM_HABILITACAO` do BU na web não corresponde a nenhum
-campo de biometria do BU decodificado (igual ao comparecimento sem biometria em
-12.274 de 499.206 seções; soma de 8.342.249 contra 6.940.334) e ficou fora do
-confronto.
+### 3.5 Biometria do BU na web
+
+O campo `QT_ELEI_BIOM_SEM_HABILITACAO` do BU na web é igual a
+`qtdEleitoresHabilitadosPorBiografia` do BU assinado: eleitores com digital
+cadastrada que a urna não reconheceu e que foram liberados pelo ano de nascimento.
+
+| Turno | Seções com o detalhamento no BU | Iguais | Divergências | Soma nos dois |
+|---|---:|---:|---:|---:|
+| 1º | 497.895 | 497.895 | 0 | 8.342.249 |
+| 2º | 497.897 | 497.897 | 0 | 8.632.488 |
+
+No exterior (1.309 seções no 1º turno e 1.308 no 2º), o BU não traz o detalhamento e
+o produto traz zero, então não há o que comparar. O mesmo vale para 2 seções do
+Brasil no 1º turno.
+
+Correção de 22/12/2026: este texto dizia que o campo não correspondia a nenhum campo
+de biometria do BU. A comparação tinha sido feita com o campo errado (eleitores sem
+biometria cadastrada).
 
 ## 4. Correspondência urna x seção
 

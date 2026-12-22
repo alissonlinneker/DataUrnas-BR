@@ -1,5 +1,6 @@
 """Verificação de integridade: hashes SHA-512, assinaturas digitais."""
 
+import glob
 import logging
 from pathlib import Path
 
@@ -31,15 +32,46 @@ class IntegrityAnalyzer:
         Procura o arquivo de assinatura (.vscmr para V1) e verifica
         o SHA-512 de cada arquivo contra o hash armazenado.
         """
-        issues = []
+        return self.check_section_hashes(section_dir)[0]
 
+    def check_section_hashes(
+        self, section_dir: Path, file_prefix: str | None = None
+    ) -> tuple[list[Issue], int]:
+        """Same check, also returning how many files had their hash computed.
+
+        The folder may hold both rounds, so every signature file is checked.
+        file_prefix ("o00406-0100700090001") restricts it to one round. A
+        folder without a signature file yields E01: nothing was verified.
+        """
         # Encontrar arquivo de assinatura
-        sig_files = list(section_dir.glob("*.vscmr")) + list(section_dir.glob("*-vota.vsc"))
+        prefixo = glob.escape(file_prefix) if file_prefix else "*"
+        sig_files = sorted(section_dir.glob(f"{prefixo}.vscmr")) + \
+            sorted(section_dir.glob(f"{prefixo}-vota.vsc"))
         if not sig_files:
-            return issues  # Sem arquivo de assinatura para verificar
+            return [
+                Issue(
+                    codigo=CODIGO_NAO_VERIFICAVEL,
+                    severidade=IssueSeverity.INFO,
+                    descricao="Hashes não verificáveis: seção sem arquivo de assinatura",
+                    uf="",
+                    municipio="",
+                    zona="",
+                    secao="",
+                    detalhes={"diretorio": str(section_dir)},
+                )
+            ], 0
 
-        sig_file = sig_files[0]
+        issues: list[Issue] = []
+        conferidos = 0
+        for sig_file in sig_files:
+            novas, n = self._check_signature_file(sig_file, section_dir)
+            issues.extend(novas)
+            conferidos += n
+        return issues, conferidos
 
+    def _check_signature_file(self, sig_file: Path, section_dir: Path) -> tuple[list[Issue], int]:
+        """Issues and number of hashes computed for one signature file."""
+        issues = []
         try:
             results = self._sig_parser.verify_file_hashes(sig_file, section_dir)
         except Exception as e:
@@ -59,7 +91,7 @@ class IntegrityAnalyzer:
                     detalhes={"arquivo": str(sig_file), "erro": str(e)},
                 )
             )
-            return issues
+            return issues, 0
 
         for result in results:
             if not result.encontrado:
@@ -100,7 +132,7 @@ class IntegrityAnalyzer:
                     )
                 )
 
-        return issues
+        return issues, sum(r.encontrado for r in results)
 
 
 def votos_por_eleitor(nome_cargo, data_hora_emissao) -> int:

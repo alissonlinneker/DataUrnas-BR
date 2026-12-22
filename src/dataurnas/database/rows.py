@@ -39,6 +39,11 @@ def make_secao_id(turno: int, uf: str, municipio, zona, secao) -> str:
     return f"{turno}T/{uf}/{municipio}/{zona}/{secao}"
 
 
+def taxa_abstencao(aptos: int, comparecimento: int) -> float | None:
+    """Abstention rate in percent, None without eligible voters."""
+    return round((aptos - comparecimento) / aptos * 100, 2) if aptos > 0 else None
+
+
 def extract_rows(result: dict) -> SectionRows:
     """Monta as linhas de seções, issues, votos e totais_cargo.
 
@@ -60,7 +65,7 @@ def extract_rows(result: dict) -> SectionRows:
     if bu_info:
         eleicoes = bu_info.get("eleicoes", [])
         if eleicoes:
-            eleitores_aptos = eleicoes[0].get("aptos", 0)
+            eleitores_aptos = bu_info["aptos"]
             comparecimento = max(
                 (c.get("comparecimento", 0) for el in eleicoes for c in el.get("cargos", [])),
                 default=0,
@@ -70,10 +75,7 @@ def extract_rows(result: dict) -> SectionRows:
     comp_bio = bu_info.get("comp_biometrico", 0) if bu_info else 0
     total_bio = lib_codigo + comp_bio
     pct_bio = round(comp_bio / total_bio * 100, 2) if total_bio > 0 else None
-    pct_abs = (
-        round((eleitores_aptos - comparecimento) / eleitores_aptos * 100, 2)
-        if eleitores_aptos > 0 else None
-    )
+    pct_abs = taxa_abstencao(eleitores_aptos, comparecimento)
 
     issues = result.get("issues", [])
     secao_row = [
@@ -85,9 +87,10 @@ def extract_rows(result: dict) -> SectionRows:
         eleitores_aptos, comparecimento, lib_codigo, comp_bio, pct_bio, pct_abs,
         timing.get("hora_abertura"), timing.get("hora_encerramento"),
         timing.get("duracao_votacao_min"),
-        log_events.get("reboots", 0), log_events.get("erros", 0),
-        log_events.get("alertas_mesario", 0), log_events.get("votos_computados", 0),
-        log_events.get("substituicoes", 0),
+        # NULL, not zero, when there is no log or it could not be read
+        log_events.get("reboots"), log_events.get("erros"),
+        log_events.get("alertas_mesario"), log_events.get("votos_computados"),
+        log_events.get("substituicoes"),
         result.get("tipo_urna") == "reservaSecao", len(issues) > 0, len(issues),
     ]
 

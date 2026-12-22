@@ -282,6 +282,22 @@ def segundo_digito(v: np.ndarray) -> np.ndarray:
     return (v // (10 ** np.maximum(ordem - 1, 0))) % 10
 
 
+def resumo_p(p: np.ndarray) -> dict:
+    """Summary of the empirical p-values of a family of groups.
+
+    With N simulations the smallest possible p is 1/(N + 1), so a count below 0.001 is
+    always zero with 960 simulations and says nothing. This reports the smallest p, the
+    counts below 0.01 and 0.05 (1% and 5% of the groups are expected by chance) and how
+    many groups survive the Benjamini-Hochberg correction at 5%. With 960 simulations and
+    54 groups, the correction needs at least two groups at the floor to flag anything."""
+    p = np.sort(np.asarray(p, float))
+    m = len(p)
+    passa = np.flatnonzero(p <= 0.05 * np.arange(1, m + 1) / max(m, 1))
+    return {"p_emp_min": round(float(p[0]), 5) if m else None,
+            "p_emp_lt_01": int((p < 0.01).sum()), "p_emp_lt_05": int((p < 0.05).sum()),
+            "p_emp_bh_05": int(passa[-1]) + 1 if len(passa) else 0}
+
+
 def _sim_digitos(args):
     n, ab, grupos, ngr, _a, _b, seed, nsim = args
     alfa, beta_ = ab
@@ -417,8 +433,8 @@ def digitos(df: pd.DataFrame, ano: int, turno: int, nsim: int, workers: int) -> 
         for gt in ("uf", "modelo"):
             x = tab[(tab.teste == teste) & (tab.grupo_tipo == gt) & (tab.n >= 500)]
             res_json[f"{teste}_{gt}_grupos"] = int(len(x))
-            res_json[f"{teste}_{gt}_p_emp_lt_001"] = int((x.p_emp_vs_sim < 0.001).sum())
-            res_json[f"{teste}_{gt}_p_emp_lt_01"] = int((x.p_emp_vs_sim < 0.01).sum())
+            for nome, valor in resumo_p(x.p_emp_vs_sim.to_numpy()).items():
+                res_json[f"{teste}_{gt}_{nome}"] = valor
             res_json[f"{teste}_{gt}_absz_media_gt3"] = int((x.z_media_vs_sim.abs() > 3).sum())
     return res_json, tab
 

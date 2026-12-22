@@ -10,12 +10,13 @@ from pathlib import Path
 import click
 
 from . import __version__
-from .config import ESTADOS, JSON_DIR
+from .config import ELE2026, ESTADOS, JSON_DIR
 from .downloader.client import TSEClient
 from .downloader.tse_api import TSEApi
 from .downloader.manager import DownloadManager
 from .parsers.bu import BUParser
 from .parsers.log import LogParser
+from .analyzer.batch import MENSAGEM_2026, BatchAnalyzer
 from .analyzer.integrity import IntegrityAnalyzer, ConsistencyAnalyzer
 
 
@@ -79,6 +80,13 @@ def download_list():
 _UF_CHOICE = click.Choice(ESTADOS, case_sensitive=False)
 
 
+def _recusar_download_2026(ciclo: str, pleito: str) -> None:
+    """Stop before mixing 2026 files into the 2022 folder tree."""
+    if ciclo == ELE2026["ciclo"] or pleito.lstrip("0") in (
+            ELE2026["pleito_1t"], ELE2026["pleito_2t"]):
+        raise click.ClickException(MENSAGEM_2026)
+
+
 @download.command("state")
 @click.argument("uf", type=_UF_CHOICE)
 @click.option("--ciclo", default="ele2022", help="Ciclo eleitoral (padrão: ele2022)")
@@ -88,6 +96,7 @@ _UF_CHOICE = click.Choice(ESTADOS, case_sensitive=False)
 @click.option("--municipio", multiple=True, help="Filtrar por código de município")
 def download_state(uf, ciclo, pleito, tipo, max_secoes, municipio):
     """Baixa dados de um estado. Ex: dataurnas download state df"""
+    _recusar_download_2026(ciclo, pleito)
 
     uf = uf.lower()
     file_types = list(tipo) if tipo else None
@@ -120,6 +129,7 @@ def download_state(uf, ciclo, pleito, tipo, max_secoes, municipio):
 )
 def download_sample(ciclo, pleito, secoes, tipo, estados):
     """Baixa amostra de dados de múltiplos estados."""
+    _recusar_download_2026(ciclo, pleito)
 
     states = [s.strip().lower() for s in estados.split(",") if s.strip()]
     invalidos = [s for s in states if s not in ESTADOS]
@@ -229,12 +239,13 @@ def analyze_bu(path, raw):
 
 
 @analyze.command("hashes")
-@click.argument("section_dir")
+@click.argument("section_dir", type=click.Path(exists=True, file_okay=False, path_type=Path))
 def analyze_hashes(section_dir):
     """Verifica hashes SHA-512 de uma seção."""
     analyzer = IntegrityAnalyzer()
-    issues = analyzer.verify_section_hashes(Path(section_dir))
+    issues, conferidos = analyzer.check_section_hashes(section_dir)
 
+    click.echo(f"Arquivos com hash conferido: {conferidos}")
     if not issues:
         click.echo("Todos os hashes verificáveis estão corretos.")
     else:
@@ -251,9 +262,16 @@ def analyze_log(path):
     """Analisa um arquivo de log de urna."""
     parser = LogParser()
     entries = parser.parse(Path(path))
-    events = parser.extract_events(entries)
+    if not entries:
+        raise click.ClickException(f"log não lido: {path}")
+    # The log of the second round also holds the events of the first one
+    data = BatchAnalyzer.pleito_to_date(
+        BatchAnalyzer.extract_pleito_from_filename(Path(path)))
+    events = parser.extract_events(entries, turno_date=data or None)
 
     click.echo(f"Total de entradas: {len(entries)}")
+    if data:
+        click.echo(f"Entradas do dia {data}: {events['total_entries']}")
     click.echo(f"Modelo da urna: {events['modelo'] or 'não identificado'}")
 
     if events["abertura"]:
@@ -278,8 +296,6 @@ def analyze_log(path):
 @click.option("--hashes/--no-hashes", default=True, help="Verificar hashes SHA-512")
 def analyze_section(section_dir, hashes):
     """Análise completa de uma seção (BU + log + hashes), um resultado por turno."""
-    from .analyzer.batch import BatchAnalyzer
-
     analyzer = BatchAnalyzer(verify_hashes=hashes)
     bu_files = sorted(section_dir.glob("*.bu")) + sorted(section_dir.glob("*-bu.dat"))
     if not bu_files:
@@ -318,10 +334,11 @@ def analyze_section(section_dir, hashes):
 @click.option("--hashes", is_flag=True, help="Verificar hashes SHA-512 (lento)")
 def analyze_batch(uf, output, hashes):
     """Análise em lote de todas as seções baixadas."""
-    from .analyzer.batch import BatchAnalyzer
-
     analyzer = BatchAnalyzer(verify_hashes=hashes)
-    results = analyzer.analyze_all(uf=uf)
+    try:
+        results = analyzer.analyze_all(uf=uf)
+    except ValueError as e:  # 2026 files in data/raw
+        raise click.ClickException(str(e)) from None
     analyzer.print_report(results)
 
     out_path = output or str(JSON_DIR / "relatorio_2022.json")
@@ -354,10 +371,13 @@ def db_build(incremental, batch_size, hashes):
 
     click.echo("Compilando dados para DuckDB...")
     with DuckDBStore() as store:
-        if incremental:
-            count = store.build_incremental(batch_size=batch_size, verify_hashes=hashes)
-        else:
-            count = store.build_from_raw(batch_size=batch_size, verify_hashes=hashes)
+        try:
+            if incremental:
+                count = store.build_incremental(batch_size=batch_size, verify_hashes=hashes)
+            else:
+                count = store.build_from_raw(batch_size=batch_size, verify_hashes=hashes)
+        except ValueError as e:  # no BU to compile, or 2026 files in data/raw
+            raise click.ClickException(str(e)) from None
         click.echo(f"Banco compilado: {count} seções")
         verificado = store.hashes_verificados()
         click.echo(f"  Hashes SHA-512 verificados: {'sim' if verificado else 'não'}")

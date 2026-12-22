@@ -88,7 +88,7 @@ flowchart LR
 | `scripts/ele2026/cenarios_inversao.py` | Cenários de inversão do resultado do 2º turno, nos dois sentidos |
 | `scripts/ele2026/recontagem_independente/` | Recontagem dos BUs com um segundo leitor, escrito do zero |
 | `scripts/ele2026/comparar_pacotes_arquivados.py` | Pacotes do 1º turno guardados no Internet Archive x versão atual |
-| `scripts/ele2022/` | Integridade e certificados dos arquivos de 2022 |
+| `scripts/ele2022/` | Integridade e certificados dos arquivos de 2022; `corrigir_aptos.py` recalcula o eleitorado de 2022 pela eleição de Presidente |
 | `scripts/externo/confrontar_bu_externo.py` | QR Code do boletim impresso x BU publicado |
 | `scripts/historico/viradas_segundo_turno.py` | Base histórica de viradas em 2º turno |
 | `scripts/ch/` | Banco ClickHouse das versões de 2026 ([banco-clickhouse.md](banco-clickhouse.md)) |

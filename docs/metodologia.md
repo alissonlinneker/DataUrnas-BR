@@ -55,13 +55,13 @@ Para cada arquivo listado em `arquivosAssinados` no arquivo de assinatura, o pro
 |---|---|---|:---:|
 | Hash calculado e igual ao assinado | nenhum | | |
 | Hash calculado e diferente do assinado | C01 | crítica | 1 |
-| Arquivo assinado ausente ou assinatura ilegível | E01 | informativa | 3 |
+| Arquivo assinado ausente, assinatura ausente ou assinatura ilegível | E01 | informativa | 3 |
 
 A conferência é opcional por ser custosa (`dataurnas analyze batch --hashes`). Nesse comando o projeto **não** verifica a cadeia de certificados nem a assinatura digital em si: verifica que os arquivos publicados correspondem aos hashes que a própria urna assinou. A assinatura é verificada em etapas próprias, em 2022 ([integridade de 2022](integridade-2022.md)) e em 2026 (ver [Integridade em 2026](#integridade-em-2026)).
 
 A base de 2022 distribuída em `data/parquet` foi compilada sem essa conferência. Ela foi feita depois, à parte, com os pacotes de dados abertos do TSE: 3.776.042 hashes iguais e 0 divergentes em 944.051 seções, com todas as assinaturas de urna válidas. O resultado está registrado em `data/parquet/metadados.parquet`. Para repetir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos, ou recompile com `dataurnas db build --hashes`.
 
-O banco registra se a conferência foi feita na tabela `metadados` (chave `verify_hashes`, `true` ou `false`). `dataurnas db build` grava o valor conforme a opção `--hashes` (padrão: desligada); numa compilação incremental, a base só continua marcada como verificada se a parte anterior também era. `scripts/build_db.py` copia o valor de `metadados.parquet`, que acompanha os Parquet distribuídos e hoje traz `true`; sem esse arquivo, grava `false`, a menos que a opção `--hashes-verificados` declare que os Parquet vieram de uma compilação verificada. Em bancos antigos, sem a tabela, o painel considera a conferência feita apenas se houver alguma ocorrência C01 ou E01, porque só ela gera esses códigos; caso contrário, trata a base como não verificada.
+O banco registra se a conferência foi feita na tabela `metadados` (chave `verify_hashes`, `true` ou `false`). `dataurnas db build` grava o valor conforme a opção `--hashes` (padrão: desligada); numa compilação incremental, a base só continua marcada como verificada se a parte anterior também era. `scripts/build_db.py` copia o valor de `metadados.parquet`, que acompanha os Parquet distribuídos e hoje traz `true`; sem esse arquivo, grava `false`, a menos que a opção `--hashes-verificados` declare que os Parquet vieram de uma compilação verificada. Em bancos antigos, sem a tabela, o painel considera a conferência feita apenas se houver alguma ocorrência C01, porque só ela gera esse código (E01 também vem de log não lido); caso contrário, trata a base como não verificada.
 
 
 ### Integridade em 2026
@@ -122,6 +122,18 @@ O log é extraído em memória, com limite de tamanho descompactado, e as linhas
 - **Encerramento:** "Início do Encerramento".
 - **Reinícios:** cada abertura adicional no mesmo dia conta como um reinício (C06: severidade média com 1, alta com 2 ou mais).
 - **Filtro por turno:** no 2º turno de 2022 o log acumula os eventos do 1º. Só são considerados eventos da data do turno (02/10/2022 ou 30/10/2022).
+- **Troca de urna:** o pacote traz também o log da urna substituída, como `.jez` aninhado. Os dois são lidos, o da urna substituída primeiro, em 2022 (7z) e em 2026 (zip).
+- **Log não lido:** quando o arquivo existe e nenhuma linha do dia do turno pode ser lida, a seção recebe E01 e os campos do log ficam nulos, não zero.
+
+### Limitação da base de 2022 distribuída
+
+A base de 2022 em `data/parquet` foi compilada antes de o leitor abrir o log aninhado, e ainda não foi refeita. Por isso, 19.354 das 941.987 seções (7.269 no 1º turno e 12.085 no 2º; 12.944 delas em urna de reserva) aparecem com 0 voto no log, e 19.285 dessas também sem horário de abertura. Em outras, só o log da segunda urna foi lido.
+
+- **Conferência com arquivos reais:** numa amostra de 31 seções com 0 voto no log, de 8 UFs e dos dois turnos, as 31 tinham log aninhado. Com o leitor corrigido, 30 passam a ter no log exatamente o comparecimento do BU, e a outra tem 132 de 138. Em 14 seções com A03 (votos no log diferentes do BU), 13 eram de urna de reserva com log aninhado, e as 13 passam a coincidir com o BU.
+- **Sentido do efeito:** os reinícios (C06) de 2022 estão subestimados. Nas 31 seções da amostra, 9 passam a ter reinício. A abertura da urna que entrou no lugar também conta como reinício. A04, A05 e os demais códigos do log também deixaram de ser avaliados nessas seções. A contagem de A03 (5.047) está superestimada: na amostra, quase toda ela vem da leitura parcial do log.
+- **O que não muda:** votos, comparecimento e totais, que vêm do BU. A base de 2026 já foi feita com o leitor que abre o log aninhado.
+
+A amostra mostra a causa, mas não dá uma estimativa nacional: foi escolhida por UF e tipo de urna, não por sorteio proporcional.
 
 | Código | Severidade | Regra (horários de Brasília convertidos para o fuso local) | Grupo |
 |---|---|---|:---:|

@@ -100,8 +100,9 @@ class RealtimeBuilder:
         self._last_snapshot = 0
 
         # Carregar IDs existentes
-        rows = self._store._conn.execute("SELECT id FROM secoes").fetchall()
-        self._existing = {r[0] for r in rows}
+        # (sections stored without a readable BU or log are compiled again)
+        self._secoes_anteriores = len(self._store.existing_ids())
+        self._existing = self._store.ids_completos()
         logger.info("Builder: %d seções já compiladas no DB", len(self._existing))
 
         # Criar snapshot inicial
@@ -173,7 +174,11 @@ class RealtimeBuilder:
     def compile_remaining_from_disk(self):
         """Compila BUs que existem no disco mas não estão no banco."""
         logger.info("Compilando BUs restantes do disco...")
-        all_bu_files = self._analyzer.find_bu_files()
+        try:
+            all_bu_files = self._analyzer.find_bu_files()
+        except ValueError:  # 2026 or mixed elections: stop the thread, or the process hangs
+            self._done = True
+            raise
         enqueued = 0
         for bu_file in all_bu_files:
             secao_id = DuckDBStore._bu_file_to_secao_id(bu_file, self._analyzer)
@@ -192,7 +197,7 @@ class RealtimeBuilder:
         with self._lock:
             self._store.registrar_verificacao_hashes(
                 self._analyzer.verify_hashes, incremental=True,
-                secoes_anteriores=len(self._existing),
+                secoes_anteriores=self._secoes_anteriores,
             )
             create_snapshot(self._store)
 

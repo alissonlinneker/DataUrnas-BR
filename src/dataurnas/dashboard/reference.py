@@ -166,7 +166,7 @@ ISSUE_CATALOGO: dict[str, tuple[str, str, str]] = {
             "Abstenção depende do eleitorado (exterior, presídios, cadastros antigos)."),
     "I06": ("Urna não padrão (reservaSeção)", GRUPO_OPERACIONAL,
             "Urna de reserva entra quando a original é substituída."),
-    "E01": ("Assinatura não verificável (falha de leitura ou arquivo ausente; não é hash inválido)",
+    "E01": ("Assinatura, arquivo assinado ou log não verificável (falha de leitura ou arquivo ausente; não é hash inválido)",
             GRUPO_OPERACIONAL,
             "Indica que a verificação não foi possível, não que falhou; não é evidência de adulteração."),
 }

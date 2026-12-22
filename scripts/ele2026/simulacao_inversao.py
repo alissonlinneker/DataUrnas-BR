@@ -8,15 +8,25 @@ to a subset of sections, would leave a visible footprint in the section-level
 swing (share of 13 among 13 + 22 in the 2nd round minus the same share in the
 1st round), compared with the footprint actually observed.
 
-Method: start from the observed sections and add a hypothetical swap of votes
-from 22 to 13 in a chosen subset (random sections, the strongest 13 sections
-of the 1st round, only the Northeast, only small sections, or every section),
-always totalling 2,215,096 votes and never taking more votes from 22 than the
-section has. For each scenario the same detection statistics are computed:
-residual swing after removing the municipality mean, robust z-scores (median
-and MAD), the count of sections beyond |z| > 4 and |z| > 6, and the excess
-kurtosis of the residuals. If a scenario multiplies those counts, a real fraud
-with that shape would have shown up in the published data, which it did not.
+Method: the published sections are taken as the possibly altered election. In a
+chosen subset (random sections, the strongest 13 sections of the 1st round, only
+one region, only small sections, or every section) a hypothetical swap from 22 to
+13 is undone: 2,215,096 votes go back from 13 to 22, in proportion to the votes
+13 has in each section. The result is the election that would have existed before
+such an alteration. Two versions are measured:
+
+  - swap only in the 2nd round, with a clean 1st round;
+  - the same rate undone in the same sections in both rounds. The swing between
+    rounds cancels most of it, so this comparison is blind to that case. The 2022
+    by 2026 comparison in poder_deteccao.py covers it.
+
+For each one the script reports the swing dispersion before the swap and the
+dispersion of the swap alone. If the swap were independent of the real swing, the
+variances would add up, so the clean swing would keep only
+sqrt(observed^2 - swap^2); a swap more dispersed than the observed swing does not
+fit at all. The counts of sections beyond |z| > 4 and |z| > 6 use the robust scale
+(median and MAD) of each scenario, which grows with the swap: they can fall while
+the dispersion rises and must not be compared between scenarios.
 
 Input: a Parquet exported from ClickHouse view v_comparacao_t1_t2 with columns
 uf, cd_mun, votos_13_t1, votos_22_t1, votos_13_t2, votos_22_t2.
@@ -34,15 +44,14 @@ import numpy as np
 import pandas as pd
 
 NORDESTE = {"al", "ba", "ce", "ma", "pb", "pe", "pi", "rn", "se"}
+SUDESTE = {"es", "mg", "rj", "sp"}
 SWAP_NEEDED = 2_215_096  # half of the 4,430,191 margin, rounded up
 SEED = 20261025
 
 
-def detection_stats(df: pd.DataFrame, v13: np.ndarray, v22: np.ndarray) -> dict:
+def detection_stats(df: pd.DataFrame) -> dict:
     """Swing statistics used to spot sections with abnormal changes."""
-    p1 = df["v13_1"] / (df["v13_1"] + df["v22_1"])
-    p2 = v13 / (v13 + v22)
-    swing = pd.Series((p2 - p1) * 100, index=df.index)
+    swing = swing_pp(df)
     resid = swing - swing.groupby(df["cd_mun"]).transform("mean")
     med = resid.median()
     mad = 1.4826 * (resid - med).abs().median()
@@ -56,18 +65,28 @@ def detection_stats(df: pd.DataFrame, v13: np.ndarray, v22: np.ndarray) -> dict:
             "curtose_excesso": round(kurt, 2)}
 
 
-def apply_swap(df: pd.DataFrame, mask: np.ndarray, total: int) -> tuple[np.ndarray, np.ndarray, int]:
-    """Move `total` votes from 22 to 13 across masked sections, proportional to
-    each section's 22 votes and capped at what the section has."""
-    v13 = df["v13_2"].to_numpy(dtype=float).copy()
-    v22 = df["v22_2"].to_numpy(dtype=float).copy()
-    cap = np.where(mask, v22, 0.0)
-    if cap.sum() < total:
-        return v13, v22, -1  # the subset does not hold enough 22 votes
-    take = np.minimum(cap, cap * total / cap.sum())
-    v13 += take
-    v22 -= take
-    return v13, v22, int(round(take.sum()))
+def undo_swap(df: pd.DataFrame, mask: np.ndarray, total: int,
+              both_rounds: bool) -> tuple[pd.DataFrame, int] | None:
+    """Give back `total` 2nd-round votes from 13 to 22 across the masked sections.
+
+    The votes are proportional to each section's 13 votes. With `both_rounds` the same
+    rate is undone in the 1st round of the same sections. Returns None if the subset
+    does not hold enough 13 votes."""
+    held = float(df["v13_2"].to_numpy(float)[mask].sum())
+    if held < total:
+        return None
+    out = df.copy()
+    for t in ("1", "2") if both_rounds else ("2",):
+        back = np.where(mask, df[f"v13_{t}"].to_numpy(float), 0.0) * total / held
+        out[f"v13_{t}"] = df[f"v13_{t}"] - back
+        out[f"v22_{t}"] = df[f"v22_{t}"] + back
+    return out, int(round(total))
+
+
+def swing_pp(df: pd.DataFrame) -> pd.Series:
+    """Change of the share of 13 among 13 + 22 between rounds, in percentage points."""
+    return 100 * (df["v13_2"] / (df["v13_2"] + df["v22_2"])
+                  - df["v13_1"] / (df["v13_1"] + df["v22_1"]))
 
 
 def main() -> int:
@@ -88,8 +107,7 @@ def main() -> int:
     size = df["v13_2"] + df["v22_2"]
 
     out = {"secoes": n, "votos_a_mover": SWAP_NEEDED,
-           "observado": detection_stats(df, df["v13_2"].to_numpy(float),
-                                        df["v22_2"].to_numpy(float)),
+           "observado": detection_stats(df),
            "cenarios": []}
 
     scenarios: list[tuple[str, np.ndarray]] = [("todas as seções (uniforme)", np.ones(n, bool))]
@@ -101,17 +119,26 @@ def main() -> int:
         scenarios.append((f"{frac:.0%} das seções mais favoráveis ao 13 no 1º turno",
                           (share1 >= share1.quantile(1 - frac)).to_numpy()))
     scenarios.append(("só o Nordeste", df["uf"].isin(NORDESTE).to_numpy()))
+    scenarios.append(("só o Sudeste", df["uf"].isin(SUDESTE).to_numpy()))
     scenarios.append(("25% menores seções", (size <= size.quantile(0.25)).to_numpy()))
 
+    observed = swing_pp(df)
     for name, mask in scenarios:
-        v13, v22, moved = apply_swap(df, mask, SWAP_NEEDED)
         row = {"cenario": name, "secoes_alteradas": int(mask.sum())}
-        if moved < 0:
+        undone = undo_swap(df, mask, SWAP_NEEDED, both_rounds=False)
+        if undone is None:
             row["viavel"] = False
         else:
+            clean, moved = undone
+            swap_sd = float((observed - swing_pp(clean)).std())
+            left = float(observed.var()) - swap_sd**2
+            both, _ = undo_swap(df, mask, SWAP_NEEDED, both_rounds=True)
             row.update({"viavel": True, "votos_movidos": moved,
                         "votos_por_secao_alterada": round(moved / mask.sum(), 1),
-                        **detection_stats(df, v13, v22)})
+                        "dp_da_troca_pp": round(swap_sd, 3),
+                        "dp_que_sobraria_pp": round(left**0.5, 3) if left >= 0 else None,
+                        "so_no_2_turno": detection_stats(clean),
+                        "nos_dois_turnos": detection_stats(both)})
         out["cenarios"].append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
 

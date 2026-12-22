@@ -56,6 +56,23 @@ def adult_population(sidra_json: str, sidra_10_11: str) -> pd.DataFrame:
                          "pop_12_mais": total - under_12}).reset_index(names="cd_ibge")
 
 
+def ratio_effect(df: pd.DataFrame, with_size: bool) -> tuple[float, float]:
+    """Swing points to 13 per unit of electorate / population, within each state.
+
+    With `with_size`, the log of the population is held constant: small municipalities
+    have both a higher ratio and a smaller swing, and that alone creates a correlation.
+    Returns the coefficient and its heteroskedasticity-robust standard error."""
+    x = np.column_stack([df["razao"].to_numpy(float),
+                         np.log(df["pop_total"].to_numpy(float))][: 2 if with_size else 1])
+    both = pd.DataFrame(np.column_stack([x, df["swing_13_pp"].to_numpy(float)]))
+    both -= both.groupby(df["uf"].to_numpy()).transform("mean")
+    x, y = both.to_numpy()[:, :-1], both.to_numpy()[:, -1]
+    inv = np.linalg.inv(x.T @ x)
+    b = inv @ x.T @ y
+    e = (y - x @ b)[:, None] * x
+    return float(b[0]), float(np.sqrt((inv @ (e.T @ e) @ inv)[0, 0]))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -126,6 +143,9 @@ def main() -> int:
         "correlacao_dentro_uf_razao_delta_comparecimento": round(float(
             (ok["razao"] - ok.groupby("uf")["razao"].transform("mean")).corr(
                 ok["delta_comp_pp"] - ok.groupby("uf")["delta_comp_pp"].transform("mean"))), 3),
+        # swing points per unit of ratio, within the state: [coefficient, standard error]
+        "efeito_razao_swing_dentro_uf": [round(v, 2) for v in ratio_effect(ok, False)],
+        "efeito_razao_swing_dentro_uf_e_porte": [round(v, 2) for v in ratio_effect(ok, True)],
         "swing_acima_x_resto_pp": [round(wmean(ok["swing_13_pp"], ok["acima"]), 2),
                                    round(wmean(ok["swing_13_pp"], ~ok["acima"]), 2)],
         "por_faixa": por_faixa,
