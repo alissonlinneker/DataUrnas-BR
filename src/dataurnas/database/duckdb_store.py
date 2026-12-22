@@ -371,9 +371,10 @@ class DuckDBStore:
         gravados, erros = self.build_from_bu_files(
             analyzer, bu_files, batch_size=batch_size, skip_ids=self.ids_completos(),
         )
-        self.registrar_verificacao_hashes(
-            analyzer.verify_hashes, incremental=True, secoes_anteriores=len(existing),
-        )
+        if gravados:  # nothing new: the record of the existing sections still holds
+            self.registrar_verificacao_hashes(
+                analyzer.verify_hashes, incremental=True, secoes_anteriores=len(existing),
+            )
         count, t1, t2 = self._contagem_turnos()
         logger.info("DuckDB incremental: +%d seções (%d erros). Total: %d (1T: %d, 2T: %d)",
                     gravados, erros, count, t1, t2)
