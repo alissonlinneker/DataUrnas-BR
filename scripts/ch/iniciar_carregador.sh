@@ -6,7 +6,8 @@
 set -euo pipefail
 BASE="${DATAURNAS_CH_BASE:-$HOME/dataurnas-ch}"
 PIDF="$BASE/carregador.pid"
-if [ -s "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; then
+# After a server restart the old PID may belong to another program: check the command too.
+if [ -s "$PIDF" ] && grep -qaF "scripts/ch/carregar.py" "/proc/$(cat "$PIDF")/cmdline" 2>/dev/null; then
   echo "carregador já rodando: PID $(cat "$PIDF")"
   exit 0
 fi
