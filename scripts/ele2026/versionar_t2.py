@@ -43,6 +43,7 @@ import os
 import signal
 import sys
 import time
+import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Optional
@@ -129,6 +130,15 @@ def regressoes(ant: dict, novo: dict) -> list[str]:
     return out
 
 
+def corpo_guardado(p: Path) -> Optional[bytes]:
+    """Body stored in a .json.gz, or None if the file is missing, empty or cut
+    (left by an interrupted write), in which case it can be written again."""
+    try:
+        return gzip.decompress(p.read_bytes()) or None
+    except (FileNotFoundError, gzip.BadGzipFile, EOFError, zlib.error):
+        return None
+
+
 class Totais:
     def __init__(self, f: E.HttpFetcher, out: Path, alertas: Alertas):
         self.f = f
@@ -157,14 +167,17 @@ class Totais:
         sub = self.dir / abr
         sub.mkdir(exist_ok=True)
         destino = sub / f"{nome}.json.gz"
-        if destino.exists() and gzip.decompress(destino.read_bytes()) != body:
+        if (guardado := corpo_guardado(destino)) and guardado != body:
             # another body under the same date, time and idg: keep both. The
             # usual name stays with the first one, read by linha_tempo_t2.py
             # and verificar_jws.py
             self.alertas.registrar("totais_mesma_idg_outro_corpo", abr=abr, idg=r["idg"],
                                    sha256_novo=sha)
             destino = sub / f"{nome}_{sha[:12]}.json.gz"
-        destino.write_bytes(gzip.compress(body, 6))
+        # an interrupted write must not leave a cut file under the final name
+        tmp = destino.with_suffix(".tmp")
+        tmp.write_bytes(gzip.compress(body, 6))
+        tmp.replace(destino)
         if ant:
             quedas = regressoes(ant[1], r)
             if quedas:

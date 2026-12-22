@@ -10,13 +10,8 @@ from __future__ import annotations
 import argparse
 import asyncio
 import gzip
-import http.server
 import importlib.util
-import io
 import json
-import re
-import threading
-import zipfile
 from pathlib import Path
 
 import pytest
@@ -125,6 +120,43 @@ def test_totais_guarda_dois_corpos_da_mesma_idg(tmp_path):
     assert "totais_mesma_idg_outro_corpo" in (tmp_path / "alertas.jsonl").read_text()
 
 
+@pytest.mark.parametrize("corte", [0, 25])
+def test_totais_regrava_arquivo_cortado(tmp_path, corte):
+    M = _carregar("versionar_t2")
+    corpo = json.dumps({"dg": "25/10/2026", "hg": "20:00:00", "idg": "7"}).encode()
+
+    class F:
+        async def get(self, url):
+            return corpo
+
+    p = tmp_path / "totais" / "br" / "25102026_200000_7.json.gz"
+    p.parent.mkdir(parents=True)
+    p.write_bytes(gzip.compress(corpo)[:corte])   # what an interrupted write leaves
+    t = M.Totais(F(), tmp_path, M.Alertas(tmp_path / "alertas.jsonl"))
+    assert asyncio.run(t.rodada(["br"])) == 1
+    assert gzip.decompress(p.read_bytes()) == corpo and list(p.parent.iterdir()) == [p]
+    assert t.indice.exists() and not (tmp_path / "alertas.jsonl").exists()
+
+
+def test_totais_interrompido_nao_deixa_arquivo_cortado(tmp_path, monkeypatch):
+    M = _carregar("versionar_t2")
+
+    class F:
+        async def get(self, url):
+            return b'{"dg": "25/10/2026", "hg": "20:00:00", "idg": "7"}'
+
+    def disco_cheio(self, dados):
+        with open(self, "wb") as fh:
+            fh.write(dados[:25])
+        raise OSError("No space left on device")
+
+    t = M.Totais(F(), tmp_path, M.Alertas(tmp_path / "alertas.jsonl"))
+    with monkeypatch.context() as m:
+        m.setattr(Path, "write_bytes", disco_cheio)
+        assert asyncio.run(t.rodada(["br"])) == 0
+    assert not list((tmp_path / "totais" / "br").glob("*.json.gz")) and not t.indice.exists()
+
+
 @pytest.mark.parametrize(("etag", "cont", "alerta"), [
     ('"novo"', {"conferidos": 1, "alterados": 0}, "arquivo_alterado_indisponivel"),
     ('"abc-2"', {"conferidos": 0, "alterados": 0, "sem_md5": 1}, None),
@@ -164,6 +196,36 @@ def test_404_passageiro_fica_fora_do_checkpoint(tmp_path, status, no_checkpoint)
     assert w.done_keys() == no_checkpoint
     assert len(list(w.parts.glob("secoes-*.parquet"))) == 1   # the row itself is written
     assert M.consolidar(tmp_path) is False                    # 27 UFs missing
+
+
+@pytest.mark.parametrize(("status", "codigo"), [("sem_bu", 2), ("nao_instalada", 0)])
+def test_fetch_secoes_com_pendencia_de_checkpoint_antigo(tmp_path, monkeypatch, status, codigo):
+    """A provisional section already in the checkpoint is not fetched again: still pending."""
+    M = _carregar("fetch_secoes")
+
+    class F:
+        stats: dict = {}
+
+        def __init__(self, **k):
+            pass
+
+        def rate_info(self):
+            return ""
+
+        async def close(self):
+            pass
+
+        async def get_json(self, url):
+            return {"abr": [{"cd": "AC", "mu": [{"cd": "01000", "zon": [
+                {"cd": "0001", "sec": [{"ns": "0001"}]}]}]}]}
+
+    monkeypatch.setattr(M.E, "HttpFetcher", F)
+    with monkeypatch.context() as m:
+        m.setattr(M, "STATUS_PROVISORIOS", ())   # as the earlier version wrote it
+        w = M.Writer(tmp_path, 1)
+        w.add(CHAVE, {**SECAO, "status": status}, [])
+    args = M.parse_args(["--ufs", "ac", "--workers", "1", "--saida", str(tmp_path)])
+    assert asyncio.run(M.run(args)) == codigo   # the other 27 UFs were not asked for
 
 
 def test_integridade_uf_sem_lista_conta_como_pendente(tmp_path):
@@ -210,51 +272,6 @@ def test_imagem_do_sa_sem_votos_nao_confere():
     assert M.comparar_sa({**IMG_SA, **{k: None for k in img0}, "img_candidatos": None}, bu0)
 
 
-class _Servidor:
-    """Serves one body over HTTP; honours If-Range unless ignora_range is set."""
-
-    def __init__(self, corpo: bytes):
-        self.corpo, self.etag, self.ignora_range = corpo, '"a"', False
-        dono = self
-
-        class H(http.server.BaseHTTPRequestHandler):
-            def do_HEAD(self):
-                self._enviar(200, dono.corpo, corpo=False)
-
-            def do_GET(self):
-                m = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
-                if dono.ignora_range or self.headers.get("If-Range") not in (None, dono.etag):
-                    return self._enviar(200, dono.corpo)
-                n = len(dono.corpo)
-                ini = int(m[1]) if m[1] else max(0, n - int(m[2]))
-                fim = min(int(m[2]), n - 1) if m[1] and m[2] else n - 1
-                self._enviar(206, dono.corpo[ini:fim + 1], f"bytes {ini}-{fim}/{n}")
-
-            def _enviar(self, status, dados, faixa=None, corpo=True):
-                self.send_response(status)
-                self.send_header("ETag", dono.etag)
-                self.send_header("Content-Length", str(len(dados)))
-                if faixa:
-                    self.send_header("Content-Range", faixa)
-                self.end_headers()
-                if corpo:
-                    self.wfile.write(dados)
-
-            def log_message(self, *a):
-                pass
-
-        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
-        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
-        self.url = f"http://127.0.0.1:{self.srv.server_port}/"
-
-
-@pytest.fixture
-def servidor():
-    s = _Servidor(bytes(range(256)) * 40)
-    yield s
-    s.srv.shutdown()
-
-
 def test_baixar_nao_mistura_versoes_do_zip(tmp_path, monkeypatch, servidor):
     M = _carregar("pacote_nacional")
     monkeypatch.setattr(M, "URL", servidor.url + "x_{t}_{uf}.zip")
@@ -268,15 +285,19 @@ def test_baixar_nao_mistura_versoes_do_zip(tmp_path, monkeypatch, servidor):
         M.baixar("RR", 1, tmp_path)
 
 
-def test_processar_com_job_que_falha_devolve_1(tmp_path, monkeypatch):
+def test_processar_com_job_que_falha_devolve_1(tmp_path, monkeypatch, servidor):
     M = _carregar("pacote_nacional")
+    monkeypatch.setattr(M, "URL", servidor.url + "x_{t}_{uf}.zip")
+    a = argparse.Namespace(saida=str(tmp_path / "s"), tmp=str(tmp_path / "t"), ufs="AC",
+                           turnos="1", por_velocidade=False, downloads=1, workers=1, paralelo=1)
+    servidor.publicar({"leiame.pdf": b"x"})   # a zip without any section is a failed job
+    assert M.cmd_processar(a) == 1
+    assert not list((tmp_path / "s").iterdir()) and not list((tmp_path / "t").iterdir())
 
     def falha(*a):
         raise OSError("x")
 
     monkeypatch.setattr(M, "processar_uf", falha)
-    a = argparse.Namespace(saida=str(tmp_path / "s"), tmp=str(tmp_path / "t"), ufs="AC",
-                           turnos="1", por_velocidade=False, downloads=1, workers=1, paralelo=1)
     assert M.cmd_processar(a) == 1
     monkeypatch.setattr(M, "processar_uf", lambda *a: None)
     assert M.cmd_processar(a) == 0
@@ -286,26 +307,18 @@ def test_processar_com_job_que_falha_devolve_1(tmp_path, monkeypatch):
 
 # --- comparar_pacotes_arquivados ---------------------------------------------
 
-def _zip(membros: dict[str, bytes]) -> bytes:
-    b = io.BytesIO()
-    with zipfile.ZipFile(b, "w") as z:
-        for nome, raw in membros.items():
-            z.writestr(nome, raw)
-    return b.getvalue()
-
-
 def test_pacote_arquivado_vazio_ou_diferente_nao_e_sucesso(tmp_path, monkeypatch, servidor):
     M = _carregar("comparar_pacotes_arquivados")
     monkeypatch.setattr(M, "URL", servidor.url + "{uf}")
     monkeypatch.setattr(M, "ARCHIVE", servidor.url + "{ts}/{uf}")
     args = ["--ufs", "RR", "--out", str(tmp_path / "d.csv")]
-    servidor.corpo = _zip({"a-bu.dat": b"1"})
+    servidor.publicar({"a-bu.dat": b"1"})
     assert M.main(args) == 0
     lidos = iter([{"a-bu.dat": (1, 1)}, {"a-bu.dat": (1, 2)}])
     with monkeypatch.context() as m:
         m.setattr(M, "index", lambda url: next(lidos))
         assert M.main(args) == 1
-    servidor.corpo = _zip({})
+    servidor.publicar({})
     with pytest.raises(ValueError, match="0 members"):
         M.main(args)
     with pytest.raises(SystemExit):

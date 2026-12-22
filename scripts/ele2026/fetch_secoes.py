@@ -32,7 +32,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
@@ -266,16 +266,17 @@ async def run(args: argparse.Namespace) -> int:
     if erros:
         (out / "secoes_erros.txt").write_text("\n".join(erros) + "\n", encoding="utf-8")
         log.warning("erros gravados em secoes_erros.txt; rode de novo para refazer")
-    if not args.sem_consolidar:
-        consolidar(out)
-    return 0 if not erros else 2
+    # erros has only this run: a provisional section already in the checkpoint
+    # of an earlier version shows up only in the consolidated table
+    completo = args.sem_consolidar or consolidar(out, args.ufs)
+    return 0 if completo and not erros else 2
 
 
-def consolidar(out: Path) -> bool:
+def consolidar(out: Path, exigidas: Sequence[str] = TODAS_UFS) -> bool:
     """Junta as partes em dois Parquet finais, mantendo o lote mais recente
     de cada seção (protege contra duplicatas de execuções interrompidas).
-    Devolve True só se as 28 UFs estiverem presentes e nenhuma seção estiver
-    com status provisório."""
+    Devolve True só se as UFs exigidas (padrão: as 28) estiverem presentes e
+    nenhuma seção delas estiver com status provisório."""
     import duckdb
 
     parts = out / "secoes_parts"
@@ -305,12 +306,12 @@ def consolidar(out: Path) -> bool:
     nv = con.execute(f"SELECT count(*) FROM read_parquet('{dst_v}')").fetchone()[0]
     log.info("consolidado: %s (%d linhas), %s (%d linhas)", dst_s.name, ns, dst_v.name, nv)
     ufs = {r[0] for r in con.execute("SELECT DISTINCT uf FROM s").fetchall()}
-    pend = con.execute("SELECT count(*) FROM s WHERE status IN ('sem_aux', 'sem_bu')"
-                       ).fetchone()[0]
+    pend = dict(con.execute("SELECT uf, count(*) FROM s WHERE status IN ('sem_aux', 'sem_bu') "
+                            "GROUP BY 1").fetchall())
     if pend or set(TODAS_UFS) - ufs:
-        log.warning("incompleto: %d seções sem aux.json ou BU, UFs faltando: %s", pend,
-                    sorted(set(TODAS_UFS) - ufs))
-    return not pend and not set(TODAS_UFS) - ufs
+        log.warning("incompleto: %d seções sem aux.json ou BU, UFs faltando: %s",
+                    sum(pend.values()), sorted(set(TODAS_UFS) - ufs))
+    return set(exigidas) <= ufs - set(pend)
 
 
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:

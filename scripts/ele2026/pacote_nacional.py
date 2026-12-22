@@ -517,6 +517,8 @@ def processar_uf(uf: str, turno: int, saida: Path, tmp: Path, ex: ProcessPoolExe
     _log(f"{uf} {turno}t: downloaded {mb:.0f} MB in {time.time() - t0:.0f}s")
     try:
         tarefas = tarefas_zip(path, turno)
+        if not tarefas:
+            raise RuntimeError(f"{path.name} has no section of round {turno}")
         linhas, ev_ocorr, ev_secoes = [], Counter(), Counter()
         t1 = time.time()
         for i, (row, ev) in enumerate(ex.map(processar_secao, tarefas, chunksize=16), 1):

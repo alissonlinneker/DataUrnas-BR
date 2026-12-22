@@ -373,7 +373,10 @@ async def secoes_do_aux(f: E.HttpFetcher, uf: str, p: Optional[dict] = None) -> 
 async def resolver_aux(f: E.HttpFetcher, s: dict, p: Optional[dict] = None) -> Optional[dict]:
     aux = await f.get_json(E.url_aux(s["uf"], s["cd_mun"], s["zona"], s["secao"],
                                      **_url_turno(p)))
-    hashes = [h for h in ((aux or {}).get("hashes") or []) if h.get("hash") not in (None, "0")]
+    if aux is None:
+        # may be a passing 404: an error keeps the section out of the checkpoint
+        raise RuntimeError("HTTP 404: aux.json")
+    hashes = [h for h in (aux.get("hashes") or []) if h.get("hash") not in (None, "0")]
     if not hashes:
         return None
     conj = [h for h in hashes if any(a.get("tp") == "rdv" for a in h.get("arq") or [])]
@@ -405,7 +408,8 @@ def modelos_uf(uf: str, secoes_integridade: Path) -> dict[str, int]:
 def contexto_turno(turno: int = 1) -> dict:
     """parametros_turno(turno) mais o que a recontagem usa: data_log (dia
     filtrado no log), datas_anteriores (turnos anteriores, acumulados no log
-    do 2º turno) e refazer_sem_aux (seção sem aux.json fica pendente)."""
+    do 2º turno) e refazer_sem_aux (seção com aux.json sem conjunto de
+    arquivos fica pendente; com 404 no aux.json, fica pendente nos dois turnos)."""
     p = dict(E.parametros_turno(turno))
     p["data_log"] = p["data"]
     p["datas_anteriores"] = tuple(E.parametros_turno(t)["data"] for t in E.TURNOS
@@ -423,8 +427,8 @@ async def processar(f: E.HttpFetcher, pool: ProcessPoolExecutor, s: dict,
         s = await resolver_aux(f, s, p)
         if s is None:
             if p["refazer_sem_aux"]:
-                # 2º turno em publicação: o aux.json ainda não saiu (404) ou não
-                # tem conjunto; erro de rede, refeito no próximo run
+                # 2º turno em publicação: o aux.json ainda não tem conjunto (o 404
+                # já é erro em resolver_aux); refeito no próximo run
                 raise RuntimeError("aux.json ainda sem conjunto de arquivos")
             return {"secao": {**ident, "status": "sem_arquivos", "motivo": "aux.json sem conjunto"},
                     "linhas": [], "tempo": None, "achados": [], "presidente": {}}
