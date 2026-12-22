@@ -40,6 +40,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Download: grava o conjunto totalizado quando há mais de um, recusa nome de arquivo com caminho e não compila seção incompleta. A carga incremental refaz seções sem BU ou log legível.
 - A CLI recusa arquivos de 2026 com mensagem que indica os scripts corretos.
 - O limite de descompactação do log vale para o pacote inteiro, incluindo os arquivos aninhados.
+- Conferências que terminavam com sucesso sem ter conferido nada: conjunto vazio, UF desconhecida ou faltando, erro de leitura e diferença agora são falhas, com código de saída diferente de 0, em `reconcile.py`, `fetch_resultados.py`, `fetch_secoes.py`, `fetch_integridade.py` (2022 e 2026), `fetch_rdv.py`, `conferir_acervo_bu.py`, `pacote_nacional.py`, `comparar_pacotes_arquivados.py`, `publicar_catalogo.py`, `recontagem_independente/` e `scripts/ch/carregar.py`. As conferências refeitas com as regras novas não mudaram nenhum número publicado.
+- `pacote_nacional.py sa`: uma imagem do Sistema de Apuração sem votos lidos contava como igual ao BU. Refeita a comparação, as 60 seções conferem de fato.
+- `publicar_catalogo.py --turno 2` exige `--versao` própria e o comando impresso não substitui anexos publicados.
 - Data da versão 0.3.0: 02/11/2026, a da etiqueta e da release, e não 30/10/2026.
 - Verificação 15 do veredicto: 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à totalização da própria seção, ligada na maioria dos casos a relógio de urna adiantado.
 - Revisão dos documentos de 2026: hora da totalização final (23:26:38), contagem completa dos votos depois das 17h (34.747), pior caso do efeito do modelo de urna (477.208 votos), escopo da linha do tempo, indicadores forenses maiores que em 2022, relógio adiantado na zona 0053 de MT no 1º turno e erro de assinatura em que a votação seguiu (SP 71072/0389/0154).
@@ -57,6 +60,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Cadeia de confiança (`docs/cadeia-de-confianca-2026.md`) e mapa de verificações (`docs/mapa-verificacoes-2026.md`).
 - Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
 - Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
+- Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
 - As pendências para o TSE passam de 12 para 13.
 
 ### Alterado
