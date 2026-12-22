@@ -30,6 +30,9 @@ PATTERN_LIGADA = re.compile(r"Urna ligada em (.+)")
 PATTERN_DESLIGADA = re.compile(r"Urna desligada")
 PATTERN_CARGA = re.compile(r"Modo de carga da UE")
 PATTERN_REBOOT = re.compile(r"In[ií]cio das opera[çc][oõ]es do logd")
+# Written by the reserve urn when it takes over the section. The swap of the
+# memory card alone has another text ("Contingência de MV executada...").
+PATTERN_TROCA_URNA = re.compile(r"Conting[eê]ncia executada com sucesso")
 
 # Limite de segurança para o log descompactado (logs reais têm poucos MB)
 MAX_LOG_BYTES = 256 * 1024 * 1024
@@ -275,6 +278,10 @@ class LogParser:
         Critérios (assimetria intencional):
             - abertura: PRIMEIRA ocorrência de "Urna pronta para receber votos"
               no dia; as demais contam como reinicializações.
+            - reboots: the first opening of a machine that replaced another one
+              is not a restart. A new machine is a new id_urna or, since the
+              models up to UE2015 all wrote the same id (67305985) in 2022, an
+              opening after the swap event.
             - encerramento: ÚLTIMA ocorrência de "Início do Encerramento", que é
               o encerramento efetivo quando o procedimento é repetido.
 
@@ -305,6 +312,8 @@ class LogParser:
             "total_entries": len(entries),
             "severidades": {},
         }
+        trocas = 0
+        urnas_abertas: set[tuple[str, int]] = set()  # (id_urna, swaps before the opening)
 
         for entry in entries:
             desc = entry.descricao
@@ -323,8 +332,12 @@ class LogParser:
                     if m:
                         events["modelo"] = m.group(1)
 
+            if PATTERN_TROCA_URNA.search(desc):
+                trocas += 1
+
             if PATTERN_ABERTURA.search(desc):
                 events["aberturas"].append(entry)
+                urnas_abertas.add((entry.id_urna, trocas))
                 # Usar a PRIMEIRA abertura como a oficial
                 if not events["abertura"]:
                     events["abertura"] = entry
@@ -358,7 +371,7 @@ class LogParser:
             if PATTERN_DESLIGADA.search(desc):
                 events["desligadas"].append(entry)
 
-        # Calcular reboots: múltiplas aberturas = reinicializações
-        events["reboots"] = max(0, len(events["aberturas"]) - 1)
+        # Calcular reboots: múltiplas aberturas da mesma urna = reinicializações
+        events["reboots"] = len(events["aberturas"]) - len(urnas_abertas)
 
         return events
