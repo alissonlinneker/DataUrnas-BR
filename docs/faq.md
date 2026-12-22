@@ -96,7 +96,7 @@ make build-db     # reconstrói o DuckDB a partir dos Parquet versionados
 make dashboard    # abre o painel em http://localhost:8501
 ```
 
-Para refazer tudo a partir dos arquivos do TSE, use `dataurnas download state <uf>` (ou os scripts `scripts/download_full*.py`) e depois `dataurnas db build`. O download completo de 2022 ocupa cerca de 181 GB e leva muitas horas; os limites de concorrência e de taxa são propositalmente conservadores para não sobrecarregar o servidor público.
+Para refazer tudo a partir dos arquivos do TSE, a base foi montada com `dataurnas download state <uf>` (ou os scripts `scripts/download_full*.py`) e depois `dataurnas db build`. A API de resultados não serve mais os arquivos de urna de 2022 (responde HTTP 404); eles continuam nos pacotes por UF do portal de dados abertos ([integridade de 2022](integridade-2022.md)). O download completo de 2022 ocupa cerca de 181 GB e leva muitas horas; os limites de concorrência e de taxa são propositalmente conservadores para não sobrecarregar o servidor público.
 
 Para 2026: `make fetch-2026` coleta o resultado oficial e os BUs por seção, e `make reconcile-2026` compara a soma dos BUs com o resultado oficial de cada UF. Esses alvos são do 1º turno. Para o 2º, rode os scripts de `scripts/ele2026/` com `--turno 2`, por exemplo `python scripts/ele2026/fetch_resultados.py --turno 2` ([roteiro](roteiro-2turno-2026.md)).
 
