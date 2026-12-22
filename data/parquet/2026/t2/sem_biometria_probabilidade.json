@@ -32,6 +32,7 @@
     "2026": {
       "secoes": 497895,
       "dp_z": 2.3,
+      "dp_z_robusto": 0.727,
       "z_maior_4": 219,
       "z_menor_menos_4": 157,
       "esperado_normal_cada_lado_4": 15.77,
@@ -41,17 +42,19 @@
     },
     "2022": {
       "secoes": 470246,
-      "dp_z": 0.275,
-      "z_maior_4": 1,
-      "z_menor_menos_4": 2,
+      "dp_z": 1.178,
+      "dp_z_robusto": 0.715,
+      "z_maior_4": 642,
+      "z_menor_menos_4": 715,
       "esperado_normal_cada_lado_4": 14.89,
-      "z_maior_6": 0,
-      "z_menor_menos_6": 0,
+      "z_maior_6": 292,
+      "z_menor_menos_6": 470,
       "esperado_normal_cada_lado_6": 0.0
     },
     "2026_so_sem_cadastro": {
       "secoes": 497895,
       "dp_z": 0.313,
+      "dp_z_robusto": 0.303,
       "z_maior_4": 1,
       "z_menor_menos_4": 0,
       "esperado_normal_cada_lado_4": 15.77,
@@ -62,6 +65,7 @@
     "2026_so_ano_nascimento": {
       "secoes": 497895,
       "dp_z": 1.019,
+      "dp_z_robusto": 0.892,
       "z_maior_4": 660,
       "z_menor_menos_4": 154,
       "esperado_normal_cada_lado_4": 15.77,
@@ -69,9 +73,41 @@
       "z_menor_menos_6": 110,
       "esperado_normal_cada_lado_6": 0.0
     },
+    "2022_so_sem_cadastro": {
+      "secoes": 470246,
+      "dp_z": 0.275,
+      "dp_z_robusto": 0.263,
+      "z_maior_4": 1,
+      "z_menor_menos_4": 2,
+      "esperado_normal_cada_lado_4": 14.89,
+      "z_maior_6": 0,
+      "z_menor_menos_6": 0,
+      "esperado_normal_cada_lado_6": 0.0
+    },
+    "2022_so_liberacao_manual": {
+      "secoes": 470246,
+      "dp_z": 1.277,
+      "dp_z_robusto": 0.955,
+      "z_maior_4": 2001,
+      "z_menor_menos_4": 714,
+      "esperado_normal_cada_lado_4": 14.89,
+      "z_maior_6": 713,
+      "z_menor_menos_6": 450,
+      "esperado_normal_cada_lado_6": 0.0
+    },
+    "2026_truncadas": {
+      "secoes": 8,
+      "parte_da_soma_dos_quadrados": 0.77,
+      "dp_z_sem_elas": 1.102
+    },
+    "liberacao_manual_2022": {
+      "secoes_com_mais_de_70pct": 328,
+      "media_liberados_a_mao": 0.839,
+      "media_comp_biometrico": 0.911
+    },
     "pct_sem_digital_2022": [
-      16.002,
-      16.071
+      24.735,
+      24.143
     ]
   },
   "divisao_do_voto_extra": {
@@ -85,12 +121,12 @@
       ]
     },
     "2022": {
-      "fatia_13_extra_sem_digital": 0.5646,
-      "fatia_13_extra_com_digital": 0.5417,
-      "diferenca": 0.0229,
+      "fatia_13_extra_sem_digital": 0.5479,
+      "fatia_13_extra_com_digital": 0.5453,
+      "diferenca": 0.0026,
       "ic95_diferenca": [
-        -0.0008,
-        0.0503
+        0.0001,
+        0.0054
       ]
     }
   },
@@ -102,71 +138,139 @@
       "dp_swing_relativo_pp": 2.099
     },
     "2022": {
-      "secoes_excesso": 1,
-      "swing_relativo_excesso_pp": 3.991,
-      "swing_relativo_resto_pp": -0.0,
+      "secoes_excesso": 642,
+      "swing_relativo_excesso_pp": -0.118,
+      "swing_relativo_resto_pp": 0.0,
       "dp_swing_relativo_pp": 2.046
     }
   },
   "poder_de_deteccao": [
     {
+      "formato": "20% das seções",
+      "votos_por_secao": 1,
       "votos_injetados": 99577,
       "secoes_com_injecao": 99579,
       "pct_sem_digital_t2": 12.492,
-      "z_maior_4": 227,
-      "fatia_13_extra_sem_digital": 0.6328,
+      "z_maior_4": 222,
+      "fatia_13_extra_sem_digital": 0.6326,
       "ic95_diferenca": [
-        -0.0009,
-        0.0055
+        -0.0011,
+        0.0052
       ],
+      "detectado_pela_divisao_do_voto": false,
+      "detectado_pelas_secoes_extremas": false,
       "detectado": false
     },
     {
-      "votos_injetados": 199150,
+      "formato": "20% das seções",
+      "votos_por_secao": 2,
+      "votos_injetados": 199145,
       "secoes_com_injecao": 99579,
       "pct_sem_digital_t2": 12.56,
-      "z_maior_4": 237,
-      "fatia_13_extra_sem_digital": 0.6393,
+      "z_maior_4": 234,
+      "fatia_13_extra_sem_digital": 0.6398,
       "ic95_diferenca": [
         0.0031,
-        0.0079
+        0.0084
       ],
-      "detectado": true
+      "detectado_pela_divisao_do_voto": false,
+      "detectado_pelas_secoes_extremas": false,
+      "detectado": false
     },
     {
-      "votos_injetados": 597169,
+      "formato": "20% das seções",
+      "votos_por_secao": 6,
+      "votos_injetados": 597157,
       "secoes_com_injecao": 99579,
       "pct_sem_digital_t2": 12.831,
-      "z_maior_4": 351,
-      "fatia_13_extra_sem_digital": 0.7,
+      "z_maior_4": 389,
+      "fatia_13_extra_sem_digital": 0.6985,
       "ic95_diferenca": [
-        0.0376,
-        0.0466
+        0.0365,
+        0.046
       ],
+      "detectado_pela_divisao_do_voto": true,
+      "detectado_pelas_secoes_extremas": false,
       "detectado": true
     },
     {
-      "votos_injetados": 1588134,
+      "formato": "20% das seções",
+      "votos_por_secao": 16,
+      "votos_injetados": 1588000,
       "secoes_com_injecao": 99579,
       "pct_sem_digital_t2": 13.498,
-      "z_maior_4": 2681,
-      "fatia_13_extra_sem_digital": 0.8591,
+      "z_maior_4": 2740,
+      "fatia_13_extra_sem_digital": 0.8581,
       "ic95_diferenca": [
-        0.1305,
-        0.1431
+        0.1295,
+        0.1427
       ],
+      "detectado_pela_divisao_do_voto": true,
+      "detectado_pelas_secoes_extremas": true,
       "detectado": true
     },
     {
-      "votos_injetados": 4243855,
+      "formato": "20% das seções",
+      "votos_por_secao": 45,
+      "votos_injetados": 4242053,
       "secoes_com_injecao": 99579,
-      "pct_sem_digital_t2": 15.237,
-      "z_maior_4": 37299,
+      "pct_sem_digital_t2": 15.236,
+      "z_maior_4": 37412,
       "fatia_13_extra_sem_digital": 0.9698,
       "ic95_diferenca": [
-        0.1931,
-        0.2135
+        0.1932,
+        0.214
       ],
+      "detectado_pela_divisao_do_voto": true,
+      "detectado_pelas_secoes_extremas": true,
+      "detectado": true
+    },
+    {
+      "formato": "todas as seções",
+      "votos_por_secao": 1,
+      "votos_injetados": 497883,
+      "secoes_com_injecao": 497895,
+      "pct_sem_digital_t2": 12.763,
+      "z_maior_4": 254,
+      "fatia_13_extra_sem_digital": 0.6302,
+      "ic95_diferenca": [
+        -0.0026,
+        0.0034
+      ],
+      "detectado_pela_divisao_do_voto": false,
+      "detectado_pelas_secoes_extremas": false,
+      "detectado": false
+    },
+    {
+      "formato": "todas as seções",
+      "votos_por_secao": 4,
+      "votos_injetados": 1991165,
+      "secoes_com_injecao": 497895,
+      "pct_sem_digital_t2": 13.767,
+      "z_maior_4": 442,
+      "fatia_13_extra_sem_digital": 0.6304,
+      "ic95_diferenca": [
+        -0.0023,
+        0.0035
+      ],
+      "detectado_pela_divisao_do_voto": false,
+      "detectado_pelas_secoes_extremas": false,
+      "detectado": false
+    },
+    {
+      "formato": "todas as seções",
+      "votos_por_secao": 9,
+      "votos_injetados": 4476562,
+      "secoes_com_injecao": 497895,
+      "pct_sem_digital_t2": 15.386,
+      "z_maior_4": 1141,
+      "fatia_13_extra_sem_digital": 0.632,
+      "ic95_diferenca": [
+        -0.0014,
+        0.0035
+      ],
+      "detectado_pela_divisao_do_voto": false,
+      "detectado_pelas_secoes_extremas": true,
       "detectado": true
     }
   ]
