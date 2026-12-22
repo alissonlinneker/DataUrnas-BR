@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from dataurnas.models import SpecVersion  # noqa: E402
 from dataurnas.parsers.asn1_helper import get_compiler  # noqa: E402
+from servidor_http import servidor  # noqa: E402, F401 - fixture used in tests/ele2026
 
 DEFAULT_VOTOS = {
     # cargo -> lista de (tipoVoto, quantidade, partido, código)

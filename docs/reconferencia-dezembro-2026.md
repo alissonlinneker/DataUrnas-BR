@@ -106,7 +106,7 @@ python scripts/ele2026/conferir_acervo_bu.py conferir --acervo acervo --tse --es
 
 - **Registro por UF.** Cada turno e UF gera um JSON em `registros`, com `ETag`, `Last-Modified`, tamanho e número de membros do zip, hora da leitura, arquivos esperados, conferidos, novos, ausentes e diferentes, nomes fora do padrão e nomes repetidos.
 - **Retomada.** Se a leitura parar, o mesmo comando continua. Uma UF só é pulada se o registro dela não tem problema, cobre todos os arquivos do manifesto e o zip ainda tem o mesmo `ETag` e tamanho.
-- **Fechamento.** O código de saída é 0 só com as 28 UFs dos dois turnos conferidas e nenhum problema. UF não conferida, nome repetido ou nome fora do padrão conta como problema. Os `.id` só são aceitos quando o tamanho e o CRC-32 provam que o conteúdo é o próprio nome.
+- **Fechamento.** O código de saída é 0 só com as 28 UFs dos dois turnos conferidas e nenhum problema. UF não conferida, nome repetido ou nome fora do padrão conta como problema. Os `.id` só são aceitos quando têm o tamanho e o CRC-32 do próprio nome. Isso indica que o conteúdo é o nome, mas não prova, porque um CRC-32 pode ser forjado. Nos 77 de hoje, a prova é a leitura completa descrita acima.
 - **Troca do zip.** Todas as requisições ficam presas ao `ETag` visto no começo, e ele é lido de novo no fim. Se o servidor responder com outra versão, a UF é abandonada e registrada como erro, sem misturar as duas. Uma troca feita depois da leitura de uma UF só aparece quando o comando roda de novo e compara os `ETag`.
 
 Código: `scripts/ele2026/conferir_acervo_bu.py`.

@@ -77,7 +77,7 @@ import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
-from typing import Iterator, Optional
+from typing import Callable, Iterator, Optional, TypeVar
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "src") not in sys.path:
@@ -110,6 +110,7 @@ DA_ASSINATURA = {"dados": ["par", "sha512_assinado", "hash_confere", "assinatura
                  "vsc": ["vsc_valida", "vsc_falhas", "vsc_motivos"]}
 
 LOCAL_HEADER = struct.Struct("<4s2B4HL2L2H")   # zipfile.structFileHeader
+T = TypeVar("T")
 
 
 def _log(msg: str) -> None:
@@ -322,10 +323,13 @@ def ler_tar(path: Path) -> Iterator[tuple[str, bytes]]:
 
 
 def agrupar_secoes(itens: Iterator[tuple[str, bytes]]) -> Iterator[dict[str, bytes]]:
-    """Group (name, bytes) pairs sorted by name into one dict per section."""
+    """Group (name, bytes) pairs sorted by name into one dict per section.
+
+    A repeated name starts another dict, so no copy hides the other one.
+    """
     atual: dict[str, bytes] = {}
     for nome, raw in itens:
-        if atual and secao_de(nome) != secao_de(next(iter(atual))):
+        if atual and (nome in atual or secao_de(nome) != secao_de(next(iter(atual)))):
             yield atual
             atual = {}
         atual[nome] = raw
@@ -406,37 +410,15 @@ class ArquivoMudou(OSError):
     """The remote zip changed while it was being read."""
 
 
-def cabecalho(url: str) -> dict:
-    """Size, ETag and Last-Modified of a URL (HEAD request)."""
-    req = urllib.request.Request(url, method="HEAD")
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return {"url": url, "tamanho": int(r.headers["Content-Length"]),
-                "etag": r.headers.get("ETag"), "last_modified": r.headers.get("Last-Modified")}
+def _repetir(url: str, pedir: Callable[[], T]) -> T:
+    """Result of pedir(), one request to url, with retries and back-off on 403/429/5xx.
 
-
-def baixar_range(url: str, ini: int, fim: int, etag: Optional[str] = None) -> bytes:
-    """Bytes ini..fim (inclusive) of url, with retries and back-off on 403/429/5xx.
-
-    With etag the request carries If-Range: a changed file answers 200 with
-    the whole body instead of 206, which raises ArquivoMudou. Errors only slow
-    the client down; server limits are never bypassed.
+    Errors only slow the client down; server limits are never bypassed.
     """
     espera = 5
     for tentativa in range(12):
         try:
-            h = {"Range": f"bytes={ini}-{fim}"}
-            if etag:
-                h["If-Range"] = etag
-            req = urllib.request.Request(url, headers=h)
-            with urllib.request.urlopen(req, timeout=180) as r:
-                if r.status != 206:
-                    raise ArquivoMudou(f"{url} answered {r.status} to a range request")
-                if etag and r.headers.get("ETag") not in (None, etag):
-                    raise ArquivoMudou(f"{url} ETag changed to {r.headers.get('ETag')}")
-                d = r.read()
-            if len(d) == fim - ini + 1:
-                return d
-            raise OSError(f"short read {len(d)} of {fim - ini + 1}")
+            return pedir()
         except urllib.error.HTTPError as e:
             if e.code not in (403, 429, 500, 502, 503, 504):
                 raise
@@ -450,7 +432,46 @@ def baixar_range(url: str, ini: int, fim: int, etag: Optional[str] = None) -> by
             _log(f"{type(e).__name__} {e}, retrying in {espera}s")
             time.sleep(espera)
         espera = min(espera * 2, 120)
-    raise OSError("range failed")
+    raise OSError(f"{url} failed 12 times")
+
+
+def cabecalho(url: str) -> dict:
+    """Size, ETag and Last-Modified of a URL (HEAD request), with retries.
+
+    The closing HEAD of baixar_par comes after a whole UF was read: a passing
+    503 there must not throw that read away.
+    """
+    def pedir() -> dict:
+        req = urllib.request.Request(url, method="HEAD")
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return {"url": url, "tamanho": int(r.headers["Content-Length"]),
+                    "etag": r.headers.get("ETag"),
+                    "last_modified": r.headers.get("Last-Modified")}
+    return _repetir(url, pedir)
+
+
+def baixar_range(url: str, ini: int, fim: int, etag: Optional[str] = None) -> bytes:
+    """Bytes ini..fim (inclusive) of url, with retries and back-off on 403/429/5xx.
+
+    With etag the request carries If-Range: a changed file answers 200 with
+    the whole body instead of 206, which raises ArquivoMudou. Errors only slow
+    the client down; server limits are never bypassed.
+    """
+    def pedir() -> bytes:
+        h = {"Range": f"bytes={ini}-{fim}"}
+        if etag:
+            h["If-Range"] = etag
+        req = urllib.request.Request(url, headers=h)
+        with urllib.request.urlopen(req, timeout=180) as r:
+            if r.status != 206:
+                raise ArquivoMudou(f"{url} answered {r.status} to a range request")
+            if etag and r.headers.get("ETag") not in (None, etag):
+                raise ArquivoMudou(f"{url} ETag changed to {r.headers.get('ETag')}")
+            d = r.read()
+        if len(d) != fim - ini + 1:
+            raise OSError(f"short read {len(d)} of {fim - ini + 1}")
+        return d
+    return _repetir(url, pedir)
 
 
 class ZipRemoto(io.RawIOBase):
@@ -500,8 +521,9 @@ def nomes_suspeitos(membros: list[zipfile.ZipInfo], turno: int, uf: str) -> dict
     fora_do_padrao: names that are neither a published kind of a section of
     this round and UF nor the readme (other folder, other suffix, other round
     or UF). nomes_repetidos: names present more than once. identificadores:
-    <package token>.id files whose whole content is their own name, proven by
-    size and CRC-32; the 2nd round zips have 77 of them and they carry no data.
+    <package token>.id files whose size and CRC-32 are those of their own name
+    (a strong sign that the name is the whole content, not a proof: a CRC-32
+    can be forged); the 2nd round zips have 77 of them and they carry no data.
     """
     padrao = re.compile(rf"o0322{turno - 1}{uf.lower()}\d{{13}}-(.+)")
     conhecidos = set(TIPOS) | OUTROS_TIPOS
@@ -692,7 +714,10 @@ def cmd_conferir(a: argparse.Namespace) -> int:
             probs, c, vs = pendentes.pop(0).result()
             erros.extend(probs)
             cont.update(c)
-            vistos.update(vs)
+            for n in vs:
+                if n in vistos:
+                    erros.append({"arquivo": n, "problema": "repeated name in the archive"})
+                vistos.add(n)
 
     def lotes(secoes: Iterator[dict[str, bytes]], asset: Optional[str]) -> Iterator[tuple]:
         """Batches of 200 sections with only the manifest rows they need."""
@@ -782,6 +807,9 @@ def cmd_conferir(a: argparse.Namespace) -> int:
         assets = sorted({v["asset"] for v in alvo.values() if v["asset"]})
         somas = conferir_somas(d, set(assets))
         erros.extend(somas)
+        # signature files may be left out of the tar.zst (see --com-vsc), a BU never
+        erros.extend({"arquivo": k, "problema": "BU without an asset in the manifest"}
+                     for k, v in alvo.items() if v["tipo"] in DADOS and not v["asset"])
         _log(f"SHA512SUMS checked, {len(somas)} problems")
         with ProcessPoolExecutor(a.workers) as ex:
             for nome in assets:

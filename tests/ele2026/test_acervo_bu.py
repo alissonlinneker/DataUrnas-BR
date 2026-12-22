@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import http.server
 import importlib.util
 import io
 import json
@@ -15,8 +14,6 @@ import shutil
 import subprocess
 import sys
 import tarfile
-import threading
-import warnings
 import zipfile
 import zlib
 from pathlib import Path
@@ -44,6 +41,15 @@ def _carregar():
 
 
 C = _carregar()
+
+
+@pytest.fixture(autouse=True)
+def _workers_importam_o_modulo(monkeypatch):
+    """Workers that do not come from fork (macOS, Python 3.14) import the module again.
+
+    Only during each test: scripts/ele2022 has modules with the same names.
+    """
+    monkeypatch.syspath_prepend(str(RAIZ / "scripts" / "ele2026"))
 
 
 def _manifesto(asset: str = "acervo_bu_2026_1t_AC.tar") -> dict[str, dict]:
@@ -105,12 +111,14 @@ def test_conferir_secao_com_e_sem_assinatura():
     assert probs and "manifest lists it" in probs[0]["problema"]
 
 
-def _tar(path: Path, arquivos: dict[str, bytes]) -> None:
+def _tar(path: Path, arquivos: dict[str, bytes] | list[tuple[str, bytes]]) -> None:
+    """Tar with these members: a dict sorted by name, or pairs in the order given."""
+    pares = sorted(arquivos.items()) if isinstance(arquivos, dict) else arquivos
     with tarfile.open(path, "w", format=tarfile.USTAR_FORMAT) as tf:
-        for nome in sorted(arquivos):
+        for nome, raw in pares:
             ti = tarfile.TarInfo(nome)
-            ti.size = len(arquivos[nome])
-            tf.addfile(ti, io.BytesIO(arquivos[nome]))
+            ti.size = len(raw)
+            tf.addfile(ti, io.BytesIO(raw))
 
 
 def test_agrupar_secoes_do_tar(tmp_path):
@@ -137,64 +145,11 @@ def _somas(d: Path) -> None:
         if p.name.startswith(("acervo_bu_", "manifesto_bu_", "resumo_bu_"))))
 
 
-class _Tse:
-    """Local HTTP server with one zip, answering HEAD and Range like the TSE CDN."""
-
-    def __init__(self):
-        self.publicar({NOME_BU: BU, NOME_VSC: VSC})
-        self.gets = 0
-        self.trocar_apos = None   # number of GETs after which another zip is served
-        dono = self
-
-        class H(http.server.BaseHTTPRequestHandler):
-            def _cab(self, status, corpo, **extra):
-                self.send_response(status)
-                self.send_header("ETag", dono.etag)
-                self.send_header("Content-Length", str(len(corpo)))
-                for k, v in extra.items():
-                    self.send_header(k.replace("_", "-"), v)
-                self.end_headers()
-
-            def do_HEAD(self):
-                self._cab(200, dono.corpo)
-
-            def do_GET(self):
-                dono.gets += 1
-                if dono.trocar_apos is not None and dono.gets > dono.trocar_apos:
-                    dono.etag = '"outro"'
-                if self.headers.get("If-Range") not in (None, dono.etag):
-                    self._cab(200, dono.corpo)
-                    self.wfile.write(dono.corpo)
-                    return
-                ini, fim = map(int, self.headers["Range"].removeprefix("bytes=").split("-"))
-                parte = dono.corpo[ini:fim + 1]
-                self._cab(206, parte,
-                          Content_Range=f"bytes {ini}-{ini + len(parte) - 1}/{len(dono.corpo)}")
-                self.wfile.write(parte)
-
-            def log_message(self, *a):
-                pass
-
-        self.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
-        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
-        self.url = f"http://127.0.0.1:{self.srv.server_port}/{{t}}{{uf}}.zip"
-
-    def publicar(self, membros) -> None:
-        buf = io.BytesIO()
-        with warnings.catch_warnings(), zipfile.ZipFile(buf, "w") as z:
-            warnings.simplefilter("ignore")   # repeated names are one of the cases
-            for nome, raw in membros.items() if isinstance(membros, dict) else membros:
-                z.writestr(nome, raw)
-        self.corpo = buf.getvalue()
-        self.etag = f'"{hashlib.md5(self.corpo).hexdigest()}"'
-
-
 @pytest.fixture
-def tse(monkeypatch):
-    s = _Tse()
-    monkeypatch.setattr(C, "URL", s.url)
-    yield s
-    s.srv.shutdown()
+def tse(monkeypatch, servidor):
+    servidor.publicar({NOME_BU: BU, NOME_VSC: VSC})
+    monkeypatch.setattr(C, "URL", servidor.url + "{t}{uf}.zip")
+    return servidor
 
 
 @pytest.fixture
@@ -216,18 +171,52 @@ def test_releitura_registra_e_retoma_so_com_o_mesmo_etag(tse, acervo, capsys):
     r = _registro(acervo)
     assert (r["esperados"], r["conferidos"], r["problemas"], r["membros_zip"]) == (2, 2, 0, 4)
     assert r["etag"] == tse.etag and r["novos"] == r["ausentes"] == r["diferentes"] == 0
-    gets = tse.gets
-    assert C.cmd_conferir(acervo) == 0 and tse.gets == gets   # resumed with one HEAD only
+    gets = tse.n["GET"]
+    assert C.cmd_conferir(acervo) == 0 and tse.n["GET"] == gets   # resumed with one HEAD only
     assert '"1t": "1 de 28"' in capsys.readouterr().out
     # closing the round needs the 28 UFs, even when every UF read so far is clean
     assert C.cmd_conferir(argparse.Namespace(**{**vars(acervo), "ufs": ""})) == 1
-    # another version of the zip is read again; an empty record is never accepted
+    # another version of the zip is read again
     tse.publicar({NOME_BU: BU, NOME_VSC: VSC, "leiame.pdf": b"xx"})
-    assert C.cmd_conferir(acervo) == 0 and tse.gets > gets
-    (Path(acervo.estado) / "releitura_1t_AC.json").write_text(
-        json.dumps({**r, "etag": tse.etag, "esperados": 0, "conferidos": 0}))
-    gets = tse.gets
-    assert C.cmd_conferir(acervo) == 0 and tse.gets > gets
+    assert C.cmd_conferir(acervo) == 0 and tse.n["GET"] > gets
+
+
+def test_registro_so_e_aproveitado_se_cada_regra_valer(tse, acervo):
+    """Starts from the record of a clean read and breaks one rule at a time."""
+    assert C.cmd_conferir(acervo) == 0
+    bom, estado = _registro(acervo), Path(acervo.estado)
+    sha = C.sha512_arquivo(Path(acervo.acervo) / "manifesto_bu_2026_1t.csv.gz")
+
+    def aceito(n: int = 2, **troca) -> bool:
+        C.gravar_registro(estado, {**bom, **troca})
+        return C.registro_aproveitavel(estado, 1, "AC", n, sha) is not None
+
+    assert aceito()
+    for troca in ({"etag": '"x"'}, {"tamanho": 1}, {"manifesto_sha512": "0"},
+                  {"esperados": 1}, {"conferidos": 1}, {"esperados": 1, "conferidos": 1},
+                  {"problemas": 1}, {"secoes_assinatura_falha": 1}):
+        assert not aceito(**troca), troca
+    assert not aceito(0, esperados=0, conferidos=0)
+    tse.etag = None   # without an ETag on both sides nothing pins the version
+    assert not aceito(etag=None)
+    for texto in ("", "{"):
+        C.caminho_registro(estado, 1, "AC").write_text(texto)
+        assert C.registro_aproveitavel(estado, 1, "AC", 2, sha) is None
+
+
+def test_zip_sem_etag_e_recusado(tse, acervo):
+    tse.etag = None
+    assert C.cmd_conferir(acervo) == 1
+    assert "no ETag" in _registro(acervo)["erro"]
+
+
+def test_head_com_503_e_repetido(tse, acervo, monkeypatch):
+    monkeypatch.setattr(C.time, "sleep", lambda s: None)
+    tse.falhar_em = {("HEAD", 1), ("HEAD", 3)}   # opening and closing HEAD of the read
+    assert C.cmd_conferir(acervo) == 0 and _registro(acervo)["problemas"] == 0
+    gets = tse.n["GET"]
+    tse.falhar_em = {("HEAD", tse.n["HEAD"] + 1)}   # HEAD that decides the resume
+    assert C.cmd_conferir(acervo) == 0 and tse.n["GET"] == gets
 
 
 def test_identificador_so_e_aceito_se_o_conteudo_for_o_proprio_nome():
@@ -259,9 +248,10 @@ def test_releitura_acusa_cada_diferenca(tse, acervo, membros, campo):
     assert C.cmd_conferir(acervo) == 1   # a record with problems is not reused
 
 
-@pytest.mark.parametrize("n", [1, 2])
-def test_releitura_para_se_o_zip_mudar(tse, acervo, n):
-    tse.trocar_apos = n
+# HEAD 2 is the closing one: the change is seen only by reading the ETag again at the end
+@pytest.mark.parametrize("requisicao", [("GET", 2), ("GET", 3), ("HEAD", 2)])
+def test_releitura_para_se_o_zip_mudar(tse, acervo, requisicao):
+    tse.trocar_em = requisicao
     assert C.cmd_conferir(acervo) == 1
     assert "ArquivoMudou" in _registro(acervo)["erro"]
 
@@ -305,6 +295,32 @@ def test_cmd_conferir_acervo(tmp_path):
     assert C.cmd_conferir(a) == 1
     texto = (tmp_path / "prob.csv").read_text()
     assert "differs from SHA512SUMS" in texto and NOME_BU in texto
+
+
+@pytest.mark.parametrize("primeira", [BU, _ALTERADO])
+def test_acervo_com_nome_repetido_no_tar(tmp_path, primeira):
+    asset = "acervo_bu_2026_1t_AC.tar"
+    _tar(tmp_path / asset, [(NOME_BU, primeira), (NOME_BU, BU)])
+    C.escrever_manifesto(tmp_path / "manifesto_bu_2026_1t.csv.gz", list(_manifesto().values()))
+    _somas(tmp_path)
+    a = argparse.Namespace(acervo=str(tmp_path), tse=False, ufs="AC", turnos="1", workers=1,
+                           saida=str(tmp_path / "prob.csv"))
+    assert C.cmd_conferir(a) == 1
+    texto = (tmp_path / "prob.csv").read_text()
+    assert "repeated name" in texto and ("sha512" in texto) == (primeira != BU)
+
+
+def test_acervo_com_bu_sem_asset(tmp_path):
+    ac = _manifesto()
+    rr = [{**r, "uf": "RR", "arquivo": r["arquivo"].replace("ac", "rr"), "asset": ""}
+          for r in ac.values()]
+    _tar(tmp_path / "acervo_bu_2026_1t_AC.tar", {NOME_BU: BU})
+    C.escrever_manifesto(tmp_path / "manifesto_bu_2026_1t.csv.gz", [*ac.values(), *rr])
+    _somas(tmp_path)
+    a = argparse.Namespace(acervo=str(tmp_path), tse=False, ufs="AC,RR", turnos="1", workers=1,
+                           saida="")
+    assert C.cmd_conferir(a) == 1
+    assert C.cmd_conferir(argparse.Namespace(**{**vars(a), "ufs": "AC"})) == 0
 
 
 def _info(nome: str, crc: int, tamanho: int, offset: int = 0) -> zipfile.ZipInfo:
