@@ -34,6 +34,10 @@ PATTERN_REBOOT = re.compile(r"In[ií]cio das opera[çc][oõ]es do logd")
 # Limite de segurança para o log descompactado (logs reais têm poucos MB)
 MAX_LOG_BYTES = 256 * 1024 * 1024
 
+# First bytes of the two package formats: ZIP in 2026, 7-zip in 2022
+_MAGIC_ZIP = b"PK\x03\x04"
+_MAGIC_7Z = b"7z\xbc\xaf\x27\x1c"
+
 
 # Nome do .jez aninhado: <8 dígitos da urna><ddmmaaaahhmmss><sufixo>.jez
 _NOME_ANINHADO = re.compile(r"^\d{8}(\d{2})(\d{2})(\d{4})(\d{2})(\d{2})(\d{2})")
@@ -80,7 +84,48 @@ def _sem_linhas_repetidas(textos: list[str]) -> list[str]:
     return saida
 
 
-def textos_zip(raw: bytes, nivel: int = 0) -> Optional[list[str]]:
+class _LimiteExcedido(ValueError):
+    """The package declares more than MAX_LOG_BYTES of uncompressed data."""
+
+
+def _membros(raw: bytes, saldo: list[int]) -> list[tuple[str, bytes]]:
+    """Name and content of every file in a ZIP or 7-zip package.
+
+    The declared sizes are charged to `saldo` before anything is unpacked.
+    Raises _LimiteExcedido when the budget runs out, and the error of the
+    archive library when the package is corrupted.
+    """
+    import io
+    import zipfile
+
+    def cobrar(tamanho: int) -> None:
+        saldo[0] -= tamanho
+        if saldo[0] < 0:
+            raise _LimiteExcedido("log acima do limite descompactado")
+
+    if raw.startswith(_MAGIC_ZIP):
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            infos = [i for i in z.infolist() if not i.is_dir()]
+            cobrar(sum(i.file_size for i in infos))
+            return [(i.filename, z.read(i)) for i in infos]
+
+    import py7zr
+    from py7zr.io import BytesIOFactory
+
+    with py7zr.SevenZipFile(io.BytesIO(raw), mode="r") as archive:
+        infos = [i for i in archive.list() if not i.is_directory]
+        cobrar(sum(i.uncompressed or 0 for i in infos))
+        factory = BytesIOFactory(MAX_LOG_BYTES)
+        archive.extract(targets=[i.filename for i in infos], factory=factory)
+    membros = []
+    for nome, buf in factory.products.items():
+        buf.seek(0)
+        membros.append((nome, buf.read()))
+    return membros
+
+
+def textos_zip(raw: bytes, nivel: int = 0,
+               saldo: Optional[list[int]] = None) -> Optional[list[str]]:
     """Textos dos logs de um -log.jez em ZIP (2026), logs aninhados primeiro.
 
     Na troca de urna (contingência) o pacote traz o logd.dat da urna que
@@ -93,25 +138,33 @@ def textos_zip(raw: bytes, nivel: int = 0) -> Optional[list[str]]:
     repetidas entre arquivos (o mesmo log copiado mais de uma vez) entram uma
     vez só (ver _sem_linhas_repetidas). Devolve None se o pacote estiver
     vazio ou passar de MAX_LOG_BYTES descompactado.
-    """
-    import io
-    import zipfile
 
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        infos = [i for i in z.infolist() if not i.is_dir()]
-        if not infos or sum(i.file_size for i in infos) > MAX_LOG_BYTES:
-            return None
+    The same layout exists in the 2022 .logjez files, only packed as 7-zip at
+    every level, so both formats are read here. MAX_LOG_BYTES is one budget
+    for the whole package, nested files included; `saldo` carries what is left
+    of it through the recursion.
+    """
+    topo = saldo is None
+    if saldo is None:
+        saldo = [MAX_LOG_BYTES]
+    try:
         aninhados: list[str] = []
         proprios: list[str] = []
-        for i in sorted(infos, key=lambda i: _chave_aninhado(i.filename)):
-            dados = z.read(i)
-            if dados[:4] == b"PK\x03\x04":
+        membros = _membros(raw, saldo)
+        for _nome, dados in sorted(membros, key=lambda m: _chave_aninhado(m[0])):
+            if dados.startswith((_MAGIC_ZIP, _MAGIC_7Z)):
                 if nivel < 2:
-                    aninhados.extend(textos_zip(dados, nivel + 1) or [])
+                    aninhados.extend(textos_zip(dados, nivel + 1, saldo) or [])
             else:
                 proprios.append(dados.decode("latin-1", errors="replace"))
-        textos = aninhados + proprios
-        return _sem_linhas_repetidas(textos) if nivel == 0 else textos
+    except _LimiteExcedido:
+        if topo:
+            return None
+        raise
+    if not membros:
+        return None
+    textos = aninhados + proprios
+    return _sem_linhas_repetidas(textos) if topo else textos
 
 
 class LogParser:
@@ -154,79 +207,30 @@ class LogParser:
             )
         return entries
 
-    def _extract_zip(self, file_path, origem: Optional[str] = None):
-        """Logs de 2026 (-log.jez) vêm em ZIP, não em 7-zip.
+    def _extract_text(self, file_path, origem: Optional[str] = None) -> Optional[str]:
+        """Extrai em memória o texto do arquivo 7-zip (2022) ou ZIP (2026).
 
-        Retorna o texto dos logs do ZIP (ver textos_zip: na troca de urna, o
-        log da urna substituída vem antes do logd.dat), None em erro, ou False
-        quando o conteúdo não é ZIP (para tentar o 7-zip).
+        Lê todos os logs do pacote, sem gravar nada em disco (ver textos_zip:
+        na troca de urna, o log da urna substituída vem antes do logd.dat).
+        Pacotes acima de MAX_LOG_BYTES (descompactados) são recusados: o
+        conteúdo vem de fonte externa e não pode esgotar a memória. Devolve
+        None em erro.
         """
-        import zipfile
-
-        try:
-            if hasattr(file_path, "seek"):
-                file_path.seek(0)
-                magica = file_path.read(4)
-                file_path.seek(0)
-            else:
-                with open(file_path, "rb") as fh:
-                    magica = fh.read(4)
-        except OSError:
-            return False
-        if magica != b"PK\x03\x04":
-            return False
         try:
             if hasattr(file_path, "read"):
+                file_path.seek(0)
                 raw = file_path.read()
             else:
-                with open(file_path, "rb") as fh:
-                    raw = fh.read()
+                raw = Path(file_path).read_bytes()
             textos = textos_zip(raw)
             if textos is None:
                 logger.error("Log %s vazio ou acima do limite descompactado",
                              origem or file_path)
                 return None
             return "\n".join(textos)
-        except (zipfile.BadZipFile, OSError, RuntimeError) as e:
-            logger.error("Erro ao extrair log (zip) de %s: %s", origem or file_path, e)
-            return None
-
-    def _extract_text(self, file_path, origem: Optional[str] = None) -> Optional[str]:
-        """Extrai em memória o texto do arquivo 7-zip.
-
-        Le o primeiro arquivo do pacote (geralmente logd.dat), sem gravar
-        nada em disco. Pacotes acima de MAX_LOG_BYTES (descompactados) são
-        recusados: o conteúdo vem de fonte externa e não pode esgotar a
-        memória.
-        """
-        texto_zip = self._extract_zip(file_path, origem)
-        if texto_zip is not False:
-            return texto_zip
-        try:
-            import py7zr
-            from py7zr.io import BytesIOFactory
         except ImportError:
             logger.error("py7zr não instalado. Execute: pip install py7zr")
             return None
-
-        try:
-            with py7zr.SevenZipFile(file_path, mode="r") as archive:
-                infos = [i for i in archive.list() if not i.is_directory]
-                if not infos:
-                    return None
-                total = sum(i.uncompressed or 0 for i in infos)
-                if total > MAX_LOG_BYTES:
-                    logger.error(
-                        "Log %s excede o limite (%d bytes descompactados)",
-                        origem or file_path, total,
-                    )
-                    return None
-                alvo = sorted(i.filename for i in infos)[0]
-                factory = BytesIOFactory(MAX_LOG_BYTES)
-                archive.extract(targets=[alvo], factory=factory)
-            buf = factory.get(alvo)
-            buf.seek(0)
-            return buf.read().decode("latin-1", errors="replace")
         except Exception as e:
             logger.error("Erro ao extrair log de %s: %s", origem or file_path, e)
             return None

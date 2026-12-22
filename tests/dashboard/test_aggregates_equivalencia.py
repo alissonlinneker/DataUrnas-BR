@@ -436,7 +436,7 @@ def test_filtro_legado_em_dict_usa_fonte_bruta(stores):
 # Integridade de hash: base verificada x não verificada
 # ----------------------------------------------------------------------
 # A base sintética padrão tem issues C01, logo é inferida como verificada
-# (só a verificação SHA-512 gera C01/E01) e os testes acima cobrem o caminho
+# (só a verificação SHA-512 gera C01) e os testes acima cobrem o caminho
 # "verificado". As bases abaixo não têm C01/E01, como a base real de 2022.
 def _sem_c01(dados: dict) -> dict:
     dados = dict(dados)
@@ -489,6 +489,18 @@ def test_status_de_verificacao_de_hash(stores, bases_hash):
         "verificado": True, "fonte": "metadados"}
     assert novo.hash_verification_status(bases_hash["c01_false"]) == {
         "verificado": False, "fonte": "metadados"}
+
+
+def test_e01_sozinho_nao_indica_verificacao_de_hash(tmp_path):
+    """An unreadable log also yields E01, with the hash check turned off."""
+    dados = _sem_c01(_dados_sinteticos())
+    dados["issues"].loc[0, "codigo"] = "E01"
+    _montar_banco(tmp_path / "e01.duckdb", dados, com_agregados=False, hashes_verificados=None)
+    loja = Store(tmp_path / "e01.duckdb")
+    try:
+        assert novo.hash_verification_status(loja) == {"verificado": False, "fonte": "ausente"}
+    finally:
+        loja.conn.close()
 
 
 @pytest.mark.parametrize("base", ["ausente_agg", "false_agg"])

@@ -19,7 +19,25 @@ DEFAULT_MAX_CONCURRENT = env_int("DATAURNAS_MAX_CONCURRENT", 50)
 
 
 def _new_stats() -> dict:
-    return {"downloaded": 0, "skipped": 0, "errors": 0, "sections_processed": 0}
+    return {"downloaded": 0, "skipped": 0, "errors": 0, "sections_processed": 0,
+            "sections_without_files": 0}
+
+
+def _nome_simples(nome) -> bool:
+    """True if the name, which comes from a remote JSON, is a plain file name."""
+    return (isinstance(nome, str) and nome not in ("", ".", "..")
+            and not any(c in nome for c in "/\\\x00"))
+
+
+def escolher_conjunto(urnas: list[UrnaMeta]) -> UrnaMeta:
+    """Set of files to keep when the section published more than one.
+
+    Same rule as ele2026.escolher_hash: the last set counted by the TSE
+    ("Totalizado"), or the last one listed. File names repeat across sets, so
+    only one of them fits in the folder of the section.
+    """
+    totalizados = [u for u in urnas if str(u.status).lower().startswith("totalizad")]
+    return (totalizados or urnas)[-1]
 
 
 class DownloadManager:
@@ -40,6 +58,9 @@ class DownloadManager:
         self._stats = _new_stats()
 
     def _section_dir(self, section: Section) -> Path:
+        partes = (section.uf, section.municipio_codigo, section.zona, section.secao)
+        if not all(_nome_simples(p) for p in partes):
+            raise ValueError(f"identificação de seção inválida: {partes!r}")
         return (
             self._raw_dir
             / section.uf.lower()
@@ -56,6 +77,7 @@ class DownloadManager:
         pleito: str,
         urna: UrnaMeta,
         file_types: Optional[list[str]] = None,
+        skip_existing: bool = True,
     ) -> dict:
         """Baixa os arquivos de uma urna especifica."""
         section = urna.section
@@ -63,6 +85,11 @@ class DownloadManager:
         results = {"ok": 0, "skip": 0, "fail": 0}
 
         for filename in urna.arquivos:
+            if not _nome_simples(filename):
+                logger.error("Nome de arquivo inválido no aux.json: %r", filename)
+                results["fail"] += 1
+                continue
+
             # Filtrar por tipo de arquivo se especificado
             if file_types:
                 matches = any(filename.endswith(ft) for ft in file_types)
@@ -76,7 +103,7 @@ class DownloadManager:
             dest = dest_dir / filename
 
             async with self._semaphore:
-                outcome = await client.download_file(url, dest)
+                outcome = await client.download_file(url, dest, skip_existing=skip_existing)
             if outcome is DownloadResult.DOWNLOADED:
                 results["ok"] += 1
             elif outcome is DownloadResult.SKIPPED:
@@ -102,18 +129,34 @@ class DownloadManager:
         async with section_sem:
             try:
                 urnas = await api.get_section_meta(ciclo, pleito, section)
-                for urna in urnas:
+                section_dir = self._section_dir(section)
+                completa = False
+                if urnas:
+                    urna = escolher_conjunto(urnas)
+                    # The marker tells which set the files on disk came from. Without
+                    # it they may belong to a replaced set, if there is more than one.
+                    marca = section_dir / f".conjunto-{int(pleito)}"
+                    mesmo = (marca.read_text() == urna.hash if marca.exists()
+                             else len(urnas) == 1)
                     results = await self.download_section_files(
-                        client, api, ciclo, pleito, urna, file_types
+                        client, api, ciclo, pleito, urna, file_types, skip_existing=mesmo
                     )
                     self._stats["downloaded"] += results["ok"]
                     self._stats["skipped"] += results["skip"]
                     self._stats["errors"] += results["fail"]
+                    completa = results["fail"] == 0
+                    # A filtered run on another set replaces only part of the files,
+                    # so the marker must keep pointing to the old set.
+                    if (completa and results["ok"] + results["skip"]
+                            and (mesmo or not file_types)):
+                        marca.write_text(urna.hash)
+                else:
+                    self._stats["sections_without_files"] += 1
 
                 self._stats["sections_processed"] += 1
 
-                if self._on_section_done:
-                    section_dir = self._section_dir(section)
+                # An incomplete section is not compiled: the row would never be redone
+                if self._on_section_done and completa:
                     try:
                         self._on_section_done(section_dir, pleito)
                     except Exception as cb_err:

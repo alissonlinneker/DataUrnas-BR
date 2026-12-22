@@ -1,3 +1,7 @@
+import io
+import zipfile
+
+import py7zr
 from conftest import default_log_lines, log_line, make_log_7z
 
 from dataurnas.parsers import log as log_module
@@ -56,6 +60,63 @@ def test_log_acima_do_limite_e_recusado(tmp_path, monkeypatch):
     monkeypatch.setattr(log_module, "MAX_LOG_BYTES", 10)
     path = make_log_7z(tmp_path / "big.logjez", default_log_lines(votos=5))
     assert LogParser().parse(path) == []
+
+
+def _pacote_7z(membros: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with py7zr.SevenZipFile(buf, "w") as archive:
+        for nome, dados in membros.items():
+            archive.writestr(dados, nome)
+    return buf.getvalue()
+
+
+def _log_bytes(*eventos: tuple[str, str]) -> bytes:
+    return "\r\n".join(log_line("02/10/2022", h, d) for h, d in eventos).encode("latin-1")
+
+
+def test_7z_com_log_da_urna_substituida():
+    """2022: the replaced machine's log is a nested .jez whose name sorts first."""
+    antiga = _log_bytes(("08:00:01", "Urna pronta para receber votos"),
+                        ("08:10:00", "O voto do eleitor foi computado"))
+    nova = _log_bytes(("10:00:00", "Urna pronta para receber votos"),
+                      ("10:10:00", "O voto do eleitor foi computado"),
+                      ("10:12:00", "O voto do eleitor foi computado"))
+    raw = _pacote_7z({
+        "0123456702102022093000-01.jez": _pacote_7z({"logd.dat": antiga}),
+        "logd.dat": nova,
+    })
+    parser = LogParser()
+    ev = parser.extract_events(parser.parse_bytes(raw), turno_date="02/10/2022")
+    assert ev["votos_computados"] == 3
+    assert ev["abertura"].hora == "08:00:01"
+    assert ev["reboots"] == 1
+
+
+def test_limite_vale_para_a_soma_dos_aninhados(monkeypatch):
+    """Each nested file fits the limit, the whole package does not."""
+    monkeypatch.setattr(log_module, "MAX_LOG_BYTES", 5000)
+    grande = _log_bytes(*[("08:00:00", "O voto do eleitor foi computado")] * 40)
+    assert len(grande) < 5000
+    for empacotar in (_pacote_7z, _pacote_zip):
+        aninhado = empacotar({"logd.dat": grande})
+        assert LogParser().parse_bytes(aninhado)
+        assert LogParser().parse_bytes(empacotar(
+            {f"0123456{i}02102022093000-01.jez": aninhado for i in range(3)})) == []
+
+
+def _pacote_zip(membros: dict[str, bytes]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for nome, dados in membros.items():
+            z.writestr(nome, dados)
+    return buf.getvalue()
+
+
+def test_zip_com_fluxo_corrompido_retorna_vazio():
+    raw = bytearray(_pacote_zip({"logd.dat": bytes(range(256)) * 40}))
+    ini = 30 + len("logd.dat")
+    raw[ini:ini + 20] = b"\xff" * 20  # invalid deflate block: zlib.error
+    assert LogParser().parse_bytes(bytes(raw)) == []
 
 
 def test_arquivo_invalido_retorna_vazio(tmp_path):

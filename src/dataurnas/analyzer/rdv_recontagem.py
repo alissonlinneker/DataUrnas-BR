@@ -448,10 +448,13 @@ def processar_secao(ident: dict, arquivos: dict[str, tuple[str, bytes]],
     sec: dict[str, Any] = {**ident, "status": "ok", "motivo": None}
     hashes_ok = None
     if sha_catalogo:
-        hashes_ok = True
         for tp, (nome, b) in arquivos.items():
             esperado = sha_catalogo.get(tp)
-            if esperado and sha512(b) != esperado:
+            if not esperado:
+                continue  # stays None when no hash could be compared
+            if hashes_ok is None:
+                hashes_ok = True
+            if sha512(b) != esperado:
                 hashes_ok = False
                 achados.append({**ident, "categoria": "rdv_hash_diverge", "grupo": GRUPO_1,
                                 "arquivo": nome, "sha512_catalogo": esperado})

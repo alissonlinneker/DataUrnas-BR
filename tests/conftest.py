@@ -51,8 +51,14 @@ def make_bu_bytes(
     lib_codigo: int = 5,
     comp_biometrico: int = 230,
     id_eleicao: int = 544,
+    fase: str = "oficial",
+    aptos_estadual: int | None = None,
 ) -> bytes:
-    """Codifica um BU v1 (EntidadeEnvelopeGenerico com EntidadeBoletimUrna)."""
+    """Codifica um BU v1 (EntidadeEnvelopeGenerico com EntidadeBoletimUrna).
+
+    aptos_estadual: adds a state election (546) before the one with
+    President, with its own number of eligible voters (voters in transit).
+    """
     votos = DEFAULT_VOTOS if votos is None else votos
     compiler = get_compiler(SpecVersion.V1, "bu")
     ident = _ident(municipio, zona, secao)
@@ -76,7 +82,7 @@ def make_bu_bytes(
             "dataGeracao": "20221002T170500",
             "idEleitoral": ("idProcessoEleitoral", 406),
         },
-        "fase": "oficial",
+        "fase": fase,
         "urna": {
             "tipoUrna": tipo_urna,
             "versaoVotacao": "8.26.0.0 - Onca-pintada",
@@ -111,10 +117,28 @@ def make_bu_bytes(
         }],
         "chaveAssinaturaVotosVotavel": b"",
     }
+    if aptos_estadual is not None:
+        bu["resultadosVotacaoPorEleicao"].insert(0, {
+            "idEleicao": 546,
+            "qtdEleitoresAptos": aptos_estadual,
+            "resultadosVotacao": [{
+                "tipoCargo": "majoritario",
+                "qtdComparecimento": aptos_estadual,
+                "totaisVotosCargo": [{
+                    "codigoCargo": ("cargoConstitucional", "governador"),
+                    "ordemImpressao": 1,
+                    "votosVotaveis": [{
+                        "tipoVoto": "nominal", "quantidadeVotos": aptos_estadual,
+                        "assinatura": b"",
+                        "identificacaoVotavel": {"partido": 44, "codigo": 44},
+                    }],
+                }],
+            }],
+        })
     conteudo = compiler.encode("EntidadeBoletimUrna", bu)
     envelope = {
         "cabecalho": bu["cabecalho"],
-        "fase": "oficial",
+        "fase": fase,
         "identificacao": ("identificacaoSecaoEleitoral", ident),
         "tipoEnvelope": "envelopeBoletimUrna",
         "conteudo": bytes(conteudo),

@@ -130,6 +130,7 @@ CARGOS = {
     5: "Senador",
     6: "Deputado Federal",
     7: "Deputado Estadual",
+    8: "Deputado Distrital",
     11: "Prefeito",
     13: "Vereador",
 }

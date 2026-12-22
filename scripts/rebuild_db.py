@@ -36,6 +36,17 @@ BACKUP = DEFAULT_DB_PATH.parent / "eleicoes_2022_BACKUP.duckdb"
 SNAPSHOT = DEFAULT_DB_PATH.parent / "eleicoes_2022_live.duckdb"
 
 
+def proximo_backup(base: Path) -> Path:
+    """First free backup name. An existing backup is never overwritten: after an
+    interrupted run the live database is already empty, and copying it over the
+    backup would destroy the only good copy."""
+    destino, n = base, 1
+    while destino.exists():
+        n += 1
+        destino = base.with_name(f"{base.stem}-{n}{base.suffix}")
+    return destino
+
+
 def main():
     # 1. Verificar dados raw no disco
     analyzer = BatchAnalyzer(raw_dir=RAW_DIR)
@@ -52,10 +63,11 @@ def main():
         sys.exit(1)
 
     # 2. Backup do banco existente (SEGURANÇA)
+    backup = proximo_backup(BACKUP)
     if DEFAULT_DB_PATH.exists():
-        logger.info("Fazendo backup: %s -> %s", DEFAULT_DB_PATH.name, BACKUP.name)
-        shutil.copy2(str(DEFAULT_DB_PATH), str(BACKUP))
-        size_gb = BACKUP.stat().st_size / 1e9
+        logger.info("Fazendo backup: %s -> %s", DEFAULT_DB_PATH.name, backup.name)
+        shutil.copy2(str(DEFAULT_DB_PATH), str(backup))
+        size_gb = backup.stat().st_size / 1e9
         logger.info("Backup criado com sucesso (%.2f GB)", size_gb)
     else:
         logger.info("Banco ainda não existe, pulando backup")
@@ -112,8 +124,8 @@ def main():
     logger.info("Reboots T2: %d seções (%.1f%%); antes da correção eram ~96%%", reboots_t2, pct_reboot_t2)
     logger.info("=" * 60)
 
-    if BACKUP.exists():
-        logger.info("Backup preservado em: %s", BACKUP)
+    if backup.exists():
+        logger.info("Backup preservado em: %s", backup)
 
 
 if __name__ == "__main__":
