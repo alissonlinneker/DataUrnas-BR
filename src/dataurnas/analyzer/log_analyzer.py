@@ -350,7 +350,11 @@ class LogAnalyzer:
         issues = []
         votos_log = events.get("votos_computados", 0)
 
-        if votos_log == 0:
+        # Zero votes in a log that was read is the largest divergence possible.
+        # It only means nothing when the log was not read (E01 says so) or when
+        # the BU was typed in the Sistema de Apuração, whose log has no votes.
+        if votos_log == 0 and (
+                not events.get("total_entries") or (bu.tipo_arquivo or "").startswith("sa")):
             return issues
 
         # Total de comparecimento do BU (usar o maior valor entre cargos)
