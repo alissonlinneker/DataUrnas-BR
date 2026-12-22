@@ -87,6 +87,13 @@ def _recusar_download_2026(ciclo: str, pleito: str) -> None:
         raise click.ClickException(MENSAGEM_2026)
 
 
+def _mostrar_resultado(stats: dict) -> None:
+    """Print the download counts and end with an error if anything failed."""
+    click.echo(f"\nResultado: {json.dumps(stats, indent=2)}")
+    if stats["errors"]:
+        raise click.ClickException(f"download incompleto: {stats['errors']} erro(s), ver o log acima")
+
+
 @download.command("state")
 @click.argument("uf", type=_UF_CHOICE)
 @click.option("--ciclo", default="ele2022", help="Ciclo eleitoral (padrão: ele2022)")
@@ -112,7 +119,7 @@ def download_state(uf, ciclo, pleito, tipo, max_secoes, municipio):
                 max_sections=max_secoes,
                 municipio_filter=mun_filter,
             )
-            click.echo(f"\nResultado: {json.dumps(stats, indent=2)}")
+            _mostrar_resultado(stats)
 
     asyncio.run(_run())
 
@@ -146,7 +153,7 @@ def download_sample(ciclo, pleito, secoes, tipo, estados):
                 sections_per_state=secoes,
                 file_types=file_types,
             )
-            click.echo(f"\nResultado: {json.dumps(stats, indent=2)}")
+            _mostrar_resultado(stats)
 
     asyncio.run(_run())
 

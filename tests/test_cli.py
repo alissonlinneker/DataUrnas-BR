@@ -47,6 +47,21 @@ def test_download_recusa_2026(runner, args):
     assert "scripts/ele2026" in res.output
 
 
+@pytest.mark.parametrize("args", [["state", "df"], ["sample", "--estados", "df"]])
+@pytest.mark.parametrize(("erros", "saida"), [(0, 0), (1, 1)])
+def test_download_com_erro_termina_com_codigo_diferente_de_zero(
+        runner, monkeypatch, args, erros, saida):
+    async def falso(self, *a, **kw):
+        return {"downloaded": 0, "errors": erros}
+
+    monkeypatch.setattr(cli.DownloadManager, "download_state", falso)
+    monkeypatch.setattr(cli.DownloadManager, "download_sample", falso)
+    res = runner.invoke(cli.main, ["download", *args])
+    assert res.exit_code == saida, res.output
+    assert '"downloaded": 0' in res.output
+    assert ("download incompleto" in res.output) is bool(erros)
+
+
 def test_analyze_hashes_nao_aprova_o_que_nao_conferiu(runner, tmp_path):
     assert runner.invoke(cli.main, ["analyze", "hashes", str(tmp_path / "nao")]).exit_code != 0
     res = runner.invoke(cli.main, ["analyze", "hashes", str(tmp_path)])

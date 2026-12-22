@@ -204,6 +204,7 @@ class DownloadManager:
             state_config = None
         if not state_config:
             logger.error("Não foi possível obter configuração de %s", uf)
+            self._stats["errors"] += 1
             return self._stats
 
         total_sections = api.count_sections(state_config)
