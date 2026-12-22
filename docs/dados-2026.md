@@ -30,7 +30,9 @@ Eleição de 25/10/2026, eleição `6258`, pleito `3221`. Ficam em `data/parquet
 | Arquivo | Conteúdo |
 |---|---|
 | `resumo_br.json`, `candidatos.parquet`, `resultado_uf.parquet`, `resultado_municipio.parquet` | Resultado oficial, no mesmo formato do 1º turno (`fetch_resultados.py --turno 2`). As colunas de voto são `v_13` e `v_22` |
-| `secoes_t2.parquet` | 499.207 linhas, uma por seção com BU: tipo e número da urna, horários, aptos, comparecimento, biometria, votos (`v13`, `v22`, `brancos`, `nulos`, `total`) e o SHA-512 do BU |
+| `secoes_t2.parquet` | 499.207 linhas, uma por seção com BU: tipo e número da urna, horários, aptos, comparecimento, biometria, votos (`v13`, `v22`, `brancos`, `nulos`, `total`) e o SHA-512 do BU. Exportado dos BUs decodificados; o comando de exportação não está no repositório, mas os votos foram conferidos com o [segundo leitor](reconferencia-dezembro-2026.md#1-recontagem-com-um-segundo-leitor) |
+| `gedai_assinaturas_resumo.json` | Assinatura dos logs de preparação ([GEDAI](gedai-2turno-2026.md)) |
+| `poder_deteccao.json` | [Limites de detecção](limites-deteccao-2026.md) (`poder_deteccao.py`) |
 | `certificados_resumo.json` | Resumo da conferência de [assinaturas e certificados](certificados-2turno-2026.md) |
 | `rdv_nacional_resumo.json` | Resumo da [recontagem do RDV](rdv-log-2026.md) |
 | `pacote_oficial_resumo.json` | Pacote oficial x arquivos guardados na noite ([verificações externas](verificacoes-externas-2turno-2026.md)) |
@@ -56,6 +58,8 @@ Resultado oficial do 2º turno (totalização final de 25/10/2026 às 23:26:38):
 | `zeresima/` | [Zerésima](zeresima-2026.md), dois turnos |
 | `coerencia_cargos/` | [Coerência entre cargos](coerencia-cargos-2026.md) |
 | `pr_tardias/` | [Seções tardias do PR](pr-secoes-tardias-1t-2026.md) |
+| `inventario/` | [Inventário dos dados abertos do TSE](inventario-dados-abertos-2026.md) |
+| `liberacao_manual/` | [Amostra das liberações manuais](liberacao-manual-nacional-2026.md), dois turnos |
 
 ## Como os dados são obtidos
 
@@ -317,7 +321,7 @@ Uma linha por seção. Horários em hora local da urna; abertura oficial às 8h 
 | `votos_outras_datas` | Votos computados com outra data |
 | `n_urnas_log`, `aberturas` | Urnas com voto no log e eventos "Urna pronta para receber votos" |
 | `hora_pronta`, `hora_encerramento`, `primeiro_voto`, `ultimo_voto` | Marcos do dia |
-| `votos_antes_8h`, `votos_apos_17h` | Votos antes da abertura oficial e depois das 17h (legais: eleitores na fila) |
+| `votos_antes_8h`, `votos_apos_17h` | Votos antes da abertura oficial e depois das 17h (legais: eleitores na fila). Em 22/12/2026, 153 seções de quatro municípios do AM em UTC-5 foram refeitas com o fuso certo |
 | `votos_antes_pronta`, `votos_apos_encerramento` | Votos fora da sequência de eventos da mesma urna |
 | `max_votos_minuto`, `minuto_pico` | Pico por minuto |
 | `intervalo_min_s`, `intervalo_mediana_s`, `intervalos_lt_10s`, `intervalos_lt_5s` | Intervalos entre votos consecutivos da mesma urna |

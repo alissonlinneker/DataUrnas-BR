@@ -374,7 +374,7 @@ LEFT JOIN dataurnas.v_votos_t1_secao AS t1
 CREATE OR REPLACE VIEW dataurnas.v_totais_ultima AS
 SELECT *
 FROM dataurnas.totais_versoes FINAL
-ORDER BY nivel, abr, idg DESC, coletado_em DESC
+ORDER BY nivel, abr, totalizado_em DESC, coletado_em DESC
 LIMIT 1 BY nivel, abr;
 
 -- Soma dos BUs (última versão) por município x último total oficial publicado.

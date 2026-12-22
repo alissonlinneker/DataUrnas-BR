@@ -14,7 +14,7 @@
 | Presidente no BU: 13 / 22 | 316.077 / 314.305 | 1.162.942 / 962.653 |
 | Brancos / nulos (RDV = BU) | 13.208 / 21.446 | 24.884 / 52.856 |
 | `.vsc` lista o RDV e o SHA-512 confere | 2.997 | 8.000 |
-| Assinatura do `.vsc` e do RDV válidas (Ed521) | 2.997 | 8.000 |
+| Assinatura do `.vsc` e do RDV válidas (Ed521 ou ECDSA P-521) | 2.997 (2.260 e 737) | 8.000 (6.470 e 1.530) |
 | SHA-512 do log confere com o `.vsc` | 2.997 | 2.997 (as 5.003 tardias não têm log nesta amostra) |
 | Votos computados no log = comparecimento do BU | 2.997 de 2.997 (717.871 votos) | 2.997 de 2.997 (734.608 votos) |
 | Voto antes da "Urna pronta" ou depois do "Inicio do Encerramento" | 0 | 0 |
@@ -77,7 +77,7 @@ Método (o mesmo da recontagem nacional do 1º turno, `analyzer/rdv_recontagem.p
 
 No 2º turno os registros do RDV passam do comparecimento porque 252 seções também votaram Governador (e uma votou Prefeito, eleição suplementar na mesma urna); por cargo, registros = comparecimento em todas. Cargos conferidos no 1º turno: Presidente, Governador, Senador e Deputado Federal (2.997 cada), Deputado Estadual (2.968), Deputado Distrital (29) e um cargo de consulta (código 25).
 
-Tipo de urna no RDV: no 2º turno, 7.915 seções de urna da seção, 220 de urna de reserva (`reservaSecao`) e 1 `reservaEncerrandoSecao`; todas conferem. Nenhuma seção da amostra tem BU do Sistema de Apuração (`-busa.dat`), então todas as conferências são de RDV gerado pela própria urna.
+Tipo de urna no RDV: no 2º turno, 7.780 seções de urna da seção, 219 de urna de reserva (`reservaSecao`) e 1 `reservaEncerrandoSecao`; todas conferem. Nenhuma seção da amostra tem BU do Sistema de Apuração (`-busa.dat`), então todas as conferências são de RDV gerado pela própria urna.
 
 ### Assinatura (`-vota.vsc`)
 
@@ -85,7 +85,7 @@ Para cada par, `parsers/signature.verificar_vsc` confere: o SHA-512 do conteúdo
 
 | Item | 1º turno | 2º turno |
 |---|---|---|
-| `.vsc` com assinatura válida (Ed521) | 2.997 | 8.000 |
+| `.vsc` com assinatura válida (Ed521 ou ECDSA P-521) | 2.997 (2.260 e 737) | 8.000 (6.470 e 1.530) |
 | `.vsc` lista o `-rdv.dat` | 2.997 | 8.000 |
 | SHA-512 do RDV = hash assinado; assinatura do RDV válida | 2.997 | 8.000 |
 | SHA-512 do BU = hash assinado; assinatura do BU válida | 2.997 | 8.000 |
@@ -119,7 +119,7 @@ As métricas de horário vêm de `analisar_log_tempo` (o mesmo código da recont
 | Inversões de relógio, "Data e hora atualizada" ou ajuste de hora no dia | 0 | 0 |
 | Seções com mais de 60 min sem voto | 66 | 151 |
 
-Os votos "antes das 8h" são todos da seção AM 02755 (São Paulo de Olivença), zona 0022, seção 0070: urna pronta às 06:00:01 e primeiro voto às 06:03 no horário local. O município fica no fuso UTC-5 (lista já usada em `docs/encerramento-tardio-2turno-2026.md`), mas `analyzer/timezones.py` o tratava como UTC-4; com o fuso certo, o primeiro voto foi às 08:03 de Brasília. Era erro da tabela de fusos do projeto, já corrigido, não da urna. Fora desta amostra, a zona 0053 de MT teve 3 votos antes das 8h no 1º turno, por relógio adiantado na própria urna ([detalhes](auditoria-consistencia-bu-2026.md#8-horários)). As lacunas de 60 minutos do 2º turno ficam no fim da tarde, quando quase não havia eleitor (votação de um cargo, sem fila): em 135 das 151 seções o último voto foi depois das 15h locais.
+Os votos "antes das 8h" são todos da seção AM 02755 (São Paulo de Olivença), zona 0022, seção 0070: urna pronta às 06:00:01 e primeiro voto às 06:03 no horário local. O município fica no fuso UTC-5 (lista já usada em `docs/encerramento-tardio-2turno-2026.md`), mas `analyzer/timezones.py` o tratava como UTC-4; com o fuso certo, o primeiro voto foi às 08:03 de Brasília. Era erro da tabela de fusos do projeto, não da urna. O código foi corrigido em 27/10 e os arquivos distribuídos do 1º turno, em 22/12/2026. Fora desta amostra, a zona 0053 de MT teve 3 votos antes das 8h no 1º turno, por relógio adiantado na própria urna ([detalhes](auditoria-consistencia-bu-2026.md#8-horários)). As lacunas de 60 minutos do 2º turno ficam no fim da tarde, quando quase não havia eleitor (votação de um cargo, sem fila): em 135 das 151 seções o último voto foi depois das 15h locais.
 
 **Votos computados por hora de Brasília** (soma das 2.997 seções; a hora é a da urna convertida pelo fuso do município):
 
@@ -201,7 +201,7 @@ Habilitação manual no total: 9,28% dos eleitores no 1º turno e 8,50% no 2º; 
 | Achado | Gravidade |
 |---|---|
 | RDV x BU: 0 divergência em 10.997 pares seção x turno, todos os cargos | nenhuma |
-| RDV, BU e log com SHA-512 igual ao assinado e assinatura Ed521 válida | nenhuma |
+| RDV, BU e log com SHA-512 igual ao assinado e assinatura válida (Ed521 ou ECDSA P-521) | nenhuma |
 | Log = BU em votos (1.452.479 votos) e nas três formas de habilitação (diferença de 24 eleitores em 734.608) | nenhuma |
 | Nenhum voto fora da sequência abertura/encerramento, sem habilitação ou em outra data | nenhuma |
 | Nenhum ritmo fisicamente impossível; menor intervalo entre votos 18 s | nenhuma |
@@ -225,11 +225,11 @@ Todas as 499.207 seções com BU do 2º turno. Mesmo método da seção 2 (`A._r
 | `processar` | por UF, junta RDV, BU e `-vota.vsc`, reconta o RDV, confere o hash assinado e a assinatura |
 | `relatorio` | `rdv_secoes.parquet` e `resumo.json` com os totais RDV x BU e o quadro por UF |
 
-Download de 27/10/2026, dividido em dois endereços, cada um com um processo e de 15 a 25 req/s: 488.088 arquivos `-rdv.dat` (224.742 + 263.346), 1.353.148.936 bytes, 0 respostas 404, 0 respostas 429, 0 falhas. As 8.000 seções restantes vêm da amostra (seção 1). Saída fora do git em `data/parquet/2026/t2/rdv_nacional/resumo.json`; os brutos ficam no servidor de análise em `~/dataurnas-t2/rdv_nacional/`.
+Download de 27/10/2026, dividido em dois endereços, cada um com um processo e de 15 a 25 req/s: 488.088 arquivos `-rdv.dat` (224.742 + 263.346), 1.353.148.936 bytes, 0 respostas 404, 0 respostas 429, 0 falhas. As 8.000 seções da amostra (seção 1) não foram baixadas de novo. A soma dá 496.088: os outros 3.119 arquivos vieram de execução cujo registro não foi guardado aqui, mas as 499.207 seções foram processadas e conferidas com a assinatura (tabela abaixo). O resumo distribuído é `data/parquet/2026/t2/rdv_nacional_resumo.json`; os brutos ficavam no servidor de análise em `~/dataurnas-t2/rdv_nacional/`.
 
 ```sh
 python3 -I scripts/ele2026/rdv_nacional_t2.py lista --saida ~/dataurnas-t2/rdv_nacional_saida
-python3 -I scripts/ele2026/rdv_nacional_t2.py baixar --ufs <ufs> --brutos ~/dataurnas-t2/rdv_nacional --taxa 15 --taxa-max 25
+python3 -I scripts/ele2026/rdv_nacional_t2.py baixar --ufs <ufs> --lista ~/dataurnas-t2/rdv_nacional_saida/lista.parquet --brutos ~/dataurnas-t2/rdv_nacional --taxa 15 --taxa-max 25
 python3 -I scripts/ele2026/rdv_nacional_t2.py processar --saida ~/dataurnas-t2/rdv_nacional_saida --brutos ~/dataurnas-t2/rdv_nacional
 python3 -I scripts/ele2026/rdv_nacional_t2.py relatorio --saida ~/dataurnas-t2/rdv_nacional_saida
 ```
@@ -237,7 +237,7 @@ python3 -I scripts/ele2026/rdv_nacional_t2.py relatorio --saida ~/dataurnas-t2/r
 | Item | Resultado |
 |---|---|
 | Seções processadas | 499.207 |
-| Seções com RDV | 499.205 (as 2 sem RDV são do exterior, ZZ 29564/0001/0091 e ZZ 30686/0001/0443, com comparecimento 0 no BU) |
+| Seções com voto no RDV | 499.205 (nas outras 2, do exterior, ZZ 29564/0001/0091 e ZZ 30686/0001/0443, o arquivo existe e confere com a assinatura, mas não tem voto: comparecimento 0 no BU) |
 | Presidente: RDV = BU em todos os campos | 499.205 |
 | Presidente: RDV ≠ BU | 0 |
 | RDV = BU em todos os cargos (inclui Governador e a eleição suplementar) | 499.207 |

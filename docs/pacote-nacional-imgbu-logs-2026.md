@@ -237,14 +237,14 @@ Mensagens de nível ERRO mais frequentes (lista completa, com ALERTA e os demais
 
 | Mensagem (números trocados por N) | 1º turno: ocorrências / seções | 2º turno: ocorrências / seções |
 |---|---|---|
-| Problema ao desmontar a MR | ausente | 531.983 / 497.702 |
+| Problema ao desmontar a MR | 1 / 1 | 531.983 / 497.702 |
 | Captura da digital do eleitor, falha na captura da digital | 4.270 / 1.977 | 3.732 / 1.745 |
 | Não foi possível exibir imagem no LCD do terminal do mesário | 2.077 / 1.460 | 2.714 / 1.829 |
 | Erro ao tentar configurar LED do MT | 742 / 741 | 728 / 725 |
 | Erro inesperado, ERROR opening the biometric reader | 589 / 217 | 479 / 188 |
 | Erro inesperado, ERROR starting image acquisition | 497 / 417 | 414 / 349 |
 | Erro inesperado durante a votação, o voto do eleitor NÃO foi registrado | 368 / 260 | 334 / 242 |
-| Impressora com atolamento de papel | 201 / 175 | abaixo das 12 primeiras |
+| Impressora com atolamento de papel | 201 / 175 | 78 / 68 |
 
 "Problema ao desmontar a MR" já tinha sido visto na amostra ([rdv-log-2026.md](rdv-log-2026.md)): aparece na inicialização do aplicativo, antes da "Urna pronta", e agora se confirma em praticamente todas as urnas do 2º turno. "O voto do eleitor NÃO foi registrado" é a mensagem da urna que trava com o eleitor na cabine: o voto daquele eleitor não entra e a urna é reiniciada.
 
@@ -261,7 +261,7 @@ Base: 499.115 seções com pelo menos 20 votos nos dois turnos, 5.687 município
 | 1% de seções com maior aumento sem biometria (4.992 seções, aumento de 5,8 pontos ou mais) | -0,001778 | 0,000364 | 0,000001 | swing 0,18 ponto **menor** para o 13 que nas outras seções do município |
 | Seções com alguma sequência rápida no 2º turno (3.689) | -0,000798 | 0,000453 | 0,078 | sem relação |
 
-Coeficientes em fração (0,01 = 1 ponto). A regressão conjunta dos quatro indicadores dá os mesmos sinais e tamanhos (`resumo.json`, `pareamento.regressoes.conjunto`).
+Coeficientes em fração (0,01 = 1 ponto). A regressão conjunta dos quatro indicadores dá resultado equivalente: a fatia sem biometria continua sem relação (o sinal muda, com p = 0,61), e as outras mantêm sinal e tamanho (`resumo.json`, `pareamento.regressoes.conjunto`).
 
 Swing por decil da variação da fatia sem biometria (diferença para a média do próprio município):
 
@@ -315,7 +315,7 @@ Lista completa, com os números dos dois lados, em `data/parquet/2026/pacote_nac
 
 O TSE trocou pacotes do 1º turno depois de publicados: há versões de 07/10, e as atuais são de 22/10 (a do MA e a de MG, de 03/11). O Internet Archive guardou a versão de 07/10 de 23 UFs. Em 19/12/2026, o índice dessa versão foi comparado com o da atual por nome, tamanho e CRC-32.
 
-UFs já concluídas (22, com 246.537 BUs): AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE, TO e ZZ (exterior).
+UFs comparadas (22, com 246.537 BUs): AC, AL, AM, AP, CE, DF, ES, MA, MS, MT, PA, PB, PE, PI, PR, RO, RR, RS, SC, SE, TO e ZZ (exterior).
 
 | Arquivos nas 22 UFs | Resultado |
 |---|---|
@@ -354,7 +354,7 @@ uv run python scripts/ele2026/pacote_nacional.py processar --ufs SP,RJ --workers
 uv run python scripts/ele2026/pacote_nacional.py processar \
     --ufs AL,AM,AP,BA,CE,DF,ES,GO,MA,MS,MT,PA,PB,PE,PI,PR,RN,RO,RR,RS,SC,SE,TO,ZZ \
     --workers 44 --paralelo 2 --downloads 1 --por-velocidade
-# (AC foi feito antes, sozinho, como teste de ponta a ponta)
+# (AC e MG foram feitos antes, em execuções próprias: use --ufs AC,MG para repetir)
 # 2) seções do Sistema de Apuração (busa x imgbusa), por HTTP Range
 uv run python scripts/ele2026/pacote_nacional.py sa
 # 3) resumo nacional, pareamento 1º x 2º e teste de swing

@@ -43,6 +43,8 @@ Código: `scripts/ele2026/recontagem_independente/`.
 - **Emissão depois da totalização:** 7 boletins do 2º turno e 48 do 1º têm hora de emissão posterior à própria totalização. Dos 48, 45 são de MT, onde [urnas estavam com o relógio adiantado](auditoria-consistencia-bu-2026.md).
 - **Lista de revogação:** o TSE responde 403. Uma cópia da lista da AC DIVULGACAO, de 06/11/2026, está no Internet Archive: assinatura válida e nenhum certificado revogado. A da autoridade acima dela não foi obtida.
 
+**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026.
+
 ## 3. Pacotes do 1º turno: o que mudou em 22/10
 
 O Internet Archive guardou os pacotes de 23 das 28 UFs com data de 07/10. Os que o TSE serve hoje são de 22/10 ou depois. Não encontramos aviso da troca. Das outras cinco UFs (BA, GO, MG, RJ e RN) não há cópia antiga. Comparamos o índice de cada pacote: nome, tamanho e CRC-32 de cada arquivo.
@@ -79,6 +81,8 @@ No 2º turno, 184 seções têm a assinatura da urna mais de uma hora depois da 
 
 Depois da emissão, **nenhum voto e nenhuma habilitação de eleitor**. Os votos no log são iguais ao comparecimento nas 184. O log não explica por que o mesário demorou a responder nas 142.
 
+**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026.
+
 ## 5. Dados abertos
 
 - **1.465 recursos** de 2022 e 2026 responderam normalmente. Nenhum recurso excluído foi encontrado. Um recurso criado e apagado entre duas capturas não seria visto.
@@ -86,6 +90,8 @@ Depois da emissão, **nenhum voto e nenhuma habilitação de eleitor**. Os votos
 - **Produtos regerados:** o perfil de comparecimento mudou em 13/11 e 27/11. É base de cadastro, não de urna. Não há mudança nos votos de presidente.
 
 Detalhes em [dados abertos x BU](confronto-dados-abertos-2026.md).
+
+**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026.
 
 ## 6. Releitura byte a byte dos boletins
 

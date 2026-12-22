@@ -44,7 +44,7 @@ Fora do dia do turno aparecem só três tipos de linha:
 
 A geração da zerésima pelo VOTA (`Gerando relatório [ZERÉSIMA] [INÍCIO]`) **nunca** aparece com data diferente dos dois dias de votação.
 
-A zerésima é sempre seguida do resumo da zerésima. As duas linhas de `[INÍCIO]` sem `[TÉRMINO]` em cada turno são gerações interrompidas por erro e repetidas em seguida (caso SC 82597/0055/0005 abaixo).
+A zerésima é quase sempre seguida do resumo da zerésima (faltou em 3 seções no 1º turno e em 2 no 2º). As duas linhas de `[INÍCIO]` sem `[TÉRMINO]` em cada turno são gerações interrompidas por erro e repetidas em seguida (caso SC 82597/0055/0005 abaixo).
 
 ## Números nacionais
 

@@ -347,7 +347,7 @@ No 2º turno, 84 seções do Brasil abriram às 9h de Brasília ou depois: 47 co
 
 A zona 0034 de Inácio Martins (PR) concentra 5 das 16, todas com a urna original. **Explicável** como operacional no geral; Inácio Martins **a esclarecer** (item 3).
 
-### Emissão do BU mais de 1 hora depois do encerramento (precisa esclarecimento)
+### Emissão do BU mais de 1 hora depois do encerramento (explicável quanto à contagem; o motivo da espera depende da ata)
 
 Depois do encerramento a urna emite o BU em segundos ou poucos minutos: a mediana do atraso é de 1 a 2,5 minutos em todas as UFs e nos dois turnos. No 1º turno, 6 seções passaram de 1 hora. No 2º turno, **368**:
 
@@ -367,7 +367,7 @@ Características das 368:
 
 - 359 com a urna original, 8 com urna de reserva, 1 com urna de reserva que encerrou a seção.
 - 301 em quatro capitais: São Paulo (71072) 125, Rio de Janeiro (60011) 88, Salvador (38490) 59, Recife (25313) 29. Concentradas por zona: Salvador 0002 (29 seções), São Paulo 0328 (26), São Paulo 0004 (22), Rio 0009 (16), Recife 0009 (14), São Paulo 0257 (13), Salvador 0006 (12).
-- O encerramento é normal: 309 entre 17:00 e 17:09 locais, 53 entre 17:10 e 17:19, 4 entre 17:20 e 17:59, 1 às 19:00 (PB) e 1 às 15:02 locais no AC (17:02 de Brasília). A emissão vem entre 18:02 e 20:48 locais. O maior atraso é de 165 minutos (Volta Redonda, RJ 59250 0090/0232: encerramento 17:00:46, emissão 19:45:31).
+- O encerramento é normal: 309 entre 17:00 e 17:09 locais, 53 entre 17:10 e 17:19, 4 entre 17:20 e 17:59, 1 às 19:00 (PB) e 1 às 15:02 locais no AC (17:02 de Brasília). A emissão vem entre 18:02 e 20:48 de Brasília. O maior atraso é de 165 minutos (Volta Redonda, RJ 59250 0090/0232: encerramento 17:00:46, emissão 19:45:31).
 - O recebimento pelo TSE de todas as 368 ficou entre 20:37:47 e 21:54:18 de Brasília (mediana 21:07:39), depois da retomada da totalização.
 - A janela coincide com a decisão do STF que prorrogou a votação (divulgada às 17h03), a pausa da totalização (17h06) e as orientações dos TREs (TRE-SP às 17h18), descritas em [prorrogação](prorrogacao-votacao-2turno-2026.md).
 
@@ -701,7 +701,7 @@ Nas 352 seções a urna ficou parada nessa tela de registro de mesários:
 | Emissão do BU (Brasília) | de 18:02:19 a 19:12:08 |
 | Retomadas às 19:00:00 de Brasília ou depois | 73 |
 
-Retomada por faixa de horário de Brasília: 17:30 a 17:44, 1; 17:45 a 17:59, 16; 18:00 a 18:14, 83; 18:15 a 18:29, 77; 18:30 a 18:44, 47; 18:45 a 18:59, 93; 19:00 a 19:14, 35. Nenhuma das 352 retomou depois de 19:10:58 de Brasília.
+Retomada por faixa de horário de Brasília: 17:30 a 17:44, 1; 17:30 a 17:44, 1; 17:45 a 17:59, 15; 18:00 a 18:14, 77; 18:15 a 18:29, 80; 18:30 a 18:44, 50; 18:45 a 18:59, 56; 19:00 a 19:14, 73. Nenhuma das 352 retomou depois de 19:10:58 de Brasília.
 
 Última linha antes da espera: `Operador confirmou o registro de mesários` (151), `Operador indagado se continua registrando mesários` (86), `Operador indagado se finaliza registro mesários` (46), `Pedido de leitura da biometria do mesário` (25), `Registrando mesários após a votação` (16), `Digitado título inválido para o registro de mesário` (12), `Operador indagado se ocorrerá registro de mesários` (7) e outras 9. Primeira linha depois da espera: `Pedido de leitura da biometria do mesário` (128), `Operador confirmou o registro de mesários` (75), `Operador indagado se finaliza registro mesários` (45), `Operador cancelou o registro de mesários` (44), `Digitado título inválido para o registro de mesário` (27), `Operador encerrou ciclo de registro de mesários` (18) e outras 15. Ou seja, a espera começa e termina dentro do registro de mesários, com a urna aguardando um comando do operador.
 

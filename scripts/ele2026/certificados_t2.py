@@ -834,10 +834,13 @@ def comparar_turnos(df: pd.DataFrame, t1: Optional[pd.DataFrame]) -> dict:
         troca.assign(t1_certs=troca["_t1_certs"].map(lambda v: ",".join(x[:16] for x in v))),
         ["secao_id", "cn", "cert_sha256", "not_before", "emissor", "t1_certs", "t1_cn"])
     t1_cert_secao = t1.set_index("t1_cert_sha256")[CHAVE].astype(str).agg("/".join, axis=1)
+    # One counting machine signs many sections abroad, so test the pair and not only the first section
+    pares_t1 = set(zip(t1_cert_secao.index, t1_cert_secao, strict=True))
     t1_cert_secao = t1_cert_secao[~t1_cert_secao.index.duplicated()]
     com["_secao_t1_do_cert"] = com["cert_sha256"].map(t1_cert_secao)
     chave = com[CHAVE].astype(str).agg("/".join, axis=1)
-    movida = com[com["_secao_t1_do_cert"].notna() & (com["_secao_t1_do_cert"] != chave)]
+    mesma = pd.Series([p in pares_t1 for p in zip(com["cert_sha256"], chave, strict=True)], index=com.index)
+    movida = com[com["_secao_t1_do_cert"].notna() & ~mesma]
     out["certificado_do_t1_em_outra_secao"] = int(len(movida))
     out["lista_certificado_do_t1_em_outra_secao"] = _lista(
         movida.assign(secao_t1=movida["_secao_t1_do_cert"]),

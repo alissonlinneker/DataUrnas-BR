@@ -141,7 +141,7 @@ resultados derivados do Mac (`~/dataurnas-mac/parquet-t2/`) não estão no banco
 | `v_votos_t2_secao` | votos da última versão por seção: `votos_13`, `votos_22`, `brancos`, `nulos`, `total`, aptos, comparecimento, encerramento |
 | `v_votos_t1_secao` | o mesmo para o 1º turno (com `votos_outros`) |
 | `v_comparacao_t1_t2` | seção a seção: aptos, comparecimento e votos nos dois turnos, líder de cada turno e `virada` |
-| `v_totais_ultima` | versão mais recente dos totais de cada abrangência |
+| `v_totais_ultima` | versão mais recente dos totais de cada abrangência, pela hora de totalização. Não ordene por `idg`: ele não cresce com o tempo ([exemplo](jws-totalizacao-2026.md#payload-x-json)) |
 | `v_bu_municipio_x_oficial` | soma dos BUs por município x último total publicado, com as diferenças |
 | `v_contagem_uf` | seções com BU, versões e BUs com erro por UF |
 
@@ -222,7 +222,7 @@ SELECT totalizado_em, st, ts, round(100 * st / ts, 2) AS pct_secoes,
        round(100 * cand['13'] / (cand['13'] + cand['22']), 3) AS pct_13
 FROM totais_versoes FINAL
 WHERE nivel = 'br'
-ORDER BY idg;
+ORDER BY totalizado_em;
 
 -- recebimento dos BUs por faixa de 5 minutos (horário de Brasília)
 SELECT toStartOfFiveMinutes(recebimento) AS faixa, count() AS secoes,
@@ -328,6 +328,8 @@ ciclo. Uma trava (`~/dataurnas-ch/carregador.lock`) impede dois carregadores ao
 mesmo tempo.
 
 ## Validação da carga inicial (26/10/2026, 04h15 UTC)
+
+**Situação final (26/10/2026):** 499.207 seções com BU, uma versão por seção e 0 erro de decodificação. O registro abaixo é o da carga inicial, ainda parcial.
 
 A carga inicial leu 412 partes (cerca de 13 GB de Parquet) em 118 s com 48
 processos; os ciclos seguintes levam poucos segundos. Seções com BU por UF

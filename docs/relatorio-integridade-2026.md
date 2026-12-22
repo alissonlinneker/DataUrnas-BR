@@ -167,7 +167,7 @@ Todas as seções afetadas aparecem com status "Recebida" e foram republicadas e
 
 ## Auditoria do BU e do log de 2026
 
-> **Concluída.** 499.207 seções com BU e log analisados. 256.306 ocorrências em 159.777 seções. Dados em `data/parquet/2026/auditoria/` (`issues_2026.parquet` e `secoes_log_2026.parquet`).
+> **Concluída.** 499.207 seções com BU e log analisados. 256.221 ocorrências em 159.700 seções. Dados em `data/parquet/2026/auditoria/` (`issues_2026.parquet` e `secoes_log_2026.parquet`).
 
 Cada código pertence a um dos três [grupos de leitura](metodologia.md#grupos-de-leitura), conforme o que pode dizer sobre manipulação. A severidade indica a prioridade de investigar; o grupo, o tipo de conclusão que o achado admite.
 
@@ -175,7 +175,7 @@ Cada código pertence a um dos três [grupos de leitura](metodologia.md#grupos-d
 |---|---|---:|---:|
 | 1. Indício direto de adulteração | nenhum | 0 | 0 |
 | 2. Inconsistência a investigar | A03, M03 | 33 | 33 |
-| 3. Operacional ou estatístico | A04, A05, C06, I01, I02, I03, I04, I05, I06, M02, M04, M05, M06 | 256.273 | 159.777 |
+| 3. Operacional ou estatístico | A04, C06, I01, I02, I03, I04, I05, I06, M02, M04, M05, M06 | 256.188 | 159.700 |
 
 **Grupo 1 (indício direto de adulteração).** Nenhuma ocorrência de A02, A06, C01, C05 no BU e no log de 2026: nenhum BU com votos acima dos aptos ou do comparecimento, nenhum comparecimento diferente entre cargos e nenhum SHA-512 divergente. Na conferência dos arquivos, as categorias do grupo 1 não têm registro. O RDV assinado e não publicado, descrito em [Divergências](#divergências), é do grupo 2 e foi localizado depois no pacote oficial.
 
@@ -198,9 +198,8 @@ Cada código pertence a um dos três [grupos de leitura](metodologia.md#grupos-d
 | A04 | Abertura muito tardia | alta | 3 | 1.015 | 1.015 |
 | M04 | Número elevado de erros no log | média | 3 | 563 | 563 |
 | M06 | Alta taxa de liberação sem biometria | média | 3 | 533 | 533 |
-| A05 | Encerramento antes do horário | alta | 3 | 88 | 88 |
 | M05 | Ajustes de hora detectados | média | 3 | 86 | 86 |
-| M02 | Encerramento muito tarde | média | 3 | 33 | 33 |
+| M02 | Encerramento muito tarde | média | 3 | 36 | 36 |
 
 ## Certificados das urnas
 
@@ -352,7 +351,9 @@ O resultado do passo 3 deve ser idêntico ao do passo 4 e ao valor do catálogo 
 ## Reproduzir este relatório
 
 ```bash
-python scripts/docs/gerar_relatorio_integridade.py
+python scripts/docs/gerar_relatorio_integridade.py --md /tmp/relatorio.md --svg /tmp/relatorio.svg
 ```
+
+Sem `--md`, o script substitui este arquivo e apaga as notas escritas depois de 15/10.
 
 Os dados de entrada ficam em `data/parquet/2026/integridade` (`arquivos_<uf>.parquet`, `secoes.parquet`, `resumo.json`, `divergencias.jsonl`, `ocorrencias_publicacao.jsonl` e `certificados_resumo.json`) e em `data/parquet/2026/auditoria`; o número de seções instaladas vem de `data/parquet/2026/resultado_uf.parquet`. Veja também a [metodologia](metodologia.md#integridade-em-2026) e as [perguntas frequentes](faq.md).

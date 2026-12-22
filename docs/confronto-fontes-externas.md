@@ -104,7 +104,7 @@ Total: 38 BUs, 38 com cadeia de hash íntegra, 38 com assinatura válida da urna
 - **Seleção pelo coletor.** Quem publica escolhe o que enviar. Uma assinatura válida garante a origem de cada BU, mas não garante que os BUs que não foram enviados também confeririam.
 - **Fonte sem licença e API sem documentação.** A API da Totalização Paralela pode mudar ou sair do ar. Os arquivos baixados não são redistribuídos neste repositório, exceto dois BUs usados como fixture de teste (documentos públicos afixados na seção).
 - **Manual de 2026 não lido.** As regras do formato 2026 foram deduzidas e confirmadas pela verificação em BUs reais. Se o manual trouxer casos não cobertos (por exemplo, urnas de contingência ou BUs do Recuperador de Dados), o script marca a assinatura como não verificada em vez de afirmar resultado.
-- **Escopo do script.** Compara só o cargo de Presidente e o 1º turno de 2026, porque são os dados disponíveis no projeto. Com `--sem-escopo`, `--secoes` e `--votos` ele aceita outras tabelas no mesmo esquema.
+- **Escopo do script.** Compara só o cargo de Presidente e, por padrão, o 1º turno de 2026. Com `--sem-escopo`, `--secoes` e `--votos` ele aceita outras tabelas no mesmo esquema.
 - **Seções agregadas.** O QR Code traz a seção principal e as agregadas em `AGRE`; o confronto usa a seção principal, como o TSE.
 
 ## Como verificar a sua seção

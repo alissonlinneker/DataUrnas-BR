@@ -40,7 +40,7 @@ Atualizado em 21/12/2026.
 |---|---|---|---|
 | Programas verificados no log x lista oficial de hashes | feito na amostra de logs | todos na lista; divergências de nome e versão | [hash do software](hash-software-urna-2026.md) |
 | Cargas das urnas x logs de preparação GEDAI | feito | 99,83% conferem; 862 sem log | [GEDAI do 2º turno](gedai-2turno-2026.md) |
-| Assinatura dos logs de preparação GEDAI | falta; só há amostra | em 20 de 20 logs do AC, de 25/10, o SHA-512 e a assinatura conferem com a chave que vem no próprio arquivo. O emissor não foi verificado, portanto isso não prova quem criou a chave | [GEDAI do 2º turno](gedai-2turno-2026.md) |
+| Assinatura dos logs de preparação GEDAI | feito em 21/12 | nos 18.201 logs dos 112 pacotes, o SHA-512 e a assinatura conferem com a chave que vem no próprio arquivo. O emissor não pôde ser verificado, portanto isso não prova quem criou a chave | [GEDAI do 2º turno](gedai-2turno-2026.md) |
 | Correspondência efetivada (urna e carga de cada seção) x BU, dois turnos | feito em 19/12 | urna e carga iguais nas 499.207 seções de cada turno; 50 trocas sem marca de divergência no 2º turno e 17 no 1º; as 17 seções assinadas por outra urna constam como BU recuperado pelo RED | [dados abertos x BU](confronto-dados-abertos-2026.md), seção 4.7 |
 | BU em planilha (BU na web, portal de dados abertos) x BU, dois turnos | feito; 2º turno em 19/12 | 0 divergência de voto. Faltam no produto só as seções sem nenhum voto | [dados abertos x BU](confronto-dados-abertos-2026.md), [reconferência](reconferencia-dezembro-2026.md) |
 | Recursos do portal de dados abertos: disponibilidade e exclusões | feito em 19/12 | 1.465 recursos responderam; nenhum recurso excluído encontrado | [reconferência](reconferencia-dezembro-2026.md) |

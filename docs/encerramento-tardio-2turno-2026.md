@@ -38,6 +38,8 @@ Scripts: `scripts/ele2026/analisar_encerramento_t2.py` e `scripts/ele2026/impact
 | Teto: a tardia sem log com o comparecimento inteiro (mais o resto da estimativa) | 31.978 | 4.398.213 | 4.422.512 | 138,5 |
 | Teto hipotético: fila do 1º turno inteira (3.722.948 votos depois das 17h em todo o país em 04/10) | 3.722.948 | 707.243 | 3.630.650 | 1,19 |
 
+**Nota de 22/12/2026:** a contagem do 1º turno tinha 2.604 votos a menos, por erro de fuso do projeto em quatro municípios do Amazonas. O total certo no Brasil é 3.725.552, e o teto hipotético da última linha passa de 707.243 para 704.639 no pior caso. As outras linhas usam o 2º turno e não mudam de forma relevante.
+
 Nenhum cenário, nem o mais desfavorável ao 13, inverte o resultado. Com a contagem exata em toda a amostra, o teto que antes dependia das 8.727 seções atrasadas sem log (margem de 1.959.017) deixou de ser necessário: só uma seção atrasada ficou sem log, e mesmo com todos os seus 186 eleitores depois das 17h e no 13 a margem fica em 4.398.213. O teto da fila do 1º turno é deliberadamente exagerado: supõe que o 2º turno teve a mesma fila depois das 17h do 1º turno em todas as seções do país (a estimativa nacional é 0,85% disso, e na amostra aleatória no horário a razão 2º/1º turno foi 0,7%) e que todos esses votos foram do 13. Anular as 7.581 seções tardias inteiras (2.202.543 votos, saldo de +226.840 para o 13) deixaria a margem em 4.203.351.
 
 ## O que os dados mostram, em poucas linhas

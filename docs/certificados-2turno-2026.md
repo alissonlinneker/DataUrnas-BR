@@ -1,6 +1,6 @@
 # Certificados e assinaturas das urnas: 2º turno de 2026
 
-Auditoria independente dos arquivos públicos do 2º turno das Eleições Gerais de 2026 (25/10/2026, pleito 3221, eleição 6258). Gerado em 2026-10-26T09:54:35 (UTC, relógio do servidor de processamento) por `scripts/ele2026/certificados_t2.py`, só com arquivos já baixados (nenhum download novo do TSE). Tabela por seção: `data/parquet/2026/t2/certificados/secoes.parquet`; números completos: `data/parquet/2026/t2/certificados/resumo.json`.
+Auditoria independente dos arquivos públicos do 2º turno das Eleições Gerais de 2026 (25/10/2026, pleito 3221, eleição 6258). Gerado em 2026-10-26T09:54:35 (UTC, relógio do servidor de processamento) por `scripts/ele2026/certificados_t2.py`, só com arquivos já baixados (nenhum download novo do TSE). Os números completos estão em `data/parquet/2026/t2/certificados_resumo.json`. A tabela por seção (`t2/certificados/secoes.parquet`) é grande demais para o repositório e não é distribuída: ela é refeita com os comandos de [Reproduzir](#reproduzir), a partir dos arquivos do TSE.
 
 **Escala nacional (26/10/2026).** Esta versão cobre todas as 499.207 seções com BU do 2º turno (27 UFs e o exterior), a partir das 871 partes Parquet guardadas no servidor de processamento pelos coletores (`~/dataurnas-mac/versoes/2026/t2`, `~/dataurnas-mac/versoes/2026/t2-sseco`, `~/dataurnas-versoes-t2` e `~/dataurnas-versoes-t2-nne`). A assinatura de hardware de **todos** os arquivos listados em cada `.vsc` foi conferida (`--todas-fracao 1`), não só a do `bu.dat`. A versão anterior deste documento (25/10/2026, 23h43) era parcial: 119.778 seções de 15 UFs.
 
@@ -299,6 +299,8 @@ Certificados emitidos depois da carga da urna (data e hora da carga gravadas no 
 
 Data da carga gravada no BU: 499.207 seções com data, de 15/09/2026 a 25/10/2026; até o dia do 1º turno: 496.962; entre os turnos (recarga): 2.245 (secao: 1.970; reservaSecao: 275).
 
+Os 60 mais recentes (a lista completa está em `certificados_resumo.json`):
+
 | Seção | CN | Emitido em | AC | Modelo | Tipo de urna |
 |---|---|---|---|---|---|
 | `AL/27855/0003/0283` | UEAO02473165 | 2026-09-09T14:18:55 | AC UE2022 | UE2022 | secao |
@@ -451,7 +453,7 @@ O horário de encerramento usado aqui vem da execução nacional de `scripts/ele
 | Certificado diferente com o mesmo CN na mesma seção | 0 |
 | CN do 2º turno presente no 1º turno (qualquer seção) | 494.852 |
 | Mesmo CN com certificado diferente entre os turnos | 0 |
-| Certificado do 1º turno usado em outra seção no 2º | 104 |
+| Certificado do 1º turno usado em outra seção no 2º | 85 |
 | Certificado não visto no 1º turno | 4.355 |
 | Idem, emitido depois do 1º turno | 6 |
 
@@ -482,25 +484,6 @@ Urna diferente da do 1º turno, por tipo de urna no BU do 2º turno: reservaSeca
 | `SE/31054/0002/0168` | ueao01791133 | `SE/31054/0001/0346` | reservaSecao |
 | `SE/31054/0027/0317` | UEAO02042066 | `SE/31798/0014/0136` | secao |
 | `SE/31054/0027/0392` | UEAO02199511 | `SE/32336/0021/0264` | secao |
-| `ZZ/29297/0001/0495` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/29777/0001/0127` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/29912/0001/0150` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/29580/0001/0096` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/39102/0001/0712` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/29564/0001/0091` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/29645/0001/0380` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/29270/0001/0003` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/99473/0001/1327` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/30597/0001/1182` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/30686/0001/0443` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/38962/0001/0558` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/30333/0001/0353` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/30430/0001/0384` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/99155/0001/1504` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/30295/0001/0348` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/30325/0001/0352` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/30546/0001/1764` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
-| `ZZ/99180/0001/1228` | ueao01808076 | `ZZ/29173/0001/0494` | contingencia |
 | `SP/70335/0187/0123` | ueao01820267 | `SP/70335/0187/0057` | secao |
 | `SP/70572/0306/0290` | ueao01835060 | `SP/70572/0306/0115` | secao |
 | `SP/68756/0093/0515` | ueao01786618 | `SP/68756/0093/0201` | secao |
