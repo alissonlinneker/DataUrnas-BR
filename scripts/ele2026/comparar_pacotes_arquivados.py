@@ -4,6 +4,8 @@ The Internet Archive kept the TSE packages of 2026-10-07. TSE replaced them on 2
 (and MG and MA again on 2026-11-03). This script reads only the index (central directory)
 of each zip, with range requests, and compares every member by name, size and CRC-32.
 CRC-32 detects accidental or careless changes; it is not a cryptographic hash.
+The exit code is 0 only when every member of every package asked for is equal: the images
+that TSE added on 2026-10-22 are differences, so 1 is the expected result.
 
 Usage:
     python scripts/ele2026/comparar_pacotes_arquivados.py --ufs RR,AP --out diferencas.csv
@@ -14,6 +16,7 @@ import collections
 import csv
 import io
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -36,8 +39,12 @@ CAPTURES = {
 
 
 def fetch(url: str, spec: str, tries: int = 8) -> tuple[bytes, int, int]:
-    """Bytes of one range, its first position and the total size of the file."""
+    """Bytes of one range, its first position and the total size of the file.
+
+    Every refusal or failure is printed before the next try.
+    """
     for n in range(tries):
+        why = "short or unusable answer"
         try:
             req = urllib.request.Request(url, headers={"Range": f"bytes={spec}"})
             with urllib.request.urlopen(req, timeout=280) as r:
@@ -45,8 +52,10 @@ def fetch(url: str, spec: str, tries: int = 8) -> tuple[bytes, int, int]:
                 body = r.read()
             if m and len(body) == int(m[2]) - int(m[1]) + 1:
                 return body, int(m[1]), int(m[3])
-        except (urllib.error.URLError, OSError):
-            pass
+        except (urllib.error.URLError, OSError) as e:
+            why = f"{type(e).__name__}: {e}"
+        print(f"try {n + 1} of {tries}, {url.rsplit('/', 1)[-1]} {spec}: {why}",
+              file=sys.stderr, flush=True)
         time.sleep(15 * (n + 1))
     raise OSError(f"range {spec} failed: {url}")
 
@@ -73,7 +82,9 @@ class RemoteZip(io.RawIOBase):
         left = self.size - self.pos
         n = left if n < 0 else min(n, left)
         if self.pos < self.start:
-            head, _, _ = fetch(self.url, f"{self.pos}-{self.start - 1}")
+            head, _, size = fetch(self.url, f"{self.pos}-{self.start - 1}")
+            if size != self.size:
+                raise OSError(f"{self.url} changed during the read: {self.size} -> {size} bytes")
             self.buf, self.start = head + self.buf, self.pos
         out = self.buf[self.pos - self.start:self.pos - self.start + n]
         self.pos += len(out)
@@ -81,9 +92,12 @@ class RemoteZip(io.RawIOBase):
 
 
 def index(url: str) -> dict[str, tuple[int, int]]:
-    """Size and CRC-32 of every member."""
+    """Size and CRC-32 of every member; an empty index or a repeated name is an error."""
     with zipfile.ZipFile(RemoteZip(url)) as z:
-        return {i.filename: (i.file_size, i.CRC) for i in z.infolist()}
+        out = {i.filename: (i.file_size, i.CRC) for i in z.infolist()}
+        if not out or len(out) != len(z.infolist()):
+            raise ValueError(f"{url}: {len(z.infolist())} members, {len(out)} distinct names")
+        return out
 
 
 def compare(old: dict, new: dict) -> list[tuple[str, str]]:
@@ -97,20 +111,28 @@ def compare(old: dict, new: dict) -> list[tuple[str, str]]:
     return [(name, status(name)) for name in sorted(old.keys() | new.keys())]
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ufs", default=",".join(CAPTURES))
     ap.add_argument("--out", default="diferencas.csv")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+    ufs = [u.strip() for u in a.ufs.upper().split(",")]
+    if set(ufs) - set(CAPTURES):
+        ap.error(f"no archived package for: {sorted(set(ufs) - set(CAPTURES))}")
+    differences = 0
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["uf", "arquivo", "situacao"])
-        for uf in a.ufs.upper().split(","):
+        for uf in ufs:
             res = compare(index(ARCHIVE.format(ts=CAPTURES[uf], uf=uf)), index(URL.format(uf=uf)))
             w.writerows((uf, n, s) for n, s in res if s != "igual")
+            differences += sum(1 for _, s in res if s != "igual")
             count = collections.Counter((n.rsplit("-", 1)[-1], s) for n, s in res)
             print(uf, dict(sorted((f"{k}:{s}", v) for (k, s), v in count.items())), flush=True)
+    print(f"{len(ufs)} of the {len(CAPTURES)} archived packages compared, "
+          f"{differences} members that differ")
+    return 1 if differences else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

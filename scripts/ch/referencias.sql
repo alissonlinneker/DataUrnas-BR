@@ -2,8 +2,7 @@
 -- copiados para ~/dataurnas-ch/ref no servidor (visíveis no contêiner em
 -- /var/lib/clickhouse/user_files/ref). Recarrega do zero: pode ser reaplicado.
 --
---   docker exec -i dataurnas-clickhouse clickhouse-client --user dataurnas \
---     --password "$(cat ~/dataurnas-ch/.senha)" --multiquery < scripts/ch/referencias.sql
+--   scripts/ch/ch.sh < scripts/ch/referencias.sql
 
 TRUNCATE TABLE IF EXISTS dataurnas.ref_secoes_2026_t1;
 INSERT INTO dataurnas.ref_secoes_2026_t1

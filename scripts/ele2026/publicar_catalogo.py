@@ -17,7 +17,9 @@ O script:
 
 Com --turno 2 os padrões passam a ``data/parquet/2026/t2/integridade/`` e
 ``dist/catalogo-integridade-2026-t2/``. Os nomes dos anexos são os mesmos do 1º
-turno (``arquivos_<uf>.parquet``), então o 2º turno vai numa versão própria.
+turno (``arquivos_<uf>.parquet``), então o 2º turno vai numa versão própria e
+exige ``--versao``. O comando impresso não substitui anexo que já exista, e o
+script para se faltar o catálogo de alguma das 28 UFs (27 e o exterior).
 
 Uso:
     python3 scripts/ele2026/publicar_catalogo.py
@@ -38,6 +40,11 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 RAIZ = Path(__file__).resolve().parents[2]
+if str(RAIZ / "src") not in sys.path:
+    sys.path.insert(0, str(RAIZ / "src"))
+
+from dataurnas.config import ESTADOS  # noqa: E402
+
 PASTA = RAIZ / "data/parquet/2026/integridade"
 DIST = RAIZ / "dist/catalogo-integridade-2026"
 REPO = "alissonlinneker/DataUrnas-BR"
@@ -106,7 +113,7 @@ def comando_upload(dist: Path = DIST, versao: str = VERSAO, repo: str = REPO) ->
     except ValueError:
         rel = dist
     return (f"gh release upload {versao} {rel}/arquivos_*.parquet {rel}/SHA256SUMS "
-            f"--repo {repo} --clobber")
+            f"--repo {repo}")
 
 
 def pastas_turno(turno: int = 1) -> tuple[Path, Path]:
@@ -119,16 +126,25 @@ def pastas_turno(turno: int = 1) -> tuple[Path, Path]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--versao", default=VERSAO, help=f"tag da versão (padrão {VERSAO})")
+    ap.add_argument("--versao", default=None,
+                    help=f"tag da versão (padrão {VERSAO} no 1º turno; obrigatória no 2º)")
     ap.add_argument("--repo", default=REPO)
     ap.add_argument("--turno", type=int, choices=(1, 2), default=1,
                     help="turno dos catálogos: 1 ou 2 (padrão: 1)")
     ap.add_argument("--pasta", type=Path, default=None)
     ap.add_argument("--dist", type=Path, default=None)
     args = ap.parse_args(argv)
+    # the attachment names are the same in both rounds: the 1st round tag must
+    # never be the default destination of the 2nd round catalogues
+    if args.turno != 1 and args.versao in (None, VERSAO):
+        ap.error(f"--turno {args.turno} exige --versao própria, diferente de {VERSAO}")
+    args.versao = args.versao or VERSAO
     pasta, dist = pastas_turno(args.turno)
     args.pasta = args.pasta or pasta
     args.dist = args.dist or dist
+    faltam = set(ESTADOS + ["zz"]) - {PADRAO.match(p.name)["uf"] for p in catalogos(args.pasta)}
+    if faltam:
+        ap.error(f"faltam catálogos em {args.pasta}: {', '.join(sorted(faltam))}")
 
     m = montar(args.pasta, args.dist, args.versao, args.repo)
     mb = f"{m['total_bytes'] / (1 << 20):.1f}".replace(".", ",")

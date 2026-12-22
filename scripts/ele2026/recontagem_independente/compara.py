@@ -15,11 +15,21 @@ for t in ('1t', '2t'):
     c.sql(f"create view man{t} as from read_csv('{TMP}/manifesto_bu_2026_{t}.csv.gz', all_varchar=true)")
 
 
-def show(titulo, q, n=40):
+FALHAS = []
+
+
+def show(titulo, q, n=40, zero=(), cheio=()):
+    """Print a query. Columns in `zero` must be 0 and columns in `cheio` above 0 in every row;
+    anything else, or no row at all, is a failure and the script ends with code 1."""
     print(f'\n### {titulo}')
     r = c.sql(q)
     print('|'.join(r.columns))
     rows = r.fetchall()
+    if zero or cheio:
+        ruins = [x for x in rows for k, v in zip(r.columns, x, strict=True)
+                 if (k in zero and v != 0) or (k in cheio and not v)]
+        if ruins or not rows:
+            FALHAS.append(f'{titulo}: {ruins[:3] or "no row"}')
     for x in rows[:n]:
         print(x)
     if len(rows) > n:
@@ -28,6 +38,14 @@ def show(titulo, q, n=40):
 
 show('BUs', "select turno,tipo,count(*) n,count(distinct (uf,mun,zona,secao)) secoes,count(distinct sha512) sha_distintos,sum(comparecimento) comp,min(bytes),max(bytes) from bus group by all order by all")
 show('flags', "select turno,f,count(*) n,min(arquivo) ex from (select turno,arquivo,unnest(string_split(flags,'|')) f from bus where flags<>'') group by all order by 1,3 desc", 80)
+show('erros de estrutura, cadeia de hash e soma de votos', """select count(*) bus,
+ count(*) filter(flags like '%estrutura:%') estrutura,count(*) filter(flags like '%cadeia_hash%') cadeia,
+ count(*) filter(flags like '%soma_votos_%') soma from bus""", zero=('estrutura', 'cadeia', 'soma'), cheio=('bus',))
+for t in (1, 2):
+    show(f'BUs do manifesto {t}t sem par na recontagem e o contrario', f"""select count(*) linhas,count(*) filter(b.arquivo is null) so_manifesto,
+     count(*) filter(m.arquivo is null) so_meu,count(*) filter(m.sha512<>b.sha512) sha512_dif
+     from (from man{t}t where tipo in ('bu','busa')) m full join (from bus where turno={t}) b using(arquivo)""",
+         zero=('so_manifesto', 'so_meu', 'sha512_dif'), cheio=('linhas',))
 show('manifesto', "from man1t limit 1")
 for k in ('versao', 'tipo_urna', 'tipo_arquivo', 'motivo_sa', 'carga_tipo', 'n_cargas', 'hist_impresso'):
     show(k, f"select turno,{k},count(*) n,count(distinct uf) ufs from bus group by all order by 1,3 desc")
@@ -45,19 +63,24 @@ show('Presidente Brasil', "select turno,k,sum(v) v from br group by all order by
 for t, d in ((1, 'ref'), (2, 'ref/t2')):
     c.sql(f"create or replace temp table ruf as select uf,k,v from (unpivot (select * exclude(data_totalizacao,hora_totalizacao) from (select uf,data_totalizacao,hora_totalizacao,votos_brancos,votos_nulos,votos_nulos_tecnicos,columns('v_.*') from '{d}/resultado_uf.parquet')) on * exclude(uf) into name k value v)")
     show(f'UF x recontagem {t}t: celulas comparadas e diferentes', f"""with j as (select coalesce(a.uf,b.uf) uf,coalesce(a.k,b.k) k,coalesce(a.v,0) oficial,coalesce(b.v,0) meu from ruf a full join (from br where turno={t}) b using(uf,k))
-      select count(*) celulas,count(*) filter(oficial<>meu) diferentes,sum(abs(oficial-meu)) dif_abs from j""")
+      select count(*) celulas,count(*) filter(oficial<>meu) diferentes,sum(abs(oficial-meu)) dif_abs from j""",
+         zero=('diferentes', 'dif_abs'), cheio=('celulas',))
     show('detalhe', f"""with j as (select coalesce(a.uf,b.uf) uf,coalesce(a.k,b.k) k,coalesce(a.v,0) oficial,coalesce(b.v,0) meu from ruf a full join (from br where turno={t}) b using(uf,k)) from j where oficial<>meu order by all""", 60)
-    show(f'candidatos {t}t', f"select count(*) n,count(*) filter(votos<>v) dif from '{d}/candidatos.parquet' a left join (select k,sum(v) v from br where turno={t} group by 1) b on b.k='v_'||a.numero")
+    show(f'candidatos {t}t', f"select count(*) n,count(*) filter(votos is distinct from v) dif from '{d}/candidatos.parquet' a left join (select k,sum(v) v from br where turno={t} group by 1) b on b.k='v_'||a.numero",
+         zero=('dif',), cheio=('n',))
     show(f'municipio {t}t', f"""with m as (select mun,sum(votos) filter(tipo=1) nom,sum(votos) filter(tipo=2) br,sum(votos) filter(tipo=3) nu,sum(votos) filter(codigo=13) v13,sum(votos) filter(codigo=22) v22 from pres where turno={t} group by 1)
-      select count(*) n,count(*) filter(m.mun is null) sem, count(*) filter(v_13<>coalesce(v13,0) or v_22<>coalesce(v22,0) or votos_brancos<>coalesce(br,0)) dif_13_22_br, count(*) filter(votos_nulos<>coalesce(nu,0)) dif_nulos, count(*) filter(votos_nominais+votos_nulos_tecnicos<>coalesce(nom,0)) dif_nominais, count(*) filter(a.comparecimento<>q.c) dif_comp from '{d}/resultado_municipio.parquet' a left join m on m.mun=a.cd_mun::int left join (select mun,sum(comparecimento) c from bus where turno={t} group by 1) q on q.mun=a.cd_mun::int""")
-    show(f'comparecimento UF {t}t', f"select count(*) n,count(*) filter(a.comparecimento<>b.c) dif_comp,count(*) filter(a.secoes_instaladas<>b.n) dif_secoes,sum(a.comparecimento) oficial,sum(b.c) meu from '{d}/resultado_uf.parquet' a full join (select uf,sum(comparecimento) c,count(*) n from bus where turno={t} group by 1) b using(uf)")
+      select count(*) n,count(*) filter(m.mun is null) sem, count(*) filter(v_13<>coalesce(v13,0) or v_22<>coalesce(v22,0) or votos_brancos<>coalesce(br,0)) dif_13_22_br, count(*) filter(votos_nulos<>coalesce(nu,0)) dif_nulos, count(*) filter(votos_nominais+votos_nulos_tecnicos<>coalesce(nom,0)) dif_nominais, count(*) filter(a.comparecimento<>q.c) dif_comp from '{d}/resultado_municipio.parquet' a left join m on m.mun=a.cd_mun::int left join (select mun,sum(comparecimento) c from bus where turno={t} group by 1) q on q.mun=a.cd_mun::int""",
+         zero=('dif_13_22_br', 'dif_nulos', 'dif_nominais', 'dif_comp'), cheio=('n',))
+    show(f'comparecimento UF {t}t', f"select count(*) n,count(*) filter(a.comparecimento<>b.c) dif_comp,count(*) filter(a.secoes_instaladas<>b.n) dif_secoes,sum(a.comparecimento) oficial,sum(b.c) meu from '{d}/resultado_uf.parquet' a full join (select uf,sum(comparecimento) c,count(*) n from bus where turno={t} group by 1) b using(uf)",
+         zero=('dif_comp', 'dif_secoes'), cheio=('n',))
 
 c.sql("""create table v1 as select uf,cd_mun::int mun,zona::int zona,secao::int secao,
  case tipo_voto when 'nominal' then 1 when 'branco' then 2 when 'nulo' then 3 when 'legenda' then 4 else 9 end tipo,
  coalesce(case when tipo_voto in ('nominal','legenda') then numero end,0) codigo,coalesce(case when tipo_voto in ('nominal','legenda') then partido end,0) partido,votos from 'ref/votos_presidente_2026.parquet'""")
 show('tipos na tabela 1t', "select tipo_voto,count(*),sum(votos) from 'ref/votos_presidente_2026.parquet' group by 1")
 c.sql("create table j1 as select uf,mun,zona,secao,tipo,codigo,partido,a.votos va,b.votos vb from v1 a full join (select uf,mun,zona,secao,tipo,coalesce(codigo,0) codigo,coalesce(partido,0) partido,votos from pres where turno=1) b using(uf,mun,zona,secao,tipo,codigo,partido)")
-show('secao a secao 1t (linhas candidato x secao)', "select count(*) linhas,count(*) filter(va is null) so_meu,count(*) filter(vb is null) so_projeto,count(*) filter(va<>vb) valor_dif,count(distinct (uf,mun,zona,secao)) filter(va is distinct from vb) secoes_dif from j1")
+show('secao a secao 1t (linhas candidato x secao)', "select count(*) linhas,count(*) filter(va is null) so_meu,count(*) filter(vb is null) so_projeto,count(*) filter(va<>vb) valor_dif,count(distinct (uf,mun,zona,secao)) filter(va is distinct from vb) secoes_dif from j1",
+     zero=('so_meu', 'so_projeto', 'valor_dif', 'secoes_dif'), cheio=('linhas',))
 show('ex', "from j1 where va is distinct from vb order by all", 30)
 c.sql("""create table s1 as select * from (select uf,cd_mun::int mun,zona::int zona,secao::int secao,* exclude(uf,cd_mun,zona,secao) from 'ref/secoes_2026.parquet') """)
 show('status 1t', "select status,origem_bu,count(*) from s1 group by all order by 3 desc")
@@ -71,8 +94,12 @@ show('campos 1t', """select count(*) n,count(*) filter(a.mun is null) sem_projet
 show('secoes do projeto com BU sem par', "select count(*) from (from s1 where municipio_bu is not null) a anti join (from bus where turno=1) b using(uf,mun,zona,secao)")
 c.sql("""create table s2 as select * from (select uf,cd_mun::int mun,zona::int zona,secao::int secao,* exclude(uf,cd_mun,zona,secao) from 'ref/t2/secoes_t2.parquet')""")
 c.sql("create table p2 as select uf,mun,zona,secao,coalesce(sum(votos) filter(tipo=1 and codigo=13),0) m13,coalesce(sum(votos) filter(tipo=1 and codigo=22),0) m22,coalesce(sum(votos) filter(tipo=2),0) mb,coalesce(sum(votos) filter(tipo=3),0) mn,sum(votos) mt from pres where turno=2 group by all")
-show('secao a secao 2t', """select count(*) n,count(*) filter(a.uf is null) so_meu,count(*) filter(b.uf is null) so_projeto,
- count(*) filter((v13,v22,brancos,nulos,total) is distinct from (m13,m22,mb,mn,mt)) votos_dif from s2 a full join p2 b using(uf,mun,zona,secao)""")
+# A section with zero voters has no vote entry in its BU, so it has no row in p2: it counts as zero
+show('secao a secao 2t', """select count(*) n,count(*) filter(a.uf is null) so_meu,
+ count(*) filter(b.uf is null and total=0) sem_nenhum_voto,count(*) filter(b.uf is null and total<>0) so_projeto,
+ count(*) filter((v13,v22,brancos,nulos,total) is distinct from
+  (coalesce(m13,0),coalesce(m22,0),coalesce(mb,0),coalesce(mn,0),coalesce(mt,0))) votos_dif from s2 a full join p2 b using(uf,mun,zona,secao)""",
+     zero=('so_meu', 'so_projeto', 'votos_dif'), cheio=('n',))
 show('ex 2t', "select * from s2 a full join p2 b using(uf,mun,zona,secao) where (v13,v22,brancos,nulos,total) is distinct from (m13,m22,mb,mn,mt)", 10)
 show('campos 2t', """select count(*) n,count(*) filter(a.comparecimento is distinct from b.comparecimento) comp,count(*) filter(a.aptos is distinct from b.aptos) aptos,
  count(*) filter(a.numero_interno_urna is distinct from b.num_urna) urna,count(*) filter(a.versao_votacao is distinct from b.versao) versao,
@@ -119,3 +146,9 @@ for t in (1, 2):
     for d in range(-5, 6):
         print(d, c.sql(f"""select count(*) from k x join k y on x.uf=y.uf and x.a+({d})=y.a and x.b-({d})=y.b
          and x.o is not distinct from y.o and x.id<>y.id""").fetchall()[0][0])
+
+print('\n### resultado')
+if FALHAS:
+    print('\n'.join(FALHAS))
+    sys.exit(f'{len(FALHAS)} conferencias com diferenca ou vazias')
+print('todas as conferencias exigidas deram zero diferenca')

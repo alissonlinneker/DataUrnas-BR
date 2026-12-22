@@ -32,7 +32,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
@@ -48,6 +48,7 @@ from dataurnas.downloader import ele2026 as E  # noqa: E402
 log = logging.getLogger("fetch_secoes")
 
 TODAS_UFS = ESTADOS + ["zz"]
+STATUS_PROVISORIOS = ("sem_aux", "sem_bu")   # tried again by the next run, exit code 2
 
 SECOES_SCHEMA = pa.schema([
     ("uf", pa.string()), ("cd_mun", pa.string()), ("nm_mun", pa.string()),
@@ -112,7 +113,9 @@ class Writer:
     def add(self, key: str, sec: dict, votos: list[dict]) -> None:
         self.secoes.append(sec)
         self.votos.extend(votos)
-        self.keys.append(key)
+        # a missing aux.json or BU may be a passing 404: the row is written but
+        # the section stays out of the checkpoint, so the next run tries again
+        self.keys.append("" if sec["status"] in STATUS_PROVISORIOS else key)
         if len(self.keys) >= self.lote:
             self.flush()
 
@@ -133,7 +136,7 @@ class Writer:
             pq.write_table(t, tmp, compression="zstd")
             tmp.replace(dst)
         with open(self.ckpt, "a", encoding="utf-8") as fh:
-            fh.write("\n".join(self.keys) + "\n")
+            fh.write("".join(f"{k}\n" for k in self.keys if k))
             fh.flush()
             os.fsync(fh.fileno())
         log.info("lote %s gravado: %d seções, %d votos", lote, len(self.keys), len(self.votos))
@@ -238,6 +241,8 @@ async def run(args: argparse.Namespace) -> int:
                         erros.append(f"{key}:{e!r}"[:300])
                         log.warning("erro em %s: %r", key, e)
                         continue
+                    if row["status"] in STATUS_PROVISORIOS:
+                        erros.append(f"{key}:{row['status']}")
                     w.add(key, row, votos)
                     n_uf += 1
                     n_ok += 1
@@ -261,20 +266,23 @@ async def run(args: argparse.Namespace) -> int:
     if erros:
         (out / "secoes_erros.txt").write_text("\n".join(erros) + "\n", encoding="utf-8")
         log.warning("erros gravados em secoes_erros.txt; rode de novo para refazer")
-    if not args.sem_consolidar:
-        consolidar(out)
-    return 0 if not erros else 2
+    # erros has only this run: a provisional section already in the checkpoint
+    # of an earlier version shows up only in the consolidated table
+    completo = args.sem_consolidar or consolidar(out, args.ufs)
+    return 0 if completo and not erros else 2
 
 
-def consolidar(out: Path) -> None:
+def consolidar(out: Path, exigidas: Sequence[str] = TODAS_UFS) -> bool:
     """Junta as partes em dois Parquet finais, mantendo o lote mais recente
-    de cada seção (protege contra duplicatas de execuções interrompidas)."""
+    de cada seção (protege contra duplicatas de execuções interrompidas).
+    Devolve True só se as UFs exigidas (padrão: as 28) estiverem presentes e
+    nenhuma seção delas estiver com status provisório."""
     import duckdb
 
     parts = out / "secoes_parts"
     if not any(parts.glob("secoes-*.parquet")):
         log.warning("nenhuma parte para consolidar")
-        return
+        return False
     con = duckdb.connect()
     sp = str(parts / "secoes-*.parquet")
     vp = str(parts / "votos-*.parquet")
@@ -297,6 +305,13 @@ def consolidar(out: Path) -> None:
     ns = con.execute(f"SELECT count(*) FROM read_parquet('{dst_s}')").fetchone()[0]
     nv = con.execute(f"SELECT count(*) FROM read_parquet('{dst_v}')").fetchone()[0]
     log.info("consolidado: %s (%d linhas), %s (%d linhas)", dst_s.name, ns, dst_v.name, nv)
+    ufs = {r[0] for r in con.execute("SELECT DISTINCT uf FROM s").fetchall()}
+    pend = dict(con.execute("SELECT uf, count(*) FROM s WHERE status IN ('sem_aux', 'sem_bu') "
+                            "GROUP BY 1").fetchall())
+    if pend or set(TODAS_UFS) - ufs:
+        log.warning("incompleto: %d seções sem aux.json ou BU, UFs faltando: %s",
+                    sum(pend.values()), sorted(set(TODAS_UFS) - ufs))
+    return set(exigidas) <= ufs - set(pend)
 
 
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
@@ -333,6 +348,8 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     if a.saida is None:
         a.saida = str(E.parametros_turno(a.turno)["saida"])
     a.ufs = [u.strip().lower() for u in a.ufs.split(",") if u.strip()]
+    if not a.ufs:
+        ap.error("--ufs sem nenhuma UF")
     return a
 
 
@@ -342,6 +359,5 @@ if __name__ == "__main__":
     logging.getLogger("httpx").setLevel(logging.WARNING)
     logging.getLogger("httpcore").setLevel(logging.WARNING)
     if args.so_consolidar:
-        consolidar(Path(args.saida))
-        sys.exit(0)
+        sys.exit(0 if consolidar(Path(args.saida)) else 2)
     sys.exit(asyncio.run(run(args)))

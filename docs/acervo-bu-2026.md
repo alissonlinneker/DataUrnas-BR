@@ -153,15 +153,18 @@ Requisitos: Python 3.10 ou superior com as dependências do projeto (`pip instal
    python scripts/ele2026/conferir_acervo_bu.py conferir --acervo acervo --ufs AC --turnos 1
    ```
 
-   O script confere primeiro o `SHA512SUMS` (todos os arquivos listados nele precisam estar na pasta; para uma parte, gere um `SHA512SUMS` só com as linhas baixadas). Depois lê cada tar.zst sem gravar nada em disco e, para cada BU, recalcula tamanho, CRC-32 e SHA-512 e exige que o SHA-512 seja igual ao `sha512_assinado` do manifesto. Arquivos faltando, sobrando ou diferentes são listados; `--saida problemas.csv` grava todos. O código de saída é 0 só quando não há nenhum problema.
+   O script confere primeiro o `SHA512SUMS` (todos os arquivos listados nele precisam estar na pasta; para uma parte, gere um `SHA512SUMS` só com as linhas baixadas). Depois lê cada tar.zst sem gravar nada em disco e, para cada BU, recalcula tamanho, CRC-32 e SHA-512 e exige que o SHA-512 seja igual ao `sha512_assinado` do manifesto. Arquivos faltando, sobrando ou diferentes são listados; `--saida problemas.csv` grava todos. O código de saída é 0 só quando não há nenhum problema. Sem `--ufs`, as 28 UFs dos dois turnos são exigidas; UF desconhecida, UF sem linhas no manifesto e falta do `SHA512SUMS` são falhas.
 
-4. Refazer a conferência da assinatura direto dos zips do TSE (precisa só dos manifestos e dos resumos):
+4. Refazer a conferência da assinatura direto dos zips do TSE (precisa só dos manifestos, dos resumos e do `SHA512SUMS`):
 
    ```sh
+   # uma UF
    python scripts/ele2026/conferir_acervo_bu.py conferir --acervo acervo --tse --ufs ZZ --turnos 2
+   # as 28 UFs dos dois turnos, com retomada e um registro JSON por UF
+   python scripts/ele2026/conferir_acervo_bu.py conferir --acervo acervo --tse --estado registros
    ```
 
-   Aqui o BU e o `.vsc` vêm do zip publicado hoje, a assinatura é verificada de novo e o resultado é comparado com o manifesto. Um `ETag` diferente do registrado é avisado.
+   Aqui o BU e o `.vsc` vêm do zip publicado hoje, a assinatura é verificada de novo e o resultado é comparado com o manifesto. Um `ETag` diferente do registrado é avisado. Nome repetido no zip e nome fora do padrão são problemas. Se o zip mudar durante a leitura, a UF é abandonada e registrada como erro. O que cada registro guarda, e o que não é percebido, está na [reconferência](reconferencia-dezembro-2026.md#6-releitura-byte-a-byte-dos-boletins).
 
 5. Detectar uma republicação silenciosa, de forma barata:
 
@@ -169,7 +172,7 @@ Requisitos: Python 3.10 ou superior com as dependências do projeto (`pip instal
    python scripts/ele2026/conferir_acervo_bu.py confrontar --acervo acervo --saida diferencas.csv
    ```
 
-   Compara `ETag`, `Last-Modified` e tamanho de cada zip e o CRC-32 e o tamanho de cada `-bu.dat`, `-busa.dat`, `-vota.vsc` e `-sa.vsc` com o manifesto, lendo só o diretório central (poucas requisições por zip). Com `--baixar`, os membros diferentes ou novos são baixados e o SHA-512 deles é registrado.
+   Compara `ETag`, `Last-Modified` e tamanho de cada zip e o CRC-32 e o tamanho de cada `-bu.dat`, `-busa.dat`, `-vota.vsc` e `-sa.vsc` com o manifesto, lendo só o diretório central (poucas requisições por zip). Com `--baixar`, os membros diferentes ou novos são baixados e o SHA-512 deles é registrado. Também acusa nomes repetidos ou fora do padrão e exige os 56 zips.
 
 O script nunca faz mais de 4 requisições simultâneas ao TSE.
 

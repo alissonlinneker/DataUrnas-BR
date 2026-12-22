@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 
+from dataurnas.config import ESTADOS  # noqa: E402
 from dataurnas.downloader import ele2026 as E  # noqa: E402
 
 log = logging.getLogger("fetch_resultados")
@@ -73,6 +74,7 @@ async def main(args: argparse.Namespace) -> int:
                 continue
             uf_rows.append(E.resultado_row(d, numeros, uf=uf))
         write_parquet(uf_rows, out / "resultado_uf.parquet")
+        ufs_faltando = sorted(set(ESTADOS + ["zz"]) - {r["uf"] for r in uf_rows})
 
         # Municípios
         done = 0
@@ -117,6 +119,7 @@ async def main(args: argparse.Namespace) -> int:
             ],
             "n_ufs": len(uf_rows),
             "n_municipios": len(mun_rows),
+            "ufs_faltando": ufs_faltando,
             "municipios_faltando": faltando,
             "checagem": {
                 "soma_uf_votos_validos": sum(r["votos_validos"] or 0 for r in uf_rows),
@@ -129,8 +132,9 @@ async def main(args: argparse.Namespace) -> int:
         (out / "resumo_br.json").write_text(
             json.dumps(resumo, ensure_ascii=False, indent=2), encoding="utf-8")
         log.info("resumo: %s", json.dumps(resumo["checagem"]))
-        if faltando:
-            log.warning("%d municípios sem resultado: %s", len(faltando), faltando[:10])
+        if faltando or ufs_faltando:
+            log.warning("UFs sem resultado: %s; %d municípios sem resultado: %s",
+                        ufs_faltando, len(faltando), faltando[:10])
             return 2
         return 0
     finally:
