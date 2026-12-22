@@ -116,14 +116,15 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 O segundo problema está na liberação manual. Quando a digital do eleitor não é reconhecida, a urna aceita um dado pessoal dele e pede a digital do mesário.
 
 - **Fato:** se essa digital não é de mesário registrado, a urna libera o voto mesmo assim. O log escreve "Não encontrou digital coletada em nenhum dos arquivos, vai salvar a digital em novo arquivo" ou "Não é possível associar a habilitação a um mesário".
-- **Fato (amostra de 500 seções por turno):** isso ocorreu em 35,9% das liberações manuais do 1º turno (margem de 3,8 pontos) e em 31,8% das do 2º (margem de 3,2).
-- **Estimativa, não contagem:** cerca de 3,0 milhões de liberações no 1º turno (de 2,7 a 3,3) e 2,7 milhões no 2º (de 2,5 a 3,0). É a fração da amostra aplicada ao total de liberações manuais dos boletins do Brasil: 8.342.249 e 8.632.488.
-- **Limite:** o script e o resultado dessa amostra ainda não estão no repositório. Até lá, estes números não podem ser refeitos por terceiros.
+- **Fato (amostra de 5.000 seções por turno):** isso ocorreu em 39,1% das liberações manuais do 1º turno (margem de 1,2 ponto) e em 32,0% das do 2º (margem de 1,1).
+- **Estimativa, não contagem:** cerca de 3,3 milhões de liberações no 1º turno (de 3,2 a 3,4) e 2,8 milhões no 2º (de 2,7 a 2,9). É a fração da amostra aplicada ao total de liberações manuais dos boletins do Brasil: 8.342.249 e 8.632.488.
+- **Correção de 22/12/2026:** a versão anterior usava 500 seções por turno e dizia 35,9% e 31,8%, com 3,0 e 2,7 milhões. O script novo refaz aquele sorteio e chega aos mesmos valores. A amostra maior tem margem menor.
 - **Consequência:** nesses casos, o log não permite saber qual mesário autorizou o voto. O controle não barra a liberação nem mostra no log quem a fez.
 - **Fato: o TSE confirma o limite.** "A urna verifica se o número informado é de um título eleitoral. Essa verificação não equivale a confirmar que a pessoa diante do equipamento é a titular daquela inscrição."
 - **Fato: o controle em papel também falhou onde foi examinado.** Em seções de Caruaru (PE), o cartório informou liberados sem digital que não assinaram o caderno, em uma delas "a grande maioria dos 14". Os cartórios atribuem a erro dos mesários ([documentos oficiais](documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno)). São poucas seções, escolhidas por já parecerem estranhas.
-- **O que isso não significa:** não são votos falsos. A causa comum pode ser mesário que não registrou a digital. O estudo de biometria não encontrou efeito do voto sem digital a favor de nenhum candidato.
-- **Prova:** [relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto), mensagens do log público de cada seção e [biometria](biometria-1t-2t-2026.md).
+- **O que isso não significa:** não é prova de voto falso. O log não diz de quem era a digital. Falta de registro do mesário explica pouco: mais de 92% desses casos ocorreram em seções com quatro mesários ou mais registrados. Pode ser outro dedo do mesário, leitura ruim ou digital de outra pessoa.
+- **Relação com o voto:** no 1º turno, seções com mais liberações desse tipo votaram um pouco mais no 13 (0,13 ponto a cada 10 pontos de diferença). No 2º turno, na mudança entre os turnos e no comparecimento, a amostra não mostra relação. O padrão aponta para o perfil da seção, não para voto acrescentado, mas não exclui casos isolados ([amostra](liberacao-manual-nacional-2026.md#relação-com-o-voto-e-com-o-comparecimento)).
+- **Prova:** [relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto), mensagens do log público de cada seção, [amostra com script e resultado](liberacao-manual-nacional-2026.md) e [biometria](biometria-1t-2t-2026.md).
 
 ## 7. Teste de integridade com divergências sem explicação (alta)
 
@@ -208,5 +209,6 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 - A falha 10 passa a citar também a troca de 22/10. A versão anterior usava como prova a comparação com o manifesto de 05/11, que é posterior às trocas.
 - A falha 1 cita a verificação dos arts. 51 e 52, e a falha 5, o que o TSE declarou sobre a compilação.
 - Falha 6: a estimativa passa de 3,2 e 2,8 milhões para 3,0 e 2,7 milhões. Os valores anteriores não correspondiam à fração publicada da amostra.
+- Falha 6 (22/12/2026): amostra de 5.000 seções por turno, com script e resultado no repositório. A estimativa passa a 3,3 e 2,8 milhões. Sai a frase de que não havia efeito a favor de nenhum candidato, porque a amostra maior mostra uma relação pequena com o voto no 13 no 1º turno.
 - Falha 3 (22/12/2026): entram a data de carga das urnas, posterior ao vencimento, o estudo técnico de 2024 e a checagem publicada pela Justiça Eleitoral em 18/12, que a versão anterior não conhecia.
 - Falhas 3, 5, 6 e 9 (22/12/2026): entram documentos oficiais sobre os cofres de chaves, o teste público, a identificação do mesário, o caderno em Pernambuco e as mudanças de sistema entre os turnos.

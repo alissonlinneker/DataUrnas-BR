@@ -53,7 +53,7 @@ A amostra é fixa: depois de criado, `amostra.parquet` é reaproveitado. O downl
 
 **Atualização de 19/12/2026: dois limites do controle biométrico.** Eles não mudam as contagens acima, mas mudam o que se pode concluir delas.
 
-- **Quem autorizou nem sempre é identificado.** Na liberação manual, a urna pede a digital do mesário. Se a digital não é de mesário registrado, o voto é liberado mesmo assim. Numa amostra de 500 seções por turno, isso ocorreu em 35,9% das liberações manuais do 1º turno e em 31,8% das do 2º.
+- **Quem autorizou nem sempre é identificado.** Na liberação manual, a urna pede a digital do mesário. Se a digital não é de mesário registrado, o voto é liberado mesmo assim. Numa amostra de 5.000 seções por turno, isso ocorreu em 39,1% das liberações manuais do 1º turno e em 32,0% das do 2º ([amostra](liberacao-manual-nacional-2026.md)). A versão de 19/12 usava 500 seções e dizia 35,9% e 31,8%.
 - **A digital errada pode ser aceita.** No teste de integridade, em SC, MA, DF e CE, a urna liberou o voto com a digital de quem operava o teste, como se fosse a do eleitor ([relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto)). Não se sabe com que frequência isso ocorre na eleição real.
 
 Nenhum dos dois pontos é prova de voto falso. A avaliação está em [falhas de controle](falhas-de-controle-2026.md#6-biometria-que-aceita-digital-errada-e-liberação-sem-responsável-alta).
