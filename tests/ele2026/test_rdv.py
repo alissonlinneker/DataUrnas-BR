@@ -464,6 +464,16 @@ def test_processar_secao_log_do_sa_pelo_nome_do_arquivo():
     assert "log_votos_diverge" not in t["flags"]
 
 
+def test_processar_secao_hash_confere_so_se_algo_foi_comparado():
+    """A catalogue without the type of the file compares nothing: None, not True."""
+    raw = BU_AC.read_bytes()
+    arquivos = {"bu": ("x-bu.dat", raw)}
+    for catalogo, esperado in (({"rdv": "00"}, None), ({"bu": R.sha512(raw)}, True),
+                               ({"bu": "00"}, False)):
+        r = R.processar_secao(IDENT, arquivos, catalogo, 3220)
+        assert r["secao"]["hash_confere"] is esperado
+
+
 def test_processar_secao_log_da_urna_marca_origem():
     arquivos = {"bu": ("x-bu.dat", BU_AC.read_bytes()), "log": ("x-log.jez", _log_contingencia())}
     t = R.processar_secao(IDENT, arquivos, None, 3220)["tempo"]
