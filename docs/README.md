@@ -19,6 +19,7 @@
 | [Testes públicos de segurança](testes-publicos-seguranca.md) | O que os editais de 2016 a 2025 excluem, a recomendação não atendida e os modelos de urna que ficaram de fora |
 | [Teste de Integridade: relatórios do TCU](teste-integridade-tcu-2026.md) | Leitura dos 54 relatórios: divergências, casos sem explicação, digital errada aceita e horários |
 | [Cenários de inversão](cenarios-inversao-2026.md) | O 22 pode ter ganhado? Simulações de troca e de criação de votos, nos dois sentidos, com o que foi descartado e o que não dá para descartar |
+| [Limites de detecção](limites-deteccao-2026.md) | Quais formatos de alteração os testes estatísticos enxergam, a partir de quantos votos, e quais nenhum enxerga |
 | [Reconferência de dezembro](reconferencia-dezembro-2026.md) | Os arquivos mudaram? O projeto leu errado? Recontagem com segundo leitor, totais e pacotes comparados de novo |
 | [Pedidos ao TSE (LAI)](pedidos-lai-tse-2026.md) | Textos prontos de acesso à informação e de representação ao Ministério Público Eleitoral, com prazo em 07/01/2027 |
 | [Consistência dos BUs (2026)](auditoria-consistencia-bu-2026.md) | Valores impossíveis, somas, repetições e horários nos BUs dos dois turnos |
