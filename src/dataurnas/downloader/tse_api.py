@@ -39,7 +39,7 @@ class TSEApi:
         uf = uf.lower()
         url = (
             f"{TSE_BASE_URL}/{ciclo}/arquivo-urna/{pleito}"
-            f"/config/{uf}/{uf}-p000{pleito}-cs.json"
+            f"/config/{uf}/{uf}-p{int(pleito):06d}-cs.json"
         )
         data = await self._client.fetch_json(url)
         if not data or "abr" not in data or not data["abr"]:
@@ -64,7 +64,7 @@ class TSEApi:
         url = (
             f"{TSE_BASE_URL}/{ciclo}/arquivo-urna/{pleito}"
             f"/dados/{uf}/{mun}/{zona}/{secao}"
-            f"/p000{pleito}-{uf}-m{mun}-z{zona}-s{secao}-aux.json"
+            f"/p{int(pleito):06d}-{uf}-m{mun}-z{zona}-s{secao}-aux.json"
         )
         data = await self._client.fetch_json(url)
         if not data or "hashes" not in data:

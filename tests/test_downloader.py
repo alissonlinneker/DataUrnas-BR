@@ -14,6 +14,7 @@ from dataurnas.downloader.client import (
     parse_retry_after,
 )
 from dataurnas.downloader.manager import DownloadManager
+from dataurnas.downloader.tse_api import TSEApi
 from dataurnas.models import Section, UrnaMeta
 
 
@@ -259,3 +260,102 @@ async def test_manager_conta_baixados_ignorados_e_falhas(tmp_path):
         results = await manager.download_section_files(c, FakeApi(), "ele", "1", urna)
 
     assert results == {"ok": 1, "skip": 1, "fail": 1}
+
+
+SECAO = Section(uf="df", municipio_codigo="97012", municipio_nome="BRASILIA",
+                zona="0001", secao="0001")
+
+
+def _urna(hash_, status, *arquivos):
+    return UrnaMeta(section=SECAO, hash=hash_, status=status, data="", hora="",
+                    arquivos=list(arquivos))
+
+
+class ApiComConjuntos:
+    """aux.json with the given sets; the content served is the hash of the set."""
+
+    def __init__(self, *urnas):
+        self.urnas = list(urnas)
+
+    async def get_section_meta(self, ciclo, pleito, section):
+        return self.urnas
+
+    def build_file_url(self, ciclo, pleito, section, hash_, filename):
+        return f"https://tse.test/{hash_}/{filename}"
+
+
+async def _processar(manager, api, handler=None):
+    def padrao(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=request.url.path.split("/")[1].encode())
+
+    async with make_client(handler or padrao) as c:
+        await manager._process_one_section(
+            asyncio.Semaphore(1), c, api, "ele", "406", SECAO, None, "df", 1)
+
+
+async def test_manager_grava_o_conjunto_totalizado(tmp_path):
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path)
+    bu = manager._section_dir(SECAO) / "a.bu"
+    api = ApiComConjuntos(_urna("AAA", "Substituido", "a.bu"),
+                          _urna("BBB", "Totalizado", "a.bu"),
+                          _urna("CCC", "Recebido", "a.bu"))
+    # A file from the replaced set, kept by an earlier run, is downloaded again
+    bu.parent.mkdir(parents=True)
+    bu.write_bytes(b"AAA")
+    await _processar(manager, api)
+    assert bu.read_bytes() == b"BBB"
+    await _processar(manager, api)
+    assert (manager._stats["downloaded"], manager._stats["skipped"]) == (1, 1)
+    # The TSE publishes a new set later on
+    await _processar(manager, ApiComConjuntos(_urna("DDD", "Totalizado", "a.bu")))
+    assert bu.read_bytes() == b"DDD"
+
+
+async def test_manager_so_avisa_secao_completa(tmp_path):
+    prontas = []
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path,
+                              on_section_done=lambda d, p: prontas.append(p))
+    api = ApiComConjuntos(_urna("AAA", "Totalizado", "a.bu", "a.logjez"))
+
+    def sem_log(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(403 if request.url.path.endswith("logjez") else 200, content=b"x")
+
+    await _processar(manager, api, sem_log)
+    assert prontas == [] and manager._stats["errors"] == 1
+    await _processar(manager, ApiComConjuntos())  # aux.json missing or empty
+    assert prontas == [] and manager._stats["sections_without_files"] == 1
+    await _processar(manager, api)
+    assert prontas == ["406"]
+
+
+@pytest.mark.parametrize("nome", ["../../fora.txt", "/tmp/fora.txt", "..", "", "a\\b", None])
+async def test_manager_recusa_nome_de_arquivo_com_caminho(tmp_path, nome):
+    raw = tmp_path / "a" / "b" / "raw"
+    manager = DownloadManager(raw_dir=raw, json_dir=tmp_path)
+    await _processar(manager, ApiComConjuntos(_urna("AAA", "Totalizado", nome)))
+    assert manager._stats["errors"] == 1
+    assert [p for p in tmp_path.rglob("*") if p.is_file()] == []
+
+
+def test_manager_recusa_secao_com_caminho(tmp_path):
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path)
+    secao = Section(uf="df", municipio_codigo="..", municipio_nome="", zona="1", secao="1")
+    with pytest.raises(ValueError):
+        manager._section_dir(secao)
+
+
+async def test_api_usa_pleito_com_seis_digitos():
+    urls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        urls.append(str(request.url))
+        return httpx.Response(404)
+
+    async with make_client(handler) as c:
+        api = TSEApi(c)
+        await api.get_section_meta("ele2022", "406", SECAO)
+        await api.get_section_meta("ele2026", "3221", SECAO)
+        await api.get_state_config("ele2026", "3221", "df")
+    assert "/p000406-df-" in urls[0]
+    assert "/p003221-df-" in urls[1]
+    assert urls[2].endswith("/df-p003221-cs.json")
