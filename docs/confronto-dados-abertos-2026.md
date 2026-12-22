@@ -19,7 +19,7 @@ de metadado do produto ou de marca de controle, em ordem de relevância.
 | # | Achado | Seções | Produto | Natureza |
 |---|---|---:|---|---|
 | 1 | Correspondência esperada do 2º turno, 2ª geração (25/10, 13h45): `ST_CORRESP_ALTERADA = N` em todas as 499.178 linhas, mas 372 seções mudaram em relação à 1ª geração (24/10): 350 com urna e carga novas, 10 só com carga nova e 12 seções que nem existiam na 1ª geração (deveriam vir com `*`). No 1º turno a marca é coerente (165 `S`, 3 `*`, 499.009 `N` sem mudança) | 372 | CESP 2º turno | Marca de controle errada |
-| 2 | 2º turno: BU de urna de seção comum (`tipo_urna = secao`) com urna diferente da esperada na correspondência de 25/10. 18 usaram urna de contingência da própria zona, 3 urna de contingência de outra zona da UF e 14 uma urna que não está em nenhuma correspondência publicada do 2º turno (tabela 4.3). A assinatura `.vsc` de todas confere com a urna do BU | 35 | CESP 2º turno x BU | Troca de urna sem marca de reserva no BU e sem registro na correspondência esperada |
+| 2 | 2º turno: BU de urna de seção comum (`tipo_urna = secao`) com urna diferente da esperada na correspondência de 25/10. 18 usaram urna de contingência da própria zona, 3 urna de contingência de outra zona da UF e 14 uma urna que não está na correspondência de 25/10 nem no conjunto de contingência (tabela 4.3); em 2 delas, era a urna esperada na geração de 24/10. A assinatura `.vsc` de todas confere com a urna do BU | 35 | CESP 2º turno x BU | Troca de urna sem marca de reserva no BU e sem registro na correspondência esperada |
 | 3 | 2º turno: urna de reserva (`reservaSecao`) que não está no conjunto de contingência da zona: 98 vieram de outra zona da mesma UF e 10 não aparecem em nenhuma correspondência do 2º turno (tabela 4.4) | 108 | CESP 2º turno x BU | Reserva fora do conjunto esperado |
 | 4 | 2º turno: urna igual à esperada, mas código de carga do BU diferente do código esperado. Em 5 seções do PA a correspondência esperada manteve a carga do 1º turno e o BU tem carga nova (recarga entre os turnos não refletida). Em `MG/43710/0313/0046` o BU usa a carga de 24/10 às 12:15, que consta na 1ª geração da esperada (24/10); a 2ª geração (25/10) voltou a trazer a carga anterior, de 24/10 às 09:04, da mesma urna | 6 | CESP 2º turno x BU | Recarga não registrada |
 | 5 | 1º turno: correspondência efetivada com urna esperada diferente da efetivada e `TP_DIVERGENCIA` vazio (o leiaute manda marcar `D` ou `C`): 13 urnas de seção comum e 4 de reserva. Em 12 seções (9 comuns e 3 de reserva) a urna que votou não está na geração final da correspondência esperada do 1º turno; 10 reaparecem como esperada da mesma seção no 2º turno. Em `MA/09210/0001/0124` e `0125` a geração de 04/10 trocou a urna (carga nova em 03/10, 15h08 e 15h19), mas votaram as urnas originais (carga de 28/09), nos dois turnos, e a esperada do 2º turno manteve as urnas que não votaram | 17 | CEFT 1º turno | Marca de divergência ausente |
@@ -184,7 +184,7 @@ A urna e o código de carga da correspondência efetivada são iguais aos do BU 
 | reservaSecao | vazio | igual à esperada | 17 |
 | reservaSecao | vazio | urna de contingência da zona | 1 |
 | reservaSecao | vazio | urna fora de qualquer correspondência do 1º turno | 3 |
-| contingencia (exterior) | C | urna de contingência da zona / sem esperada | 3 / 28 |
+| contingencia (exterior e 2 de MG) | C | urna de contingência da zona / sem esperada | 3 (1 do exterior e 2 de MG) / 28 |
 
 As 13 seções comuns e as 4 de reserva com `TP_DIVERGENCIA` vazio e urna diferente
 da esperada são o achado 5. As 17 de reserva com urna igual à esperada têm dois
@@ -201,7 +201,7 @@ turno (ver 4.7); a comparação é com a esperada da 2ª geração e com o conju
 | secao | igual à esperada | 493.429 (6 com carga diferente, achado 4) |
 | secao | urna de contingência da zona | 18 |
 | secao | urna de contingência de outra zona da UF | 3 |
-| secao | urna fora de qualquer correspondência do 2º turno | 14 |
+| secao | urna fora da correspondência de 25/10 e da contingência (2 estavam na geração de 24/10) | 14 |
 | reservaSecao | igual à esperada | 3.063 |
 | reservaSecao | urna de contingência da zona | 2.541 |
 | reservaSecao | urna de contingência de outra zona da UF | 98 |
@@ -377,7 +377,7 @@ Em `data/parquet/2026/t2/dados_abertos/`:
 
 | Arquivo | Conteúdo |
 |---|---|
-| `resumo.json` | todas as contagens deste documento |
+| `resumo.json` | as contagens deste documento, menos as das seções 2.1, 3.5, 4.7 e 4.8, cujo código ainda não foi publicado |
 | `divergencias.parquet` | uma linha por seção, confronto e campo divergente (valor no produto e na referência) |
 | `cobertura_divergente.parquet` | seções presentes num lado e ausentes no outro |
 | `urnas_secao.parquet` | por seção: urna e carga no BU dos dois turnos, esperada, efetivada, gerações, classificação |

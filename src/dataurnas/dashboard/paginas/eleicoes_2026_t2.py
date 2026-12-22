@@ -18,7 +18,8 @@ from dataurnas.dashboard.components.errors import safe_section
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct, fmt_pp, pct
 from dataurnas.dashboard.components.tables import show_df
 from dataurnas.dashboard.components.ui import empty_state, hero, kpi_cards
-from dataurnas.dashboard.pages import eleicoes_2026 as t1
+from dataurnas.dashboard.paginas import eleicoes_2026 as t1
+from dataurnas.dashboard.paginas import veredicto_2026
 
 TURNO = 2
 KEY = "2026t2"
@@ -42,6 +43,8 @@ def render() -> None:
         "conferência da soma dos boletins de urna de todas as seções com o resultado divulgado.",
         eyebrow=f"Eleição de {resumo.get('data_eleicao', '25/10/2026')}",
     )
+    with safe_section("o alerta da auditoria"):
+        _alerta(sig)
 
     if not resumo or cand.empty:
         empty_state(
@@ -68,6 +71,20 @@ def render() -> None:
         t1._municipios(res_mun, cand, key=KEY)
     with safe_section("a conferência dos boletins de urna"):
         _conferencia(sig)
+
+
+def _alerta(sig: tuple) -> None:
+    """Short form of the verdict page alert: its title, the first two sentences and the deadline."""
+    veredicto, _rdv = veredicto_2026._dados(sig)
+    alerta = veredicto.get("alerta")
+    if not alerta:
+        return
+    abertura = ". ".join(alerta["texto"].split(". ")[:2])
+    st.error(f"**{alerta['titulo']}.** {abertura}.")
+    if prazo := veredicto.get("prazo"):
+        st.warning(prazo)
+    st.page_link(st.Page(veredicto_2026.render, title="Veredicto da auditoria 2026", url_path="veredicto-2026"),
+                 label="Ver as falhas e o veredicto da auditoria", icon=":material/gavel:")
 
 
 def _confronto(cand: pd.DataFrame) -> None:

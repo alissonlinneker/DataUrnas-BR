@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import pyarrow.parquet as pq
 import pytest
 
 pytest.importorskip("cryptography")
@@ -162,6 +163,54 @@ def test_tudo_ponta_a_ponta(ct, versoes, tmp_path):
     # segunda execução: nada a refazer
     assert ct.extrair([("t2", versoes)], saida, 0, log=lambda *_: None)["processadas"] == 0
     assert ct.verificar(saida, AC_DIR, 0, 1.0, log=lambda *_: None)["processados"] == 0
+
+
+def test_verificar_refaz_quando_os_parametros_mudam(ct, versoes, tmp_path):
+    saida, sem_log = tmp_path / "saida", {"log": lambda *_: None}
+    ct._ACS.clear()
+    ct.extrair([("t2", versoes)], saida, 0, **sem_log)
+
+    def refeitas(ac_dir, fracao) -> int:
+        return ct.verificar(saida, ac_dir, 0, fracao, **sem_log)["processados"]
+
+    def fracao_no_resumo():
+        nada = tmp_path / "nada"
+        return ct.analisar(saida, nada, nada, nada, AC_DIR, None, {"todas_fracao": 9},
+                           **sem_log)["fontes"]["todas_fracao"]
+
+    assert refeitas(AC_DIR, 0.0) == 1 and refeitas(AC_DIR, 0.0) == 0
+    assert fracao_no_resumo() == 0.0             # what was checked, not what was asked for
+    assert refeitas(AC_DIR, 1.0) == 1 and fracao_no_resumo() == 1.0
+    df = pd.read_parquet(saida / "secoes.parquet")
+    assert df["todas_verificadas"].fillna(False).sum() == 2
+    assert refeitas(AC_DIR, 0.0) == 0 and fracao_no_resumo() == 1.0   # the fuller check stays
+    with pytest.raises(FileNotFoundError):
+        refeitas(tmp_path / "sem_ac", 1.0)
+    ac = tmp_path / "ac"
+    ac.mkdir()
+    (ac / "acue2022.pem").write_bytes((AC_DIR / "acue2022.pem").read_bytes())
+    assert refeitas(ac, 1.0) == 1                # another set of AC certificates
+    # a part made before the parameters were recorded is not trusted
+    p, = (saida / "_partes" / "verif").glob("*.verif.parquet")
+    pq.write_table(pq.read_table(p).replace_schema_metadata(None), p)
+    assert fracao_no_resumo() is None and refeitas(ac, 1.0) == 1
+
+
+@pytest.mark.parametrize(("secao", "frase"), [
+    ("0077", "todas essas seções têm hash, assinatura e cadeia conferidos"),
+    ("0078", "em 1 dessas seções o hash, a assinatura ou a cadeia não confere"),  # altered BU
+])
+def test_relatorio_so_afirma_o_que_conferiu_nas_urnas_trocadas(ct, versoes, tmp_path, secao, frase):
+    saida, sem_log = tmp_path / "saida", {"log": lambda *_: None}
+    ct._ACS.clear()
+    ct.extrair([("t2", versoes)], saida, 0, **sem_log)
+    ct.verificar(saida, AC_DIR, 0, 0.0, **sem_log)
+    cat, bu, enc = _t1(tmp_path, "0" * 64)       # another machine in the 1st round
+    t1 = pd.read_parquet(cat).assign(secao=secao, cert_subject="O=TSE,C=BR,CN=UEAO00000001")
+    t1.to_parquet(cat)
+    rel = tmp_path / "rel.md"
+    ct.analisar(saida, enc, cat, bu, AC_DIR, rel, {}, **sem_log)
+    assert frase in rel.read_text(encoding="utf-8")
 
 
 def test_sorteio_deterministico(ct):

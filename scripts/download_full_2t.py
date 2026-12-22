@@ -35,7 +35,8 @@ ESTADOS_ORDENADOS = [
 ]
 
 
-async def download_all():
+async def download_all() -> int:
+    """Download every state and return the number of errors, whole-state failures included."""
     start = time.time()
     total_stats = {"downloaded": 0, "skipped": 0, "errors": 0, "sections_processed": 0}
 
@@ -58,6 +59,7 @@ async def download_all():
                     total_stats[k] += stats.get(k, 0)
             except Exception as e:
                 logger.error("Erro fatal em %s: %s", uf.upper(), e)
+                total_stats["errors"] += 1
 
             elapsed = time.time() - start
             logger.info(
@@ -77,7 +79,8 @@ async def download_all():
     logger.info("Tempo total: %.1f horas", elapsed / 3600)
     logger.info("=" * 60)
     print(f"RESULTADO_FINAL_2T: {total_stats}")
+    return total_stats["errors"]
 
 
 if __name__ == "__main__":
-    asyncio.run(download_all())
+    sys.exit(1 if asyncio.run(download_all()) else 0)

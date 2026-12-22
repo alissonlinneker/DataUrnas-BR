@@ -38,7 +38,9 @@ Saída em data/parquet/2022/integridade/:
   certificados_amostra.json      resumo (amostra, critérios, contagens, AC)
   certificados_amostra.parquet   uma linha por seção da amostra
 Intermediários (fora do git): certificados_amostra_partes/ (uma parte por
-estrato; a execução é retomável e pula os estratos prontos).
+estrato; a execução é retomável e pula os estratos prontos). Outra semente,
+fração ou conjunto de AC refaz o estrato, assim como um pacote que estava
+indisponível; se algum continuar indisponível, o código de saída é 2.
 
 Uso:
   nice -n 19 python3 scripts/ele2022/analisar_certificados.py
@@ -66,11 +68,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
-AQUI = str(Path(__file__).resolve().parent)
-if AQUI not in sys.path:
-    sys.path.append(AQUI)
 
 import pandas as pd  # noqa: E402
+import pyarrow as pa  # noqa: E402
+import pyarrow.parquet as pq  # noqa: E402
 
 from dataurnas.config import MODELOS_URNA  # noqa: E402
 from dataurnas.downloader import zip_remoto as Z  # noqa: E402
@@ -89,6 +90,14 @@ def _carregar_modulo(nome: str, caminho: Path):
 # Funções de cadeia de 2026 (carregar_acs, validar_cadeia, subir_cadeia, ...)
 A26 = _carregar_modulo("analisar_certificados_2026",
                        ROOT / "scripts" / "ele2026" / "analisar_certificados.py")
+
+
+def _fetch_integridade():
+    """fetch_integridade.py of this folder, loaded by path: there is another one in
+    scripts/ele2026, and the short name would find whichever comes first."""
+    return _carregar_modulo("ele2022_fetch_integridade",
+                            Path(__file__).resolve().parent / "fetch_integridade.py")
+
 
 PASTA = ROOT / "data" / "parquet" / "2022" / "integridade"
 AC_PADRAO = ROOT / "data" / "certificados" / "ac"
@@ -112,6 +121,7 @@ RAIZ_TENTATIVAS = [
     {"url": "http://lcr.acraizue.tse.jus.br/", "resultado": "HTTP 403", "data": "2026-10-15"},
 ]
 
+PACOTE_INDISPONIVEL = "pacote indisponível"   # still pending: tried again by the next run
 EXT_ASSINATURA = ("vscmr", "vscsa")
 COLS = CHAVE + [
     "arquivo_assinatura", "modelo", "cn", "cn_confere_usuario", "cert_sha256", "confere_catalogo", "algoritmo_chave",
@@ -286,17 +296,31 @@ def nome_parte(turno: int, uf: str) -> str:
     return f"t{int(turno)}_{uf}.parquet"
 
 
+def estrato_pronto(parte: Path, amostra: pd.DataFrame, acs: list) -> bool:
+    """True if the part holds exactly the sections of this sample (another seed or
+    fraction draws others), was checked with the same AC certificates and does not
+    record a missing package, which may only have been a passing 404."""
+    if not parte.exists():
+        return False
+    df = pd.read_parquet(parte, columns=CHAVE + ["motivo"])
+    # parts written before the AC certificates were recorded are accepted
+    usadas = (pq.read_schema(parte).metadata or {}).get(b"acs")
+    return (set(df[CHAVE].itertuples(index=False, name=None))
+            == set(amostra[CHAVE].itertuples(index=False, name=None))
+            and not df["motivo"].eq(PACOTE_INDISPONIVEL).any()
+            and (usadas is None or json.loads(usadas) == A26.impressao_acs(acs)))
+
+
 async def coletar_estrato(fetcher, turno: int, uf: str, amostra: pd.DataFrame, acs: list,
                           pasta: Path, parar: bool = True) -> pd.DataFrame:
     """Lê o .vscmr de cada seção da amostra do estrato e grava a parte."""
-    from fetch_integridade import ler_entradas  # noqa: PLC0415 - mesmo diretório
-
+    ler_entradas = _fetch_integridade().ler_entradas
     url = Z.url_pacote_2022(turno, uf)
     cab = await fetcher.head(url)
     linhas: list[dict] = []
     if cab is None:
         linhas = [{**dict(zip(CHAVE, k, strict=True)), "critica": False,
-                   "motivo": "pacote indisponível"}
+                   "motivo": PACOTE_INDISPONIVEL}
                   for k in amostra[CHAVE].itertuples(index=False, name=None)]
     else:
         entradas = await ler_entradas(fetcher, url, cab["tamanho"])
@@ -342,7 +366,9 @@ async def coletar_estrato(fetcher, turno: int, uf: str, amostra: pd.DataFrame, a
     d = partes_dir(pasta)
     d.mkdir(parents=True, exist_ok=True)
     tmp = d / (nome_parte(turno, uf) + ".tmp")
-    df.to_parquet(tmp, index=False)
+    t = pa.Table.from_pandas(df, preserve_index=False)
+    pq.write_table(t.replace_schema_metadata(
+        {**t.schema.metadata, b"acs": json.dumps(A26.impressao_acs(acs))}), tmp)
     tmp.replace(d / nome_parte(turno, uf))
     return df
 
@@ -351,7 +377,7 @@ async def coletar(amostra: pd.DataFrame, fetcher, acs: list, pasta: Path,
                   parar: bool = True) -> dict:
     st = {"estratos": 0, "ja_feitos": 0, "secoes": 0, "inicio": time.time()}
     for (turno, uf), g in amostra.groupby(["turno", "uf"], sort=True):
-        if (partes_dir(pasta) / nome_parte(turno, uf)).exists():
+        if estrato_pronto(partes_dir(pasta) / nome_parte(turno, uf), g, acs):
             st["ja_feitos"] += 1
             continue
         t0 = time.time()
@@ -371,17 +397,31 @@ async def coletar(amostra: pd.DataFrame, fetcher, acs: list, pasta: Path,
 # Consolidação e resumo
 # ---------------------------------------------------------------------------
 
-def consolidar(pasta: Path) -> pd.DataFrame:
+class AmostraIncompleta(RuntimeError):
+    """The parts cover less than the published result, which was kept."""
+
+
+def consolidar(pasta: Path, amostra: Optional[pd.DataFrame] = None) -> pd.DataFrame:
+    """Une as partes. With the sample, sections of an earlier draw (strata not
+    redone yet) are left out."""
     frames = []
     for p in sorted(partes_dir(pasta).glob("t*_*.parquet")):
         frames.append(pd.read_parquet(p))
     if not frames:
         return pd.DataFrame(columns=COLS)
     df = pd.concat(frames, ignore_index=True).reindex(columns=COLS)
+    if amostra is not None:
+        df = df.merge(amostra[CHAVE], on=CHAVE)
     df = df.drop_duplicates(CHAVE, keep="last").sort_values(CHAVE).reset_index(drop=True)
+    final = pasta / "certificados_amostra.parquet"
+    if amostra is not None and len(df) < len(amostra) and final.exists():
+        gravadas = pq.read_metadata(final).num_rows
+        if len(df) < gravadas:
+            raise AmostraIncompleta(f"{len(df)} de {len(amostra)} seções da amostra; "
+                                    f"{final.name} tem {gravadas} e foi mantido")
     tmp = pasta / "certificados_amostra.parquet.tmp"
     df.to_parquet(tmp, index=False)
-    tmp.replace(pasta / "certificados_amostra.parquet")
+    tmp.replace(final)
     return df
 
 
@@ -431,7 +471,8 @@ def resumir(df: pd.DataFrame, estratos: dict, semente: int, fracao: float,
         },
         "dias_eleicao": {f"{t}T": d.isoformat() for t, d in DIAS.items()},
         "secoes_processadas": int(len(df)),
-        "situacao": "concluído" if len(df) >= alvo and alvo else "em andamento",
+        "situacao": ("concluído" if alvo and
+                     int(df["motivo"].ne(PACOTE_INDISPONIVEL).sum()) >= alvo else "em andamento"),
         "com_certificado": int(len(com)),
         "arquivo_assinatura": _cont(df["arquivo_assinatura"]),
         "sem_certificado_por_motivo": {str(k): int(v) for k, v in
@@ -551,10 +592,8 @@ def main(argv: Optional[list[str]] = None) -> int:
              len(amostra), len(estratos), args.semente, len(sel), len(acs))
     codigo = 0
     if not args.so_consolidar:
-        from fetch_integridade import RangeFetcher  # noqa: PLC0415
-
         async def rodar() -> dict:
-            f = RangeFetcher(args.taxa, args.paralelos)
+            f = _fetch_integridade().RangeFetcher(args.taxa, args.paralelos)
             try:
                 return await coletar(sel, f, acs, pasta, parar=not args.nao_parar)
             finally:
@@ -566,7 +605,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         except FalhaCritica as e:
             log.error("PARADA por falha crítica: %s (ver certificados_amostra_falhas.jsonl)", e)
             codigo = 3
-    df = consolidar(pasta)
+    try:
+        df = consolidar(pasta, amostra)
+    except AmostraIncompleta as e:
+        log.error("nada foi gravado: %s", e)
+        return codigo or 2
+    if not codigo and df["motivo"].eq(PACOTE_INDISPONIVEL).any():
+        log.warning("pacote indisponível em parte dos estratos; rode de novo para refazer")
+        codigo = 2
     res = resumir(df, estratos, args.semente, args.fracao, ac_dir)
     (pasta / "certificados_amostra.json").write_text(
         json.dumps(res, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")

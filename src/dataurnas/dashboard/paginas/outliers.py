@@ -7,7 +7,7 @@ from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import show_chart
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int
-from dataurnas.dashboard.components.tables import show_df
+from dataurnas.dashboard.components.tables import METRICAS_LABEL, prepare_display, show_df
 from dataurnas.dashboard.components.ui import nota_grupo_analise
 
 
@@ -39,14 +39,14 @@ def tab_outliers(store, f):
             col1, col2, col3 = st.columns(3)
             metrics = outliers_df["metric"].value_counts()
             with col1:
-                st.metric("Outliers Abstenção", int(metrics.get("abstencao", 0)))
+                st.metric("Outliers Abstenção", fmt_int(metrics.get("abstencao", 0)))
             with col2:
-                st.metric("Outliers Biometria", int(metrics.get("biometria", 0)))
+                st.metric("Outliers Biometria", fmt_int(metrics.get("biometria", 0)))
             with col3:
-                st.metric("Outliers Duração", int(metrics.get("duracao", 0)))
+                st.metric("Outliers Duração", fmt_int(metrics.get("duracao", 0)))
 
             # Scatter plot por métrica
-            limited_df = outliers_df.head(200)
+            limited_df = prepare_display(outliers_df.head(200))  # names with accents in the chart too
             fig = px.scatter(
                 limited_df,
                 x="zscore",
@@ -88,9 +88,9 @@ def extend_tab_outliers(store, f):
             resumo = state_outliers_df.groupby(["uf", "metrica"]).size().unstack(fill_value=0)
             if not resumo.empty:
                 st.markdown("**Resumo por UF e Métrica**")
-                show_df(resumo, width="stretch")
+                show_df(resumo.rename(columns=METRICAS_LABEL), width="stretch")
 
-            limited = state_outliers_df.head(200)
+            limited = prepare_display(state_outliers_df.head(200))
             fig = px.scatter(
                 limited,
                 x="zscore",

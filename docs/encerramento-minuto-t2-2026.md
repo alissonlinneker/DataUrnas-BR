@@ -18,7 +18,7 @@ Script: `scripts/ele2026/encerramento_minuto_t2.py` (testes em `tests/ele2026/te
 
 **O padrão também existe em 2022.** No 2º turno de 2022 (Lula x Bolsonaro, outra versão do software), o 13 vai de 48,03% no primeiro grupo a 53,37% no último; em SP, de 42,26% a 50,20%. No 1º turno de 2026, pelo horário daquele dia, vai de 40,96% a 63,08%.
 
-**Por que as seções de fim de fila votam mais no 13.** Os grupos que encerraram mais tarde têm mais eleitores por seção (310 no primeiro grupo, 336 no último) e mais seções do Nordeste (23% no primeiro, 33% no último). Seções maiores demoram mais a encerrar, porque o último eleitor sai mais tarde e o procedimento leva mais tempo. Elas ficam em centros urbanos mais populosos e em regiões onde o 13 vai melhor. É a mesma composição em 2022 (23% a 29,4% de Nordeste e 322 a 348 eleitores por seção).
+**Por que as seções de fim de fila votam mais no 13.** Os grupos que encerraram mais tarde têm mais eleitores por seção (310 no primeiro grupo, 336 no último) e mais seções do Nordeste (23% no primeiro, 33% no último). Seções maiores demoram mais a encerrar, porque o último eleitor sai mais tarde e o procedimento leva mais tempo. Elas ficam em centros urbanos mais populosos e em regiões onde o 13 vai melhor. É a mesma composição em 2022 (23% a 31% de Nordeste e 322 a 348 eleitores por seção).
 
 ## Afirmação por afirmação
 
@@ -43,7 +43,7 @@ Continua fora do alcance de qualquer comparação estatística uma alteração a
 
 ## Método
 
-- **Dados:** `data/parquet/2026/t2/impacto/secoes_t1_t2.parquet` (as 497.897 seções do Brasil com BU do 2º turno, horário de encerramento convertido para Brasília pelo fuso do município e par no 1º turno), `data/parquet/2026/secoes_2026.parquet` (local de votação de cada seção) e, para 2022, `data/parquet/secoes.parquet` e `votos_t2.parquet` (horário do BU convertido pelo fuso da UF). Fatia do 13 sobre 13 + 22, nos dois turnos.
+- **Dados:** `data/parquet/2026/t2/impacto/secoes_t1_t2.parquet` (as 497.897 seções do Brasil com BU do 2º turno, horário de encerramento convertido para Brasília pelo fuso do município e par no 1º turno), `data/parquet/2026/secoes_2026.parquet` (local de votação de cada seção) e, para 2022, `data/parquet/secoes.parquet` e `votos_t2.parquet` (horário do BU convertido pelo fuso da UF; 458.763 das 470.834 seções, as que têm horário no log). Fatia do 13 sobre 13 + 22, nos dois turnos.
 - **Grupos:** seções ordenadas pelo horário de encerramento e cortadas em 10 grupos de tamanho igual (7 na capital paulista, como no post do perfil).
 - **Resíduo do local:** fatia do 13 na seção menos a média simples das seções do mesmo local de votação (UF, município, zona e local), só em locais com 2 ou mais seções (475.801 seções). O mesmo para a variação do 1º para o 2º turno. Média por grupo ponderada pelos votos válidos.
 - **Corte 17:01:** seções encerradas entre 17:00:00 e 17:00:59 contra 17:01:00 a 17:01:59, só em locais que têm os dois lados. Diferença média por local, IC 95% por bootstrap dos locais (2.000 repetições).

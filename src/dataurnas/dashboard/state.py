@@ -2,9 +2,11 @@
 
 - Uma única conexão somente leitura por processo (``st.cache_resource``).
 - Cada consulta usa um cursor próprio (``conn.cursor()``), seguro entre
-  threads/sessões; a sessão também guarda um cursor para chamadas sem cache.
+  threads/sessões.
 - Resultados de SQL e das funções de ``analysis`` são cacheados por
   ``(sql, params)`` e pela chave dos filtros, nunca pelo objeto ``store``.
+- The path, size and modification time identify the database file in every
+  cache key, so replacing it (scripts/download_and_build.py) takes effect at once.
 - Não há construção automática do banco dentro de uma requisição: o banco é
   gerado por ``scripts/build_db.py`` (no Dockerfile ou manualmente).
 """
@@ -41,31 +43,35 @@ def candidate_db_paths() -> list[Path]:
     return paths
 
 
-@st.cache_resource(show_spinner=False)
-def _connection(path: str) -> duckdb.DuckDBPyConnection:
-    config = {}
+@st.cache_resource(show_spinner=False, max_entries=1)
+def _connection(path: str, identity: str) -> duckdb.DuckDBPyConnection:
+    """Open the database file; ``identity`` is only a cache key (see ``_file_identity``).
+
+    The file is attached to a new in-memory instance instead of opened directly:
+    inside one process ``duckdb.connect(path)`` hands back the instance that is
+    already open for that path, even after the file was replaced on disk.
+    """
+    config = {"temp_directory": f"{path}.tmp"}  # same place used when the file is opened directly
     if os.environ.get("DATAURNAS_DUCKDB_MEMORY"):
         config["memory_limit"] = os.environ["DATAURNAS_DUCKDB_MEMORY"]
     if os.environ.get("DATAURNAS_DUCKDB_THREADS"):
         config["threads"] = int(os.environ["DATAURNAS_DUCKDB_THREADS"])
-    return duckdb.connect(path, read_only=True, config=config)
+    conn = duckdb.connect(config=config)
+    escaped = path.replace("'", "''")
+    conn.execute(f"ATTACH '{escaped}' AS auditoria (READ_ONLY)")
+    return conn
 
 
-def _open_connection() -> tuple[duckdb.DuckDBPyConnection | None, str | None]:
-    for path in candidate_db_paths():
-        if not path.exists():
-            continue
-        try:
-            return _connection(str(path)), str(path)
-        except duckdb.Error:
-            logger.exception("Falha ao abrir o banco %s", path)
-    return None, None
+def _file_identity(path: str) -> str:
+    info = Path(path).stat()
+    return f"{info.st_size}:{info.st_mtime_ns}"
 
 
 @st.cache_data(ttl=CACHE_TTL, max_entries=QUERY_CACHE_ENTRIES, show_spinner=False)
-def _cached_query(db_path: str, sql: str, params: tuple) -> pd.DataFrame:
-    cursor = _connection(db_path).cursor()
+def _cached_query(db_path: str, identity: str, sql: str, params: tuple) -> pd.DataFrame:
+    cursor = _connection(db_path, identity).cursor()
     try:
+        cursor.execute("USE auditoria")  # a cursor does not inherit the default database
         return cursor.execute(sql, list(params)).fetchdf()
     finally:
         cursor.close()
@@ -74,25 +80,16 @@ def _cached_query(db_path: str, sql: str, params: tuple) -> pd.DataFrame:
 class DashboardStore:
     """Fachada mínima compatível com ``DuckDBStore`` (``query_df``/``query``)."""
 
-    def __init__(self, conn: duckdb.DuckDBPyConnection, path: str):
-        self._conn = conn
+    def __init__(self, path: str):
         self.path = path
+        self.identity = _file_identity(path)
 
     def query_df(self, sql: str, params=None) -> pd.DataFrame:
-        return _cached_query(self.path, sql, tuple(params or ()))
+        return _cached_query(self.path, self.identity, sql, tuple(params or ()))
 
     def query(self, sql: str, params=None) -> list[dict]:
         df = self.query_df(sql, params)
         return df.to_dict(orient="records")
-
-    def session_cursor(self) -> duckdb.DuckDBPyConnection:
-        """Cursor da sessão atual, para consultas que não devem ir ao cache."""
-        key = f"_duckdb_cursor::{self.path}"
-        cursor = st.session_state.get(key)
-        if cursor is None:
-            cursor = self._conn.cursor()
-            st.session_state[key] = cursor
-        return cursor
 
     def get_filter_options(self) -> dict:
         def col(sql: str) -> list:
@@ -124,10 +121,17 @@ class DashboardStore:
 
 
 def get_store() -> DashboardStore | None:
-    conn, path = _open_connection()
-    if conn is None:
-        return None
-    return DashboardStore(conn, path)
+    """Store over the first candidate database that opens, or None."""
+    for path in candidate_db_paths():
+        if not path.exists():
+            continue
+        try:
+            store = DashboardStore(str(path))
+            _connection(store.path, store.identity)
+            return store
+        except (duckdb.Error, OSError):
+            logger.exception("Falha ao abrir o banco %s", path)
+    return None
 
 
 def clear_caches() -> None:
@@ -184,8 +188,7 @@ class CachedAnalysis:
     @staticmethod
     def _versao(store) -> str:
         """Cache version plus the database identity: rebuilding the database invalidates the disk cache."""
-        info = Path(store.path).stat()
-        return f"{_analysis.ANALYSIS_CACHE_VERSION}:{store.path}:{info.st_size}:{info.st_mtime_ns}"
+        return f"{_analysis.ANALYSIS_CACHE_VERSION}:{store.path}:{store.identity}"
 
     def __getattr__(self, name: str):
         attr = getattr(_analysis, name)

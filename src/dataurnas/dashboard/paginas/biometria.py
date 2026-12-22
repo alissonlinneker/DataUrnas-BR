@@ -7,7 +7,11 @@ from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_GREEN, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int
-from dataurnas.dashboard.components.tables import show_df
+from dataurnas.dashboard.components.tables import show_df, show_top
+from dataurnas.dashboard.reference import NOTA_BASE_13_22, NOTA_CORRELACAO
+
+# The full list of sections with a restart (over 100,000 rows) took more than a minute to reach the browser
+LIMITE_TABELA = 500
 
 
 def tab_biometria_timing(store, f):
@@ -16,19 +20,24 @@ def tab_biometria_timing(store, f):
 
     with col1:
         st.subheader("Biometria por Estado")
+        # In the 2022 ballot box report (spec v1) comp_biometrico counts every voter with
+        # registered biometry, including the ones released by code. In 2026 (spec v2) the
+        # two fields are separate, but those reports are not in this database.
         bio_df = store.query_df(f"""
             SELECT
                 UPPER(s.uf) as estado,
-                SUM(s.comp_biometrico) as biometria,
-                SUM(s.lib_codigo) as codigo,
-                ROUND(SUM(s.comp_biometrico)*100.0/NULLIF(SUM(s.comp_biometrico)+SUM(s.lib_codigo),0), 1) as pct_bio
+                SUM(s.comp_biometrico - s.lib_codigo) as biometria,
+                SUM(s.lib_codigo) as lib_codigo,
+                ROUND(SUM(s.comp_biometrico - s.lib_codigo)*100.0/NULLIF(SUM(s.comp_biometrico),0), 1) as pct_bio
             FROM secoes s
             WHERE {f['where']}
             GROUP BY s.uf
             ORDER BY pct_bio
         """, f["params"])
         if not bio_df.empty:
-            show_df(bio_df, width="stretch")
+            show_df(bio_df, width="stretch", hide_index=True)
+            st.caption("Biometria (%): eleitores reconhecidos pela digital, entre os que votaram e têm biometria "
+                       "cadastrada. Os outros foram liberados por código, pelo mesário.")
             st.bar_chart(bio_df.set_index("estado")[["pct_bio"]])
 
     with col2:
@@ -64,10 +73,13 @@ def tab_biometria_timing(store, f):
             s.votos_log
         FROM secoes s
         WHERE {f['where']} AND s.reboots > 0
-        ORDER BY s.reboots DESC
+        ORDER BY s.reboots DESC, s.id
+        LIMIT {LIMITE_TABELA}
     """, f["params"])
     if not reboot_df.empty:
-        show_df(reboot_df, width="stretch")
+        n_reboot = int(store.query_df(
+            f"SELECT COUNT(*) AS n FROM secoes s WHERE {f['where']} AND s.reboots > 0", f["params"])["n"].iloc[0])
+        show_top(reboot_df, n_reboot, "seções com reinício, as de maior número de reinícios")
     else:
         st.info("Nenhum reboot detectado nos filtros atuais.")
 
@@ -77,7 +89,7 @@ def tab_biometria_timing(store, f):
         zero_bio_df = analysis.zero_biometry_sections(store, f)
         if not zero_bio_df.empty:
             st.metric("Seções com 0% Biometria", f"{fmt_int(len(zero_bio_df))}")
-            show_df(zero_bio_df, width="stretch", hide_index=True)
+            show_top(zero_bio_df.head(LIMITE_TABELA), len(zero_bio_df), "seções, as de maior comparecimento")
         else:
             st.info("Nenhuma seção com biometria zero encontrada.")
     except Exception as e:
@@ -89,6 +101,7 @@ def tab_biometria_timing(store, f):
         bio_vote_df = analysis.biometry_vs_vote(store, f)
         if not bio_vote_df.empty:
             show_df(bio_vote_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(
@@ -112,10 +125,7 @@ def tab_biometria_timing(store, f):
             )
             show_chart(fig)
 
-            st.caption(
-                "Se a proporção de biometria não tiver correlação com o resultado, "
-                "isso indica que a liberação por código não está associada a manipulação."
-            )
+            st.caption(NOTA_CORRELACAO)
         else:
             st.info("Sem dados de biometria vs votação.")
     except Exception as e:

@@ -187,7 +187,7 @@ Por tipo de arquivo: `.logjez`: 61; `.rdv`: 56; `.imgbu`: 56.
 
 ## Arquivos assinados e ausentes do pacote do TSE
 
-Cada linha é um arquivo que a urna listou e assinou no `.vscmr` (com o SHA-512 abaixo) e que não está no zip de dados abertos do TSE da UF e do turno. São 173 arquivos em 64 seções. O arquivo de assinatura dessas seções foi verificado e é válido; o que falta é o próprio arquivo, então não há como conferir o conteúdo. Esta tabela é a base do pedido de esclarecimento ao TSE: publicação dos arquivos ou explicação da ausência. A coluna SHA-512 mostra os 16 primeiros caracteres; o valor completo está em `data/parquet/2022/integridade/divergencias.jsonl` (campo `sha512_assinado`).
+Cada linha é um arquivo que a urna listou e assinou no `.vscmr` (com o SHA-512 abaixo) e que não está no zip de dados abertos do TSE da UF e do turno. São 173 arquivos em 64 seções. O arquivo de assinatura dessas seções foi verificado e é válido; o que falta é o próprio arquivo, então não há como conferir o conteúdo. Esta tabela pode servir de base a um pedido de esclarecimento ao TSE: publicação dos arquivos ou explicação da ausência. A coluna SHA-512 mostra os 16 primeiros caracteres; o valor completo está em `data/parquet/2022/integridade/divergencias.jsonl` (campo `sha512_assinado`).
 
 | # | Turno | UF | Município | Zona | Seção | Arquivo | SHA-512 assinado (início) |
 |---:|---|---|---|---|---|---|---|

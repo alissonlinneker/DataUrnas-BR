@@ -74,12 +74,6 @@ ELEICAO = {1: 6257, 2: 6258}  # cargo 1 (Presidente); ver parametros_turno
 DATA = {1: "04/10/2026", 2: "25/10/2026"}
 SUFIXO = {"rdv": "rdv.dat", "bu": "bu.dat", "vota": "vota.vsc"}
 
-# Municípios do Amazonas em UTC-5 que analyzer/timezones.py ainda trata como UTC-4
-# (Ipixuna e vizinhos já constam lá); a mesma lista é usada nos outros relatórios
-# do 2º turno (docs/encerramento-tardio-2turno-2026.md). Só afeta as horas de
-# Brasília calculadas aqui; votos_antes_8h vem de analisar_log_tempo, sem a correção.
-AM_UTC5_EXTRA = {2496, 2755, 2917, 98370}
-
 # Ciclo mínimo plausível do eleitor (habilitação -> voto computado), em segundos
 LIMIAR_CURTO_S = (5, 10, 15)
 
@@ -133,6 +127,25 @@ def dir_bruto(brutos: Path, r: dict) -> Path:
     return brutos / f"t{r['turno']}" / r["uf"] / f"{r['cd_mun']}-{r['zona']}-{r['secao']}-{r['hash'][:16]}"
 
 
+def baixado(d: Path) -> bool:
+    """True if every file asked for is in the folder. A file that answered 404 is
+    listed in "ausentes" of ok.json: it may only have been late, so the section is
+    still pending."""
+    try:
+        return not json.loads((d / "ok.json").read_text(encoding="utf-8"))["ausentes"]
+    except (FileNotFoundError, ValueError):
+        return False
+
+
+def nomes_em_disco(d: Path) -> dict[str, str]:
+    """Files of ok.json that are still in the folder, by type."""
+    try:
+        nomes = json.loads((d / "ok.json").read_text(encoding="utf-8"))["nomes"]
+    except (FileNotFoundError, ValueError):
+        return {}
+    return {tp: nm for tp, nm in nomes.items() if (d / nm).exists()}
+
+
 def nome_padrao(r: dict, tp: str) -> str:
     return (f"o{PLEITO[r['turno']]:05d}{r['uf']}{r['cd_mun']}{r['zona']}{r['secao']}"
             f"-{SUFIXO[tp]}")
@@ -146,7 +159,7 @@ async def _baixar(a, brutos: Path, rate: float) -> None:
     from dataurnas.downloader import ele2026 as E
 
     todos = pedidos(a)
-    pend = [r for r in todos if not (dir_bruto(brutos, r) / "ok.json").exists()]
+    pend = [r for r in todos if not baixado(dir_bruto(brutos, r))]
     log.info("%d pares seção x turno, %d pendentes", len(todos), len(pend))
     f = E.HttpFetcher(concurrency=3, retries=8, rate=rate, rate_max=rate, http2=False)
     erros = brutos / "erros.jsonl"
@@ -160,11 +173,14 @@ async def _baixar(a, brutos: Path, rate: float) -> None:
             r["uf"], r["cd_mun"], r["zona"], r["secao"], h, nm,
             pleito=str(PLEITO[r["turno"]]), ciclo=CICLO)
         try:
-            nomes = {tp: nome_padrao(r, tp) for tp in SUFIXO}
+            # only what is missing: a file the TSE stopped serving must not be lost
+            em_disco = nomes_em_disco(d)
+            nomes = {tp: nome_padrao(r, tp) for tp in SUFIXO} | em_disco
             corpos = {}
             aux_usado = False
-            for tp, nm in nomes.items():
-                corpos[tp] = await f.get(url(nm))
+            for tp in SUFIXO:
+                if tp not in em_disco:
+                    corpos[tp] = await f.get(url(nomes[tp]))
             if any(v is None for v in corpos.values()):
                 aux_usado = True
                 aux = await f.get_json(E.url_aux(r["uf"], r["cd_mun"], r["zona"], r["secao"],
@@ -184,8 +200,8 @@ async def _baixar(a, brutos: Path, rate: float) -> None:
                     tmp.write_bytes(b)
                     tmp.rename(d / nomes[tp])
             meta = {"chave": r["chave"], "turno": r["turno"], "hash": r["hash"],
-                    "nomes": {tp: nomes[tp] for tp in SUFIXO if corpos[tp] is not None},
-                    "ausentes": [tp for tp in SUFIXO if corpos[tp] is None],
+                    "nomes": {tp: nomes[tp] for tp in SUFIXO if tp in em_disco or corpos[tp] is not None},
+                    "ausentes": [tp for tp, b in corpos.items() if b is None],
                     "aux_usado": aux_usado}
             (d / "ok.json").write_text(json.dumps(meta), encoding="utf-8")
         except Exception as e:  # noqa: BLE001  refeito na próxima execução
@@ -374,8 +390,6 @@ def analisar_log(texto: str, uf: str, cd_mun: str, turno: int, comp_bu: Optional
     anteriores = (DATA[1],) if turno == 2 else ()
     base = analisar_log_tempo(texto, uf, cd_mun, comp_bu, dia, anteriores)
     offset = 0 if uf == "zz" else get_tz_offset(uf, cd_mun)
-    if uf == "am" and int(cd_mun) in AM_UTC5_EXTRA:
-        offset = -2
     m: Counter = Counter()
     erros_msg: Counter = Counter()
     eleitores: list[tuple[int, str, Optional[int], int]] = []  # (t, classe, dur, confirmacoes)

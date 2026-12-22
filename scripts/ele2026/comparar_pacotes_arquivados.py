@@ -14,11 +14,11 @@ Usage:
 import argparse
 import collections
 import csv
+import http.client
 import io
 import re
 import sys
 import time
-import urllib.error
 import urllib.request
 import zipfile
 
@@ -52,7 +52,7 @@ def fetch(url: str, spec: str, tries: int = 8) -> tuple[bytes, int, int]:
                 body = r.read()
             if m and len(body) == int(m[2]) - int(m[1]) + 1:
                 return body, int(m[1]), int(m[3])
-        except (urllib.error.URLError, OSError) as e:
+        except (OSError, http.client.HTTPException) as e:   # a cut body is an HTTPException
             why = f"{type(e).__name__}: {e}"
         print(f"try {n + 1} of {tries}, {url.rsplit('/', 1)[-1]} {spec}: {why}",
               file=sys.stderr, flush=True)

@@ -3,7 +3,7 @@
 Execução: ``streamlit run src/dataurnas/dashboard/app.py``
 
 Estrutura:
-- ``pages/``: uma função de renderização por análise; só a página escolhida roda
+- ``paginas/``: uma função de renderização por análise; só a página escolhida roda
   (``st.navigation``), ao contrário das 22 abas antigas que executavam tudo a
   cada interação.
 - ``filters.py``: filtros da auditoria 2022 (barra lateral).
@@ -49,7 +49,8 @@ def main() -> None:
     persist_widget_state()
     ui.inject_css()
     st.logo(str(ASSETS / "logo.svg"), size="large", link=ui.REPO_URL)
-    page = st.navigation(build_navigation(), position="sidebar", expanded=False)
+    # expanded: collapsed, 16 of the 26 pages stay behind a button with an English label
+    page = st.navigation(build_navigation(), position="sidebar", expanded=True)
     page.run()
     ui.footer()
 

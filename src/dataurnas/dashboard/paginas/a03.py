@@ -4,7 +4,7 @@ import streamlit as st
 
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.errors import show_error
-from dataurnas.dashboard.components.formatting import fmt_pct
+from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct
 from dataurnas.dashboard.components.tables import show_df
 
 
@@ -22,9 +22,9 @@ def tab_a03(store, f):
             "O log da urna reserva registra apenas os votos computados após a substituição, "
             "enquanto o BU contém o total consolidado (incluindo votos da urna original, "
             "quando transferidos).\n\n"
-            "**No 2º Turno**, há um fator adicional: o log acumula registros do 1º e 2º turno. "
-            "A contagem de votos no log pode incluir eventos de ambos os turnos, "
-            "gerando divergência artificial com o BU do 2º turno.\n\n"
+            "**No 2º Turno**, o log traz também os registros do 1º, mas o leitor conta só os eventos do dia "
+            "da votação de cada turno: o acúmulo do 1º turno não explica um A03. Nas ocorrências da base, o "
+            "log tem sempre menos votos que o BU, nunca mais.\n\n"
             "**Contagem superestimada:** a base de 2022 foi compilada antes de o leitor abrir o log da "
             "urna substituída, que vem dentro do mesmo pacote. Em 13 de 13 seções de reserva com A03 "
             "conferidas com o leitor corrigido, o log completo coincide com o BU.\n\n"
@@ -46,9 +46,9 @@ def tab_a03(store, f):
                 count_val = int(row.get("count", 0))
                 pct_val = row.get("pct_of_secoes", 0)
                 if turno_val == 1:
-                    col1.metric("A03 no 1º Turno", f"{count_val}", f"{fmt_pct(pct_val, 2)} das seções")
+                    col1.metric("A03 no 1º Turno", fmt_int(count_val),f"{fmt_pct(pct_val, 2)} das seções")
                 elif turno_val == 2:
-                    col2.metric("A03 no 2º Turno", f"{count_val}", f"{fmt_pct(pct_val, 2)} das seções")
+                    col2.metric("A03 no 2º Turno", fmt_int(count_val),f"{fmt_pct(pct_val, 2)} das seções")
         else:
             st.info("Nenhuma issue A03 encontrada.")
     except Exception as e:
@@ -62,9 +62,9 @@ def tab_a03(store, f):
             show_df(detail_df, width="stretch", hide_index=True)
 
             st.caption(
-                "votos_log = votos contabilizados no log | "
-                "comparecimento = total no BU | "
-                "ratio = votos_log / comparecimento"
+                "Votos no log: contados no arquivo de log | "
+                "Comparecimento: total no BU | "
+                "Votos no log / BU: 1 quando os dois coincidem"
             )
         else:
             st.info("Nenhuma seção com A03 nos filtros atuais.")

@@ -96,6 +96,7 @@ class RealtimeBuilder:
         self._compiled = 0
         self._errors = 0
         self._done = False
+        self._terminou = False  # True only when the compile thread reached the end of the queue
         self._lock = threading.Lock()
         self._last_snapshot = 0
 
@@ -152,13 +153,23 @@ class RealtimeBuilder:
 
             with self._lock:
                 try:
+                    if rows and not self._compiled:
+                        # before the first insert, so an interrupted run is not left with the old
+                        # record; a run without new sections keeps it
+                        self._store.registrar_verificacao_hashes(
+                            self._analyzer.verify_hashes, incremental=True,
+                            secoes_anteriores=self._secoes_anteriores,
+                        )
                     # Lote inteiro em uma transação (idempotente por secao_id)
                     self._compiled += self._store.insert_rows(rows)
                     self._existing.update(r.secao_id for r in rows)
                 except Exception as e:
                     self._errors += len(rows)
                     logger.warning("Builder: lote descartado (%d seções): %s", len(rows), e)
-                self._store._conn.execute("CHECKPOINT")
+                try:
+                    self._store._conn.execute("CHECKPOINT")
+                except Exception as e:  # the batch is safe in the .wal; the next CHECKPOINT tries again
+                    logger.warning("Builder: CHECKPOINT falhou, nova tentativa no próximo lote: %s", e)
 
             logger.info(
                 "Builder: +%d batch, total %d compiladas (%d erros), fila: %d",
@@ -170,6 +181,7 @@ class RealtimeBuilder:
                 with self._lock:
                     create_snapshot(self._store)
                 self._last_snapshot = self._compiled
+        self._terminou = True
 
     def compile_remaining_from_disk(self):
         """Compila BUs que existem no disco mas não estão no banco."""
@@ -195,10 +207,6 @@ class RealtimeBuilder:
 
         # Snapshot final
         with self._lock:
-            self._store.registrar_verificacao_hashes(
-                self._analyzer.verify_hashes, incremental=True,
-                secoes_anteriores=self._secoes_anteriores,
-            )
             create_snapshot(self._store)
 
         count = self._store._conn.execute("SELECT COUNT(*) FROM secoes").fetchone()[0]
@@ -209,6 +217,9 @@ class RealtimeBuilder:
             "Builder final: +%d compilados, %d erros. Total DB: %d (1T: %d, 2T: %d)",
             self._compiled, self._errors, count, t1, t2,
         )
+        if not self._terminou:
+            raise RuntimeError("a thread de compilação parou antes do fim: há seções baixadas fora do "
+                               "banco; rode o script de novo para compilá-las")
 
     @property
     def stats(self):
@@ -218,8 +229,8 @@ class RealtimeBuilder:
 CONCURRENT_STATES = 3  # Baixar 3 estados ao mesmo tempo por turno (6 total)
 
 
-async def download_state_task(builder: RealtimeBuilder, pleito: str, turno_label: str, uf: str, idx: int, total: int):
-    """Baixa um estado com client HTTP próprio."""
+async def download_state_task(builder: RealtimeBuilder, pleito: str, turno_label: str, uf: str, idx: int, total: int) -> int:
+    """Baixa um estado com client HTTP próprio e devolve o número de erros."""
     logger.info("%s ESTADO %d/%d: %s - INICIANDO", turno_label, idx, total, uf.upper())
 
     async with TSEClient(rate_limit=RATE_LIMIT // CONCURRENT_STATES) as client:
@@ -241,12 +252,15 @@ async def download_state_task(builder: RealtimeBuilder, pleito: str, turno_label
                 stats.get("downloaded", 0),
                 stats.get("errors", 0),
             )
+            return stats.get("errors", 0)
         except Exception as e:
             logger.error("Erro fatal %s em %s: %s", turno_label, uf.upper(), e)
+            return 1
 
 
-async def download_turno(builder: RealtimeBuilder, pleito: str, turno_label: str):
-    """Baixa um turno inteiro com múltiplos estados em paralelo."""
+async def download_turno(builder: RealtimeBuilder, pleito: str, turno_label: str) -> int:
+    """Baixa um turno inteiro com múltiplos estados em paralelo e devolve o número de erros."""
+    erros = 0
     start = time.time()
     total = len(ESTADOS_ORDENADOS)
 
@@ -263,7 +277,7 @@ async def download_turno(builder: RealtimeBuilder, pleito: str, turno_label: str
             download_state_task(builder, pleito, turno_label, uf, batch_start + j + 1, total)
             for j, uf in enumerate(batch)
         ]
-        await asyncio.gather(*tasks)
+        erros += sum(await asyncio.gather(*tasks))
 
         elapsed = time.time() - start
         logger.info("%s LOTE CONCLUÍDO em %.0f min | DB: %s", turno_label, elapsed / 60, builder.stats)
@@ -272,9 +286,11 @@ async def download_turno(builder: RealtimeBuilder, pleito: str, turno_label: str
     logger.info("=" * 60)
     logger.info("%s COMPLETO em %.1f horas", turno_label, elapsed / 3600)
     logger.info("=" * 60)
+    return erros
 
 
-async def main():
+async def main() -> int:
+    """Download and compile both rounds; return the number of download and compile errors."""
     builder = RealtimeBuilder()
 
     # Primeiro: compilar BUs que já existem no disco mas não estão no banco
@@ -282,14 +298,19 @@ async def main():
 
     # Depois: continuar download de ambos os turnos em paralelo
     # 2 turnos × 5 estados simultâneos = 10 estados baixando ao mesmo tempo
-    await asyncio.gather(
+    erros = sum(await asyncio.gather(
         download_turno(builder, "406", "1T"),
         download_turno(builder, "407", "2T"),
-    )
+    ))
 
     builder.finish()
-    logger.info("TUDO COMPLETO! Download + compilação finalizados.")
+    erros += builder.stats["errors"]
+    if erros:
+        logger.error("Terminou com %d erro(s): rode de novo para completar.", erros)
+    else:
+        logger.info("TUDO COMPLETO! Download + compilação finalizados.")
+    return erros
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    sys.exit(1 if asyncio.run(main()) else 0)

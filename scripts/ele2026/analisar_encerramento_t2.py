@@ -51,6 +51,7 @@ CARGO = 1
 DIA = "20261025"
 PARTS_PADRAO = ROOT / "data" / "versoes" / "2026" / "t2" / "bus" / "parts"
 SAIDA_PADRAO = ROOT / "data" / "parquet" / "2026" / "t2" / "encerramento"
+SECOES_T1 = ROOT / "data" / "parquet" / "2026" / "secoes_2026.parquet"
 URL_MUNICIPIOS = ("https://resultados.tse.jus.br/oficial/ele2026/6258/config/"
                   "mun-e006258-cm.json")
 
@@ -256,8 +257,11 @@ def inconsistencias(linha: dict) -> list[str]:
     for nome, dt in (("abertura", ab), ("encerramento", en), ("emissao", em)):
         if dt and dt.strftime("%Y%m%d") != DIA:
             out.append(f"{nome}_fora_do_dia")
-    if ab and not (6 <= ab.hour < 9):
-        out.append("abertura_fora_de_06h_09h_local")
+    # voting opens at 8:00 Brasília in the whole country, which is 9:00 in Fernando de
+    # Noronha and 6:00 in Acre; abroad it opens at 8:00 local and there is no conversion
+    ab_ref, ref = (linha["abertura_bsb_dt"], "bsb") if linha["abertura_bsb_dt"] else (ab, "local")
+    if ab_ref and not (6 <= ab_ref.hour < 9):
+        out.append(f"abertura_fora_de_06h_09h_{ref}")
     bsb_em, rec = linha["emissao_bsb_dt"], linha["recebimento_bsb_dt"]
     if bsb_em and rec and rec < bsb_em:
         out.append("recebimento_antes_emissao")
@@ -377,6 +381,24 @@ def verificar_fusos(linhas: list[dict]) -> list[dict]:
 # Resumo
 # ---------------------------------------------------------------------------
 
+def aviso_cobertura(vistas: set[tuple], referencia: Optional[Path] = None) -> Optional[str]:
+    """Aviso para o resumo quando falta seção; None com a base completa.
+
+    vistas: (uf, cd_mun, zona, secao) of the sections with a BU. The reference is
+    the list of sections with a BU in the 1st round: the same 499,207 sections
+    have one in the 2nd round.
+    """
+    referencia = referencia or SECOES_T1
+    if not referencia.exists():
+        return f"Cobertura não conferida: falta {referencia.name}."
+    t = pq.read_table(referencia, columns=["uf", "cd_mun", "zona", "secao"],
+                      filters=[("status", "=", "ok")]).to_pydict()
+    esperadas = set(zip(t["uf"], t["cd_mun"], t["zona"], t["secao"], strict=True))
+    faltam = len(esperadas - vistas)
+    return (f"Dados parciais: {faltam} das {len(esperadas)} seções com BU no 1º turno não têm "
+            "BU do 2º turno nas partes lidas.") if faltam else None
+
+
 def _pct(a: int, b: int) -> Optional[float]:
     return round(100.0 * a / b, 3) if b else None
 
@@ -422,6 +444,8 @@ def montar_resumo(linhas: list[dict], exterior: list[dict], multiplas: list[dict
     for c in por_uf_faixa.values():
         total.update(c)
 
+    # From the minute 17:31 on: 7,581 sections. The certificate, software and GEDAI
+    # studies count from 17:30:01 on, 7,611 (see LIMITE_TARDE_MIN in certificados_t2.py).
     tardias = sorted((ln for ln in linhas
                       if ln["minutos_apos_17h_bsb"] is not None
                       and ln["minutos_apos_17h_bsb"] >= 31),
@@ -441,10 +465,12 @@ def montar_resumo(linhas: list[dict], exterior: list[dict], multiplas: list[dict
             if grupo_horario(ln["faixa"]) == "tarde":
                 inc_tardias[i] += 1
 
+    aviso = aviso_cobertura({(ln["uf"], ln["cd_mun"], ln["zona"], ln["secao"])
+                             for ln in linhas + exterior if not ln["erro_decodificacao"]})
     return {
         "gerado_em": datetime.now().astimezone().isoformat(timespec="seconds"),
         "diretorios": dirs,
-        "observacao": ("Dados parciais enquanto a coleta continua. Horários do BU "
+        "observacao": ((f"{aviso} " if aviso else "") + "Horários do BU "
                        "convertidos do fuso do município para Brasília (UTC-3). "
                        "Faixas pelo minuto do encerramento; 'tarde' = depois de 17:30. "
                        "Descritivo, sem inferência causal."),

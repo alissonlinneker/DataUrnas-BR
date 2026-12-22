@@ -2,7 +2,7 @@
 
 > **Prazo para agir: 07/01/2027.** É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01. **[O que fazer](#o-que-fazer)**
 
-Atualizado em 21/12/2026. Auditoria independente de arquivos públicos. O autor não é advogado e este texto não é orientação jurídica.
+Atualizado em 22/12/2026. Auditoria independente de arquivos públicos. O autor não é advogado e este texto não é orientação jurídica.
 
 **O que está provado:** há pontos da cadeia eletrônica em que uma manipulação não seria percebida por quem só tem os dados públicos, e há controles que falharam ou não foram explicados.
 
@@ -34,7 +34,7 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 
 | Ponto | Boletins de 2026, nos dois turnos | Uma alteração ali apareceria para o público? |
 |---|---:|---|
-| Software da urna e sua compilação (falhas 1, 2 e 5) | **998.414 (100%)** | **Não**, se feita antes da assinatura e igual em todas as urnas |
+| Software da urna e sua compilação (falhas 1, 2 e 5) | **998.414 (100%)** | **Não**, se feita antes da assinatura e igual em todas as urnas, ou espalhada por metade delas nos dois turnos |
 | Geração das chaves que identificam as urnas (falha 5) | **998.414 (100%)** | **Não**: uma chave gerada ou copiada indevidamente assina como a verdadeira |
 | Urnas de modelos fora do teste público desta eleição, que só usou a UE2022 (falha 5) | 600.909 (60%) | Não se aplica: mede o que deixou de ser testado |
 | Autoridade certificadora vencida (falha 3) | 199.942 (20%) | Não pela assinatura, que continua conferindo. Para 90,7% dos certificados, há prova de que já existiam em 2022 |
@@ -49,7 +49,7 @@ Em votos, os boletins da autoridade vencida somam 25.272.120 comparecimentos no 
 
 **O que não está sob o mesmo risco:** boletim trocado depois de sair da urna. A assinatura, o boletim impresso na seção e as cópias guardadas por este projeto permitem detectar.
 
-Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/parquet/2026/t2/ac_urna_vencida/alcance.json`.
+Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/parquet/2026/t2/ac_urna_vencida/alcance.json`. O script lê arquivos derivados que ficam fora do git, por serem grandes ([como gerá-los](certificados-2turno-2026.md)); num clone limpo, só o resultado está disponível.
 
 **Como elas se somam:** as falhas 1, 2, 3 e 5 tratam do mesmo ponto. O público não pode examinar a geração das chaves nem a compilação, não pode provar qual programa rodou e não tem um registro do voto feito fora desse programa. Se algo fosse alterado ali, as conferências públicas não mostrariam.
 
@@ -176,8 +176,8 @@ Houve duas trocas, e não encontramos aviso de nenhuma:
 
 ## 12. Liberados sem digital que não assinaram o caderno (alta)
 
-- **Fato: o controle em papel também falhou onde foi examinado.** Em seções de Caruaru (PE), no 1º turno, o cartório informou liberados sem digital que não assinaram o caderno, em uma delas "a grande maioria dos 14". Os cartórios atribuem a erro dos mesários.
-- **Limite:** são poucas seções, escolhidas por já parecerem estranhas. A dimensão no país é desconhecida.
+- **Fato: o controle em papel também falhou onde foi examinado.** Em seções de Caruaru (PE), cartórios informaram liberados sem digital que não assinaram o caderno. No caso mais claro, a seção 105/247 no 1º turno, foram 6 de 24. Os cartórios atribuem a erro dos mesários.
+- **Limite:** são poucas seções, escolhidas por já parecerem estranhas. Em duas delas, da zona 106, o número citado pelo cartório é o do 2º turno, e a comparação precisa ser refeita. A dimensão no país é desconhecida.
 - **O que isso não significa:** falta de assinatura não prova voto falso. Mostra que, ali, nem a biometria nem o papel confirmam quem votou.
 - **Prova:** [documentos oficiais](documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno).
 
@@ -222,7 +222,7 @@ Não encontramos, na notícia, afirmação sobre esse tema que os arquivos prove
 
 O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido) lista o que precisa ser preservado e publicado.
 
-## Correções de 21/12/2026
+## Correções de 21 e 22/12/2026
 
 - A lista passa de 10 para 13 falhas (22/12/2026), sem achado novo: as falhas 6 e 9 reuniam problemas diferentes, agora separados nas falhas 11, 12 e 13. As correções abaixo usam a numeração anterior.
 - O prazo passa a ser 07/01/2027. A versão anterior citava só 12/01/2027, data dos lacres.
@@ -234,3 +234,5 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 - Falha 6 (22/12/2026): amostra de 5.000 seções por turno, com script e resultado no repositório. A estimativa passa a 3,3 e 2,8 milhões. Sai a frase de que não havia efeito a favor de nenhum candidato, porque a amostra maior mostra uma relação pequena com o voto no 13 no 1º turno.
 - Falha 3 (22/12/2026): entram a data de carga das urnas, posterior ao vencimento, o estudo técnico de 2024 e a checagem publicada pela Justiça Eleitoral em 18/12, que a versão anterior não conhecia.
 - Falhas 3, 5, 6 e 9 (22/12/2026): entram documentos oficiais sobre os cofres de chaves, o teste público, a identificação do mesário, o caderno em Pernambuco e as mudanças de sistema entre os turnos.
+- Falha 12 (22/12/2026, numeração nova): entra a ressalva de que, em duas seções de Caruaru, o número citado pelo cartório é o do 2º turno. O caso mais claro passa a ser o da seção 105/247.
+- Falha 3 (22/12/2026): a carga depois do vencimento vale também para todas as 99.985 urnas do 1º turno ([detalhes](ac-urna-vencida-2026.md)). O documento detalhado citava 98.025.

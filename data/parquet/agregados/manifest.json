@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "definicoes": "eb32b760bf838a14949a9c4dfa88ede1b77123a76fec0f231e46a032bd97210a",
-  "entradas": "c06f70f4c5f6d908e9cde28cd99228b4b762e83e558d96c7fbe93f2643e204d3",
+  "entradas": "e74c3ad986651ca0a94ef14c95b259feea92040fc19d5435de636f309d89d5e9",
   "tabelas": {
     "agg_presidente_secao": {
       "arquivo": "agg_presidente_secao.parquet",
@@ -48,7 +48,7 @@
     },
     "agg_votos_nominais": {
       "arquivo": "agg_votos_nominais.parquet",
-      "linhas": 365343,
+      "linhas": 365235,
       "colunas": [
         [
           "turno",
@@ -95,11 +95,11 @@
           "BIGINT"
         ]
       ],
-      "sha256": "18d990b407809d0d96ef90b6b56226d6101e0d802b0a048af23d20c7894f84c6"
+      "sha256": "7dc8547d5cffc0ffebfb09fa0471173f8a0fde8fd1524ce8ef8c2f1f4f2b7359"
     },
     "agg_benford_presidente": {
       "arquivo": "agg_benford_presidente.parquet",
-      "linhas": 114384,
+      "linhas": 114843,
       "colunas": [
         [
           "turno",
@@ -142,11 +142,11 @@
           "BIGINT"
         ]
       ],
-      "sha256": "b42a6ca61ca6005cb7894a090c8cd5182e8219a058993138213dca1efade2a66"
+      "sha256": "cd939163f10b8b24e3ee014605d7a2b67b7a394619c5db2dddeb4a5851502f02"
     },
     "agg_benford_cargo": {
       "arquivo": "agg_benford_cargo.parquet",
-      "linhas": 25917,
+      "linhas": 25905,
       "colunas": [
         [
           "turno",
@@ -185,7 +185,7 @@
           "BIGINT"
         ]
       ],
-      "sha256": "68650190750c66f5bda1559c4d26f5e4adebeb722bf5f7d3402941a9fd219d82"
+      "sha256": "09f0e3885cf04239ed2d6ba2be7d69a0ee73177750ce44e4977d128e547dc72c"
     }
   }
 }

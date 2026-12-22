@@ -8,11 +8,8 @@ from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_GREY, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct
-from dataurnas.dashboard.components.tables import show_df
-
-
-# Name of office 8 in the distributed 2022 database, compiled before the code had a label
-CARGO_DISTRITAL_NA_BASE = "Cargo 8"
+from dataurnas.dashboard.components.tables import show_df, show_top
+from dataurnas.dashboard.reference import CARGO_DISTRITAL_NA_BASE, NOTA_BASE_13_22, NOTA_CORRELACAO, TSE_2022
 
 
 def tab_votacao(store, f):
@@ -29,20 +26,31 @@ def tab_votacao(store, f):
         votos_df = analysis.votos_por_candidato(store, f, CARGO_DISTRITAL_NA_BASE)
 
     if not votos_df.empty:
-        total_nominais = votos_df["votos"].sum()
-        if total_nominais > 0:
-            votos_df["pct"] = (votos_df["votos"] / total_nominais * 100).round(1)
-        show_df(votos_df, width="stretch")
-
-        st.bar_chart(
-            votos_df.head(10).set_index("candidato")[["votos"]]
+        if cargo_sel == "Presidente":
+            nomes = {(t, n): c["nome"] for t, ref in TSE_2022.items() for n, c in ref["candidatos"].items()}
+            votos_df.insert(2, "nome", [nomes.get(k, "") for k in zip(votos_df["turno"], votos_df["candidato"],
+                                                                      strict=True)])
+        show_df(votos_df, width="stretch", hide_index=True)
+        st.caption(
+            f"Os {len(votos_df)} mais votados. O percentual é sobre os votos nominais de todos os candidatos "
+            + ("do turno." if cargo_sel == "Presidente" else
+               "ao cargo na mesma UF e no mesmo turno. Para ver os candidatos de um estado, filtre a UF na barra lateral.")
         )
+
+        top = votos_df.head(10)
+        rotulos = [f"{getattr(r, 'nome', '') or r.candidato}" + (f" ({r.uf.upper()})" if "uf" in top else "")
+                   + (f", {r.turno}º turno" if f.turno is None else "") for r in top.itertuples()]
+        fig = go.Figure(go.Bar(x=rotulos, y=top["votos"], marker_color=C_BLUE))
+        fig.update_layout(xaxis_title="", yaxis_title="Votos", showlegend=False)
+        fig.update_xaxes(type="category")
+        show_chart(fig)
     else:
         st.info(f"Nenhum voto nominal encontrado para {cargo_sel}.")
 
     st.subheader("Nulos e Brancos por Cargo")
     nb_df = store.query_df(f"""
         SELECT
+            s.turno,
             t.cargo,
             SUM(t.nominais) as nominais,
             SUM(t.brancos) as brancos,
@@ -52,12 +60,11 @@ def tab_votacao(store, f):
             ROUND(SUM(t.nulos)*100.0/NULLIF(SUM(t.total),0), 1) as pct_nulos
         FROM totais_cargo t JOIN secoes s ON t.secao_id = s.id
         WHERE {f['where']}
-        GROUP BY t.cargo
-        ORDER BY t.cargo
+        GROUP BY s.turno, t.cargo
+        ORDER BY s.turno, t.cargo
     """, f["params"])
     if not nb_df.empty:
-        nb_df["cargo"] = nb_df["cargo"].replace(CARGO_DISTRITAL_NA_BASE, "Deputado Distrital")
-        show_df(nb_df, width="stretch")
+        show_df(nb_df, width="stretch", hide_index=True)
 
 
 def tab_nulos_brancos(store, f):
@@ -145,6 +152,7 @@ def tab_nulos_brancos(store, f):
         nb_result_df = analysis.null_blank_vs_result(store, f)
         if not nb_result_df.empty:
             show_df(nb_result_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(
@@ -168,11 +176,7 @@ def tab_nulos_brancos(store, f):
             )
             show_chart(fig)
 
-            st.caption(
-                "Se a proporção de votos nulos não tiver correlação com o resultado, "
-                "isso indica que os nulos refletem o comportamento do eleitor, "
-                "não uma manipulação direcionada."
-            )
+            st.caption(NOTA_CORRELACAO)
         else:
             st.info("Sem dados de correlação nulos vs resultado.")
     except Exception as e:
@@ -185,8 +189,8 @@ def tab_nulos_brancos(store, f):
     try:
         outliers_df = analysis.null_blank_by_section(store, f)
         if not outliers_df.empty:
-            st.metric("Total de Seções Outliers", f"{fmt_int(len(outliers_df))}")
-            show_df(outliers_df, width="stretch", hide_index=True)
+            st.metric("Total de Seções Outliers", f"{fmt_int(outliers_df['secao_id'].nunique())}")
+            show_top(outliers_df.head(1000), len(outliers_df), "linhas de seção e cargo, as de maior z-score")
         else:
             st.info("Nenhuma seção outlier detectada para os filtros atuais.")
     except Exception as e:
@@ -249,6 +253,7 @@ def tab_distribuicao_candidato(store, f):
         state_df = analysis.candidate_distribution_by_state(store, f)
         if not state_df.empty:
             show_df(state_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(
@@ -291,16 +296,17 @@ def tab_distribuicao_candidato(store, f):
             n_dom_22 = int((extreme_df["tipo_extremo"] == "dominancia_22").sum())
 
             col1, col2 = st.columns(2)
-            col1.metric("Dominância 13 (Lula >= 95%)", f"{fmt_int(n_dom_13)}")
-            col2.metric("Dominância 22 (Bolsonaro >= 95%)", f"{fmt_int(n_dom_22)}")
+            col1.metric("Dominância 13 (95% ou mais)", f"{fmt_int(n_dom_13)}")
+            col2.metric("Dominância 22 (95% ou mais)", f"{fmt_int(n_dom_22)}")
 
             st.warning(
-                f"Encontradas {fmt_int(len(extreme_df))} seções com votação extrema "
-                f"(>= 95% para um candidato). Seções com poucos eleitores "
+                f"Encontradas {fmt_int(len(extreme_df))} seções com 95% ou mais dos votos dados a 13 e 22 para um dos dois "
+                f"({fmt_int(n_dom_13)} para o 13 e {fmt_int(n_dom_22)} para o 22). Seções com poucos eleitores "
                 f"tendem a apresentar esse padrão naturalmente."
             )
 
-            show_df(extreme_df, width="stretch", hide_index=True)
+            show_top(extreme_df.groupby("tipo_extremo").head(500), len(extreme_df),
+                     "seções, até 500 de cada candidato, a partir da mais distante de 50%")
         else:
             st.info("Nenhuma seção com votação extrema detectada.")
     except Exception as e:
@@ -324,7 +330,7 @@ def tab_distribuicao_candidato(store, f):
                 y="zscore",
                 color="uf",
                 hover_data=["municipio", "zona", "secao", "votos_13", "votos_22"],
-                title="Outliers: % Lula vs Z-Score por UF",
+                title=f"% Lula vs Z-Score por UF ({len(limited_df)} seções de maior z-score)",
                 labels={
                     "pct_lula": "% Lula",
                     "zscore": "Z-Score",
@@ -334,7 +340,7 @@ def tab_distribuicao_candidato(store, f):
             fig.update_layout(height=450)
             show_chart(fig)
 
-            show_df(zscore_df, width="stretch", hide_index=True)
+            show_top(zscore_df.head(500), len(zscore_df), "seções, as de maior z-score")
         else:
             st.info("Nenhum outlier de distribuição por candidato detectado.")
     except Exception as e:

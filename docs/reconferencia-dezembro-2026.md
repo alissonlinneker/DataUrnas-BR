@@ -30,7 +30,7 @@ Se o leitor de boletins do projeto tivesse um erro, todas as contas teriam o mes
 
 **Detalhe a esclarecer:** dois boletins do 2º turno, ES 57932/0009/0112 e SP 61654/0014/0250, têm código de carga que não aparece no próprio histórico de cargas. São os únicos com urna do tipo "reserva encerrando seção".
 
-Os outros cargos passaram nas conferências internas, mas não foram comparados com os totais oficiais.
+Nos outros cargos, aptos, comparecimento e brancos são iguais ao arquivo oficial por município e zona ([coerência entre cargos](coerencia-cargos-2026.md)); o voto por candidato não foi comparado.
 
 Código: `scripts/ele2026/recontagem_independente/`.
 
@@ -42,6 +42,8 @@ Código: `scripts/ele2026/recontagem_independente/`.
 - **9.365 versões com votos** refeitas pela soma dos boletins: 9.279 batem exatamente, e 86 ficam dentro do intervalo das seções totalizadas no mesmo segundo. A hora usada vem do próprio TSE, portanto isso prova coerência, não independência.
 - **Emissão depois da totalização:** 7 boletins do 2º turno e 48 do 1º têm hora de emissão posterior à própria totalização. Dos 48, 45 são de MT, onde [urnas estavam com o relógio adiantado](auditoria-consistencia-bu-2026.md).
 - **Lista de revogação:** o TSE responde 403. Uma cópia da lista da AC DIVULGACAO, de 06/11/2026, está no Internet Archive: assinatura válida e nenhum certificado revogado. A da autoridade acima dela não foi obtida.
+
+**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026.
 
 ## 3. Pacotes do 1º turno: o que mudou em 22/10
 
@@ -79,6 +81,8 @@ No 2º turno, 184 seções têm a assinatura da urna mais de uma hora depois da 
 
 Depois da emissão, **nenhum voto e nenhuma habilitação de eleitor**. Os votos no log são iguais ao comparecimento nas 184. O log não explica por que o mesário demorou a responder nas 142.
 
+**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026.
+
 ## 5. Dados abertos
 
 - **1.465 recursos** de 2022 e 2026 responderam normalmente. Nenhum recurso excluído foi encontrado. Um recurso criado e apagado entre duas capturas não seria visto.
@@ -86,6 +90,8 @@ Depois da emissão, **nenhum voto e nenhuma habilitação de eleitor**. Os votos
 - **Produtos regerados:** o perfil de comparecimento mudou em 13/11 e 27/11. É base de cadastro, não de urna. Não há mudança nos votos de presidente.
 
 Detalhes em [dados abertos x BU](confronto-dados-abertos-2026.md).
+
+**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026.
 
 ## 6. Releitura byte a byte dos boletins
 

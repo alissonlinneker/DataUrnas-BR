@@ -21,7 +21,7 @@ menos 59.826.041 (22) = **4.430.191 votos**.
 | Seção que trocou para urna de reserva | -0,06 p.p. no swing | -0,15 a +0,02 | -435 | 2.163 | Nenhum efeito |
 | Mesma urna recarregada entre os turnos (370) | +0,15 p.p. no swing | -0,09 a +0,39 | 142 | 740 | Nenhum efeito |
 | Urna de contingência no 2º turno (5.714) | -0,02 p.p. no swing do 13; +0,05 p.p. em brancos e nulos | -0,07 a +0,04; +0,01 a +0,10 | -229; +799 brancos/nulos | 2.061 | Sem efeito partidário; aumento mínimo de brancos e nulos |
-| Carga fora do GEDAI (862) | +0,16 p.p. contra o mesmo município | p de permutação 0,037 (otimista) | 344 | 3.957 | Desprezível e explicado pela geografia |
+| Carga fora do GEDAI (862) | -0,25 p.p. (-0,73 a +0,17), regressão com efeito de município; a diferença simples para o município dá +0,16 | não difere de zero na regressão; p de permutação 0,037 (otimista) na diferença simples | 116 | 3.155 | Desprezível e explicado pela geografia |
 | Carga em 25/10 (5) | -0,74 a +0,40 p.p. conforme o controle | todos incluem zero exceto um (4 clusters) | -8 a +4 | 42 | Nenhum efeito mensurável |
 | Certificado divergente (3) | -0,06 a +0,38 p.p. | inclui zero | 3 | 37 | Nenhum efeito |
 | Mesma urna física em outra seção (81) | coeficiente do 1º turno da seção de origem: -0,07 (EP 0,045) | placebo: +0,07 (EP 0,042) | | | Nenhum "arrasto" do resultado da urna |
@@ -32,8 +32,9 @@ confiança. O maior número absoluto (UE2015, pior caso 477 mil votos de margem,
 10,8%) vem de uma diferença de nível que **já existia nas mesmas seções em 2022**,
 quando muitas delas votavam em outras urnas, e que **não se altera** entre 2022 e
 2026 nem entre o 1º e o 2º turno de 2026. Isso indica eleitorado diferente, não
-equipamento. Os efeitos estatisticamente detectáveis que restam são de dezenas a
-poucas centenas de votos.
+equipamento. Os efeitos estatisticamente detectáveis que restam vão de dezenas
+de votos a cerca de 8 mil eleitores (abstenção nas seções com urna de reserva no
+1º turno).
 
 **Atualização de 19/12/2026.** As UE2013 e UE2015 são os modelos ligados à
 autoridade certificadora vencida. Um teste à parte, com as mesmas 1.281 seções
@@ -280,7 +281,8 @@ local: entre as 490.611 estáveis, só 0,0055% ficam mais de 10 p.p. fora. Em
 nenhum grupo testado (trocas, recargas, reservas, cargas fora do GEDAI, cargas
 de 25/10, certificados) há seção com resíduo acima de 10 p.p.; a fração é zero
 em todos, exceto reserva no 2º turno (2 de 5.372) e reserva no 1º turno (2 de
-2.848), proporções da mesma ordem das estáveis.
+2.848). São taxas 7 e 13 vezes a das estáveis, mas com só 2 seções cada. A taxa
+das estáveis é subestimada, porque a própria seção entra na média do local.
 
 ## 8. O que NÃO deu efeito
 
@@ -309,8 +311,12 @@ em todos, exceto reserva no 2º turno (2 de 5.372) e reserva no 1º turno (2 de
   controle no local; comparação feita com o município, a UF e a própria zona em
   2022. Isso não separa um efeito de carga de um movimento regional, mas limita
   o tamanho máximo do efeito.
-- 444 estimativas: alguns IC excluírem zero por acaso é esperado (cerca
-  de 5%). Os poucos casos marginais têm dezenas a poucos milhares de votos.
+- 444 estimativas, cerca de 400 com intervalo calculável. Mais de um terço dos
+  intervalos exclui o zero, bem mais que os 5% do acaso. Quase todos são das
+  comparações por zona, por UF ou sem controle, em que o eleitorado muda de
+  lugar para lugar. Dentro do mesmo local são pouco mais de 10%: diferenças de
+  nível que já existiam em 2022 e efeitos da urna de reserva sobre abstenção,
+  brancos e nulos.
 - 2022 sem local de votação na referência; usado o local de 2026 da mesma
   seção (460.120 seções casadas).
 - A análise mede efeitos sobre os votos registrados no BU. Não testa

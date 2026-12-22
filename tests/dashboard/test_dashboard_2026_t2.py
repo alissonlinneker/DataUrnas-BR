@@ -150,7 +150,7 @@ def test_paginas_2026_rodam_sem_excecao(modulo, titulo):
     script = (
         "import sys\n"
         f"sys.path.insert(0, {str(SRC)!r})\n"
-        f"from dataurnas.dashboard.pages import {modulo}\n"
+        f"from dataurnas.dashboard.paginas import {modulo}\n"
         f"{modulo}.render()\n"
     )
     at = AppTest.from_string(script, default_timeout=300)
@@ -158,3 +158,16 @@ def test_paginas_2026_rodam_sem_excecao(modulo, titulo):
     assert not at.exception, [e.value for e in at.exception]
     assert titulo in " ".join(m.value for m in at.markdown)
     assert not [w.value for w in at.warning if "Não foi possível" in w.value]
+    # The election is over and the collection is complete: no text of a count in progress
+    vencidos = ("lidera com", "enquanto a coleta roda")
+    assert not [c.value for c in at.caption if any(v in c.value for v in vencidos)]
+
+
+def test_alerta_conta_as_falhas_do_documento():
+    """The dashboard alert must not drift from the published list of control failures."""
+    alerta = d26.load_veredicto()["alerta"]
+    doc = (ROOT / "docs" / "falhas-de-controle-2026.md").read_text(encoding="utf-8")
+    graus = re.findall(r"^## \d+\. .*\((crítica|alta|média)\)$", doc, flags=re.M)
+    assert f"{len(graus)} falhas" in alerta["titulo"]
+    assert (f"{graus.count('crítica')} críticas, {graus.count('alta')} altas e "
+            f"{graus.count('média')} médias") in alerta["texto"]

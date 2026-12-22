@@ -4,12 +4,13 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 
+from dataurnas.dashboard.analysis import pct_secoes_com_evento
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_num, fmt_pct
 from dataurnas.dashboard.components.tables import show_df
-from dataurnas.dashboard.reference import TSE_2022
+from dataurnas.dashboard.reference import NOTA_TAXA_LOG, TSE_2022
 
 
 def tab_comparacao_turnos(store, f):
@@ -73,14 +74,15 @@ def tab_comparacao_turnos(store, f):
     if not votos_turno.empty:
         nomes_cand = {13: "Lula (PT)", 22: "Bolsonaro (PL)"}
 
-        # Calcular percentuais
+        # Calcular percentuais sobre os votos válidos de cada turno (todos os candidatos),
+        # a mesma base da tabela oficial
         rows = []
         for turno in [1, 2]:
             turno_data = votos_turno[votos_turno["turno"] == turno]
-            total = turno_data["votos"].sum()
             for _, row in turno_data.iterrows():
                 cand = int(row["candidato"])
                 votos = int(row["votos"])
+                total = row["votos_validos"]
                 pct = votos / total * 100 if total > 0 else 0
                 rows.append({
                     "Turno": f"{turno}º Turno",
@@ -118,6 +120,10 @@ def tab_comparacao_turnos(store, f):
             "Bolsonaro (PL)",
             f"{fmt_pct(bolso_2t, 2)}",
             delta=f"{fmt_num(bolso_2t - bolso_1t, 2, sign=True)} p.p.",
+        )
+        st.caption(
+            "Percentual no 2º turno e variação em relação ao 1º, sobre os votos válidos de cada turno. No 1º "
+            "turno os válidos incluem os outros candidatos, por isso os dois podem crescer ao mesmo tempo."
         )
 
         # Dados oficiais para referência
@@ -165,7 +171,7 @@ def tab_comparacao_turnos(store, f):
             COUNT(*) as total_secoes,
             SUM(CASE WHEN s.reboots > 0 THEN 1 ELSE 0 END) as secoes_reboot,
             SUM(s.reboots) as total_reboots,
-            ROUND(SUM(CASE WHEN s.reboots > 0 THEN 1.0 ELSE 0 END)/COUNT(*)*100, 1) as pct_reboot
+            {pct_secoes_com_evento("reboots")} as pct_reboot
         FROM secoes s
         WHERE {base_where}
         GROUP BY s.turno ORDER BY s.turno
@@ -174,6 +180,7 @@ def tab_comparacao_turnos(store, f):
     if not reboot_turno.empty:
         reboot_turno["turno"] = reboot_turno["turno"].map({1: "1º Turno", 2: "2º Turno"})
         show_df(reboot_turno.set_index("turno"), width="stretch")
+        st.caption(NOTA_TAXA_LOG)
 
     # Enhanced: Cross-turno attendance analysis
     st.markdown("### Comparecimento Pareado entre Turnos")
@@ -193,16 +200,19 @@ def tab_comparacao_turnos(store, f):
         if not missing_df.empty:
             show_df(missing_df, width="stretch", hide_index=True)
             st.caption(
-                "Seções presentes em apenas um turno podem indicar urnas substituídas, "
-                "seções agregadas ou falhas no download."
+                "Estas seções estão no pacote de dados abertos do TSE nos dois turnos e faltam em um deles "
+                "nesta base. São as ocorrências de publicação listadas em docs/integridade-2022.md: uma "
+                "lacuna da coleta, não um sinal sobre a votação."
             )
         else:
             st.info("Todas as seções estão presentes em ambos os turnos.")
     except Exception as e:
         show_error("Erro ao carregar seções faltantes", e)
 
-    # Enhanced: Vote migration
-    st.markdown("### Migração de Votos entre Turnos")
+    # Enhanced: change of each share per state (the data does not show who changed their vote)
+    st.markdown("### Variação da votação por UF")
+    st.caption("Percentual de cada candidato sobre os votos válidos, nos dois turnos. A conta mostra quanto a "
+               "fatia mudou, não de quem vieram os votos.")
     try:
         migration_df = analysis.cross_turno_vote_migration(store, f)
         if not migration_df.empty:
@@ -221,12 +231,12 @@ def tab_comparacao_turnos(store, f):
                 ))
                 fig.update_layout(
                     xaxis_title="UF",
-                    yaxis_title="Swing Lula (p.p.)",
-                    title="Variação do Voto em Lula entre 1T e 2T por Estado",
+                    yaxis_title="Variação de Lula (p.p.)",
+                    title="Variação do percentual de Lula entre o 1º e o 2º turno, por UF",
                     height=400,
                 )
                 show_chart(fig)
         else:
-            st.info("Sem dados de migração de votos.")
+            st.info("Sem dados dos dois turnos para comparar.")
     except Exception as e:
-        show_error("Erro ao carregar migração de votos", e)
+        show_error("Erro ao carregar a variação da votação", e)

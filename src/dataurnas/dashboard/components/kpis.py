@@ -32,12 +32,13 @@ def render_kpis(store, f) -> bool:
     eleitores = int(row["eleitores"])
     comparecimento = int(row["comparecimento"])
     com_issues = int(row["com_issues"])
+    soma = "" if f.get("turno") else "Soma dos dois turnos"  # the same voters are counted twice
     kpi_cards([
         {"label": "Seções analisadas", "value": fmt_int(total), "help": f"{int(row['ufs'])} UFs"},
         {"label": "Com inconsistências", "value": fmt_int(com_issues),
          "help": f"{fmt_pct(pct(com_issues, total), 1)} das seções", "tone": "amber"},
-        {"label": "Eleitores aptos", "value": fmt_int(eleitores)},
-        {"label": "Comparecimento", "value": fmt_int(comparecimento), "tone": "green"},
+        {"label": "Eleitores aptos", "value": fmt_int(eleitores), "help": soma},
+        {"label": "Comparecimento", "value": fmt_int(comparecimento), "tone": "green", "help": soma},
         {"label": "Abstenção", "value": fmt_pct(100 - pct(comparecimento, eleitores), 1) if eleitores else "-",
          "tone": "grey"},
         {"label": "Reboots", "value": fmt_int(row["total_reboots"]), "tone": "red"},

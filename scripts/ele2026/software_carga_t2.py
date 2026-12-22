@@ -48,9 +48,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
 
 import pandas as pd  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
+from analisar_encerramento_t2 import aviso_cobertura  # noqa: E402
 
 from dataurnas.downloader import ele2026 as E  # noqa: E402
 
@@ -65,6 +69,8 @@ ENCERRAMENTO_PADRAO = (ROOT / "data" / "parquet" / "2026" / "t2" / "encerramento
                        / "secoes_encerramento.parquet")
 T1_PADRAO = ROOT / "data" / "parquet" / "2026" / "secoes_2026.parquet"
 SAIDA_PADRAO = ROOT / "data" / "parquet" / "2026" / "t2" / "software"
+# Compared with ">": from 17:30:01 on, 7,611 sections. The closing time study counts
+# from the minute 17:31 on, 7,581 (see LIMITE_TARDE_MIN in certificados_t2.py).
 CORTE_TARDIA_MIN = 30.0  # 17:30 de Brasília
 MAX_EXEMPLOS = 20
 TIPOS_ASSINATURA = {"vota", "sa"}
@@ -179,8 +185,11 @@ def listar_partes(dirs: Iterable[Path]) -> list[Path]:
     return out
 
 
-def iterar_registros(partes: Iterable[Path], erros: list[dict]):
-    """Gera dicts (origem, coletado_em, chave, tipo, hash, sha512, conteudo)."""
+def iterar_registros(partes: Iterable[Path], erros: list[dict], secoes_sa: set[tuple]):
+    """Gera dicts (origem, coletado_em, chave, tipo, hash, sha512, conteudo).
+
+    The BU of the Sistema de Apuração (busa) has no machine software and is not
+    read; its section goes to secoes_sa, so that it does not count as missing."""
     for p in partes:
         try:
             pf = pq.ParquetFile(p)
@@ -197,6 +206,8 @@ def iterar_registros(partes: Iterable[Path], erros: list[dict]):
                 break
             for r in tb.to_pylist():
                 tipo = r.get("tipo")
+                if tipo == "busa":
+                    secoes_sa.add(tuple(str(r[c]) for c in CHAVE))
                 if tipo != "bu" and tipo not in TIPOS_ASSINATURA:
                     continue
                 if not r.get("conteudo"):
@@ -533,7 +544,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("nenhuma parte versoes-*.parquet encontrada", file=sys.stderr)
         return 1
     erros: list[dict] = []
-    bus, vscs = coletar(iterar_registros(partes, erros), limite=a.limite)
+    secoes_sa: set[tuple] = set()
+    bus, vscs = coletar(iterar_registros(partes, erros, secoes_sa), limite=a.limite)
     print(f"{len(partes)} partes, {len(bus)} BUs, {len(vscs)} assinaturas "
           f"({time.time() - t0:.0f}s)", file=sys.stderr)
     df = consolidar(bus, vscs)
@@ -544,6 +556,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     df = juntar_t1(df, t1)
     a.saida.mkdir(parents=True, exist_ok=True)
     _limpar_para_parquet(df).to_parquet(a.saida / "secoes_software.parquet", index=False)
+    aviso = aviso_cobertura(secoes_sa | set(df[CHAVE].itertuples(index=False, name=None)))
     meta = {
         "gerado_em": datetime.now().astimezone().isoformat(timespec="seconds"),
         "eleicao": ELEICAO_T2, "pleito": 3221,
@@ -552,9 +565,9 @@ def main(argv: Optional[list[str]] = None) -> int:
         "bus_lidos": int(len(bus)), "assinaturas_lidas": int(len(vscs)),
         "tipos_assinatura": _contagem(vscs["tipo_assinatura"]) if len(vscs) else {},
         "origem": _contagem(df["origem"]) if len(df) else {},
-        "parcial": True,
-        "observacao": ("Coleta do 2º turno em andamento; os números refletem as "
-                       "partes existentes no momento da execução."),
+        "secoes_com_bu_do_sa": len(secoes_sa),
+        "parcial": bool(aviso),
+        "observacao": aviso,
     }
     resumo = montar_resumo(df, meta)
     (a.saida / "resumo.json").write_text(

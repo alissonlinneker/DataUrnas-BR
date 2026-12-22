@@ -3,6 +3,8 @@
 import streamlit as st
 import plotly.graph_objects as go
 
+from dataurnas.dashboard.analysis import media_com_log_lido
+from dataurnas.dashboard.reference import NOTA_BASE_TOTAL, NOTA_TAXA_LOG
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_ORANGE, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
@@ -17,7 +19,7 @@ def tab_modelos(store, f):
         SELECT
             'UE' || s.modelo_urna as modelo,
             COUNT(*) as secoes,
-            ROUND(AVG(s.reboots), 2) as media_reboots,
+            ROUND({media_com_log_lido("reboots")}, 2) as media_reboots,
             SUM(s.reboots) as total_reboots,
             ROUND(AVG(s.pct_biometria), 1) as media_biometria,
             SUM(CASE WHEN s.has_issues THEN 1 ELSE 0 END) as com_issues,
@@ -30,6 +32,7 @@ def tab_modelos(store, f):
 
     if not modelo_df.empty:
         show_df(modelo_df, width="stretch")
+        st.caption(NOTA_TAXA_LOG)
 
         col1, col2 = st.columns(2)
         with col1:
@@ -64,7 +67,10 @@ def tab_modelos(store, f):
     try:
         vote_pattern_df = analysis.model_vote_pattern(store, f)
         if not vote_pattern_df.empty:
+            # "UE2009" and not "2009": a numeric axis would show years that are not models
+            vote_pattern_df["modelo"] = "UE" + vote_pattern_df["modelo"]
             show_df(vote_pattern_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_TOTAL)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(
@@ -102,6 +108,7 @@ def tab_modelos(store, f):
     try:
         issue_rate_df = analysis.model_issue_rate(store, f)
         if not issue_rate_df.empty:
+            issue_rate_df["modelo"] = "UE" + issue_rate_df["modelo"]
             show_df(issue_rate_df, width="stretch", hide_index=True)
 
             fig = go.Figure()

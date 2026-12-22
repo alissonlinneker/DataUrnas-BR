@@ -38,6 +38,20 @@ TSE_2022: dict[int, dict] = {
                  "votos": 4_915_423, "pct": 4.16},
             12: {"nome": "Ciro Gomes", "curto": "Ciro", "partido": "PDT",
                  "votos": 3_599_287, "pct": 3.04},
+            44: {"nome": "Soraya Thronicke", "curto": "Soraya", "partido": "UNIÃO",
+                 "votos": 600_955, "pct": 0.51},
+            30: {"nome": "Luiz Felipe d'Avila", "curto": "d'Avila", "partido": "NOVO",
+                 "votos": 559_708, "pct": 0.47},
+            14: {"nome": "Padre Kelmon", "curto": "Kelmon", "partido": "PTB",
+                 "votos": 81_129, "pct": 0.07},
+            80: {"nome": "Leonardo Péricles", "curto": "Péricles", "partido": "UP",
+                 "votos": 53_519, "pct": 0.05},
+            21: {"nome": "Sofia Manzano", "curto": "Sofia", "partido": "PCB",
+                 "votos": 45_620, "pct": 0.04},
+            16: {"nome": "Vera Lúcia", "curto": "Vera", "partido": "PSTU",
+                 "votos": 25_625, "pct": 0.02},
+            27: {"nome": "José Maria Eymael", "curto": "Eymael", "partido": "DC",
+                 "votos": 16_604, "pct": 0.01},
         },
         "diferenca_1_2": 6_187_159,
         "vencedor": 13,
@@ -65,6 +79,12 @@ TSE_2022: dict[int, dict] = {
 }
 
 
+def candidato_label(numero: int) -> str:
+    """'Lula (13)' for the presidential candidates of 2022; every one of them ran in the 1st round."""
+    info = TSE_2022[1]["candidatos"].get(int(numero))
+    return f"{info['curto']} ({numero})" if info else f"Candidato {numero}"
+
+
 def oficial_resumo(turno: int) -> dict:
     """Formato compacto (chaves lula_pct/bolso_pct) usado pelo módulo de análise."""
     ref = TSE_2022[turno]
@@ -79,10 +99,18 @@ def oficial_resumo(turno: int) -> dict:
     }
 
 
+# Offices without a label in the distributed 2022 database, compiled before code 8
+# was named. Code 25 belongs to the free range of the spec (25 to 99) and only
+# occurs in the 9 sections of Fernando de Noronha (PE).
+CARGO_DISTRITAL_NA_BASE = "Cargo 8"
+CARGOS_SEM_NOME_NA_BASE = {
+    CARGO_DISTRITAL_NA_BASE: "Deputado Distrital",
+    "Cargo 25": "Cargo local de Fernando de Noronha (25)",
+}
+
+
 def _limiar(valor: float) -> str:
     return f"{valor:g}".replace(".", ",")
-
-
 
 
 # ----------------------------------------------------------------------
@@ -129,7 +157,7 @@ ISSUE_CATALOGO: dict[str, tuple[str, str, str]] = {
     "A06": ("Comparecimento divergente entre cargos", GRUPO_ADULTERACAO,
             "Na mesma eleição o eleitor vota em todos os cargos na mesma sessão; o comparecimento é o mesmo."),
     "A01": ("Divergência de eleitores aptos entre eleições", GRUPO_INVESTIGAR,
-            "Já desconta o voto em trânsito, que explicava os casos de 2022; o restante pede conferir o caderno."),
+            "Já desconta o voto em trânsito, que explicava todos os casos de 2022; um caso novo pede conferir o caderno."),
     "A03": ("Divergência de votos no log vs BU", GRUPO_INVESTIGAR,
             "A troca de urna divide o log entre equipamentos; a contagem do log sozinha fica incompleta."),
     "E02": ("BU não decodificado (ex.: tipo de voto desconhecido); seção excluída dos totais", GRUPO_INVESTIGAR,
@@ -196,11 +224,26 @@ INTEGRIDADE_CATEGORIAS: dict[str, tuple[str, str, str]] = {
 }
 
 # 2022 sections whose log was not read when the database was compiled
-# (docs/metodologia.md): their zero reboots mean "unknown", not "none".
+# (docs/metodologia.md): their zero reboots mean "unknown", not "none". The same
+# compilation predates the rule that a swapped machine is not a restart.
 NOTA_LOG_2022 = (
-    "Número mínimo: em 19.354 das 941.987 seções da base de 2022 o log não foi lido na compilação (elas "
-    "aparecem com 0 voto no log), e os reinícios delas ficaram de fora. Votos e totais não mudam."
+    "Número aproximado: em 19.354 das 941.987 seções da base de 2022 o log não foi lido na compilação (elas "
+    "aparecem com 0 voto no log), e os reinícios delas ficaram de fora. Já a troca de urna ainda está contada "
+    "como reinício. Votos e totais não mudam."
 )
+
+# Under the tables that split the vote by a characteristic of the section
+NOTA_CORRELACAO = (
+    "A diferença entre os grupos pode refletir geografia e perfil do eleitorado, porque a conta não compara "
+    "seções equivalentes. Correlação aqui não indica manipulação, e a falta dela também não a descarta."
+)
+
+# What the "Lula (%)" and "Bolsonaro (%)" of a table are a share of
+NOTA_BASE_13_22 = "Percentuais de Lula e Bolsonaro sobre a soma dos votos dos dois, e não sobre os votos válidos."
+NOTA_BASE_TOTAL = "Percentuais sobre todos os votos, com brancos e nulos."
+
+# Rates per state, model or type leave those sections out of the denominator
+NOTA_TAXA_LOG = "As taxas e médias de eventos do log usam só as seções cujo log foi lido."
 
 NOTA_AUSENTES_2022 = (
     "Sem filtro de seção ou de inconsistência, o grupo 2 inclui os arquivos que a urna assinou e que não estão "

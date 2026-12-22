@@ -59,6 +59,7 @@ Usage (analysis server):
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import re
 import struct
@@ -340,7 +341,8 @@ def baixar_range(url: str, ini: int, fim: int, tamanho: int, limite_s: int = 180
                 raise
             _log(f"HTTP {e.code} at {url.rsplit('_', 2)[-2:]}, waiting {espera * 6}s")
             time.sleep(espera * 6)
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
+            # IncompleteRead (connection closed in the middle) is not an OSError
             if tentativa == 11:
                 raise
             _log(f"{type(e).__name__} {e}, retrying in {espera}s")

@@ -35,6 +35,10 @@ COPY --chown=app:app .streamlit ./.streamlit
 # data/ resolvidos a partir de /app
 RUN pip install --no-deps -e .
 
+# Streamlit ships the page as English; screen readers need the real language
+RUN sed -i 's/<html lang="en">/<html lang="pt-BR">/' \
+    "$(python -c 'import pathlib, streamlit; print(pathlib.Path(streamlit.__file__).parent / "static/index.html")')"
+
 # O banco é gerado já como o usuário final, direto no caminho definitivo
 # (--no-live: sem segunda cópia de ~1,8 GB)
 USER app

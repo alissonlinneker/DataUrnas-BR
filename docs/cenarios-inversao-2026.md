@@ -124,7 +124,7 @@ Trocar boletins ou mexer na soma deixaria diferença entre o boletim assinado, o
 | 1c. Troca em todas, sem distinguir o teste | Sim | Sim, no teste de integridade | Não |
 | **1d. Troca em todas, ou em metade delas nos dois turnos, menos no teste** | **Sim** | **Não nos arquivos públicos** | **Não verificável** |
 | 2a. Mesas enchendo seções | Não alcança | Sim | Não |
-| 2b. Votos criados pelo programa | Sim | Sim, e no caderno de votação | Não |
+| 2b. Votos criados pelo programa | Sim | Nos votos, só se desiguais entre seções e feitos só no 2º turno; no caderno, sempre | Não nos votos; caderno não conferido |
 | 3. Alteração depois da urna | Sim | Sim | Não |
 
 ## Qual é a probabilidade?
@@ -135,16 +135,18 @@ Trocar boletins ou mexer na soma deixaria diferença entre o boletim assinado, o
 - o cenário 1d não ganha nem perde força: os dados seriam iguais com ou sem ele;
 - não ter como descartar não é indício de que aconteceu.
 
-As pesquisas de véspera não decidem. Davam o 22 com 50,8% a 51% dos votos válidos, e o resultado foi 48,21%. O erro, de cerca de 2,8 pontos, é menor que outros já vistos no Brasil ([detalhes](virada-2026-probabilidades.md#4-pesquisas-de-véspera)).
+As pesquisas de véspera não decidem. Davam o 22 com 50,8% a 51% dos votos válidos, e o resultado foi 48,21%. O erro, de cerca de 2,8 pontos, está entre os maiores já vistos num 2º turno presidencial, e sozinho não prova nada ([detalhes](virada-2026-probabilidades.md#4-pesquisas-de-véspera)).
 
 ## O que resolveria a dúvida
 
-1. **Perícia em urnas usadas**, com o programa lido por equipamento externo. Exige preservá-las antes de [12/01/2027](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido).
+1. **Perícia em urnas usadas**, com o programa lido por equipamento externo. O pedido de verificação tem de ser feito até 07/01/2027, e os lacres só são obrigatórios até [12/01/2027](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido).
 2. **Compilação refeita por terceiros** a partir do código inspecionado, para comparar com o que foi lacrado.
 3. **Atas, vídeos e arquivos** das 648 urnas testadas em cada turno.
 4. **Amostra do caderno de votação** comparada com a lista de quem consta como votante.
 
 ## Como refazer
+
+O script lê arquivos derivados que ficam fora do git, por serem grandes ([efeito da urna](efeito-urna-2026.md) explica como gerá-los). Num clone limpo, só o resultado está disponível.
 
 ```sh
 uv run --no-project --with duckdb --with pandas --with numpy --with pytz \

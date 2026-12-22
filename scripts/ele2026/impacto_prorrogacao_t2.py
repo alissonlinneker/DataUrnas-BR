@@ -46,9 +46,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from coleta_comum import ler_jsonl  # noqa: E402
 
 log = logging.getLogger("impacto_prorrogacao_t2")
 
@@ -75,6 +79,8 @@ ROTULO_LIMIAR = {"apos_17h10": "depois de 17:10", "apos_17h30": "depois de 17:30
                  "apos_18h00": "depois de 18:00", "apos_19h00": "depois de 19:00"}
 LIMITE_CONTROLE = 10  # controle: encerrou até 17:10 (minuto truncado <= 10)
 LIMITE_TARDIA = 31    # tardia: encerrou depois de 17:30
+# This rule gives 7,581 late sections; the certificate, software and GEDAI studies
+# count from 17:30:01 on, 7,611 (see LIMITE_TARDE_MIN in certificados_t2.py).
 
 # Cortes (minutos depois de 17:00 de Brasília) para contar votos no log
 CORTES_LOG = (("apos_17h00", 0), ("apos_17h10", 10), ("apos_17h30", 30),
@@ -725,8 +731,7 @@ def total_oficial(indice: Path = INDICE_TOTAIS, arquivo: Optional[Path] = None) 
                 "votos_13": cand.get("13"), "votos_22": cand.get("22"),
                 "comparecimento": int(d["e"]["c"])}
     ult = None
-    for ln in indice.read_text(encoding="utf-8").splitlines():
-        r = json.loads(ln)
+    for r in ler_jsonl(indice):
         if r.get("abr") == "br" and (ult is None or r["coletado_em"] >= ult["coletado_em"]):
             ult = r
     return {"fonte": "indice.jsonl", "dg": ult["dg"], "hg": ult["hg"],

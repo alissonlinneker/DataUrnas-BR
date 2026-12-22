@@ -69,6 +69,7 @@ PAGINA_CATALOGO = getattr(ig, "CATALOGO_PAGINA", f"https://github.com/{REPO}/rel
 URL_CATALOGO = getattr(ig, "CATALOGO_URL_PADRAO", f"https://github.com/{REPO}/releases/download/{VERSAO_CATALOGO}")
 ROTULO_TIPO = {"bu": "BU", "rdv": "RDV", "log": "log", "vota": "arquivo de assinatura (.vsc)",
                "imgbu": "imagem do BU", "busa": "BU do sistema de apuração", "logsa": "log do sistema de apuração"}
+TIPOS_CONFERIDOS = ("bu", "rdv", "log")  # files whose SHA-512 is compared with the signed one
 ROTULO_SEVERIDADE = {"critica": "crítica", "alta": "alta", "media": "média", "informativa": "informativa"}
 
 
@@ -219,7 +220,9 @@ def consistencia_certificados(secoes: pd.DataFrame, pasta: Path) -> dict | None:
         igual = com["cn"].str.upper().eq(esperado)
         res["cn_com_bu"] = {"comparados": len(com), "iguais": int(igual.sum()),
                             "diferentes": com[~igual][list(ig.CHAVE_SECAO) + ["cn", "numero_interno_urna"]]
-                            .to_dict("records")}
+                            .to_dict("records"),
+                            "diferentes_conferem": bool((com[~igual]["n_hash_diverge"].eq(0)
+                                                         & com[~igual]["assinatura_valida"].eq(True)).all())}
         cert_por_urna = com.groupby("numero_interno_urna")["cert_sha256"].nunique()
         urna_por_cert = com.groupby("cert_sha256")["numero_interno_urna"].nunique()
         res["urnas_com_mais_de_um_cert"] = int((cert_por_urna > 1).sum())
@@ -402,10 +405,13 @@ def secao_certificados(pasta: Path, consistencia: dict | None = None) -> str:
                        f"{int(r['numero_interno_urna']):08d}"] for r in cb["diferentes"]]
             p.append(f"**CN diferente do número interno do BU:** {fmt_int(len(cb['diferentes']))} seções. O "
                      "número interno comparado é o do campo `correspondenciaResultado.carga.numeroInternoUrna` "
-                     "do BU assinado, isto é, a urna para a qual a carga foi gerada. Em todas elas o hash dos "
-                     "arquivos e a assinatura conferem com o certificado que acompanha o `.vsc`. A explicação "
-                     "provável é a urna que votou ser outra que não a da carga original (troca de equipamento "
-                     "antes da votação); é um ponto a confirmar com o TSE, não uma falha de assinatura.\n")
+                     "do BU assinado, isto é, a urna para a qual a carga foi gerada. "
+                     + ("Em todas elas o hash dos arquivos e a assinatura conferem com o certificado que acompanha "
+                        "o `.vsc`. A explicação provável é a urna que votou ser outra que não a da carga original "
+                        "(troca de equipamento antes da votação); é um ponto a confirmar com o TSE, não uma falha "
+                        "de assinatura.\n" if cb["diferentes_conferem"] else
+                        "Em parte delas o hash de um arquivo ou a assinatura não confere: ver "
+                        "[Divergências](#divergências).\n"))
             p.append(_tabela(["UF", "Código do município", "Zona", "Seção", "CN do certificado", "Número interno no BU"],
                              linhas, ["---", "---", "---", "---", "---", "---"]) + "\n")
     arq = pasta / "certificados_resumo.json"
@@ -501,11 +507,20 @@ def secao_certificados(pasta: Path, consistencia: dict | None = None) -> str:
     return "\n".join(p)
 
 
-def secao_registro_divergencias(registro: list[dict], pasta: Path) -> str:
+def arquivos_ausentes(registro: list[dict]) -> list[dict]:
+    """Registry entries of files that the machine signed and the TSE did not publish. The registry also
+    keeps the other categories (hash mismatch, invalid signature), which must not be counted as missing."""
+    return [d for d in registro if d.get("categoria") == "arquivo_ausente_tse"]
+
+
+def secao_registro_divergencias(registro: list[dict], pasta: Path, div: pd.DataFrame) -> str:
     """Divergências registradas em ``divergencias.jsonl`` (inclui as que não afetam o hash dos arquivos
-    publicados, como arquivo assinado e não publicado), com os endereços para conferência."""
+    publicados, como arquivo assinado e não publicado), com os endereços para conferência.
+
+    ``div`` has the sections with a hash mismatch, invalid signature or different votes."""
     if not registro:
         return ""
+    divergentes = set(zip(*(div[c] for c in ig.CHAVE_SECAO), strict=True))
     p: list[str] = []
     for d in registro:
         uf, mun, zona, sec = d.get("uf"), d.get("cd_mun"), d.get("zona"), d.get("secao")
@@ -536,9 +551,12 @@ def secao_registro_divergencias(registro: list[dict], pasta: Path) -> str:
             p.append("Demais arquivos publicados da seção:\n")
             p.append(_tabela(["Arquivo", "Tipo", "SHA-512 x assinado"], linhas, ["---", "---", "---"]) + "\n")
         if cat == "arquivo_ausente_tse":
-            p.append("O `aux.json` da seção não lista o arquivo e o endereço dele responde HTTP 404. O BU e o "
-                     "log publicados conferem com o que a urna assinou, a assinatura da urna é válida e os votos "
-                     "do BU assinado são os mesmos do BU da coleta. O que faltava era o próprio arquivo na "
+            p.append("O `aux.json` da seção não lista o arquivo e o endereço dele responde HTTP 404. "
+                     + ("Esta seção também está na tabela de divergências acima. "
+                        if (uf, mun, zona, sec) in divergentes else
+                        "O BU e o log publicados conferem com o que a urna assinou, a assinatura da urna é válida "
+                        "e os votos do BU assinado são os mesmos do BU da coleta. ")
+                     + "O que faltava era o próprio arquivo na "
                      "publicação por seção. A categoria é do grupo 2: é lacuna de publicação a ser informada "
                      "ao TSE, e a falta do arquivo não mostra alteração de conteúdo.\n")
     return "\n".join(p)
@@ -553,7 +571,8 @@ def secao_indisponiveis(ind: pd.DataFrame, ocorrencias: list[dict], nomes_uf: di
     tipos = ", ".join(f"{fmt_int(n)} {ROTULO_TIPO.get(t, t)}" for t, n in sorted(por_tipo.items()))
     p.append(f"Na passagem final, {fmt_int(len(ind))} arquivos listados no `aux.json` responderam HTTP 404 "
              f"({tipos or 'nenhum'}), em {fmt_int(ind[['uf', 'cd_mun', 'zona', 'secao']].drop_duplicates().shape[0])} "
-             "seções. O BU, o RDV e o log dessas seções foram baixados e conferidos normalmente. A imagem do BU "
+             "seções. " + ("O BU, o RDV e o log dessas seções foram baixados e conferidos normalmente. "
+                           if not ind["tipo"].isin(TIPOS_CONFERIDOS).any() else "") + "A imagem do BU "
              "tem SHA-512 no `.vsc`, como outros arquivos que a urna grava, mas o TSE não a publica nas demais "
              "seções e a conferência do projeto cobre o BU, o RDV e o log; nessas seções ela aparece no "
              "`aux.json` e o servidor responde 404. Esses arquivos ficam no catálogo com "
@@ -596,7 +615,7 @@ def secao_indisponiveis(ind: pd.DataFrame, ocorrencias: list[dict], nomes_uf: di
     return "\n".join(p)
 
 
-def secao_auditoria(aud: dict | None, registro: list[dict]) -> str:
+def secao_auditoria(aud: dict | None, registro: list[dict], t: dict) -> str:
     p: list[str] = ["## Auditoria do BU e do log de 2026\n"]
     if not aud:
         p.append("A auditoria de BU e log de 2026 ainda não foi executada.\n")
@@ -626,11 +645,24 @@ def secao_auditoria(aud: dict | None, registro: list[dict]) -> str:
     # A signed file that was not published is a publication gap, never group 1.
     n_reg = sum(ref.INTEGRIDADE_CATEGORIAS.get(d.get("categoria"), ("", "", ""))[1] == "adulteracao"
                 for d in registro if d.get("categoria") != "arquivo_ausente_tse")
-    p.append(f"**Grupo 1 (indício direto de adulteração).** Nenhuma ocorrência de {', '.join(g1)} no BU e no log "
-             "de 2026: nenhum BU com votos acima dos aptos ou do comparecimento, nenhum comparecimento diferente "
-             "entre cargos e nenhum SHA-512 divergente. Na conferência dos arquivos, as categorias do grupo 1 "
+    # The wording follows the counts: codes found by the audit, then the file check.
+    achados = [(f"{c} ({ref.ISSUE_CATALOGO[c][0].lower()})", int(n))
+               for c, n in por[por["grupo"] == "adulteracao"].groupby("codigo")["ocorrencias"].sum().items()]
+    arquivos = [(rot, n) for rot, n in (("SHA-512 diferentes do assinado", t["hash_diverge"]),
+                                        ("assinaturas de urna inválidas", t["assinaturas_invalidas"])) if n]
+    if achados or arquivos:
+        # C01 is the same check as the SHA-512 comparison: do not deny one when the other found something
+        sem = [c for c in g1 if c not in set(por["codigo"]) and not (c == "C01" and t["hash_diverge"])]
+        texto_g1 = ("Há ocorrências: " + "; ".join(f"{rot}: {fmt_int(n)}" for rot, n in achados + arquivos) + "."
+                    + (f" Nenhuma ocorrência de {', '.join(sem)}." if sem else ""))
+    else:
+        texto_g1 = (f"Nenhuma ocorrência de {', '.join(g1)} no BU e no log "
+                    "de 2026: nenhum BU com votos acima dos aptos ou do comparecimento, nenhum comparecimento "
+                    "diferente entre cargos e nenhum SHA-512 divergente.")
+    p.append(f"**Grupo 1 (indício direto de adulteração).** {texto_g1} "
+             "Na conferência dos arquivos, as categorias do grupo 1 "
              + (f"somam {_plural(n_reg, 'registro', 'registros')}, em [Divergências](#divergências)." if n_reg
-                else "não têm registro.")
+                else "estão em [Divergências](#divergências)." if arquivos else "não têm registro.")
              + (" O RDV assinado e não publicado, descrito em [Divergências](#divergências), é do grupo 2 e foi "
                 "localizado depois no pacote oficial." if n_ausentes else "")
              + "\n")
@@ -705,6 +737,7 @@ def relatorio_md(t: dict, tab: pd.DataFrame, div: pd.DataFrame, resumo: dict, ex
     pendentes = int((resumo or {}).get("erros_pendentes") or 0)
     concluida = t["cobertura_pct"] >= 100 and pendentes == 0
     registro = extras.get("registro") or []
+    ausentes = arquivos_ausentes(registro)
     ind = extras.get("indisponiveis")
     ind = ind if ind is not None else pd.DataFrame(columns=["uf", "nome", "tipo"])
     ocorrencias = extras.get("ocorrencias") or []
@@ -741,23 +774,31 @@ def relatorio_md(t: dict, tab: pd.DataFrame, div: pd.DataFrame, resumo: dict, ex
                         for k, v in sorted(algoritmos.items(), key=lambda x: -x[1]))
         itens = [
             f"- **{fmt_int(t['hash_diverge'])} SHA-512 divergentes** em {fmt_int(conferidos)} comparados (BU, RDV e "
-            "log de cada seção): todo arquivo publicado tem o conteúdo que a urna resumiu e assinou.",
+            "log de cada seção): "
+            + ("nem todo arquivo publicado tem o conteúdo que a urna resumiu e assinou; "
+               "ver [Divergências](#divergências)."
+               if t["hash_diverge"] or any(d.get("categoria") == "hash_assinado_ausente" for d in registro) else
+               "todo arquivo publicado tem o conteúdo que a urna resumiu e assinou."),
             f"- **{fmt_int(t['assinaturas_invalidas'])} assinaturas inválidas**: {fmt_int(t['assinaturas_validas'])} "
             "assinaturas de urna válidas" + (f" ({alg})" if alg else "") + ".",
             f"- **Votos do BU assinado iguais aos do BU da coleta** em "
             f"{fmt_int(t['verificadas'] - t['votos_divergem'])} seções; {fmt_int(t['votos_divergem'])} diferentes.",
         ]
-        if registro:
-            itens.append(f"- **{_plural(len(registro), 'arquivo assinado', 'arquivos assinados')} pela urna e "
-                         f"{'não publicado' if len(registro) == 1 else 'não publicados'}**: "
+        if ausentes:
+            itens.append(f"- **{_plural(len(ausentes), 'arquivo assinado', 'arquivos assinados')} pela urna e "
+                         f"{'não publicado' if len(ausentes) == 1 else 'não publicados'}**: "
                          "ver [Divergências](#divergências).")
         if not ind.empty:
-            itens.append(f"- **{fmt_int(len(ind))} arquivos listados e indisponíveis** (HTTP 404), todos fora da "
-                         "conferência de BU, RDV e log: ver [Arquivos listados e indisponíveis]"
+            itens.append(f"- **{fmt_int(len(ind))} arquivos listados e indisponíveis** (HTTP 404)"
+                         + (", todos fora da conferência de BU, RDV e log"
+                            if not ind["tipo"].isin(TIPOS_CONFERIDOS).any() else "")
+                         + ": ver [Arquivos listados e indisponíveis]"
                          "(#arquivos-listados-e-indisponíveis-no-servidor-do-tse).")
         if aud:
-            itens.append("- **Auditoria do BU e do log:** nenhuma ocorrência do grupo 1; ver "
-                         "[Auditoria do BU e do log](#auditoria-do-bu-e-do-log-de-2026).")
+            n_g1 = ref.contar_por_grupo(aud["por_codigo"].groupby("codigo")["ocorrencias"].sum())["adulteracao"]
+            itens.append("- **Auditoria do BU e do log:** "
+                         f"{_plural(n_g1, 'ocorrência', 'ocorrências') if n_g1 else 'nenhuma ocorrência'} "
+                         "do grupo 1; ver [Auditoria do BU e do log](#auditoria-do-bu-e-do-log-de-2026).")
         p.append("\n".join(itens) + "\n")
         p.append("Os pontos que dependem de esclarecimento do TSE estão reunidos em "
                  "[relatorio-tse-ocorrencias-2026.md](relatorio-tse-ocorrencias-2026.md).\n")
@@ -819,7 +860,7 @@ def relatorio_md(t: dict, tab: pd.DataFrame, div: pd.DataFrame, resumo: dict, ex
         ["SHA-512 diferentes do assinado", fmt_int(t["hash_diverge"])],
         ["Arquivos sem SHA-512 a comparar (o próprio `.vsc`)", fmt_int(t["sem_hash"])],
         ["Arquivos listados e indisponíveis (HTTP 404)", fmt_int(len(ind))],
-        ["Arquivos assinados e não publicados", fmt_int(len(registro))],
+        ["Arquivos assinados e não publicados", fmt_int(len(ausentes))],
         ["Assinaturas válidas", fmt_int(t["assinaturas_validas"])],
         ["Assinaturas inválidas", fmt_int(t["assinaturas_invalidas"])],
         ["Assinaturas não verificadas", fmt_int(t["assinaturas_nao_verificadas"])],
@@ -867,15 +908,16 @@ def relatorio_md(t: dict, tab: pd.DataFrame, div: pd.DataFrame, resumo: dict, ex
     if registro:
         cats = pd.Series([d.get("categoria") for d in registro]).value_counts().to_dict()
         p.append(f"O registro `divergencias.jsonl` tem {_plural(len(registro), 'entrada', 'entradas')} ("
-                 + "; ".join(f"`{k}`: {fmt_int(v)}" for k, v in cats.items()) + "), que não alteram o hash de "
-                 "nenhum arquivo publicado e por isso não entram na contagem acima.\n")
-        p.append(secao_registro_divergencias(registro, extras.get("pasta") or Path(".")))
+                 + "; ".join(f"`{k}`: {fmt_int(v)}" for k, v in cats.items()) + ")"
+                 + (", que não alteram o hash de nenhum arquivo publicado e por isso não entram na contagem acima"
+                    if len(ausentes) == len(registro) else "") + ".\n")
+        p.append(secao_registro_divergencias(registro, extras.get("pasta") or Path("."), div))
 
     if ocorrencias or not ind.empty:
         p.append(secao_indisponiveis(ind, ocorrencias, nomes_uf))
 
     if aud or extras.get("pasta"):
-        p.append(secao_auditoria(aud, registro))
+        p.append(secao_auditoria(aud, registro, t))
 
     if certificados:
         p.append(certificados)
@@ -959,11 +1001,13 @@ def gerar(pasta: Path | None = None, res_uf: pd.DataFrame | None = None, res_mun
         md = md.replace("## Totais\n", "## Totais\n\nA verificação ainda não gravou dados: os totais abaixo estão "
                                         "zerados.\n", 1)
     notas = []
-    if registro:
-        notas.append(f"{_plural(len(registro), 'arquivo assinado', 'arquivos assinados')} pela urna e "
-                     f"{'não publicado' if len(registro) == 1 else 'não publicados'} pelo TSE (sem divergência de hash).")
+    ausentes = arquivos_ausentes(registro)
+    if ausentes:
+        notas.append(f"{_plural(len(ausentes), 'arquivo assinado', 'arquivos assinados')} pela urna e "
+                     f"{'não publicado' if len(ausentes) == 1 else 'não publicados'} pelo TSE (sem divergência de hash).")
     if not ind.empty:
-        notas.append(f"{fmt_int(len(ind))} arquivos listados no aux.json e indisponíveis (HTTP 404), todos imagens do BU.")
+        notas.append(f"{fmt_int(len(ind))} arquivos listados no aux.json e indisponíveis (HTTP 404)"
+                     + (", todos imagens do BU." if ind["tipo"].eq("imgbu").all() else "."))
     saida_md.parent.mkdir(parents=True, exist_ok=True)
     saida_svg.parent.mkdir(parents=True, exist_ok=True)
     saida_md.write_text(md, encoding="utf-8")

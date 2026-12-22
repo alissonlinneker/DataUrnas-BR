@@ -79,9 +79,9 @@ Nas seções cujo BU veio do Sistema de Apuração, só existe o log do SA, que 
 
 ### Causa
 
-`textos_zip` (`src/dataurnas/parsers/log.py:38-64`) devolve o texto de **todos**
+`textos_zip` (`src/dataurnas/parsers/log.py`) devolve o texto de **todos**
 os `.jez` aninhados mais o `logd.dat` e `texto_log`
-(`src/dataurnas/analyzer/rdv_recontagem.py:227-234`) junta tudo. Há dois casos em
+(`src/dataurnas/analyzer/rdv_recontagem.py`) junta tudo. Há dois casos em
 que o pacote traz o mesmo log mais de uma vez:
 
 1. **Log corrompido preservado em dupla**: quando a urna acusa "Identificados

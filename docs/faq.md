@@ -30,7 +30,7 @@ Prova apenas o que pode ser conferido nos arquivos publicados:
 A margem foi de 4.430.191 votos. Para invertê-la, seria preciso trocar 2.215.096 votos de lado ou criar 4.430.192. Simulamos as duas formas, a favor do 13 e a favor do 22.
 
 - **Fato:** os cenários que deixariam rastro não têm rastro. É o caso da troca em parte das urnas, dos votos criados e da alteração depois da urna.
-- **O que sobra:** um programa adulterado na origem, igual em quase todas as urnas, que reconhecesse quando estava sendo testado. Ele exigiria participação interna. Não há sinal dele, mas os dados publicados não permitem excluí-lo.
+- **O que sobra:** um programa adulterado na origem, igual em quase todas as urnas ou em boa parte delas nos dois turnos ([limites de detecção](limites-deteccao-2026.md)), que reconhecesse quando estava sendo testado. Ele exigiria participação interna. Não há sinal dele, mas os dados publicados não permitem excluí-lo.
 - **Esse cenário não tem lado.** O mesmo programa poderia ter aumentado a votação do 22.
 
 Não ter como descartar não é indício de que aconteceu. Também não existe um número honesto para essa probabilidade. As contas e os limites estão em [cenários de inversão](cenarios-inversao-2026.md).
@@ -61,8 +61,8 @@ Auditores do Tribunal de Contas da União acompanharam o Teste de Integridade, e
 
 Não. Cada código é classificado em um de três grupos de leitura, conforme o que ele pode dizer sobre manipulação:
 
-1. **Indício direto de adulteração** (C01, C05, A02, A06 e, em 2026, hash divergente, assinatura inválida, arquivo publicado sem hash assinado e arquivo assinado ausente da publicação): não deveria ocorrer num sistema íntegro, e uma única ocorrência exige explicação. Mesmo assim é um indício a apurar, não uma prova.
-2. **Inconsistência a investigar** (A01, A03, E02, E03, M03 e, em 2026, votos do BU que não conferem com a coleta): há explicações legítimas conhecidas, como a troca de urna, que divide o log entre equipamentos (A03). Só o contexto da seção permite concluir algo.
+1. **Indício direto de adulteração** (C01, C05, A02, A06 e, em 2026, hash divergente, assinatura inválida e arquivo publicado sem hash assinado): não deveria ocorrer num sistema íntegro, e uma única ocorrência exige explicação. Mesmo assim é um indício a apurar, não uma prova.
+2. **Inconsistência a investigar** (A01, A03, E02, E03, M03 e, em 2026, votos do BU que não conferem com a coleta; em 2022 e 2026, arquivo assinado que o TSE não publicou): há explicações legítimas conhecidas, como a troca de urna, que divide o log entre equipamentos (A03). Só o contexto da seção permite concluir algo.
 3. **Operacional ou estatístico** (C06, A04, A05, M01, M02, M04, M05, M06, I01 a I06, E01, Benford e outliers): descreve como o dia de votação transcorreu. Reinícios, atrasos, falhas de biometria e abstenção alta não são, sozinhos, evidência de manipulação, e os testes estatísticos têm alta taxa de falso positivo em dados eleitorais.
 
 Os arquivos públicos também têm um limite: mostram se o que foi publicado é o que a urna assinou e se os números são coerentes, mas não alcançam uma manipulação feita dentro da urna antes da assinatura. Essa hipótese depende de outros mecanismos (inspeção do código-fonte, cerimônia de assinatura digital e lacração, teste de integridade no dia da eleição e Teste Público de Segurança), que têm [falhas de controle](falhas-de-controle-2026.md) conhecidas. Os critérios estão em [metodologia.md](metodologia.md#grupos-de-leitura); no painel, o grupo aparece ao lado de cada ocorrência e pode ser usado como filtro.
@@ -72,7 +72,7 @@ Os arquivos públicos também têm um limite: mostram se o que foi publicado é 
 O que dá para conferir com dados públicos foi conferido, e não apareceu falha de assinatura nem de cadeia. Os números abaixo são do 1º turno; no 2º, a cadeia até a autoridade intermediária foi conferida em todas as 499.207 seções ([certificados do 2º turno](certificados-2turno-2026.md)). A coerência dos certificados cobre todas as 499.207 seções verificadas; a validação da cadeia foi **concluída na amostra de 5%, sorteio determinístico** (24.846 seções de todas as UFs). Os números estão no [relatório de integridade](relatorio-integridade-2026.md#certificados-das-urnas).
 
 - **Um certificado por urna.** Nenhuma urna aparece com dois certificados e nenhum certificado aparece em urnas diferentes. São 499.179 certificados distintos para 499.207 seções porque um certificado de urna de apuração do exterior assina 29 BUs do sistema de apuração (votação por cédula).
-- **O certificado é da urna da seção.** O nome no certificado (`UEAO` + 8 dígitos) segue o padrão em todas as seções e é igual ao número interno da urna registrado na carga do BU em 499.193. Nas 14 restantes, o hash e a assinatura conferem; a explicação provável é troca de equipamento depois da carga, e elas estão listadas no relatório para confirmação com o TSE.
+- **O certificado é da urna da seção.** O nome no certificado (`UEAO` + 8 dígitos) segue o padrão em todas as seções e é igual ao número interno da urna registrado na carga do BU em 499.193. Nas 14 restantes, o hash e a assinatura conferem, e a correspondência oficial informa que o BU foi gerado pelo Recuperador de Dados (RED) em outra urna. Falta o TSE publicar o motivo de cada recuperação.
 - **Emissor e algoritmo coerentes com o modelo.** UE2013 e UE2015 têm certificado da AC URNA com ECDSA P-521; UE2020 e UE2022, das AC UE2020 e AC UE2022 com Ed521, sem exceção.
 - **Emitido pela AC indicada.** Nas 24.846 seções da amostra, a assinatura de todos os certificados de urna conferiu com a chave pública da AC emissora, e todos estavam válidos no dia da eleição.
 
@@ -82,7 +82,7 @@ Há uma observação a esclarecer com o TSE: o certificado publicado da AC URNA 
 
 ## E a assinatura de software (CEPESC)?
 
-Cada arquivo de assinatura (`.vsc`) tem duas assinaturas: a de **hardware**, feita pela própria urna com a chave do seu certificado (Ed521 ou ECDSA P-521), e a de **software**, feita com o algoritmo do CEPESC (Centro de Pesquisa e Desenvolvimento para a Segurança das Comunicações). O TSE identifica o algoritmo como CEPESC e não publica a chave; o formato segue o ML-DSA-87, sem confirmação. Por isso, essa assinatura não pode ser verificada por quem só tem os arquivos públicos. O projeto lê a assinatura de software, mas a conferência de integridade se apoia na de hardware, que é verificável e cobre o BU, o RDV e o log.
+Cada arquivo de assinatura (`.vsc`) tem duas assinaturas: a de **hardware**, feita pela própria urna com a chave do seu certificado (Ed521 ou ECDSA P-521), e a de **software**, feita com o algoritmo do CEPESC (Centro de Pesquisa e Desenvolvimento para a Segurança das Comunicações). O TSE identifica o algoritmo como CEPESC e não publica a chave; o formato é da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), em 636 de 636 assinaturas testadas ([hash do software](hash-software-urna-2026.md)). Por isso, essa assinatura não pode ser verificada por quem só tem os arquivos públicos. O projeto lê a assinatura de software, mas a conferência de integridade se apoia na de hardware, que é verificável e cobre o BU, o RDV e o log.
 
 ## Como reproduzir os resultados?
 
@@ -132,7 +132,7 @@ A urna não usa MD5. O mecanismo oficial é o SHA-512: a urna calcula o SHA-512 
 
 Nas 499.207 seções instaladas, os 1.497.620 SHA-512 de BU, RDV e log recalculados a partir dos arquivos publicados são iguais aos que as urnas assinaram: **nenhum divergente (C01)**. As 499.207 assinaturas de urna são válidas, nenhuma inválida, e os votos de cada BU assinado são os mesmos do BU lido na coleta. A auditoria do BU e do log não registrou nenhuma ocorrência do grupo 1.
 
-Ficaram dois pontos de publicação, sem divergência de conteúdo: um RDV que a urna assinou e o TSE não publicou (seção 0228 da zona 0074, Lagoa Grande do Maranhão, MA) e 2.658 imagens do BU listadas no `aux.json` que o servidor responde com HTTP 404, todas em seções com status "Recebida". São lacunas a informar ao TSE, não evidência de adulteração. Os dois itens apareceram depois no pacote nacional de novembro e conferem com o BU; a relação está em [relatorio-tse-ocorrencias-2026.md](relatorio-tse-ocorrencias-2026.md). O catálogo com os hashes de cada um dos 1.999.485 arquivos está nos anexos da versão [v0.2.1](https://github.com/alissonlinneker/DataUrnas-BR/releases/tag/v0.2.1).
+Ficaram dois pontos de publicação, sem divergência de conteúdo: um RDV que a urna assinou e o TSE não publicou (seção 0228 da zona 0074, Lagoa Grande do Maranhão, MA) e 2.658 imagens do BU listadas no `aux.json` que o servidor responde com HTTP 404, todas em seções com status "Recebida". São lacunas a informar ao TSE, não evidência de adulteração. Os dois itens estão nos pacotes nacionais republicados em 22/10 e 03/11 e conferem com o BU; a relação está em [relatorio-tse-ocorrencias-2026.md](relatorio-tse-ocorrencias-2026.md). O catálogo com os hashes de cada um dos 1.999.485 arquivos está nos anexos da versão [v0.2.1](https://github.com/alissonlinneker/DataUrnas-BR/releases/tag/v0.2.1).
 
 ## Reinícios de urna indicam problema?
 

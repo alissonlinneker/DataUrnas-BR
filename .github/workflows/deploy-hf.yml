@@ -64,7 +64,8 @@ jobs:
           # Frontmatter do HF Space no README
           {
             printf '%s\n' '---' 'title: DataUrnas-BR' 'emoji: 🗳️' 'colorFrom: green' \
-              'colorTo: blue' 'sdk: docker' 'app_port: 7860' 'pinned: false' 'license: mit' '---' ''
+              'colorTo: blue' 'sdk: docker' 'app_port: 7860' 'pinned: false' 'license: mit' \
+              'short_description: Auditoria independente das urnas de 2022 e 2026' '---' ''
             cat README.md
           } > "${RUNNER_TEMP}/hf_readme.md"
           mv "${RUNNER_TEMP}/hf_readme.md" README.md

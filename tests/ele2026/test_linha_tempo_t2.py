@@ -233,6 +233,20 @@ def test_carregar_indice_sem_repeticao(tmp_path):
     assert idx[0]["bruto"] and idx[0]["c"] == 92
 
 
+def test_carregar_indice_le_o_corpo_de_cada_versao_de_mesmo_idg(tmp_path):
+    """versionar_t2.py keeps two bodies with the same dg, hg and idg under two names."""
+    (tmp_path / "ba").mkdir()
+    linhas = []
+    for sha, c, ht, sufixo in (("a" * 64, "92", "19:37:00", ""),
+                               ("b" * 64, "80", "19:36:00", f"_{'b' * 12}")):
+        linhas.append(json.dumps(_versao("ba", "19:38:00", 10, 100, 50, 40, sha=sha)))
+        (tmp_path / "ba" / f"25102026_193800_1{sufixo}.json.gz").write_bytes(gzip.compress(
+            json.dumps({"dt": "25/10/2026", "ht": ht, "e": {"c": c}}).encode()))
+    (tmp_path / "indice.jsonl").write_text("\n".join(linhas) + "\n")
+    idx = {r["sha256"][0]: (r["c"], r["ht"]) for r in M.carregar_indice([tmp_path])}
+    assert idx == {"a": (92, "19:37:00"), "b": (80, "19:36:00")}
+
+
 @pytest.mark.parametrize("n,st,ts,esperado", [
     (10, 10, 10, "completo"),
     (10, 10, 12, "contagem_igual"),

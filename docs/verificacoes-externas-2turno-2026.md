@@ -35,7 +35,7 @@ Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 
 | RR | 20 | 3 | 23 |
 | Demais UFs | não informado | não informado | não informado |
 
-  O total nacional não foi informado. Parte das urnas é auditada com biometria; a quantidade não foi informada [11]. Os [relatórios do TCU](teste-integridade-tcu-2026.md), lidos em 19/12/2026, somam 648 urnas no teste de integridade, 51 delas com biometria.
+  O total nacional não foi informado. Parte das urnas é auditada com biometria; a quantidade não foi informada [11]. Os [relatórios do TCU](teste-integridade-tcu-2026.md), lidos em 19/12/2026, somam 648 urnas por turno no teste de integridade, 51 delas com biometria ([como a soma foi feita](teste-integridade-tcu-2026.md#quantas-urnas-foram-testadas)).
 - **Bahia:** 43 urnas, 33 no teste de integridade e 10 no teste de autenticidade; escolha na Sala de Sessões do TRE-BA, em Salvador, no sábado 24/10; a auditoria de integridade ocorre na sede do TRE-BA, em Salvador, no domingo 25/10; as urnas retiradas das seções são substituídas por urnas de contingência preparadas pelos cartórios; transmissão anunciada no canal do TRE-BA no YouTube [12] [16] [terceiro, lido; o próprio texto traz data divergente na seção "Serviço"]. Não foi informado quais seções nem quais municípios foram sorteados, e não há menção a Lauro de Freitas [12].
 - **Santa Catarina:** 27 urnas sorteadas, auditoria na Alesc, Florianópolis [19] [terceiro, lido].
 - **Distrito Federal:** 20 urnas (16 na Câmara Legislativa, 2 no Museu do Voto do TSE e 2 na Escola Canadense de Brasília, estas no teste com biometria) [18] [17] [terceiro, lidos].
@@ -69,7 +69,7 @@ Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 
 ### 2.1 Versão do software de votação
 
 - Nenhuma fonte web consultada informa o número da versão do software de votação de 2026. As reportagens citam só o sistema operacional Uenux e o programa "Vota".
-- **Dado do próprio projeto (não é fonte externa):** o campo de versão dos BUs publicados pelo TSE traz `10.23.0.0 - Praia da Barra do Cahy` em todas as 499.207 seções com BU do 1º turno (`data/parquet/2026/secoes_2026.parquet`) e em todas as 499.207 seções com BU do 2º turno (coleta nacional completa, processada em 26/10/2026; `data/parquet/2026/t2/software/resumo.json` e [certificados-2turno-2026.md](certificados-2turno-2026.md)), sem seção com versão diferente e sem mudança de versão entre turnos nessas seções.
+- **Dado do próprio projeto (não é fonte externa):** o campo de versão dos BUs publicados pelo TSE traz `10.23.0.0 - Praia da Barra do Cahy` em todas as 499.207 seções com BU do 1º turno (`data/parquet/2026/secoes_2026.parquet`) e em todas as 499.207 seções com BU do 2º turno (coleta nacional completa, processada em 26/10/2026; ver [certificados-2turno-2026.md](certificados-2turno-2026.md)), sem seção com versão diferente e sem mudança de versão entre turnos nessas seções.
 - **Modelos de urna em 2026** (TSE, agosto de 2026, via resumo do buscador): UE2022 (217.145), UE2020 (222.323), UE2015 (95.065) e UE2013 (29.377) [39] [oficial, não lido]. A página de hashes de 2026 lista arquivos para os mesmos quatro modelos [30].
 
 ### 2.2 Cerimônia de assinatura digital e lacração (04/09/2026)
@@ -97,7 +97,7 @@ Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 
 ### 2.4 Verificação de autenticidade no TSE e teste de autenticidade nas seções
 
 - **Véspera do 1º turno (03/10/2026):** cerimônia no TSE de verificação da integridade e autenticidade dos sistemas de transmissão, recebimento e totalização, com conferência de assinaturas e resumos digitais dos quatro sistemas e emissão da zerésima do sistema de totalização para Presidente [35] [oficial, não lido; resumo do buscador]. O MPF acompanhou e informou que os softwares "são os mesmos lacrados em setembro" [36] [oficial, não lido; trecho indexado]. O O Liberal registra a mesma informação [22] [terceiro, lido].
-- **Véspera do 2º turno (24/10/2026):** não foi encontrada notícia de cerimônia equivalente no TSE.
+- **Véspera do 2º turno (24/10/2026):** o TSE noticiou a verificação dos sistemas na véspera ([documentos oficiais](documentos-oficiais-2026.md#2-sistemas-adaptados-na-noite-do-2º-turno-sem-registro-público-do-que-mudou)).
 - **Teste de Autenticidade dos Sistemas Eleitorais (dia da eleição):** feito na própria seção, antes do início da votação, para mostrar que a urna tem os mesmos sistemas compilados, assinados e lacrados [37] [oficial, não lido; resumo do buscador]. No 2º turno, segundo o TRE-SP, ocorre em 10 zonas não selecionadas para o teste de integridade, com urnas escolhidas na véspera [10] [oficial, não lido].
   - 1º turno de 2026: SP, 10 urnas [37]; AL, 3 urnas (e 20 no teste de integridade) [38] [oficial, não lido].
   - 2º turno de 2026: 10 urnas em BA, SP, MG e RJ; 8 em PR, RS, PE e CE; 3 em RR [11] [terceiro, lido]. **Resultado do teste de autenticidade do 2º turno: não encontrado em nenhuma UF.**
@@ -319,7 +319,7 @@ Resumo dos resultados. O método e os limites estão em [reconferência de dezem
 | Portal de dados abertos | 1.465 recursos responderam; nenhuma exclusão encontrada; 0 divergência de voto com os BUs |
 | Lista de certificados revogados da AC DIVULGACAO, que assina os resultados (cópia de 06/11/2026 no Internet Archive) | assinatura válida, 0 revogados; a lista da autoridade raiz não foi obtida |
 
-- **Pacotes do 1º turno.** O Internet Archive guarda a versão de 07/10/2026 de 23 UFs. Ela está sendo comparada com a atual por nome, tamanho e CRC-32. Nas 22 UFs já conferidas, BUs, logs, RDVs e assinaturas são iguais. Em 22/10 entraram só as imagens do BU e, no MA, também o RDV da seção 07846/0074/0228 ([republicação do MA](ma-republicacao-2026.md)).
+- **Pacotes do 1º turno.** O Internet Archive guarda a versão de 07/10/2026 de 23 UFs. Ela foi comparada com a atual por nome, tamanho e CRC-32 em 22 UFs; a de SP não pôde ser lida. Nas 22, BUs, logs, RDVs e assinaturas são iguais. Em 22/10 entraram só as imagens do BU e, no MA, também o RDV da seção 07846/0074/0228 ([republicação do MA](ma-republicacao-2026.md)).
 - **Releitura completa por SHA-512.** Concluída nos dois turnos em 22/12/2026: os 1.996.828 arquivos das 28 UFs (998.414 por turno) são iguais aos do acervo de 05/11, sem nenhum ausente ou novo ([detalhes e comando](reconferencia-dezembro-2026.md#6-releitura-byte-a-byte-dos-boletins)).
 - **Limite.** Isso prova que os arquivos não mudaram depois da publicação. Não prova qual programa gerou cada boletim ([falhas de controle](falhas-de-controle-2026.md)).
 
@@ -400,4 +400,4 @@ Data de acesso de todas as fontes: 25/10/2026, salvo indicação.
 60. [oficial, não lido] TSE, "Eleições 2026: Teste de Confirmação começa nesta quarta (13) e valida melhorias nos sistemas eleitorais", maio de 2026: https://www.tse.jus.br/comunicacao/noticias/2026/Maio/eleicoes-2026-teste-de-confirmacao-comeca-nesta-quarta-13-e-valida-melhorias-nos-sistemas-eleitorais
 61. [terceiro, não lido] Jornal Opção, página do marcador "teste público de segurança": https://www.jornalopcao.com.br/assunto/teste-publico-de-seguranca/
 
-Documentos do próprio projeto citados: `docs/prorrogacao-votacao-2turno-2026.md`, `docs/confronto-fontes-externas.md`, `docs/roteiro-2turno-2026.md`, `data/parquet/2026/secoes_2026.parquet`, `data/parquet/2026/t2/software/resumo.json`.
+Documentos do próprio projeto citados: `docs/prorrogacao-votacao-2turno-2026.md`, `docs/confronto-fontes-externas.md`, `docs/roteiro-2turno-2026.md`, `data/parquet/2026/secoes_2026.parquet`.

@@ -46,6 +46,7 @@ import duckdb
 import pandas as pd
 
 from dataurnas.config import PARQUET_DIR
+from dataurnas.dashboard.components.formatting import fmt_int
 from dataurnas.dashboard.data2026 import CHAVE_SECAO, UF_NOMES, _legivel, _sql_list, base_dir
 
 logger = logging.getLogger("dataurnas.dashboard")
@@ -597,6 +598,21 @@ def arquivos_ausentes_2022(turno: int | None = None) -> int:
     return contar_divergencias(pasta, turno).get("arquivo_ausente_tse", 0)
 
 
+def resumo_conferencia_2022() -> str:
+    """One paragraph on the hash check of the 2022 files, made apart from the database ('' without the summary)."""
+    resumo = load_resumo(Path(PARQUET_DIR) / "2022" / "integridade")
+    t = resumo.get("totais")
+    if not t:
+        return ""
+    data = pd.to_datetime(resumo["gerado_em"]).strftime("%d/%m/%Y")
+    return (
+        f"Conferência feita à parte em {data}, em {fmt_int(t['secoes'])} seções dos dois turnos: "
+        f"{fmt_int(t['hash_confere'])} arquivos com hash igual ao assinado e {fmt_int(t['hash_diverge'])} diferentes. "
+        f"{fmt_int(arquivos_ausentes_2022())} arquivos assinados não estão no pacote de dados abertos do TSE e "
+        "não puderam ser conferidos."
+    )
+
+
 def contagens_2022(por_codigo: pd.DataFrame, f) -> dict[str, int]:
     """Totals per code for the 2022 reading groups, plus signed files the TSE did not publish.
 
@@ -724,7 +740,7 @@ def catalogo_csv(uf: str, cd_mun: str | None = None, zona: str | None = None,
     df = _consulta_arquivos(pasta, uf, cd_mun, zona, None, apenas_divergentes, limite)
     buf = io.StringIO()
     df.to_csv(buf, index=False, sep=";", quoting=csv.QUOTE_MINIMAL)
-    return ("" + buf.getvalue()).encode("utf-8")
+    return buf.getvalue().encode("utf-8-sig")
 
 
 def mascarar_hash(valor, inicio: int = 12, fim: int = 8) -> str:

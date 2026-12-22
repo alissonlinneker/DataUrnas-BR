@@ -7,7 +7,8 @@ from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_num, fmt_pct
-from dataurnas.dashboard.components.tables import show_df
+from dataurnas.dashboard.components.tables import TIPOS_URNA_LABEL, show_df
+from dataurnas.dashboard.reference import NOTA_BASE_13_22, NOTA_BASE_TOTAL, NOTA_TAXA_LOG
 
 
 def tab_reserva(store, f):
@@ -30,7 +31,7 @@ def tab_reserva(store, f):
             # Gráfico de barras comparativo
             fig = go.Figure()
             for _, row in comp_df.iterrows():
-                tipo = str(row["tipo"])
+                tipo = TIPOS_URNA_LABEL.get(row["tipo"], str(row["tipo"]))
                 fig.add_trace(go.Bar(
                     x=["Média Reboots", "Média Erros", "% Issues"],
                     y=[row["media_reboots"], row["media_erros"], row["pct_issues"]],
@@ -92,10 +93,10 @@ def tab_reserva(store, f):
             col4.metric("% em Reserva", f"{fmt_pct(a03['pct_reserva'], 1)}")
 
             if a03["a03_normal"] == 0:
-                st.success(
-                    "Todas as issues A03 (divergência votos log vs BU) ocorrem "
-                    "exclusivamente em seções reserva. Isso confirma que a divergência "
-                    "é causada pelo processo de contingência, e não por adulteração."
+                st.info(
+                    "Todas as ocorrências A03 (log com menos votos que o BU) estão em seções de reserva. A causa "
+                    "conhecida é a leitura parcial do log quando a urna é trocada: em 13 de 13 dessas seções "
+                    "conferidas com o leitor corrigido, o log completo coincide com o BU. As outras não foram conferidas."
                 )
             else:
                 st.warning(
@@ -114,10 +115,11 @@ def tab_reserva(store, f):
         vote_df = analysis.reserve_vote_pattern(store, f)
         if not vote_df.empty:
             show_df(vote_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_TOTAL)
 
             fig = go.Figure()
             for _, row in vote_df.iterrows():
-                tipo = str(row["tipo"])
+                tipo = TIPOS_URNA_LABEL.get(row["tipo"], str(row["tipo"]))
                 fig.add_trace(go.Bar(
                     x=["% Lula", "% Bolsonaro", "% Nulos", "% Brancos"],
                     y=[row["pct_lula"], row["pct_bolso"], row["pct_nulos"], row["pct_brancos"]],
@@ -212,16 +214,19 @@ def tab_substituicoes_erros(store, f):
         sub_vote_df = analysis.substitution_vs_result(store, f)
         if not sub_vote_df.empty:
             show_df(sub_vote_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
+            st.caption(NOTA_TAXA_LOG)
 
+            grupos = sub_vote_df["grupo"].str.replace("_", " ").str.capitalize()
             fig = go.Figure()
             fig.add_trace(go.Bar(
-                x=sub_vote_df["grupo"],
+                x=grupos,
                 y=sub_vote_df["pct_lula"],
                 name="Lula (%)",
                 marker_color=C_VERMILLION,
             ))
             fig.add_trace(go.Bar(
-                x=sub_vote_df["grupo"],
+                x=grupos,
                 y=sub_vote_df["pct_bolso"],
                 name="Bolsonaro (%)",
                 marker_color=C_BLUE,
@@ -297,10 +302,15 @@ def tab_substituicoes_erros(store, f):
                 f"{fmt_pct(worst['pct_com_erros'], 1)} com erros)."
             )
 
+            por_ano = err_df.sort_values("modelo_urna")
+            antiga, nova = por_ano.iloc[0], por_ano.iloc[-1]
+            comparacao = (
+                f"Média de erros na UE{antiga['modelo_urna']}, a mais antiga: {fmt_num(antiga['media_erros'], 2)}. "
+                f"Na UE{nova['modelo_urna']}, a mais nova: {fmt_num(nova['media_erros'], 2)}. "
+            ) if len(por_ano) > 1 else ""
             st.caption(
-                "Modelos mais antigos tendem a apresentar mais erros de log. "
-                "Isso pode refletir desgaste do hardware, mas não necessariamente "
-                "indica comprometimento dos votos."
+                f"{comparacao}Um erro no log é "
+                f"registro de operação (leitor biométrico, impressora) e não indica alteração de votos. {NOTA_TAXA_LOG}"
             )
         else:
             st.info("Sem dados de erros de log por modelo.")

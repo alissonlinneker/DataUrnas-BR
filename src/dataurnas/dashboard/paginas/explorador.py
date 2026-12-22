@@ -1,16 +1,24 @@
 """Explorador de seção e dados brutos paginados."""
 
+import unicodedata
+
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 
+from dataurnas.analyzer.timezones import get_tz_offset
 from dataurnas.dashboard.data2026 import municipio_rotulo
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_GREEN, C_ORANGE, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct
-from dataurnas.dashboard.components.tables import show_df
-from dataurnas.dashboard.reference import grupo_label
+from dataurnas.dashboard.components.tables import TIPOS_URNA_LABEL, show_df
+from dataurnas.dashboard.reference import CARGOS_SEM_NOME_NA_BASE, grupo_label
+
+
+def _ou_traco(valor) -> str:
+    """Text of a database value, or '-' when it is null (log not read)."""
+    return str(valor) if pd.notna(valor) else "-"
 
 
 def tab_drilldown(store, f):
@@ -112,13 +120,13 @@ def tab_drilldown(store, f):
     c1.metric("UF", str(info.get("uf", "-")).upper())
     c2.metric("Município", str(municipio_rotulo(info.get("municipio", "-"))))
     c3.metric("Zona / Seção", f"{info.get('zona', '-')} / {info.get('secao', '-')}")
-    c4.metric("Turno", f"{info.get('turno', '-')}o")
+    c4.metric("Turno", f"{info.get('turno', '-')}º")
 
     c5, c6, c7, c8 = st.columns(4)
     modelo = info.get("modelo_urna", "-")
     c5.metric("Modelo", f"UE{modelo}" if modelo and modelo != "-" else "-")
-    c6.metric("Tipo Urna", str(info.get("tipo_urna", "-")))
-    c7.metric("Software", str(info.get("versao_sw", "-")))
+    c6.metric("Tipo Urna", TIPOS_URNA_LABEL.get(info.get("tipo_urna"), _ou_traco(info.get("tipo_urna"))))
+    c7.metric("Software", _ou_traco(info.get("versao_sw")))
     c8.metric("Reserva", "Sim" if info.get("is_reserva") else "Não")
 
     c9, c10, c11, c12 = st.columns(4)
@@ -132,12 +140,11 @@ def tab_drilldown(store, f):
     c12.metric("Abstenção", f"{fmt_pct(pct_abs, 1)}" if pd.notna(pct_abs) else "-")
 
     c13, c14, c15, c16 = st.columns(4)
-    c13.metric("Hora Abertura", str(info.get("hora_abertura", "-")))
-    c14.metric("Hora Encerramento", str(info.get("hora_encerramento", "-")))
-    duracao = info.get("duracao_min")
-    c15.metric("Duração (min)", f"{duracao}" if pd.notna(duracao) else "-")
+    c13.metric("Hora Abertura", _ou_traco(info.get("hora_abertura")))
+    c14.metric("Hora Encerramento", _ou_traco(info.get("hora_encerramento")))
+    c15.metric("Duração (min)", _ou_traco(info.get("duracao_min")))
     reboots = info.get("reboots", 0)
-    c16.metric("Reboots", f"{reboots}")
+    c16.metric("Reboots", _ou_traco(reboots))
 
     # ---- Score de risco ----
     st.markdown("### Score de Risco")
@@ -192,7 +199,7 @@ def tab_drilldown(store, f):
     if not votos_df.empty:
         for cargo in votos_df["cargo"].unique():
             cargo_data = votos_df[votos_df["cargo"] == cargo].copy()
-            st.markdown(f"**{cargo}**")
+            st.markdown(f"**{CARGOS_SEM_NOME_NA_BASE.get(cargo, cargo)}**")
             display_cols = ["tipo_voto", "codigo_candidato", "partido", "quantidade"]
             available_cols = [c for c in display_cols if c in cargo_data.columns]
             show_df(
@@ -223,7 +230,7 @@ def tab_drilldown(store, f):
     hora_abertura = info.get("hora_abertura")
     hora_encerramento = info.get("hora_encerramento")
 
-    if hora_abertura and hora_encerramento and str(hora_abertura) != "None":
+    if pd.notna(hora_abertura) and pd.notna(hora_encerramento):
         try:
             def _parse_hora(h):
                 # Formato no banco: "02/10/2022 06:34:02" (data opcional)
@@ -248,34 +255,22 @@ def tab_drilldown(store, f):
                 name="Período de votação",
             ))
 
-            n_reboots = int(reboots) if pd.notna(reboots) else 0
-            if n_reboots > 0:
-                intervalo = (min_encerramento - min_abertura)
-                for i in range(min(n_reboots, 10)):
-                    pos = min_abertura + intervalo * (i + 1) / (n_reboots + 1)
-                    fig.add_trace(go.Scatter(
-                        x=[pos],
-                        y=["Votação"],
-                        mode="markers",
-                        marker=dict(size=14, color=C_VERMILLION, symbol="x"),
-                        name=f"Reboot {i + 1}" if i == 0 else None,
-                        showlegend=(i == 0),
-                    ))
+            # The machine records local time and the 2022 election followed Brasília time
+            fuso = 60 * get_tz_offset(info["uf"], info["municipio"])
+            fig.add_vline(x=480 + fuso, line_dash="dash", line_color=C_GREEN,
+                          annotation_text="Abertura oficial (8h de Brasília)")
+            fig.add_vline(x=1020 + fuso, line_dash="dash", line_color=C_ORANGE,
+                          annotation_text="Encerramento oficial (17h de Brasília)")
 
-            fig.add_vline(x=480, line_dash="dash", line_color=C_GREEN,
-                          annotation_text="8h (abertura oficial)")
-            fig.add_vline(x=1020, line_dash="dash", line_color=C_ORANGE,
-                          annotation_text="17h (encerramento oficial)")
-
-            tick_vals = list(range(360, 1260, 60))
+            tick_vals = list(range(360 + fuso, 1260 + fuso, 60))
             tick_text = [f"{v // 60}:{v % 60:02d}" for v in tick_vals]
 
             fig.update_layout(
                 xaxis=dict(
-                    title="Horário",
+                    title="Horário local da seção",
                     tickvals=tick_vals,
                     ticktext=tick_text,
-                    range=[360, 1260],
+                    range=[360 + fuso, 1260 + fuso],
                 ),
                 yaxis=dict(title=""),
                 height=240,
@@ -283,6 +278,9 @@ def tab_drilldown(store, f):
                 margin=dict(l=10, r=10, t=30, b=40),
             )
             show_chart(fig)
+            if pd.notna(reboots) and reboots > 0:
+                st.caption(f"Esta seção teve {fmt_int(reboots)} reinício(s) registrado(s) no log. A base não guarda "
+                           "o horário de cada um.")
         except Exception as e:
             show_error("Erro ao renderizar timeline", e)
     else:
@@ -325,11 +323,11 @@ def tab_dados_brutos_v2(store, f):
             SELECT DISTINCT s.municipio
             FROM secoes s
             WHERE {mun_query_where}
-            ORDER BY s.municipio
-            LIMIT 500
         """, mun_query_params)
 
-        mun_list = mun_options_df["municipio"].tolist() if not mun_options_df.empty else []
+        # The base has only the TSE code: sort by the name the reader sees (NFD puts "Á" next to "A")
+        mun_list = sorted(mun_options_df["municipio"].dropna(),
+                          key=lambda m: unicodedata.normalize("NFD", municipio_rotulo(m)))
         search_mun = st.selectbox(
             "Município",
             [""] + mun_list,
@@ -351,12 +349,13 @@ def tab_dados_brutos_v2(store, f):
     if search_mun:
         extra_where += " AND s.municipio = ?"
         extra_params.append(search_mun.strip())
-    if search_zona:
+    # Zone and section are stored with 4 digits ("0009")
+    if search_zona.strip():
         extra_where += " AND s.zona = ?"
-        extra_params.append(search_zona.strip())
-    if search_secao:
+        extra_params.append(search_zona.strip().zfill(4))
+    if search_secao.strip():
         extra_where += " AND s.secao = ?"
-        extra_params.append(search_secao.strip())
+        extra_params.append(search_secao.strip().zfill(4))
 
     # Contar total de resultados
     count_df = store.query_df(f"""

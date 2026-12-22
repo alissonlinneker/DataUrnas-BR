@@ -3390,7 +3390,7 @@
    "cn_novo_no_t2": 4355,
    "mesmo_cn_certificado_diferente_entre_turnos": 0,
    "lista_mesmo_cn_certificado_diferente": [],
-   "certificado_do_t1_em_outra_secao": 104,
+   "certificado_do_t1_em_outra_secao": 85,
    "lista_certificado_do_t1_em_outra_secao": [
     {
      "secao_id": "AC/01015/0002/0088",
@@ -3517,120 +3517,6 @@
      "cn": "UEAO02199511",
      "secao_t1": "se/32336/0021/0264",
      "tipo_urna": "secao"
-    },
-    {
-     "secao_id": "ZZ/29297/0001/0495",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/29777/0001/0127",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/29912/0001/0150",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/29580/0001/0096",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/39102/0001/0712",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/29564/0001/0091",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/29645/0001/0380",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/29270/0001/0003",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/99473/0001/1327",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/30597/0001/1182",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/30686/0001/0443",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/38962/0001/0558",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/30333/0001/0353",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/30430/0001/0384",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/99155/0001/1504",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/30295/0001/0348",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/30325/0001/0352",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/30546/0001/1764",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
-    },
-    {
-     "secao_id": "ZZ/99180/0001/1228",
-     "cn": "ueao01808076",
-     "secao_t1": "zz/29173/0001/0494",
-     "tipo_urna": "contingencia"
     },
     {
      "secao_id": "SP/70335/0187/0123",

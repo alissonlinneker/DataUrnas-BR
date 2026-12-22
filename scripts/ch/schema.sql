@@ -279,11 +279,15 @@ CREATE TABLE IF NOT EXISTS dataurnas.ref_secoes_2022
     versao_sw LowCardinality(String), fuso_offset Int8, emissao String,
     eleitores_aptos Int32, comparecimento Int32, comp_biometrico Int32,
     hora_abertura Nullable(DateTime('UTC')), hora_encerramento Nullable(DateTime('UTC')),
-    duracao_min Int32, reboots Int32, is_reserva Bool, n_issues Int32
+    duracao_min Nullable(Int32), reboots Nullable(Int32),  -- NULL: log not read
+    is_reserva Bool, n_issues Int32
 )
 ENGINE = MergeTree
 PARTITION BY turno
 ORDER BY (turno, uf, cd_mun, zona, secao);
+-- Tables created before 2026-12-22 have these columns as Int32 (no effect on the others).
+ALTER TABLE dataurnas.ref_secoes_2022
+    MODIFY COLUMN duracao_min Nullable(Int32), MODIFY COLUMN reboots Nullable(Int32);
 
 -- 2022: votos de Presidente por seção e turno.
 CREATE TABLE IF NOT EXISTS dataurnas.ref_votos_2022
@@ -299,13 +303,23 @@ ORDER BY (turno, uf, cd_mun, zona, secao, tipo_voto, numero);
 -- Views
 -- ---------------------------------------------------------------------------
 
--- Última versão de BU por seção: a de recebimento mais recente no TSE (empate:
--- a coletada por último). Só versões decodificadas sem erro.
+-- Versão de BU que vale em cada seção: a do pacote que o TSE totalizou; sem ele,
+-- a de recebimento mais recente no TSE (empate: a coletada por último). Só
+-- versões decodificadas sem erro.
+-- Same rule as escolher_hash (src/dataurnas/downloader/ele2026.py). The status
+-- comes from aux_versoes: bu_secao.st_hash keeps the status of the moment the BU
+-- was collected, usually before the TSE counted it.
 CREATE OR REPLACE VIEW dataurnas.v_bu_ultima AS
 SELECT *
 FROM dataurnas.bu_secao FINAL
 WHERE erro = ''
-ORDER BY uf, cd_mun, zona, secao, recebimento DESC NULLS LAST, coletado_em DESC
+ORDER BY uf, cd_mun, zona, secao,
+         startsWith(lower(st_hash), 'totalizad')
+         OR (uf, cd_mun, zona, secao, hash) IN (
+             SELECT uf, cd_mun, zona, secao, hash
+             FROM dataurnas.aux_versoes
+             WHERE startsWith(lower(st_hash), 'totalizad')) DESC,
+         recebimento DESC NULLS LAST, coletado_em DESC
 LIMIT 1 BY uf, cd_mun, zona, secao;
 
 -- Quantas versões de BU cada seção teve (útil para achar republicações).
@@ -321,6 +335,7 @@ WHERE erro = ''
 GROUP BY uf, cd_mun, zona, secao;
 
 -- Votos da última versão de BU, uma linha por seção (13 e 22 no 2º turno).
+-- LEFT JOIN: a section with turnout zero has no vote row and stays with zeros.
 CREATE OR REPLACE VIEW dataurnas.v_votos_t2_secao AS
 SELECT u.uf AS uf, u.cd_mun AS cd_mun, u.zona AS zona, u.secao AS secao,
        any(u.sha512) AS sha512_bu,
@@ -333,12 +348,13 @@ SELECT u.uf AS uf, u.cd_mun AS cd_mun, u.zona AS zona, u.secao AS secao,
        sumIf(v.votos, v.tipo_voto = 'nulo') AS nulos,
        sum(v.votos) AS total
 FROM dataurnas.v_bu_ultima AS u
-INNER JOIN (SELECT * FROM dataurnas.bu_votos FINAL) AS v
+LEFT JOIN (SELECT * FROM dataurnas.bu_votos FINAL) AS v
     ON v.uf = u.uf AND v.cd_mun = u.cd_mun AND v.zona = u.zona
    AND v.secao = u.secao AND v.sha512_bu = u.sha512
 GROUP BY u.uf, u.cd_mun, u.zona, u.secao;
 
 -- 1º turno de 2026 por seção, no mesmo formato.
+-- Only sections with a BU (status ok): merged and not installed ones have no votes of their own.
 CREATE OR REPLACE VIEW dataurnas.v_votos_t1_secao AS
 SELECT s.uf AS uf, s.cd_mun AS cd_mun, s.zona AS zona, s.secao AS secao,
        any(s.aptos) AS aptos, any(s.comparecimento) AS comparecimento,
@@ -350,11 +366,14 @@ SELECT s.uf AS uf, s.cd_mun AS cd_mun, s.zona AS zona, s.secao AS secao,
        sumIf(v.votos, v.tipo_voto = 'nulo') AS nulos,
        sum(v.votos) AS total
 FROM dataurnas.ref_secoes_2026_t1 AS s
-INNER JOIN dataurnas.ref_votos_2026_t1 AS v
+LEFT JOIN dataurnas.ref_votos_2026_t1 AS v
     ON v.uf = s.uf AND v.cd_mun = s.cd_mun AND v.zona = s.zona AND v.secao = s.secao
+WHERE s.status = 'ok'
 GROUP BY s.uf, s.cd_mun, s.zona, s.secao;
 
 -- Comparação 1º x 2º turno de 2026 por seção (líder 13 x 22 em cada turno).
+-- Only sections of both rounds: a LEFT JOIN would show a section without first
+-- round data as zero votes and a tie.
 CREATE OR REPLACE VIEW dataurnas.v_comparacao_t1_t2 AS
 SELECT t2.uf AS uf, t2.cd_mun AS cd_mun, t2.zona AS zona, t2.secao AS secao,
        t1.aptos AS aptos_t1, t2.aptos AS aptos_t2,
@@ -367,14 +386,14 @@ SELECT t2.uf AS uf, t2.cd_mun AS cd_mun, t2.zona AS zona, t2.secao AS secao,
        lider_t1 != lider_t2 AND lider_t1 != 'empate' AND lider_t2 != 'empate' AS virada,
        t1.hora_encerramento AS encerramento_t1, t2.hora_encerramento AS encerramento_t2
 FROM dataurnas.v_votos_t2_secao AS t2
-LEFT JOIN dataurnas.v_votos_t1_secao AS t1
+INNER JOIN dataurnas.v_votos_t1_secao AS t1
     ON t1.uf = t2.uf AND t1.cd_mun = t2.cd_mun AND t1.zona = t2.zona AND t1.secao = t2.secao;
 
 -- Versão mais recente dos totais de cada abrangência.
 CREATE OR REPLACE VIEW dataurnas.v_totais_ultima AS
 SELECT *
 FROM dataurnas.totais_versoes FINAL
-ORDER BY nivel, abr, idg DESC, coletado_em DESC
+ORDER BY nivel, abr, totalizado_em DESC, coletado_em DESC
 LIMIT 1 BY nivel, abr;
 
 -- Soma dos BUs (última versão) por município x último total oficial publicado.

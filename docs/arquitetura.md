@@ -44,6 +44,7 @@ flowchart LR
 
 | Módulo | Responsabilidade |
 |---|---|
+| `cli.py` | Comandos de terminal: `download`, `analyze`, `db` e `dashboard` |
 | `config.py` | URLs da API, diretórios, UFs, eleições conhecidas (2022, 2024, 2026) e limites de rede |
 | `models.py` | Modelos de domínio: seção, metadados de urna, BU, entradas de log, ocorrências e severidades |
 | `downloader/client.py` | Cliente HTTP assíncrono: limite de taxa, retry com backoff e jitter, `Retry-After`, escrita atômica |

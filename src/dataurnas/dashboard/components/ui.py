@@ -1,7 +1,8 @@
 """Identidade visual: CSS global, cabeçalho, rodapé, cartões e estados vazios.
 
-As cores de destaque têm contraste suficiente nos temas claro e escuro; os
-fundos usam transparência sobre a cor do tema para não fixar claro/escuro.
+As cores de destaque têm contraste suficiente no tema claro, que é o do painel
+(``base = "light"`` em .streamlit/config.toml, seja qual for o modo do sistema
+do visitante); os fundos usam transparência sobre a cor do tema.
 """
 
 from __future__ import annotations
@@ -29,7 +30,8 @@ CSS = """
   --du-border: rgba(128, 128, 128, 0.28);
   --du-surface: rgba(128, 128, 128, 0.07);
 }
-.block-container { padding-top: 2.2rem; padding-bottom: 2rem; max-width: 1400px; }
+/* The fixed Streamlit header is 60 px tall: less padding than that cuts the top badge */
+.block-container { padding-top: 4.5rem; padding-bottom: 2rem; max-width: 1400px; }
 h1, h2, h3 { letter-spacing: -0.01em; }
 
 /* Cabeçalho */
@@ -71,10 +73,6 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .du-badge.media { color: #7A6A00; background: rgba(240, 228, 66, 0.18); }
 .du-badge.informativa { color: #00639E; background: rgba(86, 180, 233, 0.16); }
 .du-badge.ok { color: #007A58; background: rgba(0, 158, 115, 0.14); }
-@media (prefers-color-scheme: dark) {
-  .du-badge.critica { color: #FF9E5E; } .du-badge.alta { color: #F5C04A; }
-  .du-badge.media { color: #F0E442; } .du-badge.informativa { color: #8FD0F5; } .du-badge.ok { color: #4FD1A5; }
-}
 
 /* Estado vazio */
 .du-empty { text-align: center; border: 1px dashed var(--du-border); border-radius: 16px; padding: 1.25rem; margin: 0.5rem 0 1rem 0; }
@@ -99,7 +97,7 @@ h1, h2, h3 { letter-spacing: -0.01em; }
   .du-hero img { max-height: 150px; }
 }
 @media (max-width: 640px) {
-  .block-container { padding-left: 0.85rem; padding-right: 0.85rem; padding-top: 1.2rem; }
+  .block-container { padding-left: 0.85rem; padding-right: 0.85rem; }
   .du-header img { width: 40px; height: 40px; }
   .du-header .du-title { font-size: 1.2rem; }
   .du-hero h1 { font-size: 1.35rem; }
@@ -110,6 +108,8 @@ h1, h2, h3 { letter-spacing: -0.01em; }
   /* Colunas de widgets passam a ocupar a linha inteira */
   [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
   [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: calc(50% - 0.5rem) !important; flex: 1 1 calc(50% - 0.5rem) !important; }
+  /* Half a phone screen hides the last columns of a table */
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:has([data-testid="stDataFrame"]) { min-width: 100% !important; flex: 1 1 100% !important; }
 }
 @media (max-width: 340px) {
   .du-kpis { grid-template-columns: 1fr; }

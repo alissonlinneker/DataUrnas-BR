@@ -9,12 +9,12 @@ Este estudo complementa [ordem de envio e viradas](ordem-de-envio-viradas-2022-2
 | Teste | O que mostrou |
 |---|---|
 | 1. Curva da diferença acumulada | No 2º turno de 2026 a diferença (13 menos 22) trocou de sinal 26 vezes; a última às 20h28min48s, com 51,9% das seções. O resultado ficou matematicamente definido às 21h09min37s, com 97,6% das seções: dali em diante, a vantagem de 4.037.860 votos era maior que todo o eleitorado das seções ainda não recebidas (4.037.511). |
-| 2. Swing por ordem de chegada | O swing (fatia do 13 no 2º turno menos a do 1º) não tem tendência ao longo da noite: inclinação de -0,002 ponto em todo o período, p = 0,66. Por décimo de chegada há desvios pequenos, de 0,04 a 0,07 ponto, com sinais alternados: o maior pesa 17 mil votos na margem de 4,43 milhões. Um placebo e 2022 mostram desvios do mesmo tipo, um pouco menores. Nada se concentra no momento da virada. |
+| 2. Swing por ordem de chegada | O swing (fatia do 13 no 2º turno menos a do 1º) quase não muda ao longo da noite, e o resultado depende do controle. Dentro do município não há tendência (-0,002 ponto em todo o período, p = 0,66). Dentro da zona, as últimas seções ficam 0,038 ponto acima das primeiras; dentro da UF, 0,063 ponto (p = 0,0005 nas duas). Por décimo de chegada, com controle de município, há desvios de 0,02 a 0,07 ponto, com sinais alternados: o maior pesa 17 mil votos na margem de 4,43 milhões. Um placebo e 2022 mostram desvios do mesmo tipo, menores (o placebo soma 2,7 vezes menos votos). Nada se concentra no momento da virada. |
 | 3. Regiões e curva contrafactual | Norte, Sul e Centro-Oeste chegaram primeiro; o Nordeste (69,4% no 13) chegou depois e o Sudeste por último. Se cada seção repetisse o voto do 1º turno mais o swing médio do seu estado, a curva seria praticamente a mesma: virada em 52,1% das seções (real, 51,9%), afastamento máximo de 51 mil votos entre as duas curvas. |
 | 4. Emissão do BU x recebimento | Atraso mediano de 3,4 horas, efeito da pausa da totalização durante a prorrogação até 19h. Como quase todos os BUs foram emitidos por volta das 17h, o atraso repete a ordem de chegada, e o swing por faixa de atraso mostra os mesmos desvios pequenos do teste 2 (no máximo 13 mil votos na margem). |
 | 5. Últimas seções a chegar | O último 1% (4.992 seções, de 21h11 a 23h21) concentra SP (2.450) e BA (1.152), mais capitais (39% contra 21%) e nenhuma urna de contingência. Deu 59,0% ao 13 e responde por 5,3% da margem. O swing dessas seções ficou 0,1 ponto **abaixo** do esperado no modelo por município, ou seja, menos favorável ao 13, e sem diferença no modelo por zona. |
 
-**Conclusão:** nada na ordem ou no horário de chegada indica injeção de votos. A virada da curva é explicada pela geografia da chegada e é reproduzida sem nenhum voto diferente do esperado (teste 3). O swing das seções que chegaram na hora da virada e no fim da noite não difere de forma relevante do esperado para o lugar e o voto do 1º turno. Há, sim, uma variação pequena do swing entre faixas de horário, maior em 2026 do que no placebo. Ela é da ordem de centésimos de ponto, troca de sinal e não chega a 1,5% da margem, mesmo somando todas as faixas em valor absoluto. Como esse teste não detecta adulteração do BU assinado, o que ele exclui é um padrão temporal de votos anômalos; a integridade do conteúdo dos BUs é tratada em [certificados e assinaturas](certificados-2turno-2026.md).
+**Conclusão:** nada na ordem ou no horário de chegada indica injeção de votos. A virada da curva é explicada pela geografia da chegada e é reproduzida sem nenhum voto diferente do esperado (teste 3). O swing das seções que chegaram na hora da virada e no fim da noite não difere de forma relevante do esperado para o lugar e o voto do 1º turno. Há, sim, uma variação pequena do swing entre faixas de horário, maior em 2026 do que no placebo. Ela é da ordem de centésimos de ponto, troca de sinal e, somando todas as faixas em valor absoluto, fica em 0,8% da margem com controle de zona, 1,3% com município e 2,1% com UF. Como esse teste não detecta adulteração do BU assinado, o que ele exclui é um padrão temporal de votos anômalos; a integridade do conteúdo dos BUs é tratada em [certificados e assinaturas](certificados-2turno-2026.md).
 
 ## Dados
 
@@ -89,12 +89,16 @@ Valores em pontos percentuais. O 1º décimo inclui o exterior, que chega desde 
 |---|---:|---:|---:|---:|---:|
 | 2026, município | 499.205 | -0,002 | 0,66 | 6 de 10 | 58.072 |
 | 2026, zona | 499.205 | +0,038 | 0,0005 | 4 de 10 | 34.230 |
+| 2026, UF | 499.205 | +0,063 | 0,0005 | 7 de 10 | 91.472 |
 | 2026, mesmas seções do placebo, município | 460.094 | -0,005 | 0,38 | 6 de 10 | 55.051 |
 | 2026, mesmas seções do placebo, zona | 460.094 | +0,035 | 0,0005 | 5 de 10 | 32.763 |
 | **Placebo** (swing de 2022 na ordem de 2026), município | 460.094 | -0,004 | 0,45 | 3 de 10 | 20.401 |
 | **Placebo**, zona | 460.094 | -0,018 | 0,0005 | 1 de 10 | 20.598 |
 | 2022 na ordem de emissão, município | 470.808 | -0,038 | 0,0005 | 3 de 10 | 25.169 |
 | 2022 na ordem de emissão, zona | 470.808 | -0,008 | 0,31 | 0 de 10 (o 3º com p = 0,05) | 13.697 |
+| 2022 na ordem de emissão, UF | 470.808 | -0,012 | 0,18 | 2 de 10 | 27.602 |
+
+**Correção de 22/12/2026.** As linhas de UF tinham sido calculadas e não estavam no texto. O controle por UF não separa capital de interior, então parte do desvio é geografia. Não há placebo para essa variante.
 
 Como ler:
 

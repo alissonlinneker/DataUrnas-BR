@@ -76,15 +76,24 @@ from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
+from coleta_comum import (  # noqa: E402
+    fechar_linha_cortada,
+    ler_jsonl,
+    prefixo_lote,
+    um_por_vez,
+)
 
 from dataurnas.analyzer import rdv_recontagem as R  # noqa: E402
 from dataurnas.config import ESTADOS, PARQUET_2026_DIR  # noqa: E402
@@ -182,6 +191,7 @@ class Divergencias:
     def __init__(self, path: Path):
         self.path = path
         self.n = 0
+        fechar_linha_cortada(path)
 
     def registrar(self, d: dict) -> None:
         d = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **d}
@@ -192,27 +202,6 @@ class Divergencias:
             os.fsync(fh.fileno())
         self.n += 1
         log.warning("DIVERGENCIA_RDV %s", linha)
-
-
-def prefixo_lote(parts: Path, agora: float) -> str:
-    """Prefixo aaaammddhhmmss do lote, sempre maior que o de qualquer parte já
-    gravada.
-
-    A consolidação fica com o lote de maior nome de cada seção. Se o relógio
-    ou o fuso do processo mudar entre execuções, a hora local pode sair menor
-    que a de lotes antigos e a seção refeita perderia para a versão velha;
-    nesse caso o prefixo passa a ser o maior existente + 1 s.
-    """
-    import datetime as dt
-
-    atual = time.strftime("%Y%m%d%H%M%S", time.localtime(agora))
-    existentes = [p.name.split("-")[1] for p in parts.glob("secoes-*.parquet")
-                  if len(p.name.split("-")) > 2 and p.name.split("-")[1].isdigit()]
-    maior = max(existentes, default="")
-    if len(maior) == 14 and maior >= atual:
-        prox = dt.datetime.strptime(maior, "%Y%m%d%H%M%S") + dt.timedelta(seconds=1)
-        return prox.strftime("%Y%m%d%H%M%S")
-    return atual
 
 
 class Writer:
@@ -380,7 +369,9 @@ async def resolver_aux(f: E.HttpFetcher, s: dict, p: Optional[dict] = None) -> O
     if not hashes:
         return None
     conj = [h for h in hashes if any(a.get("tp") == "rdv" for a in h.get("arq") or [])]
-    h = (conj or hashes)[-1]
+    # the package the TSE counted comes first, as in ele2026.escolher_hash
+    tot = [h for h in conj or hashes if str(h.get("st", "")).lower().startswith("totalizad")]
+    h = (tot or conj or hashes)[-1]
     arqs = {a["tp"]: (a["nm"], None) for a in h.get("arq") or []
             if isinstance(a, dict) and a.get("tp") in TIPOS}
     return {**s, "hash": h["hash"], "arquivos": arqs, "n_conjuntos": len(hashes)}
@@ -464,6 +455,7 @@ def ler_lista_secoes(path: Path) -> set[str]:
 
 
 def registrar_execucao(out: Path, evento: dict) -> None:
+    fechar_linha_cortada(out / "execucoes.jsonl")
     with open(out / "execucoes.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(evento, ensure_ascii=False) + "\n")
 
@@ -576,10 +568,10 @@ async def run(args: argparse.Namespace) -> int:
         dst = out / f"erros-{w.prefix}.txt"
         dst.write_text("\n".join(erros) + "\n", encoding="utf-8")
         log.warning("erros gravados em %s; rode de novo para refazer", dst.name)
-    if not args.sem_consolidar:
-        consolidar(out, Path(args.base_votos), Path(args.saida_auditoria),
-                   Path(args.auditoria_publicada), args.turno)
-    return 0 if not erros else 2
+    completo = args.sem_consolidar or consolidar(
+        out, Path(args.base_votos), Path(args.saida_auditoria), Path(args.auditoria_publicada),
+        args.turno, ufs)
+    return 0 if completo and not erros else 2
 
 
 # ---------------------------------------------------------------------------
@@ -616,11 +608,13 @@ def _copiar(con, sel: str, dst: Path) -> list[str]:
     return nomes
 
 
+@um_por_vez
 def consolidar(out: Path, base_votos: Optional[Path] = None,
                dst_auditoria: Optional[Path] = None,
-               auditoria_publicada: Optional[Path] = None, turno: int = 1) -> bool:
+               auditoria_publicada: Optional[Path] = None, turno: int = 1,
+               exigidas: Sequence[str] = TODAS_UFS) -> bool:
     """Junta as partes nos Parquet finais e grava resumo.json. Devolve True só
-    se as 28 UFs estiverem presentes e não houver erro pendente."""
+    se as UFs exigidas (padrão: as 28) estiverem presentes e sem erro pendente."""
     import duckdb
 
     p = contexto_turno(turno)
@@ -752,22 +746,14 @@ def consolidar(out: Path, base_votos: Optional[Path] = None,
         "SELECT max_votos_minuto, count(*) FROM tempo GROUP BY 1 ORDER BY 1")}
 
     divergencias = []
-    jp = out / "divergencias.jsonl"
-    if jp.exists():
-        vistos = set()
-        for ln in jp.read_text(encoding="utf-8").splitlines():
-            if ln.strip():
-                d = json.loads(ln)
-                k = (d.get("uf"), d.get("cd_mun"), d.get("zona"), d.get("secao"),
-                     d.get("categoria"), d.get("cargo"))
-                if k not in vistos:
-                    vistos.add(k)
-                    divergencias.append(d)
-    execucoes = []
-    ep = out / "execucoes.jsonl"
-    if ep.exists():
-        execucoes = [json.loads(ln) for ln in ep.read_text(encoding="utf-8").splitlines()
-                     if ln.strip()]
+    vistos = set()
+    for d in ler_jsonl(out / "divergencias.jsonl"):
+        k = (d.get("uf"), d.get("cd_mun"), d.get("zona"), d.get("secao"),
+             d.get("categoria"), d.get("cargo"))
+        if k not in vistos:
+            vistos.add(k)
+            divergencias.append(d)
+    execucoes = list(ler_jsonl(out / "execucoes.jsonl"))
     feitas = Writer(out, 1).done_keys()
     pendentes = set()
     for ep_ in out.glob("erros-*.txt"):
@@ -842,7 +828,8 @@ def consolidar(out: Path, base_votos: Optional[Path] = None,
     if pendentes or ufs_faltando:
         log.warning("incompleto: %d erros pendentes, UFs faltando: %s", len(pendentes),
                     ufs_faltando)
-    return not pendentes and not ufs_faltando
+    ruins = set(ufs_faltando) | {k.split("/")[0] for k in pendentes}
+    return not ruins & set(exigidas)
 
 
 def consolidar_auditoria(con, parts: Path, dst: Path, publicada: Optional[Path],

@@ -194,15 +194,13 @@ versão própria do GitHub.
 
 ## 8. Painel
 
-O painel já tem uma página para cada turno em `src/dataurnas/dashboard/pages/`:
+O painel já tem uma página para cada turno em `src/dataurnas/dashboard/paginas/`:
 `eleicoes_2026.py` (1º turno) e `eleicoes_2026_t2.py` (2º turno). As duas usam os
 carregadores de `src/dataurnas/dashboard/data2026.py`. Os dados do 1º turno ficam
 em `data/parquet/2026/` e os do 2º em `data/parquet/2026/t2/`.
 
 ## Pendências conhecidas
 
-- `scripts/ele2026/analisar_certificados.py` continua só no 1º turno (usa
-  `E.PLEITO` e a data 04/10/2026 para a validade dos certificados). O 2º turno é
-  feito por `scripts/ele2026/certificados_t2.py`.
-- `_PLEITO_DATAS` em `src/dataurnas/analyzer/batch.py` não lista o pleito 3221;
-  a coleta não depende disso, porque passa a data do turno explicitamente.
+Nenhuma conhecida. `scripts/ele2026/analisar_certificados.py` aceita os dois
+turnos, e a conferência completa do 2º foi feita por
+`scripts/ele2026/certificados_t2.py`.

@@ -27,7 +27,7 @@
   "log_comparecimento_bu": 125274487,
   "log_secoes_log_diverge": 9,
   "log_secoes_fora_sequencia": 0,
-  "log_secoes_voto_antes_8h": 153,
+  "log_secoes_voto_antes_8h": 0,
   "log_secoes_log_sa": 31
  },
  "por_uf": {
@@ -88,7 +88,7 @@
    "log_comparecimento_bu": 2234549,
    "log_secoes_log_diverge": 0,
    "log_secoes_fora_sequencia": 0,
-   "log_secoes_voto_antes_8h": 153,
+   "log_secoes_voto_antes_8h": 0,
    "log_secoes_log_sa": 0
   },
   "ap": {
@@ -729,7 +729,7 @@
   },
   "log_voto_antes_8h": {
    "grupo": 3,
-   "secoes": 153
+   "secoes": 0
   },
   "log_votos_diverge": {
    "grupo": 2,
@@ -803,12 +803,13 @@
   "recontagem_secoes.parquet",
   "log_tempo_secoes.parquet"
  ],
+ "correcao_fuso_2026_12_22": "Quatro municípios do Amazonas em UTC-5 (02496, 02755, 02917 e 98370, 153 seções) tinham sido lidos como UTC-4. Refeitos: fuso_offset, votos_antes_8h, votos_apos_17h, flags e as ocorrências A05 (de 88 para 0) e M02 (de 33 para 36). O bloco comparacao abaixo é o de 15/10/2026.",
  "auditoria_bu_log": {
   "secoes_log": 499207,
   "issues_por_codigo": {
    "A03": 2,
    "A04": 1015,
-   "A05": 88,
+   "A05": 0,
    "C06": 28255,
    "I01": 2902,
    "I02": 2693,
@@ -816,7 +817,7 @@
    "I04": 177616,
    "I05": 3794,
    "I06": 3064,
-   "M02": 33,
+   "M02": 36,
    "M03": 31,
    "M04": 563,
    "M05": 86,

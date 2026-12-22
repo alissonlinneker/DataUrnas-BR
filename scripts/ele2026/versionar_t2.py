@@ -17,7 +17,8 @@ bus
   (bu ou busa) e a assinatura (vota ou sa) baixados e guardados em bruto, com o
   SHA-512 e os votos de Presidente decodificados. Se a mesma seção aparecer
   com um segundo BU, os votos das duas versões são comparados e a diferença
-  vira alerta.
+  vira alerta. Um problema já alertado (arquivo removido, BU ilegível) fica
+  anotado no estado e não gera alerta de novo a cada ciclo.
 
 Saída em data/versoes/2026/t2/ (ignorada pelo git):
   totais/<abr>/<dg>_<hg>_<idg>.json.gz, totais/indice.jsonl (com _<sha256[:12]>
@@ -44,7 +45,7 @@ import signal
 import sys
 import time
 import zlib
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import BrokenExecutor, ProcessPoolExecutor
 from pathlib import Path
 from typing import Optional
 
@@ -52,9 +53,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
+from coleta_comum import fechar_linha_cortada, ler_jsonl  # noqa: E402
 
 from dataurnas.config import ESTADOS  # noqa: E402
 from dataurnas.downloader import ele2026 as E  # noqa: E402
@@ -91,6 +96,7 @@ def agora() -> str:
 class Alertas:
     def __init__(self, path: Path):
         self.path = path
+        fechar_linha_cortada(path)
 
     def registrar(self, tipo: str, **dados) -> None:
         reg = {"em": agora(), "tipo": tipo, **dados}
@@ -147,10 +153,9 @@ class Totais:
         self.indice = self.dir / "indice.jsonl"
         self.alertas = alertas
         self.ultimo: dict[str, tuple[str, dict]] = {}
-        if self.indice.exists():
-            for ln in self.indice.read_text(encoding="utf-8").splitlines():
-                r = json.loads(ln)
-                self.ultimo[r["abr"]] = (r["sha256"], r)
+        fechar_linha_cortada(self.indice)
+        for r in ler_jsonl(self.indice):
+            self.ultimo[r["abr"]] = (r["sha256"], r)
 
     async def coletar(self, abr: str) -> bool:
         body = await self.f.get(E.url_resultado(abr, eleicao=P["eleicao"],
@@ -216,13 +221,19 @@ class Totais:
                          n, r["dg"], r["hg"], r["st"], r["ts"], r["tv"], r["cand"])
             if intervalo_mun and time.time() - t_mun >= intervalo_mun:
                 if not muns:
-                    muns = await self.municipios()
-                    muns = [m for m in muns if m[:2] in ufs]
-                t0 = time.time()
-                n = await self.rodada(muns)
-                t_mun = time.time()
-                log.info("totais municipais: %d de %d com versão nova em %.0fs",
-                         n, len(muns), t_mun - t0)
+                    # an exception here would end the BU collector too: both run
+                    # in the same gather. The list is asked for again next cycle.
+                    try:
+                        muns = [m for m in await self.municipios() if m[:2] in ufs]
+                    except Exception as e:  # noqa: BLE001
+                        log.warning("lista de municípios indisponível (%r); "
+                                    "nova tentativa no próximo ciclo", e)
+                if muns:
+                    t0 = time.time()
+                    n = await self.rodada(muns)
+                    t_mun = time.time()
+                    log.info("totais municipais: %d de %d com versão nova em %.0fs",
+                             n, len(muns), t_mun - t0)
             try:
                 await asyncio.wait_for(parar.wait(), intervalo)
             except asyncio.TimeoutError:
@@ -253,16 +264,16 @@ class Estado:
         self.aux: dict[str, str] = {}
         self.bus: dict[str, dict[str, dict]] = {}
         # arquivos guardados por seção: (hash, nome) -> registro com tipo e MD5
+        # e, se já alertado, "removido" ou "etag_indisponivel"
         self.arqs: dict[str, dict[tuple[str, str], dict]] = {}
-        if path.exists():
-            for ln in path.read_text(encoding="utf-8").splitlines():
-                r = json.loads(ln)
-                if r["t"] == "aux":
-                    self.aux[r["k"]] = r["sha"]
-                elif r["t"] == "arq":
-                    self.arqs.setdefault(r["k"], {})[(r["hash"], r["nome"])] = r
-                else:
-                    self.bus.setdefault(r["k"], {})[r["hash"]] = r
+        fechar_linha_cortada(path)
+        for r in ler_jsonl(path):
+            if r["t"] == "aux":
+                self.aux[r["k"]] = r["sha"]
+            elif r["t"] == "arq":
+                self.arqs.setdefault(r["k"], {})[(r["hash"], r["nome"])] = r
+            else:
+                self.bus.setdefault(r["k"], {})[r["hash"]] = r
         self.fh = open(path, "a", encoding="utf-8")
 
     def gravar(self, r: dict) -> None:
@@ -295,10 +306,14 @@ class Bus:
         self._completar_md5()
         # seções com BU guardado e sem a assinatura (.vsc): o TSE publica a
         # assinatura minutos depois do BU, então ela é buscada de novo a cada ciclo
-        self.sem_vsc = {k for k in self.estado.bus
-                        if not any(r["tipo"] in ("vota", "sa")
-                                   for r in self.estado.arqs.get(k, {}).values())}
+        self.sem_vsc = {k for k, hs in self.estado.bus.items()
+                        if any(not self._tem_vsc(k, hv) for hv in hs)}
         log.info("seções com BU e sem assinatura guardada: %d", len(self.sem_vsc))
+
+    def _tem_vsc(self, key: str, hv: str) -> bool:
+        """True if the signature of package hv is already stored."""
+        return any(h == hv and r["tipo"] in ("vota", "sa")
+                   for (h, _nome), r in self.estado.arqs.get(key, {}).items())
 
     def _completar_md5(self) -> None:
         """Anota o MD5 dos arquivos gravados antes de o estado guardar o MD5."""
@@ -357,25 +372,47 @@ class Bus:
         return sha
 
     async def buscar_vsc(self, key: str, ident: dict, aux: dict) -> None:
-        """Busca a assinatura de pacotes cujo BU já está guardado."""
+        """Busca a assinatura de pacotes cujo BU já está guardado. A seção só sai
+        de sem_vsc quando todos eles tiverem a assinatura guardada."""
         uf, mun, zona, secao = ident["uf"], ident["cd_mun"], ident["zona"], ident["secao"]
+        falta = False
         for h in aux.get("hashes") or []:
             hv = h.get("hash")
-            if hv not in self.estado.bus.get(key, {}):
+            if hv not in self.estado.bus.get(key, {}) or self._tem_vsc(key, hv):
                 continue
             arqs = {a.get("tp", ""): a.get("nm", "") for a in h.get("arq") or []
                     if isinstance(a, dict)}
             tp = "vota" if "vota" in arqs else ("sa" if "sa" in arqs else None)
-            if not tp or (hv, arqs[tp]) in self.estado.arqs.get(key, {}):
+            raw = await self.f.get(E.url_arquivo(uf, mun, zona, secao, hv, arqs[tp],
+                                                 **URL)) if tp else None
+            if raw is None:   # not listed yet, or listed and still 404
+                falta = True
                 continue
-            raw = await self.f.get(E.url_arquivo(uf, mun, zona, secao, hv, arqs[tp], **URL))
-            if raw is None:
-                return
             self._guardar(ident, tp, raw, nome=arqs[tp], hash=hv, st_secao=aux.get("st"),
                           st_hash=h.get("st"), dt_recebimento=h.get("dr"),
                           hr_recebimento=h.get("hr"))
             self.cont["vsc_tardio"] = self.cont.get("vsc_tardio", 0) + 1
-        self.sem_vsc.discard(key)
+        if not falta:
+            self.sem_vsc.discard(key)
+
+    def _marcar(self, key: str, reg: dict, **campos) -> None:
+        """Rewrites the state of a stored file, so that a known problem is not
+        reported again in every cycle. A field set to None is removed."""
+        novo = {k: v for k, v in {**reg, **campos}.items() if v is not None}
+        self.estado.arqs[key][(reg["hash"], reg["nome"])] = novo
+        self.pend_estado.append(novo)
+
+    async def _decodificar(self, raw: bytes) -> tuple[Optional[int], Optional[list],
+                                                      Optional[str]]:
+        """(turnout, votes, error) of a BU. An unreadable BU is a result, with no
+        votes; a broken process pool is not, and is raised to be tried again."""
+        loop = asyncio.get_running_loop()
+        try:
+            return *await loop.run_in_executor(self.pool, votos_bu, raw), None
+        except BrokenExecutor:
+            raise
+        except Exception as e:  # noqa: BLE001
+            return None, None, repr(e)[:300]
 
     async def conferir(self, key: str, ident: dict) -> None:
         """Confere por HEAD (ETag = MD5) cada arquivo já guardado da seção.
@@ -386,9 +423,14 @@ class Bus:
             h = await self.f.head(url)
             if h is None:
                 self.cont["conferidos"] += 1
-                self.alertas.registrar("arquivo_removido", secao=key, hash=hv, nome=nome,
-                                       md5=reg["md5"])
+                if not reg.get("removido"):
+                    self.alertas.registrar("arquivo_removido", secao=key, hash=hv, nome=nome,
+                                           md5=reg["md5"])
+                    self._marcar(key, reg, removido=True)
                 continue
+            if reg.get("removido"):   # back on the server: a new removal alerts again
+                self._marcar(key, reg, removido=None)
+                reg = self.estado.arqs[key][(hv, nome)]
             etag = (h.get("etag") or "").strip('"')
             if not etag or "-" in etag:
                 self.cont["sem_md5"] = self.cont.get("sem_md5", 0) + 1
@@ -398,8 +440,10 @@ class Bus:
                 continue
             raw = await self.f.get(url)
             if raw is None:
-                self.alertas.registrar("arquivo_alterado_indisponivel", secao=key, hash=hv,
-                                       nome=nome, md5=reg["md5"], etag_novo=etag)
+                if reg.get("etag_indisponivel") != etag:
+                    self.alertas.registrar("arquivo_alterado_indisponivel", secao=key, hash=hv,
+                                           nome=nome, md5=reg["md5"], etag_novo=etag)
+                    self._marcar(key, reg, etag_indisponivel=etag)
                 continue
             if hashlib.md5(raw).hexdigest() == reg["md5"]:
                 continue
@@ -410,13 +454,15 @@ class Bus:
                      "md5_anterior": reg["md5"], "md5_novo": hashlib.md5(raw).hexdigest(),
                      "sha512_novo": sha, "last_modified": h.get("last-modified")}
             if reg["tipo"] in ("bu", "busa"):
-                loop = asyncio.get_running_loop()
-                comp, votos = await loop.run_in_executor(self.pool, votos_bu, raw)
+                comp, votos, erro = await self._decodificar(raw)
                 ant = self.estado.bus.get(key, {}).get(hv) or {}
                 dados["comparecimento"] = [ant.get("comparecimento"), comp]
-                dados["votos_iguais"] = ([list(x) for x in ant.get("votos", [])]
-                                         == [list(x) for x in votos])
-                dados["votos_anterior"], dados["votos_novo"] = ant.get("votos"), votos
+                ant_votos = ant.get("votos")
+                dados["votos_iguais"] = (None not in (ant_votos, votos) and
+                                         [list(x) for x in ant_votos] == [list(x) for x in votos])
+                dados["votos_anterior"], dados["votos_novo"] = ant_votos, votos
+                if erro:
+                    dados["erro_bu"] = erro
             self.alertas.registrar("arquivo_alterado", **dados)
 
     async def secao(self, s: dict) -> None:
@@ -462,17 +508,22 @@ class Bus:
                 continue
             sha_bu = self._guardar(ident, tp_bu, raw_bu, nome=arqs[tp_bu], **campos)
             tp_vsc = "vota" if "vota" in arqs else ("sa" if "sa" in arqs else None)
-            if tp_vsc:
-                raw_vsc = await self.f.get(E.url_arquivo(uf, mun, zona, secao, hv,
-                                                         arqs[tp_vsc], **URL))
-                if raw_vsc is not None:
-                    self._guardar(ident, tp_vsc, raw_vsc, nome=arqs[tp_vsc], **campos)
-                else:
-                    self.sem_vsc.add(key)
-            loop = asyncio.get_running_loop()
-            comp, votos = await loop.run_in_executor(self.pool, votos_bu, raw_bu)
+            # the signature may be listed only minutes after the BU, or be
+            # listed and still answer 404: in both cases it is asked for again
+            raw_vsc = await self.f.get(E.url_arquivo(uf, mun, zona, secao, hv, arqs[tp_vsc],
+                                                     **URL)) if tp_vsc else None
+            if raw_vsc is not None:
+                self._guardar(ident, tp_vsc, raw_vsc, nome=arqs[tp_vsc], **campos)
+            else:
+                self.sem_vsc.add(key)
+            comp, votos, erro = await self._decodificar(raw_bu)
             em = agora()
-            for tv, num, q in votos:
+            if erro:
+                # kept in the state like any other version: the bytes are stored
+                # and downloading them again would not change them
+                self.alertas.registrar("bu_ilegivel", secao=key, hash=hv, sha512=sha_bu,
+                                       erro=erro)
+            for tv, num, q in votos or []:
                 self.votos.append({"coletado_em": em, **ident, "hash": hv,
                                    "sha512_bu": sha_bu, "comparecimento": comp,
                                    "tipo_voto": tv, "numero": num, "votos": q})
@@ -483,7 +534,9 @@ class Bus:
                     continue
                 dados = {"secao": key, "hash_anterior": hv_ant, "hash_novo": hv,
                          "comparecimento": [ant["comparecimento"], comp]}
-                if [list(x) for x in ant["votos"]] != [list(x) for x in votos]:
+                if votos is None or ant["votos"] is None:
+                    self.alertas.registrar("bu_nova_versao_sem_comparar_votos", **dados)
+                elif [list(x) for x in ant["votos"]] != [list(x) for x in votos]:
                     self.alertas.registrar("bu_votos_diferentes", **dados,
                                            votos_anterior=ant["votos"], votos_novo=votos)
                 else:
@@ -505,15 +558,18 @@ class Bus:
         """Lista de seções da UF (-cs.json), guardada em cache: ela quase não muda
         e, com o TSE limitando por IP, não pode derrubar o ciclo."""
         cache = self.dir / "cs" / f"{uf}.json"
+        cs = None
         try:
             body = await self.f.get(E.url_secoes_uf(uf, **URL))
-        except RuntimeError as e:
+            cs = json.loads(body) if body else None   # invalid JSON never reaches the cache
+        except (RuntimeError, ValueError) as e:
             log.warning("lista de seções de %s indisponível (%r); usando cache", uf, e)
-            body = None
-        if body:
+        if cs:
             cache.parent.mkdir(exist_ok=True)
-            cache.write_bytes(body)
-            return json.loads(body)
+            tmp = cache.with_suffix(".tmp")
+            tmp.write_bytes(body)
+            tmp.replace(cache)
+            return cs
         return json.loads(cache.read_bytes()) if cache.exists() else None
 
     async def ciclo(self, ufs: list[str], concorrencia: int) -> None:

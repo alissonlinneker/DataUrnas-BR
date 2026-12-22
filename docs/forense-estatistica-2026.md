@@ -65,7 +65,7 @@ Observação sobre o controle: 644 seções do 1º turno de 2022 apareciam com c
 | 6 | Comparecimento acima do município com ganho concentrado | 13: 2 seções; 22: 5 | 13: 1; 22: 1 | raro nos dois anos; em 2026 favorece mais o 22 | baixa |
 | 6 | Inclinação da variação de fatia do 13 sobre o excesso de comparecimento | +0,025 | +0,057 | acoplamento comparecimento-voto menor em 2026 | nenhuma |
 
-Em poucas linhas: nenhuma das seis frentes mostra em 2026 um padrão agregado de fraude, e quase todas as medidas têm tamanho igual ou menor que em 2022. Três são maiores em 2026: seções no canto 95/95 (64 contra 31), zonas com resíduo aglomerado (48 contra 31) e ganho concentrado de comparecimento a favor do 22 (5 contra 1). As duas primeiras têm explicação nas frentes 1 e 3; a terceira são poucas seções, listadas para conferência. Os pontos que merecem conferência são locais e pequenos (seções listadas no fim), e aparecem nos dois sentidos políticos.
+Em poucas linhas: nenhuma das seis frentes mostra em 2026 um padrão agregado de fraude, e a maioria das medidas tem tamanho igual ou próximo ao de 2022. Várias são maiores em 2026. As que mais se afastam são três: seções no canto 95/95 (64 contra 31), zonas com resíduo aglomerado (48 contra 31) e ganho concentrado de comparecimento a favor do 22 (5 contra 1). Também subiram as seções com comparecimento de 95% ou mais, as variações de comparecimento de 10 pontos ou mais nos dois sentidos e os pares de resultados idênticos, em linha com o comparecimento mais alto e a disputa a dois. As duas primeiras têm explicação nas frentes 1 e 3; a terceira são poucas seções, listadas para conferência. Os pontos que merecem conferência são locais e pequenos (seções listadas no fim), e aparecem nos dois sentidos políticos.
 
 ## 1. Impressão digital eleitoral (Klimek et al., 2012)
 
@@ -82,15 +82,17 @@ Para cada seção com pelo menos 20 aptos: comparecimento = comparecimento ÷ ap
 | Fatia do 13 ≥ 95% | 1.275 | 2.470 | 849 | 1.746 |
 | Canto: comparecimento ≥ 95% e 13 ≥ 95% | 22 | 31 | 26 | 64 |
 | Canto: comparecimento ≥ 95% e 22 ≥ 95% | 0 | 2 | 1 | 2 |
-| Inclinação da fatia do 13 sobre o comparecimento, efeito fixo de município | -0,151 | -0,172 | -0,178 | -0,156 |
-| Correlação correspondente | -0,09 | -0,10 | -0,11 | -0,08 |
+| Inclinação da fatia do 13 sobre o comparecimento, efeito fixo de município | -0,151 | -0,172 | -0,204 | -0,156 |
+| Correlação correspondente | -0,09 | -0,10 | -0,12 | -0,08 |
 
 O que os números dizem:
 
 1. **Não há nuvem secundária nem massa no canto superior direito.** As quatro figuras têm uma só nuvem, com cauda contínua para fatias altas no Norte e Nordeste e nenhum acúmulo em (100%, 100%).
 2. **O canto 95/95 do 13 dobrou no 2º turno (31 para 64), mas acompanha o comparecimento.** Em 2026 há 2,75 vezes mais seções com comparecimento ≥ 95% no 2º turno (639 contra 232); a fração delas que também dá ≥ 95% ao 13 é menor em 2026 (10,0%) que em 2022 (13,4%). Das 64, 60 já davam ≥ 90% dos válidos ao 13 no 1º turno de 2026 e 28 já tinham comparecimento ≥ 95% no 1º turno; a variação mediana de comparecimento delas foi +1,75 ponto, igual à nacional (+1,85). São quase todas seções de aldeias e comunidades tradicionais (Benjamin Constant, São Paulo de Olivença e Itamarati no AM; Barra do Corda, Arame e Fernando Falcão no MA; Tocantinópolis e Goiatins no TO; Pesqueira em PE; Confresa e Gaúcha do Norte em MT; Uiramutã em RR; Porto Real do Colégio em AL; Rodelas na BA). A lista está em `impressao_digital_canto_95_95.csv`.
-3. **A inclinação dentro do município é negativa para o 13 nos quatro casos, com o mesmo tamanho.** Onde o comparecimento é mais alto dentro do mesmo município, a fatia do 13 é menor (padrão socioeconômico conhecido). Um enchimento de urna a favor do 13 empurraria essa inclinação para cima no 2º turno de 2026; ela ficou entre os valores de 2022.
-4. **Por UF, a variação da inclinação entre turnos é zero em média nos dois anos e um pouco mais dispersa em 2026.** A mudança da inclinação do 13 do 1º para o 2º turno teve média 0,00 e desvio 0,15 entre UFs em 2026, contra 0,00 e 0,10 em 2022. A maior mudança é uma queda, no AP, nos dois anos (-0,53 em 2026 e -0,33 em 2022). As maiores altas em 2026 foram BA (+0,18), MS (+0,17) e PI (+0,16); em 2022, PI (+0,19) e GO (+0,10). Em 2026 a inclinação do 2º turno é positiva em CE (+0,24), PI (+0,27), RR (+0,43), RO (+0,15) e AM (+0,12), mas essas UFs já tinham inclinação positiva do 13 no 1º turno de 2026 (CE +0,11, PI +0,11, RR +0,56, RO +0,19, AM +0,29), quando quem venceu foi o 22. A frente 6 mostra que, seção a seção, o aumento de comparecimento não veio acompanhado de ganho extra do 13.
+*Correção de 22/12/2026:* a coluna do 1º turno de 2026 trazia a inclinação do 22, que venceu aquele turno, com o sinal trocado (-0,178). Os valores são agora os do 13.
+
+3. **A inclinação dentro do município é negativa para o 13 nos quatro casos, com o mesmo tamanho.** Onde o comparecimento é mais alto dentro do mesmo município, a fatia do 13 é menor (padrão socioeconômico conhecido). Um enchimento de urna a favor do 13 empurraria essa inclinação para cima no 2º turno de 2026; ela ficou entre os valores de 2022. Entre os turnos, porém, a inclinação nacional subiu 0,048 em 2026 (de -0,204 para -0,156) e caiu 0,021 em 2022. O teste direto dessa mudança é o da frente 6, que não mostra ganho extra do 13 onde o comparecimento subiu.
+4. **Por UF, a variação da inclinação entre turnos é zero em média nos dois anos e um pouco mais dispersa em 2026.** A mudança da inclinação do 13 do 1º para o 2º turno teve média 0,00 e desvio 0,17 entre UFs em 2026, contra 0,00 e 0,10 em 2022. A maior mudança é uma queda, no AP, nos dois anos (-0,64 em 2026 e -0,33 em 2022). As maiores altas em 2026 foram BA (+0,20), MS (+0,19) e PI (+0,15); em 2022, PI (+0,19) e GO (+0,10). Em 2026 a inclinação do 2º turno é positiva em 14 UFs. As maiores, em RR (+0,43), PI (+0,27), CE (+0,24), RO (+0,15), TO (+0,14) e AM (+0,12). Nove das 14 já tinham inclinação positiva do 13 no 1º turno (CE +0,13, PI +0,12, RR +0,56, RO +0,22 e AM +0,34, entre elas), quando quem venceu foi o 22. Em cinco (BA, MA, PB, PE e RN) ela era negativa e passou a positiva; em 2022 isso ocorreu em três (CE, PI e RO). A frente 6 mostra que, seção a seção, o aumento de comparecimento não veio acompanhado de ganho extra do 13.
 
 ## 2. Dígitos: último dígito e 2º dígito de Benford (2BL)
 
@@ -261,7 +263,7 @@ Excesso de comparecimento = variação de comparecimento da seção entre os tur
 
 ## O que é anomalia e o que é ruído esperado
 
-**Sem anomalia (o padrão de 2026 é igual ou menor que o de 2022):**
+**Sem anomalia (o padrão de 2026 é igual, menor ou pouco maior que o de 2022):**
 
 - impressão digital (uma nuvem só, inclinação negativa para o 13 nos quatro conjuntos, canto 95/95 proporcional ao comparecimento);
 - último dígito (uniforme no país, nas UFs e nos modelos de urna);

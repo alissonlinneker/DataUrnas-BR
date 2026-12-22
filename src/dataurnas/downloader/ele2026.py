@@ -139,6 +139,9 @@ def url_aux(uf: str, mun: str, zona: str, secao: str,
 
 def url_arquivo(uf: str, mun: str, zona: str, secao: str, hash_val: str,
                 nome: str, pleito: str = PLEITO, ciclo: str = CICLO) -> str:
+    # the name comes from aux.json and also names the local file
+    if "/" in nome or "\\" in nome or nome.startswith("."):
+        raise ValueError(f"nome de arquivo inválido: {nome!r}")
     return f"{_secao_base(uf, mun, zona, secao, pleito, ciclo)}/{hash_val}/{nome}"
 
 
@@ -550,7 +553,7 @@ class HttpFetcher:
     async def _request(self, method: str, url: str):
         last: Optional[BaseException] = None
         for attempt in range(self.retries):
-            pause = 0.0
+            pause, blocked = 0.0, False
             try:
                 if self.limiter:
                     await self.limiter.acquire()
@@ -565,6 +568,7 @@ class HttpFetcher:
                     pause = min(60.0, max(ra, 2.0))
                     if self.limiter:
                         self.limiter.throttled(pause)
+                blocked = r.status_code in (403, 429)
                 if r.status_code in (429, 500, 502, 503, 504, 403):
                     raise self._httpx.HTTPStatusError(
                         f"HTTP {r.status_code}", request=r.request, response=r)
@@ -579,8 +583,11 @@ class HttpFetcher:
             except (self._httpx.HTTPError, OSError) as e:
                 last = e
                 self.stats["retry"] += 1
-                await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
-                                    + random.random())
+                # no wait after the last attempt, except when the server refuses us: there
+                # it is what slows the next URL down
+                if blocked or attempt < self.retries - 1:
+                    await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
+                                        + random.random())
         self.stats["fail"] += 1
         raise RuntimeError(f"falha após {self.retries} tentativas: {url}: {last!r}")
 

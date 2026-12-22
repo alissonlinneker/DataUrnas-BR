@@ -10,8 +10,8 @@ O vídeo mostra um gráfico Plotly (`go.Scatter(x=data2.index, y=data2['total'])
 ## Dados
 
 - **2022, 2º turno:** 470.834 seções com BU (`ref_secoes_2022`, `ref_votos_2022`). A ordem é a hora de emissão do BU convertida para Brasília (`emissao - fuso_offset`). O horário de recebimento pelo TSE em 2022 não está na base.
-- **2026, 2º turno:** 499.205 seções com BU (`v_votos_t2_secao`). A ordem é o horário de recebimento publicado no `aux.json` (`v_bu_ultima.recebimento`), que é a ordem real de chegada ao TSE.
-- **Código:** exportação em `scripts/ele2026/ordem_envio_ch.sql` e análise em `scripts/ele2026/ordem_envio.py` (rodada no London, saída em `data/parquet/2026/t2/ordem_envio/resultado.json`).
+- **2026, 2º turno:** 499.205 seções com BU (`v_votos_t2_secao`). A ordem é o horário de recebimento publicado no `aux.json` (`v_bu_ultima.recebimento`), que é a ordem publicada pelo TSE. Ela pode refletir a fila de processamento, e não a chegada física ([detalhes](chegada-bus-2026.md)). Abaixo, "ordem real" quer dizer a ordem publicada.
+- **Código:** exportação em `scripts/ele2026/ordem_envio_ch.sql` e análise em `scripts/ele2026/ordem_envio.py` (rodada no servidor de processamento, saída em `data/parquet/2026/t2/ordem_envio/resultado.json`).
 - **Medida:** "viradas" são as trocas de sinal de `acumulado_22 - acumulado_13`. Ordens aleatórias: 3.000 permutações completas. Ordens embaralhadas por janela: 1.000 permutações que só trocam seções que chegaram no mesmo segundo (ou minuto, ou janela de 10 ou 30 min) e mantêm a sequência das janelas.
 - **Empates:** o relógio só tem segundos. Em 2022 há 2.350 segundos distintos para 470.834 seções, e a seção típica divide o segundo com outras 1.435. Em 2026 são 8.049 segundos, e a típica divide com 104. A ordem dentro do mesmo segundo é desconhecida, então o desempate é por sorteio, com semente fixa.
 

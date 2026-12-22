@@ -43,12 +43,14 @@ Quem vota sem a digital tem de assinar o caderno. É o único registro em papel 
 | 105/247 | De 24 liberados sem digital, 18 assinaram e **6 não assinaram** |
 | 105/318 | Encontradas **4 assinaturas**. O boletim registra 36 liberados. O cartório ressalva que a contagem, sozinha, não confirma a correspondência |
 | 105/356 | De 5 liberados, 5 assinaram |
-| 106/321 | Para "alguns" liberados sem digital "não constam as devidas assinaturas" |
-| 106/325 | "A grande maioria dos 14" liberados não teve a assinatura colhida |
+| 106/321 | O cartório cita 29 liberados sem digital e diz que para "alguns" "não constam as devidas assinaturas". O boletim do 1º turno registra 25; 29 é o número do 2º |
+| 106/325 | O cartório diz que "a grande maioria dos 14" liberados não teve a assinatura colhida. O boletim do 1º turno registra 11; 14 é o número do 2º |
+
+**Ressalva (22/12/2026):** nas duas seções da zona 106, o número citado pelo cartório é o do 2º turno, embora a resposta trate do 1º. Pode ter havido mistura dos dois turnos, o que enfraquece essas duas linhas. Na 105/247, o cartório informou 24 e o boletim registra 25.
 
 - **A explicação dos cartórios:** erro dos mesários, filas e confusão sobre quem deveria assinar. Em várias seções, quem votou com digital assinou sem precisar.
 - **O problema de controle:** mais de um cartório escreveu que a contagem de assinaturas "não serve como um indicador de auditoria". Se o caderno não serve, essa liberação não tem controle fora da urna.
-- **O que não prova:** voto no lugar de outra pessoa. Nas cinco seções com faltas examinadas (estas quatro e a 101/724, de Jaboatão), o voto não pende para um lado só em relação às vizinhas do mesmo local. São poucas seções, escolhidas por já parecerem estranhas, e não representam o estado.
+- **O que não prova:** voto no lugar de outra pessoa. Nas cinco seções com faltas examinadas (estas quatro e a 101/724, de Jaboatão, em que há 104 assinaturas para 108 eleitores que deveriam assinar, pela soma do boletim), o voto não pende para um lado só em relação às vizinhas do mesmo local. São poucas seções, escolhidas por já parecerem estranhas, e não representam o estado.
 - **O que fecharia a questão:** conferência do caderno por amostra sorteada, em todos os estados.
 
 ## 6. Teste público de 2025: correções aceitas sem repetir o ataque
@@ -65,7 +67,7 @@ O TSE afirmou em 28/08/2026 que os investigadores "repetiram os procedimentos e 
 
 Entre 18/07 e 25/10, a AC URNA emitiu 60 certificados em 2022, 78 em 2024 e 53 em 2026, contando só urnas que votaram no 2º turno de 2026. O volume depois do vencimento não é maior que o de antes. O [contrato de manutenção](https://pncp.gov.br/app/contratos/00509018000113/2026/404) prevê troca de placa com novo número e revogação de certificados, o que combina com esse ritmo.
 
-A ligação urna a urna não está provada: o teste que fixamos antes não passou. O contrato obriga a registrar cada troca, portanto deve existir um chamado para cada uma das 54 urnas. Se existir, a emissão fica explicada. Se faltar, passa a ser indício a investigar.
+A ligação urna a urna não está provada. O contrato obriga a registrar cada troca, portanto deve existir um chamado para cada uma das 54 urnas. Se existir, a emissão fica explicada. Se faltar, passa a ser indício a investigar.
 
 ## O que pedir
 

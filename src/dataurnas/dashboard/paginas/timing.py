@@ -3,6 +3,7 @@
 import streamlit as st
 import plotly.graph_objects as go
 
+from dataurnas.dashboard.reference import NOTA_BASE_13_22
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_BLUE, C_VERMILLION, show_chart
 from dataurnas.dashboard.components.errors import show_error
@@ -65,6 +66,7 @@ def tab_timing(store, f):
         dvote_df = analysis.duration_vs_vote(store, f)
         if not dvote_df.empty:
             show_df(dvote_df, width="stretch", hide_index=True)
+            st.caption(NOTA_BASE_13_22)
 
             fig = go.Figure()
             fig.add_trace(go.Bar(

@@ -30,9 +30,11 @@ def _resolve_signed_file(data_dir: Path, filename) -> Path | None:
     if candidate.is_file():
         return candidate
 
-    # Fallback: arquivo baixado com prefixo/sufixo diferente do nome assinado
+    # Fallback: arquivo baixado com prefixo diferente do nome assinado. The end
+    # must be equal: "x.bu.part" (interrupted download) and "x.busa" are other
+    # files, and hashing them would accuse a file that was never read
     for entry in sorted(data_dir.iterdir()):
-        if entry.is_file() and name in entry.name:
+        if entry.is_file() and entry.name.endswith(name):
             return entry
     return None
 
@@ -274,6 +276,9 @@ def modelo_codigo_from_bytes(raw: bytes) -> Optional[int]:
 ALGORITMOS_ASSINATURA = {1: "rsa", 2: "ecdsa", 3: "cepesc", 4: "eddsa"}
 ALGORITMOS_HASH = {1: "sha1", 2: "sha256", 3: "sha384", 4: "sha512"}
 OID_ED521 = "1.3.6.1.4.1.44588.2.1"
+
+#: Reason given by verificar_vsc for a requested file that the .vsc does not list
+FORA_DA_LISTA = "ausente da lista de arquivos assinados"
 
 
 def _filhos(b: bytes, i: int, fim: int) -> list[tuple[int, int, int]]:
@@ -568,7 +573,7 @@ def verificar_vsc(raw: bytes, arquivos_verificar: set[str] | None = None) -> dic
         if nome in hs_sw:
             out["falhas"].append(f"{nome}: listado só na parte SW, sem assinatura verificável")
         else:
-            out["motivos"].append(f"{nome}: ausente da lista de arquivos assinados")
+            out["motivos"].append(f"{nome}: {FORA_DA_LISTA}")
     out["hashes"] = {**hs_sw, **hs_hw}
     alg_sw = sw["algoritmo_assinatura"]
     if alg_sw != "cepesc":

@@ -7,7 +7,7 @@ from dataurnas.dashboard import integridade2026 as ig
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_GREY, C_ORANGE, C_VERMILLION, SEVERITY_COLORS, show_chart
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct, severidade_label
-from dataurnas.dashboard.components.tables import show_df
+from dataurnas.dashboard.components.tables import show_df, show_top
 from dataurnas.dashboard.components.ui import grupos_resumo
 from dataurnas.dashboard.reference import (
     ANALISES_ESTATISTICAS,
@@ -151,7 +151,8 @@ def tab_inconsistencias(store, f):
     if not detail_df.empty:
         detail_df = detail_df.copy()
         detail_df.insert(1, "grupo", [grupo_label(c) for c in detail_df["codigo"]])
-        show_df(detail_df, width="stretch", height=400, hide_index=True)
+        show_top(detail_df, int(cod_df["total"].sum()),
+                 "ocorrências, a partir da severidade mais alta. Use os filtros da barra lateral para ver as outras")
     else:
         st.info("Nenhuma inconsistência encontrada para os filtros atuais.")
 
@@ -170,8 +171,8 @@ def tab_integridade(store, f):
         st.markdown(
             "Cada arquivo gerado pela urna eletrônica (BU, log, RDV) "
             "possui um hash **SHA-512** registrado no arquivo de assinatura "
-            "(`.vscmr`). Durante o processamento, o DataUrnas recalcula o "
-            "hash de cada arquivo baixado e compara com o hash original.\n\n"
+            "(`.vscmr`). A conferência recalcula o "
+            "hash de cada arquivo publicado e compara com o hash original.\n\n"
             "- **Hash SHA-512**: Função criptográfica que gera uma "
             "\"impressão digital\" única de 512 bits para cada arquivo. "
             "Qualquer alteração no conteúdo, por menor que seja, "
@@ -179,10 +180,13 @@ def tab_integridade(store, f):
             "- **Issue C01**: Indica que o hash recalculado NÃO corresponde "
             "ao hash original, sugerindo possível corrupção ou "
             "adulteração do arquivo.\n\n"
-            "- **Se não houver issues C01**: Todos os arquivos estão "
-            "íntegros: o conteúdo baixado é idêntico ao "
-            "gerado pela urna."
+            "- **Se a conferência foi feita e não há issues C01**: o conteúdo "
+            "dos arquivos conferidos é idêntico ao assinado pela urna. Um arquivo "
+            "que não foi publicado, ou que não pôde ser lido, não entra nessa conclusão."
         )
+    conferencia = ig.resumo_conferencia_2022()
+    if conferencia:
+        st.caption(conferencia)
 
     # Resumo
     sig = analysis.signature_integrity_summary(store, f)
@@ -191,22 +195,36 @@ def tab_integridade(store, f):
         st.warning("Nenhuma seção encontrada para os filtros selecionados.")
         return
 
-    col1, col2, col3, col4 = st.columns(4)
+    col1, col2, col3, col4, col5 = st.columns(5)
     col1.metric("Total de Seções", f"{fmt_int(sig['total_secoes'])}")
     col2.metric("Hash Válido", f"{fmt_int(sig['secoes_hash_ok'])}")
     col3.metric("Hash Inválido", f"{fmt_int(sig['secoes_hash_falha'])}")
-    col4.metric("% Íntegras", f"{fmt_pct(sig['pct_ok'], 2)}")
+    col4.metric("Não Verificadas", f"{fmt_int(sig['secoes_nao_verificadas'])}")
+    col5.metric("% Íntegras", f"{fmt_pct(sig['pct_ok'], 2)}")
+
+    if sig["pct_ok"] is not None:
+        st.caption(
+            "Contam os arquivos que o TSE publicou. Em 10 seções desta base, um arquivo assinado pela urna não está "
+            "no pacote do TSE e não pôde ser conferido."
+        )
 
     st.markdown("---")
 
-    if sig["secoes_hash_falha"] == 0:
+    if sig["pct_ok"] is None:
+        st.info(
+            "A verificação de hashes SHA-512 não foi executada na construção desta base: "
+            "não é possível afirmar que os arquivos estão íntegros."
+        )
+    elif sig["secoes_nao_verificadas"]:
+        st.info(f"{fmt_int(sig['secoes_nao_verificadas'])} seção(ões) não puderam ser verificadas (issue E01).")
+    if sig["pct_ok"] is not None and sig["secoes_hash_falha"] == 0:
         st.success(
-            "Todas as seções passaram na verificação de "
+            "Todas as seções verificadas passaram na conferência de "
             "integridade SHA-512. Nenhum arquivo apresentou hash inválido."
         )
-    else:
+    if sig["secoes_hash_falha"]:
         st.error(
-            f"{sig['secoes_hash_falha']} seção(ões) apresentaram "
+            f"{fmt_int(sig['secoes_hash_falha'])} seção(ões) apresentaram "
             f"hash SHA-512 inválido (issue C01). Isso indica possível "
             f"corrupção ou adulteração dos arquivos."
         )

@@ -2,6 +2,7 @@
 
 import importlib
 import pkgutil
+import re
 import sys
 from pathlib import Path
 
@@ -121,8 +122,10 @@ def test_totais_oficiais_2022_fecham():
         assert ref["votos_validos"] + ref["brancos"] + ref["nulos"] == ref["comparecimento"]
         votos = [c["votos"] for c in ref["candidatos"].values()]
         assert votos[0] - votos[1] == ref["diferenca_1_2"]
-    # In a runoff the valid votes are the two candidates
-    assert sum(c["votos"] for c in TSE_2022[2]["candidatos"].values()) == TSE_2022[2]["votos_validos"]
+        # Every candidate is listed, so the votes add up to the valid ones in both rounds
+        assert sum(votos) == ref["votos_validos"]
+        for c in ref["candidatos"].values():
+            assert c["pct"] == round(c["votos"] / ref["votos_validos"] * 100, 2)
     assert (TSE_2022[1]["comparecimento"] + TSE_2022[1]["abstencao"]
             == TSE_2022[2]["comparecimento"] + TSE_2022[2]["abstencao"])
 
@@ -136,6 +139,14 @@ def test_municipio_rotulo():
     df = pd.DataFrame({"municipio": ["71072"]})
     assert list(prepare_display(df)["municipio"]) == ["São Paulo (71072)"]
     assert list(df["municipio"]) == ["71072"]  # the cached frame is not changed
+
+
+@pytest.mark.parametrize("dtype", [object, "string"])  # pandas 3 reads text as a string dtype
+def test_severidade_traduzida_em_qualquer_tipo_de_texto(dtype):
+    from dataurnas.dashboard.components.tables import prepare_display
+
+    df = pd.DataFrame({"severidade": pd.Series(["critica", "media"], dtype=dtype)})
+    assert list(prepare_display(df)["severidade"]) == ["Crítica", "Média"]
 
 
 def test_descricao_i05_segue_limiar_real():
@@ -156,11 +167,32 @@ def _modulos(pacote: str) -> list[str]:
 
 @pytest.mark.parametrize(
     "modulo",
-    _modulos("dataurnas.dashboard.pages") + _modulos("dataurnas.dashboard.components")
+    _modulos("dataurnas.dashboard.paginas") + _modulos("dataurnas.dashboard.components")
     + ["dataurnas.dashboard.navigation", "dataurnas.dashboard.state", "dataurnas.dashboard.data2026"],
 )
 def test_importa_modulo(modulo):
     importlib.import_module(modulo)
+
+
+def test_css_segue_o_tema_claro_e_o_cabecalho_do_streamlit():
+    """The theme is always light, so the badges must not follow the visitor's system."""
+    from dataurnas.dashboard.components.ui import CSS
+
+    assert 'base = "light"' in (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8")
+    assert "prefers-color-scheme" not in CSS
+    # The header is 60 px tall and nothing below 4 rem clears it, at any width
+    assert re.findall(r"\.block-container \{[^}]*padding-top: ([\d.]+)rem", CSS) == ["4.5"]
+
+
+def test_tabelas_nao_mostram_nome_tecnico_de_coluna():
+    from dataurnas.dashboard.components.tables import _auto_config, prepare_display
+
+    df = pd.DataFrame({"tipo_urna": ["reservaEncerrandoSecao"], "pct_lula": [50.0], "media_min": [1],
+                       "z_density": [0.1], "secoes_com_substituicao": [3], "candidato": [2222]})
+    rotulos = {c: cfg["label"] for c, cfg in _auto_config(df, None).items()}
+    assert set(rotulos) == set(df.columns) and all(r and "_" not in r for r in rotulos.values())
+    assert _auto_config(df, None)["candidato"]["type_config"]["format"] == "%d"
+    assert prepare_display(df)["tipo_urna"].tolist() == ["Urna de reserva que encerrou a seção"]
 
 
 def test_assets_existem_e_geojson_tem_27_ufs():
@@ -171,3 +203,11 @@ def test_assets_existem_e_geojson_tem_27_ufs():
         assert conteudo.lstrip().startswith("<svg") and "<title" in conteudo
     siglas = {ft["properties"]["sigla"] for ft in brazil_geojson()["features"]}
     assert len(siglas) == 27 and {"SP", "DF", "AC"} <= siglas
+
+
+def test_pasta_das_paginas_nao_se_chama_pages():
+    """Streamlit serves a folder named "pages" next to the app by itself: right after a
+    restart, a first visit to /veredicto ran that file alone and showed a blank page."""
+    import dataurnas.dashboard
+
+    assert not list(Path(dataurnas.dashboard.__file__).parent.glob("pages/*.py"))

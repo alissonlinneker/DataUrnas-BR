@@ -19,6 +19,12 @@ from dataurnas.dashboard import integridade2026 as ig  # noqa: E402
 TRAVESSOES = (chr(0x2014), chr(0x2013))
 
 
+@pytest.fixture(autouse=True)
+def restaurar_modulo(monkeypatch):
+    """AppTest runs in this process: undo what its script replaces, or the next tests would see it."""
+    monkeypatch.setattr(ig, "integ_dir", ig.integ_dir)
+
+
 @pytest.fixture
 def pasta(tmp_path):
     return sint.gerar(tmp_path / "integridade")
@@ -106,7 +112,9 @@ def test_catalogo_csv_e_contagem(pasta):
     assert ig.contar_catalogo("sp", pasta=pasta) == 12
     assert ig.contar_catalogo("ac", apenas_divergentes=True, pasta=pasta) == 1
     assert ig.contar_catalogo("ac", cd_mun="01120", pasta=pasta) == 6
-    csv = ig.catalogo_csv("ac", apenas_divergentes=True, pasta=pasta).decode("utf-8-sig")
+    bruto = ig.catalogo_csv("ac", apenas_divergentes=True, pasta=pasta)
+    assert bruto.startswith(b"\xef\xbb\xbf")  # the mark Excel needs to read the accents
+    csv = bruto.decode("utf-8-sig")
     linhas = csv.strip().splitlines()
     assert linhas[0].startswith("uf;cd_mun;zona;secao;tipo")
     assert len(linhas) == 2 and ";bu;" in linhas[1]
@@ -143,7 +151,7 @@ def _script(pasta_dados: Path) -> str:
         f"sys.path.insert(0, {str(SRC)!r})\n"
         "from dataurnas.dashboard import integridade2026 as ig\n"
         f"ig.integ_dir = lambda base=None: Path({str(pasta_dados)!r})\n"
-        "from dataurnas.dashboard.pages import integridade_2026\n"
+        "from dataurnas.dashboard.paginas import integridade_2026\n"
         "integridade_2026.render()\n"
     )
 
@@ -180,6 +188,26 @@ def test_pagina_com_divergencia_e_consulta(pasta):
 
     at.button(key="integ_csv_preparar").click().run()
     _sem_erros(at)
+
+
+def test_pagina_avisa_o_certificado_de_autoridade_vencida(pasta):
+    """A valid signature is not a valid certificate: AC URNA expired before the election."""
+    at = AppTest.from_string(_script(pasta), default_timeout=120).run()
+    assert not [w.value for w in at.warning if "venceu em 18/07/2026" in w.value]  # synthetic issuer, in date
+
+    secoes = pd.read_parquet(pasta / "secoes.parquet")
+    do_ac = (secoes["uf"] == "ac") & secoes["cert_issuer"].notna()
+    secoes.loc[do_ac, "cert_issuer"] = "L=Brasilia,O=TSE,C=BR,CN=AC URNA"
+    secoes.to_parquet(pasta / "secoes.parquet")
+    at = AppTest.from_string(_script(pasta), default_timeout=120).run()
+    _sem_erros(at)
+    assert any("1º turno" in m.value and "Integridade dos arquivos" in m.value for m in at.markdown)
+    avisos = [w.value for w in at.warning if "venceu em 18/07/2026" in w.value]
+    assert len(avisos) == 1 and f"Em {do_ac.sum()} seções" in avisos[0]
+
+    for chave, valor in (("uf", "ac"), ("mun", "01007"), ("zona", "0009"), ("secao", "0002")):
+        at.selectbox(key=f"integ_{chave}").set_value(valor).run()
+    assert len([w.value for w in at.warning if "venceu em 18/07/2026" in w.value]) == 2
 
 
 def test_pagina_sem_divergencia_mostra_estado_vazio(tmp_path):

@@ -38,9 +38,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
+from coleta_comum import prefixo_lote, um_por_vez  # noqa: E402
 
 from dataurnas.config import ESTADOS  # noqa: E402
 from dataurnas.downloader import ele2026 as E  # noqa: E402
@@ -102,7 +106,7 @@ class Writer:
         self.votos: list[dict] = []
         self.keys: list[str] = []
         self.n_part = 0
-        self.prefix = time.strftime("%Y%m%d%H%M%S") + f"-{os.getpid()}"
+        self.prefix = prefixo_lote(self.parts, time.time()) + f"-{os.getpid()}"
 
     def done_keys(self) -> set[str]:
         if not self.ckpt.exists():
@@ -272,6 +276,7 @@ async def run(args: argparse.Namespace) -> int:
     return 0 if completo and not erros else 2
 
 
+@um_por_vez
 def consolidar(out: Path, exigidas: Sequence[str] = TODAS_UFS) -> bool:
     """Junta as partes em dois Parquet finais, mantendo o lote mais recente
     de cada seção (protege contra duplicatas de execuções interrompidas).

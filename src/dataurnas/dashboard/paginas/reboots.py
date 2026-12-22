@@ -3,7 +3,7 @@
 import streamlit as st
 import plotly.graph_objects as go
 
-from dataurnas.dashboard.reference import NOTA_LOG_2022
+from dataurnas.dashboard.reference import NOTA_LOG_2022, NOTA_TAXA_LOG
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import show_chart
 from dataurnas.dashboard.components.errors import show_error
@@ -55,7 +55,7 @@ def tab_reboots_impact(store, f):
 
             col1, col2 = st.columns(2)
             col1.metric("Chi-Quadrado", f"{fmt_num(chi2_val, 4)}")
-            col2.metric("P-Valor", f"{fmt_num(p_val, 4)}")
+            col2.metric("P-Valor", "< 0,0001" if p_val is not None and p_val < 1e-4 else fmt_num(p_val, 4))
 
             if p_val is None:
                 st.info(f"Resultado: {conclusion}")
@@ -74,6 +74,7 @@ def tab_reboots_impact(store, f):
         state_df = analysis.reboot_by_state(store, f)
         if not state_df.empty:
             show_df(state_df, width="stretch", hide_index=True)
+            st.caption(NOTA_TAXA_LOG)
         else:
             st.info("Sem dados por estado.")
     except Exception as e:

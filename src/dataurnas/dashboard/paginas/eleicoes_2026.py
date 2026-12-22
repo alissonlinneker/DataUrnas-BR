@@ -118,7 +118,7 @@ def render() -> None:
 def _grupos(res_uf: pd.DataFrame) -> None:
     """Três grupos de leitura, com os mesmos números da página de integridade (cache compartilhado)."""
     from dataurnas.dashboard import integridade2026 as ig
-    from dataurnas.dashboard.pages import integridade_2026 as pg
+    from dataurnas.dashboard.paginas import integridade_2026 as pg
 
     sig = ig.files_signature()
     t = ig.totais(pg._dados(sig).secoes, res_uf)
@@ -166,9 +166,10 @@ def _ranking(cand: pd.DataFrame) -> None:
         fig,
         height=max(320, 30 * len(df) + 80),
         caption=(
-            f"{lider['rotulo']} lidera com {fmt_pct(lider['pct_validos'])} dos válidos, "
-            f"{fmt_pp(lider['pct_validos'] - segundo['pct_validos'])} à frente de {segundo['rotulo']}. "
-            f"Situação: {lider['situacao']} / {segundo['situacao']}."
+            f"{lider['rotulo']} ficou à frente no 1º turno, com {fmt_pct(lider['pct_validos'])} dos válidos, "
+            f"{fmt_num(lider['pct_validos'] - segundo['pct_validos'], 2)} p.p. a mais que {segundo['rotulo']}. "
+            + ("Os dois foram ao 2º turno." if lider["situacao"] == segundo["situacao"] == "2º turno" else
+               f"Situação: {lider['situacao']} / {segundo['situacao']}.")
         ),
     )
     with st.expander("Tabela de candidatos"):
@@ -297,11 +298,12 @@ def _comparacao_2022(res_uf: pd.DataFrame) -> None:
     fig.update_layout(barmode="group", yaxis_title=f"{metrica} (%)", xaxis_title="UF")
     if m == "comparecimento":
         fig.update_yaxes(range=[max(0, comp[["comparecimento_pct_2022", "comparecimento_pct_2026"]].min().min() - 5), 100])
-    nac_22 = pct(t1["comparecimento_2022"].sum(), t1["eleitorado_2022"].sum())
-    nac_26 = pct(res_uf["comparecimento"].sum(), res_uf["eleitorado"].sum())
+    # ``comp`` has the states present in both years: the 2022 base does not cover the vote abroad
+    nac_22 = pct(comp["comparecimento_2022"].sum(), comp["eleitorado_2022"].sum())
+    nac_26 = pct(comp["comparecimento"].sum(), comp["eleitorado"].sum())
     show_chart(fig, height=400, caption=(
-        f"{metrica} por UF, ordenado pela variação. Comparecimento nacional: {fmt_pct(nac_22)} em 2022 "
-        f"e {fmt_pct(nac_26)} em 2026 ({fmt_pp(nac_26 - nac_22)}). "
+        f"{metrica} por UF, ordenado pela variação. Comparecimento no Brasil, sem o exterior: {fmt_pct(nac_22)} "
+        f"em 2022 e {fmt_pct(nac_26)} em 2026 ({fmt_pp(nac_26 - nac_22)}). "
         "2022 calculado a partir dos boletins de urna do 1º turno (Presidente)."
     ))
     with st.expander("Tabela comparativa"):

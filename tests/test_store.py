@@ -203,6 +203,14 @@ def test_clear_apaga_flag_de_hash(store, raw_tree):
     assert store.hashes_verificados() is None
 
 
+def test_incremental_sem_novidade_mantem_o_registro_de_hashes(store, raw_tree):
+    sp = raw_tree / "sp" / "71072" / "0001" / "0001"  # the only section without a log
+    make_log_7z(sp / "o00406-7107200010001.logjez", default_log_lines())
+    store.build_from_raw(raw_dir=raw_tree, verify_hashes=True)
+    store.build_incremental(raw_dir=raw_tree)  # nothing to compile
+    assert store.hashes_verificados() is True
+
+
 def test_incremental_misto_nao_conta_como_verificado(store, raw_tree):
     store.build_from_raw(raw_dir=raw_tree)  # base sem verificação
     store.build_incremental(raw_dir=raw_tree, verify_hashes=True)

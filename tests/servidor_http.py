@@ -23,6 +23,7 @@ class Servidor:
         self.ignora_range = False        # answer 200 with the whole body to a Range
         self.trocar_em = None            # (method, n): another ETag from that request on
         self.falhar_em: set = set()      # {(method, n)}: those requests answer 503
+        self.cortar_em: set = set()      # {(method, n)}: connection closed at half the body
         dono = self
 
         class H(http.server.BaseHTTPRequestHandler):
@@ -34,7 +35,8 @@ class Servidor:
                 if not self._contar():
                     return
                 m = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
-                if dono.ignora_range or self.headers.get("If-Range") not in (None, dono.etag):
+                if not m or dono.ignora_range or self.headers.get("If-Range") not in (
+                        None, dono.etag):
                     return self._enviar(200, dono.corpo)
                 n = len(dono.corpo)
                 ini = int(m[1]) if m[1] else max(0, n - int(m[2]))
@@ -60,6 +62,8 @@ class Servidor:
                 if faixa:
                     self.send_header("Content-Range", faixa)
                 self.end_headers()
+                if (self.command, dono.n[self.command]) in dono.cortar_em:
+                    dados = dados[:len(dados) // 2]
                 if corpo:
                     self.wfile.write(dados)
 

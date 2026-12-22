@@ -9,7 +9,7 @@ Ao participar, você concorda em seguir o [Código de Conduta](CODE_OF_CONDUCT.m
 - **Reprodutibilidade acima de tudo.** Toda conclusão precisa poder ser refeita a partir dos arquivos públicos do TSE e do código deste repositório.
 - **Neutralidade.** O projeto audita dados; ele não faz campanha nem comentário político. Issues, PRs e textos devem manter tom técnico.
 - **Indicador não é prova.** Uma ocorrência sinaliza algo a investigar. Descrições e documentação não devem apresentar indicadores como conclusões.
-- **Dados brutos não entram no git.** Os arquivos da urna ficam em `data/raw/` (ignorado). O repositório distribui apenas Parquet derivados.
+- **Dados brutos não entram no git.** Os arquivos da urna ficam em `data/raw/` (ignorado). O repositório distribui só dados derivados, os certificados públicos, as listas oficiais de hashes e poucas amostras para teste.
 
 ## Preparando o ambiente
 
