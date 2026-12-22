@@ -59,15 +59,25 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Optional
+from typing import Iterable, Optional
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+# at the end of the path: scripts/ele2026 has modules with the same names as these
+ELE2026 = str(ROOT / "scripts" / "ele2026")
+if ELE2026 not in sys.path:
+    sys.path.append(ELE2026)
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
+from coleta_comum import (  # noqa: E402
+    fechar_linha_cortada,
+    ler_jsonl,
+    prefixo_lote,
+    um_por_vez,
+)
 
 from dataurnas.config import ELECTIONS, ESTADOS, PARQUET_DIR  # noqa: E402
 from dataurnas.downloader import zip_remoto as Z  # noqa: E402
@@ -144,6 +154,7 @@ class Jsonl:
         self.prefixo = prefixo
         self.nivel = nivel
         self.n = 0
+        fechar_linha_cortada(path)
 
     def registrar(self, d: dict) -> None:
         d = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **d}
@@ -168,7 +179,7 @@ class Writer:
         self.secoes: list[dict] = []
         self.keys: list[str] = []
         self.n_part = 0
-        self.prefix = time.strftime("%Y%m%d%H%M%S") + f"-{os.getpid()}"
+        self.prefix = prefixo_lote(self.parts, time.time()) + f"-{os.getpid()}"
 
     def done_keys(self) -> set[str]:
         if not self.ckpt.exists():
@@ -449,6 +460,7 @@ async def ler_entradas(f: RangeFetcher, url: str, tamanho: int) -> list[Z.Entrad
 # ---------------------------------------------------------------------------
 
 def registrar_execucao(out: Path, evento: dict, nome: str = "execucoes.jsonl") -> None:
+    fechar_linha_cortada(out / nome)
     with open(out / nome, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(evento, ensure_ascii=False) + "\n")
 
@@ -684,14 +696,7 @@ def _escrever_catalogo(con, turno: int, uf: str, out: Path) -> list[Path]:
     return nomes
 
 
-def _ler_jsonl(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines()
-            if ln.strip()]
-
-
-def _dedup(regs: list[dict], campos: tuple) -> list[dict]:
+def _dedup(regs: Iterable[dict], campos: tuple) -> list[dict]:
     vistos, out = set(), []
     for d in regs:
         k = tuple(d.get(c) for c in campos)
@@ -701,6 +706,7 @@ def _dedup(regs: list[dict], campos: tuple) -> list[dict]:
     return out
 
 
+@um_por_vez
 def consolidar(out: Path, versao_catalogo: Optional[str] = None) -> Optional[dict]:
     """Junta as partes (lote mais recente de cada seção) e grava secoes.parquet,
     os catálogos por turno e UF, catalogo_manifest.json e resumo.json."""
@@ -791,16 +797,16 @@ def consolidar(out: Path, versao_catalogo: Optional[str] = None) -> Optional[dic
     por_tipo = {t: {"arquivos": int(n), "bytes": int(b or 0)} for t, n, b in con.execute(
         "SELECT tipo, count(*), sum(tamanho) FROM a GROUP BY 1 ORDER BY 1").fetchall()}
 
-    divergencias = _dedup(_ler_jsonl(out / "divergencias.jsonl"),
+    divergencias = _dedup(ler_jsonl(out / "divergencias.jsonl"),
                           ("secao_id", "arquivo", "categoria"))
     por_categoria = {c: sum(1 for d in divergencias if d.get("categoria") == c)
                      for c in I.CATEGORIAS_DIVERGENCIA}
-    ocorrencias = _dedup(_ler_jsonl(out / "ocorrencias_publicacao.jsonl"),
+    ocorrencias = _dedup(ler_jsonl(out / "ocorrencias_publicacao.jsonl"),
                          ("categoria", "turno", "uf", "secao_id", "arquivo"))
     ocorr_cat = {c: sum(1 for d in ocorrencias if d.get("categoria") == c)
                  for c in CATEGORIAS_OCORRENCIA}
     pacotes = {}
-    for p in _ler_jsonl(out / "pacotes.jsonl"):
+    for p in ler_jsonl(out / "pacotes.jsonl"):
         pacotes[p["url"]] = {k: p.get(k) for k in ("turno", "uf", "url", "tamanho",
                                                    "last_modified", "etag", "entradas",
                                                    "secoes", "fora_do_padrao",
@@ -868,7 +874,7 @@ def consolidar(out: Path, versao_catalogo: Optional[str] = None) -> Optional[dic
         "ocorrencias_por_categoria": ocorr_cat,
         "erros_pendentes": len(pendentes),
         "pacotes": sorted(pacotes.values(), key=lambda p: (p["turno"], p["uf"])),
-        "execucoes": _ler_jsonl(out / "execucoes.jsonl"),
+        "execucoes": list(ler_jsonl(out / "execucoes.jsonl")),
     }
     (out / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1),
                                      encoding="utf-8")

@@ -53,15 +53,24 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = str(ROOT / "src")
 if SRC not in sys.path:
     sys.path.insert(0, SRC)
+AQUI = str(Path(__file__).resolve().parent)
+if AQUI not in sys.path:
+    sys.path.append(AQUI)
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
+from coleta_comum import (  # noqa: E402
+    fechar_linha_cortada,
+    ler_jsonl,
+    prefixo_lote,
+    um_por_vez,
+)
 
 from dataurnas.analyzer import integrity as I  # noqa: E402
 from dataurnas.config import ESTADOS  # noqa: E402
@@ -150,6 +159,7 @@ class Divergencias:
     def __init__(self, path: Path):
         self.path = path
         self.n = 0
+        fechar_linha_cortada(path)
 
     def registrar(self, d: dict) -> None:
         d = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **d}
@@ -176,7 +186,7 @@ class Writer:
         self.secoes_log: list[dict] = []
         self.keys: list[str] = []
         self.n_part = 0
-        self.prefix = time.strftime("%Y%m%d%H%M%S") + f"-{os.getpid()}"
+        self.prefix = prefixo_lote(self.parts, time.time()) + f"-{os.getpid()}"
 
     def done_keys(self) -> set[str]:
         if not self.ckpt.exists():
@@ -313,6 +323,7 @@ async def processar_secao(f: E.HttpFetcher, pool: ProcessPoolExecutor, s: dict,
 
 def registrar_execucao(out: Path, evento: dict) -> None:
     """Uma linha JSON por evento (append: vários processos podem rodar juntos)."""
+    fechar_linha_cortada(out / "execucoes.jsonl")
     with open(out / "execucoes.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(evento, ensure_ascii=False) + "\n")
 
@@ -404,9 +415,9 @@ async def run(args: argparse.Namespace) -> int:
         dst = out / f"erros-{w.prefix}.txt"
         dst.write_text("\n".join(erros) + "\n", encoding="utf-8")
         log.warning("erros gravados em %s; rode de novo para refazer", dst.name)
-    if not args.sem_consolidar:
-        consolidar(out, Path(args.saida_auditoria), args.turno)
-    return 0 if not erros else 2
+    completo = args.sem_consolidar or consolidar(out, Path(args.saida_auditoria), args.turno,
+                                                 args.ufs)
+    return 0 if completo and not erros else 2
 
 
 def _escrever_uf(con, uf: str, out: Path) -> list[str]:
@@ -482,10 +493,12 @@ def consolidar_auditoria(con, out: Path, dst_dir: Path, prefixo_id: str = "1T/")
     return {"secoes_log": int(n_log), "issues_por_codigo": por_codigo}
 
 
-def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) -> bool:
+@um_por_vez
+def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1,
+               exigidas: Sequence[str] = TODAS_UFS) -> bool:
     """Junta as partes (mantendo o lote mais recente de cada seção) nos
-    Parquet finais e grava resumo.json. Devolve True só se as 28 UFs estiverem
-    presentes e não houver erro pendente."""
+    Parquet finais e grava resumo.json. Devolve True só se as UFs exigidas
+    (padrão: as 28) estiverem presentes e sem erro pendente."""
     import duckdb
 
     p = E.parametros_turno(turno)
@@ -562,25 +575,16 @@ def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) 
         "GROUP BY 1 ORDER BY 1").fetchall()}
 
     divergencias = []
-    jp = out / "divergencias.jsonl"
-    if jp.exists():
-        vistos = set()
-        for ln in jp.read_text(encoding="utf-8").splitlines():
-            if not ln.strip():
-                continue
-            d = json.loads(ln)
-            k = (d.get("uf"), d.get("cd_mun"), d.get("zona"), d.get("secao"),
-                 d.get("arquivo"), d.get("categoria"), d.get("token_tse"))
-            if k not in vistos:
-                vistos.add(k)
-                divergencias.append(d)
+    vistos = set()
+    for d in ler_jsonl(out / "divergencias.jsonl"):
+        k = (d.get("uf"), d.get("cd_mun"), d.get("zona"), d.get("secao"),
+             d.get("arquivo"), d.get("categoria"), d.get("token_tse"))
+        if k not in vistos:
+            vistos.add(k)
+            divergencias.append(d)
     por_categoria = {c: sum(1 for d in divergencias if d.get("categoria") == c)
                      for c in I.CATEGORIAS_DIVERGENCIA}
-    execucoes = []
-    ep = out / "execucoes.jsonl"
-    if ep.exists():
-        execucoes = [json.loads(ln) for ln in ep.read_text(encoding="utf-8").splitlines()
-                     if ln.strip()]
+    execucoes = list(ler_jsonl(out / "execucoes.jsonl"))
     # seções com erro em algum run que ainda não foram concluídas
     feitas = Writer(out, 1).done_keys()
     pendentes = set()
@@ -638,7 +642,8 @@ def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1) 
              "%d divergências", totais["secoes"], len(arquivos_parquet), len(divergencias))
     if erros_pend or ufs_faltando:
         log.warning("incompleto: %d erros pendentes, UFs faltando: %s", erros_pend, ufs_faltando)
-    return not erros_pend and not ufs_faltando
+    ruins = set(ufs_faltando) | {k.split("/")[0] for k in pendentes}
+    return not ruins & set(exigidas)
 
 
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
