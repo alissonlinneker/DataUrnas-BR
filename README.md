@@ -505,13 +505,13 @@ Resumo abaixo; a descrição completa, com fórmulas e critérios de cada verifi
 
 | Eixo | O que é verificado |
 |---|---|
-| Integridade (opcional) | SHA-512 de cada arquivo listado no arquivo de assinatura da urna (o que inclui o RDV e a imagem do BU) comparado com o hash assinado. Arquivo ausente ou ilegível vira E01 (não verificável), nunca C01. Não aplicada na base de 2022 distribuída. |
+| Integridade (opcional) | SHA-512 de cada arquivo listado no arquivo de assinatura da urna (o que inclui o RDV e a imagem do BU) comparado com o hash assinado. Arquivo ausente ou ilegível vira E01 (não verificável), nunca C01. Na base de 2022, aplicada à parte, sobre os pacotes de dados abertos. |
 | Consistência | Votos por cargo não excedem eleitores aptos nem o comparecimento; comparecimento igual entre cargos; eleitores aptos iguais entre as eleições registradas no mesmo BU. |
 | Log | Abertura e encerramento no horário legal, ajustado ao fuso da UF; reinícios durante a votação; erros, ajustes de hora, substituições; votos contados no log comparados ao BU. |
 | Estatística | Lei de Benford (1º e 2º dígito, qui-quadrado e V de Cramér), outliers por z-score nacional e por UF, nulos e brancos, biometria, duração da votação, comparação entre turnos. |
 | Reconciliação | Soma dos BUs por UF comparada com o total oficial do TSE (candidatos, brancos, nulos, comparecimento e número de seções). |
 
-O painel também calcula um **índice de confiança de 0 a 100**, média ponderada de sete componentes (integridade de hash, votos acima do eleitorado, Benford, impacto de reinícios, consistência entre turnos, concentração de outliers e biometria). Na base de 2022 distribuída, compilada antes da conferência de hashes, o componente de integridade aparece como "não verificado" até o banco ser recompilado com o registro da conferência feita à parte (nenhum hash divergente). O índice resume os indicadores do projeto; ele não substitui nem contesta a totalização oficial.
+O painel também calcula um **índice de confiança de 0 a 100**, média ponderada de sete componentes (integridade de hash, votos acima do eleitorado, Benford, impacto de reinícios, consistência entre turnos, concentração de outliers e biometria). A base de 2022 distribuída traz o registro da conferência feita à parte (944.051 seções, nenhum hash divergente). O índice resume os indicadores do projeto; ele não substitui nem contesta a totalização oficial.
 
 ### Fusos horários
 
@@ -605,7 +605,7 @@ Esses arquivos não alcançam uma manipulação feita dentro da urna antes da as
 
 ## Painel interativo
 
-O painel é uma aplicação Streamlit com várias páginas. A página inicial, **Presidente 2º turno**, apresenta o resultado do 2º turno, com mapa por UF, comparecimento e a integridade dos arquivos:
+O painel é uma aplicação Streamlit com várias páginas. A página inicial, **Presidente 2º turno**, apresenta o resultado do 2º turno, com mapa por UF, comparecimento e a conferência da soma dos boletins:
 
 <table>
   <tr>
