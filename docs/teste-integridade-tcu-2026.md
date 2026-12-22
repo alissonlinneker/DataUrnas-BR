@@ -12,6 +12,10 @@ O teste funciona assim: urnas sorteadas ou escolhidas recebem votos de cédulas 
 4. **Nenhum relatório atribui divergência a defeito ou adulteração da urna.** Também não há menção a certificado vencido, assinatura ou hash divergente.
 5. **Corrigimos um ponto nosso.** Dissemos que uma rotina ativada depois das 17h não seria vista no teste. Isso estava forte demais: várias urnas do teste fecharam bem depois das 17h.
 
+## Quantas urnas foram testadas
+
+A soma do campo "Urnas" dos 27 relatórios do 2º turno dá **648 urnas: 597 sem biometria e 51 com biometria**. No 1º turno, três relatórios trazem esse campo com erro de preenchimento aparente. O do Piauí diz 2 sem e 18 com biometria, mas a relação de urnas do próprio relatório mostra 18 sem e 2 com. Os de Roraima e de São Paulo dizem 2 sem biometria, contra 19 e 30 no 2º turno.
+
 ## As quatro divergências sem explicação concluída
 
 | Seção | Turno | O que o relatório registra |
