@@ -160,11 +160,11 @@ Seções do Brasil com 50 aptos ou mais no 2º turno:
 | Variação do comparecimento (1º para 2º turno) | 2026 | 2022 |
 |---|---:|---:|
 | Queda de 30 pontos ou mais | 42 | 18 |
-| Queda de 20 pontos ou mais | 283 | 202 |
+| Queda de 20 pontos ou mais | 288 | 203 |
 | Alta de 20 pontos ou mais | 8 | 6 |
 | Alta de 30 pontos ou mais | 0 | 3 |
 
-Há mais quedas fortes que em 2022: 42 contra 18 de 30 pontos ou mais, e 283 contra 202 de 20 pontos ou mais. Até 21/12/2026 este texto dizia o contrário (300 e 688 em 2022), porque os aptos de 2022 não somavam os eleitores em trânsito e o comparecimento do 1º turno daquele ano saía inflado nessas seções. As 42 quedas de 30 pontos ou mais estão concentradas em municípios ribeirinhos e de acesso difícil: AC (Marechal Thaumaturgo, Porto Walter, Sena Madureira, Jordão, Tarauacá, Cruzeiro do Sul, Mâncio Lima), AP (Itaubal, Cutias, Pracuúba, Mazagão, Macapá), RR (Rorainópolis, Normandia, Caracaraí) e AM (Novo Airão). Explicável por transporte e clima. Dois casos fogem do padrão e entram como **a esclarecer, baixa prioridade**:
+Há mais quedas fortes que em 2022: 42 contra 18 de 30 pontos ou mais, e 288 contra 203 de 20 pontos ou mais (a conta anterior, 283 e 202, perdia casos de exatamente 20 pontos por arredondamento). Até 21/12/2026 este texto dizia o contrário (300 e 688 em 2022), porque os aptos de 2022 não somavam os eleitores em trânsito e o comparecimento do 1º turno daquele ano saía inflado nessas seções. As 42 quedas de 30 pontos ou mais estão concentradas em municípios ribeirinhos e de acesso difícil: AC (Marechal Thaumaturgo, Porto Walter, Sena Madureira, Jordão, Tarauacá, Cruzeiro do Sul, Mâncio Lima), AP (Itaubal, Cutias, Pracuúba, Mazagão, Macapá), RR (Rorainópolis, Normandia, Caracaraí) e AM (Novo Airão). Explicável por transporte e clima. Dois casos fogem do padrão e entram como **a esclarecer, baixa prioridade**:
 
 - PR Inácio Martins (75990) 0034/0133: 170 de 215 no 1º turno, **18 de 215 (8,4%)** no 2º, com abertura às 10:05. Na mesma zona, as seções 0014, 0117 e 0189 abriram entre 10:02 e 10:49 e a 0182 às 10:58; a 0117 caiu de 83,7% para 51,7%. Compatível com o problema de chuva e falta de energia que a campanha do 22 relatou no PR (ver [prorrogação](prorrogacao-votacao-2turno-2026.md)), mas o BU não diz a causa.
 - RJ Mangaratiba (58513) 0054/0140: 89 de 131 no 1º turno, **18 de 131 (13,7%)** no 2º, com abertura normal às 8h; a 0054/0126 caiu de 78,2% para 45,4%.
