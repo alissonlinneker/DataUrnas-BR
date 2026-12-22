@@ -523,8 +523,8 @@ def cobertura_2022() -> str:
             corpo.append(text(x + w / 2, y + 36, rot, size=11, weight=700,
                               fill=NAVY if claro else "#FFFFFF", anchor="middle"))
         x += w
-    corpo.append(text(32, y + 70, "Software de votação 8.26.0.0 (Onça-pintada) em todas as seções",
-                      size=12.5, fill=MUTED))
+    corpo.append(text(32, y + 70, "Software de votação 8.26.0.0 (Onça-pintada) em 941.986 de "
+                      "941.987 seções; uma sem versão registrada", size=12.5, fill=MUTED))
 
     # Severidade
     y = 444
@@ -874,7 +874,8 @@ def integridade_t2() -> str:
 # ----------------------------------------------------------------------
 # g) Veredicto da auditoria (resumo de docs/veredicto-auditoria-2026.md)
 # ----------------------------------------------------------------------
-# Short labels for the 27 checks of the verdict table; keep in sync with the document.
+# Short labels for the checks of the verdict table; keep in sync with the document.
+# tests/test_ilustracoes.py compares the two counts.
 VERIFICADO = [
     ("Coleta versionada, 8 voltas de reconferência", "0 arquivos alterados ou removidos"),
     ("Assinatura digital de todos os arquivos", "5.487.289 válidas, 0 inválidas"),
@@ -885,30 +886,36 @@ VERIFICADO = [
     ("Log eleitor a eleitor x BU", "votos no log = comparecimento em 2.997 seções"),
     ("Encerramento tardio e margem", "sem os 34.747 votos pós-17h: margem de 4.395.444"),
     ("BUs emitidos mais de 1 h após o encerramento", "368 seções; 0 votos depois do fim"),
-    ("Viradas por seção do 1º para o 2º turno", "31.341 observadas x 32.604 esperadas"),
+    ("Viradas por seção do 1º para o 2º turno", "31.341 observadas x 32.604 previstas (4% a menos)"),
     ("Estatística forense com 2022 como controle", "nenhum padrão típico de fraude"),
     ("Modelo de urna, troca e contingência", "maior pior caso: 477.208 votos (10,8% da margem)"),
     ("Biometria do 1º x 2º turno", "variações de décimos de ponto, sem relação com o voto"),
     ("Cargas x logs de preparação (GEDAI)", "99,83% conferem; 862 cargas sem log"),
-    ("Linha do tempo de emissão e totalização", "388.431 seções; nenhum BU posterior ao total"),
+    ("Linha do tempo de emissão e totalização", "0 BU após o município completo; 7 e 48 após a própria soma"),
     ("Dados abertos x BU", "0 divergências de voto"),
     ("Hashes lacrados x programas nos logs", "todos os de inicialização estão na lista"),
     ("Assinatura JWS dos resultados divulgados", "11.572 válidas, 0 inválidas"),
-    ("Alegações externas sobre viradas", "explicadas pela ordem geográfica de chegada"),
+    ("Alegações externas sobre viradas", "explicadas pela ordem e pelo desempate da lista"),
     ("Pacote oficial do 2º turno x noite da eleição", "998.356 arquivos idênticos ao guardado"),
     ("Imagem do BU e log x BU, pacote completo", "votos iguais nas 499.207 seções por turno"),
     ("Ordem e horário de chegada dos BUs", "nenhum sinal de injeção; segue a geografia"),
-    ("Plausibilidade da virada", "chance perto de 50% pela margem do 1º turno"),
+    ("Plausibilidade da virada", "chance de 30% a 48% pela margem do 1º turno"),
     ("Zerésima em todas as urnas", "nenhum voto antes da zerésima em 998.354 logs"),
     ("Coerência entre cargos no mesmo BU", "0 BUs com cargos incoerentes em 787.986"),
     ("Últimas seções do 1º turno (PR, 07/10)", "já somadas em 05/10; 07/10 é reenvio"),
     ("Horário de encerramento x voto", "sem efeito dentro do mesmo local de votação"),
+    ("Recontagem com um segundo leitor", "0 diferença de voto para presidente em 998.414 BUs"),
+    ("Totais oficiais baixados de novo em 19/12", "23.144 arquivos iguais aos de outubro"),
+    ("Pacotes do 1º turno: 07/10 x versão atual", "BUs, logs e assinaturas iguais em 22 UFs"),
+    ("Logs das seções assinadas com atraso", "184 seções; 0 voto depois da emissão"),
+    ("Relatórios do Teste de Integridade (TCU)", "divergência em ao menos 120 urnas; 4 sem conclusão"),
+    ("Cenários de inversão do resultado", "programa adulterado na origem não pode ser descartado"),
 ]
 NAO_VERIFICAVEL = [
     ("Qual software rodou em cada urna",
      "a ligação com a lista lacrada só é feita por amostragem, com relatórios não publicados"),
     ("Adulteração idêntica em todas as urnas",
-     "não deixa diferença entre grupos; depende do Teste de Integridade (relatórios não analisados aqui)"),
+     "não deixa diferença entre grupos; relatórios do Teste de Integridade lidos, arquivos das urnas vedados"),
     ("O que aconteceu na seção fora do arquivo",
      "por exemplo, a demora de uma mesa para emitir o BU: está nas atas, não nos arquivos"),
 ]
@@ -954,16 +961,17 @@ def veredicto() -> str:
     y += 10
     corpo.append(rect(32, y, W - 64, 40, SOFT, rx=10))
     corpo.append(text(48, y + 25, "13 pontos de transparência e registro pedem esclarecimento do "
-                      "TSE; nenhum deles altera a contagem.", size=13, fill=INK))
+                      "TSE; em nenhum encontramos efeito na contagem.", size=13, fill=INK))
     h = int(y + 40 + 76)
     titulo = "Veredicto da auditoria: eleição presidencial de 2026"
-    subt = "33 verificações sobre os arquivos públicos dos dois turnos; método e números em docs/"
+    subt = (f"{len(VERIFICADO)} verificações sobre os arquivos públicos dos dois turnos; método e "
+            "números em docs/")
     desc = ("Infográfico do veredicto: nenhuma evidência de manipulação, de contagem errada ou de "
             "dado impossível nos arquivos públicos, em nenhum dos dois turnos. Verificado: "
             + "; ".join(f"{rot}: {res}" for rot, res in VERIFICADO)
             + ". Não pode ser verificado com dados públicos: "
             + "; ".join(f"{rot} ({res})" for rot, res in NAO_VERIFICAVEL)
-            + ". 13 pontos pedem esclarecimento do TSE, nenhum altera a contagem.")
+            + ". 13 pontos pedem esclarecimento do TSE; em nenhum encontramos efeito na contagem.")
     fonte = "Fonte: docs/veredicto-auditoria-2026.md e documentos citados nele"
     return documento(W, h, titulo, desc, corpo, subt, fonte)
 

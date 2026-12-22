@@ -33,7 +33,7 @@ O OpenSSL não reconhece a curva Ed521 dos certificados AC UE2020 e AC UE2022; p
 
 ## O que falta e por quê
 
-Os certificados das raízes (**AC RAIZ UE** e **AC RAIZ UE v2**), da **AC URNA v2** e de uma eventual AC URNA renovada não estão disponíveis publicamente em forma que o projeto consiga baixar:
+Os certificados das raízes (**AC RAIZ UE** e **AC RAIZ UE v2**) e da **AC URNA v2** não estão disponíveis publicamente em forma que o projeto consiga baixar:
 
 - `dpc.acue2020.tse.jus.br` responde 403 a acesso automatizado (testado com `curl` e com navegador automatizado em 14/10/2026);
 - o Internet Archive só tem a página de índice desse endereço (captura de 23/12/2022, <http://web.archive.org/web/20221223060044id_/http://dpc.acue2020.tse.jus.br/>), com links para `acraizue.crt`, `acraizuev2.crt`, `acue2020.crt`, `acurna.crt` e `acurnav2.crt`, mas nenhum dos `.crt` foi arquivado (consulta ao índice CDX sem resultados; os endereços `id_` respondem 404);
@@ -65,4 +65,4 @@ Em 2022 as urnas usaram duas AC emissoras, as duas com certificado nesta pasta: 
 
 ## Observação sobre a AC URNA
 
-O certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há 54 certificados de urna emitidos depois disso, usados em 98 boletins dos dois turnos, cuja assinatura confere com a chave dessa AC (por exemplo, o de uma UE2013, emitido em 03/08/2026). Ao todo, 199.942 boletins de 2026 dependem dela. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](../../docs/ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada urna continua conferindo com a chave da AC.
+O certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há 54 certificados de urna com data de emissão posterior, usados em 98 boletins dos dois turnos, cuja assinatura confere com a chave dessa AC (por exemplo, o de uma UE2013, emitido em 03/08/2026). Ao todo, 199.942 boletins de 2026 dependem dela. Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](../../docs/ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada urna continua conferindo com a chave da AC.

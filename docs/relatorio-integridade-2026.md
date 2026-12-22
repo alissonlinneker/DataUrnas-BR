@@ -122,7 +122,7 @@ O registro `divergencias.jsonl` tem 1 entrada (`arquivo_ausente_tse`: 1), que n�
 
 | Campo | Valor |
 |---|---|
-| Categoria | `arquivo_ausente_tse` (grupo de leitura 1) |
+| Categoria | `arquivo_ausente_tse` (grupo de leitura 2) |
 | Arquivo | `o03220ma0784600740228-rdv.dat` |
 | SHA-512 assinado pela urna | `ef182803995b07a03896bc5c5e5d2be9fbe41721fbf30ff239f5a6c777a916de0de450c7f02f51705233b81a289f928ff8be71329de9ddfed80f217ea33f126d` |
 | SHA-512 calculado | não calculado (arquivo não publicado) |
@@ -145,7 +145,7 @@ Demais arquivos publicados da seção:
 | `o03220ma0784600740228-log.jez` | log | confere |
 | `o03220ma0784600740228-vota.vsc` | arquivo de assinatura (.vsc) | fora da assinatura |
 
-O `aux.json` da seção não lista o arquivo e o endereço dele responde HTTP 404. O BU e o log publicados conferem com o que a urna assinou, a assinatura da urna é válida e os votos do BU assinado são os mesmos do BU da coleta. O que falta é o próprio arquivo na publicação, de modo que ele não pode ser conferido. A categoria pertence ao grupo 1 por definição (a urna assinou um arquivo que não aparece na publicação), mas o quadro é de lacuna de publicação a ser informada ao TSE, sem indício de alteração de conteúdo.
+O `aux.json` da seção não lista o arquivo e o endereço dele responde HTTP 404. O BU e o log publicados conferem com o que a urna assinou, a assinatura da urna é válida e os votos do BU assinado são os mesmos do BU da coleta. O que faltava era o próprio arquivo na publicação por seção. A categoria é do grupo 2: é lacuna de publicação a ser informada ao TSE, e a falta do arquivo não mostra alteração de conteúdo.
 
 ## Arquivos listados e indisponíveis no servidor do TSE
 
@@ -177,7 +177,7 @@ Cada código pertence a um dos três [grupos de leitura](metodologia.md#grupos-d
 | 2. Inconsistência a investigar | A03, M03 | 33 | 33 |
 | 3. Operacional ou estatístico | A04, A05, C06, I01, I02, I03, I04, I05, I06, M02, M04, M05, M06 | 256.273 | 159.777 |
 
-**Grupo 1 (indício direto de adulteração).** Nenhuma ocorrência de A02, A06, C01, C05 no BU e no log de 2026: nenhum BU com votos acima dos aptos ou do comparecimento, nenhum comparecimento diferente entre cargos e nenhum SHA-512 divergente. Na conferência dos arquivos, as categorias do grupo 1 somam 1 registro: o RDV assinado e não publicado descrito em [Divergências](#divergências).
+**Grupo 1 (indício direto de adulteração).** Nenhuma ocorrência de A02, A06, C01, C05 no BU e no log de 2026: nenhum BU com votos acima dos aptos ou do comparecimento, nenhum comparecimento diferente entre cargos e nenhum SHA-512 divergente. Na conferência dos arquivos, as categorias do grupo 1 não têm registro. O RDV assinado e não publicado, descrito em [Divergências](#divergências), é do grupo 2 e foi localizado depois no pacote oficial.
 
 **Grupo 2 (inconsistência a investigar).** A03 (divergência de votos no log vs bu): 2; M03 (abertura não encontrada no log): 31. Nenhuma ocorrência de A01. As ocorrências de A03 são de seções em que o pacote publicado não traz o log da urna que recebeu parte dos votos; o RDV dessas seções é igual ao BU (ver [investigação log x BU](investigacao-log-bu-2026.md)). As 31 ocorrências de M03 são todas de seções cujo BU veio do sistema de apuração (`busa.dat`, votação por cédula): o log dessas seções é o do equipamento de apuração, que não registra a abertura de votação de uma urna.
 
@@ -273,9 +273,9 @@ Cada modelo de urna tem uma única AC emissora e um único algoritmo.
 
 **Até onde vai a cadeia.** A conferência chega à AC intermediária (AC URNA, AC UE2020 e AC UE2022). Os certificados das raízes (AC RAIZ UE e AC RAIZ UE v2) e da AC URNA v2 não estão disponíveis publicamente para download; o SHA-512 deles, publicado pelo TSE, já está no script, que sobe até a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.
 
-**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja assinatura confere com a chave dessa AC (por exemplo, seção `sp-66818-0400-0141`: emitido em 2026-08-03; AC URNA válida de 2011-07-22 a 2026-07-18). Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido. Nos dois turnos, 54 certificados de urna foram emitidos depois do vencimento e usados em 98 boletins. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)); sozinha, não indica adulteração.
+**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja assinatura confere com a chave dessa AC (por exemplo, seção `sp-66818-0400-0141`: emitido em 2026-08-03; AC URNA válida de 2011-07-22 a 2026-07-18). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Nos dois turnos, 54 certificados de urna têm data de emissão posterior ao vencimento e foram usados em 98 boletins. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)); sozinha, não indica adulteração.
 
-**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software que o TSE identifica como CEPESC. O formato dela segue o ML-DSA-87, que é público, mas o TSE não confirma o algoritmo nem divulga a chave pública. Por isso ela não pode ser verificada por quem está de fora ([detalhes](hash-software-urna-2026.md#chave-da-parte-de-software)). A conferência acima usa a assinatura de hardware de cada urna.
+**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software que o TSE identifica como CEPESC. O formato dela segue o da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), que é pública, mas o TSE não confirma o algoritmo nem divulga a chave pública. Por isso ela não pode ser verificada por quem está de fora ([detalhes](hash-software-urna-2026.md#chave-da-parte-de-software)). A conferência acima usa a assinatura de hardware de cada urna.
 
 ## Catálogo de hashes por arquivo
 

@@ -1,12 +1,16 @@
 # Pedidos de informação ao TSE (Lei de Acesso à Informação)
 
-Textos prontos para copiar e colar. Qualquer pessoa pode enviar, sem advogado e sem explicar o motivo (Lei 12.527/2011, art. 10). Envie **um pedido por assunto**, para que a negativa de um não derrube os outros.
+> **Comece pela [representação ao Ministério Público Eleitoral](#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas).** Ela tem prazo: o Ministério Público só pode pedir a verificação das urnas até **07/01/2027**. Não espere a resposta do TSE para enviá-la.
+
+Textos prontos para copiar e colar. Qualquer pessoa pode enviar os pedidos de informação, sem advogado e sem explicar o motivo (Lei 12.527/2011, art. 10). Envie **um pedido por assunto**, para que a negativa de um não derrube os outros.
+
+Os textos citam o levantamento deste projeto como fonte, porque quem envia não precisa ter feito a auditoria. **Não declare que verificou o que não verificou.** O autor não é advogado, e nada aqui é orientação jurídica.
 
 ## Onde e como enviar
 
 1. Página da [Ouvidoria do TSE](https://www.tse.jus.br/servicos-eleitorais/servicos/ouvidoria-tse). Escolha **pedido de acesso à informação**, não reclamação nem sugestão. Telefones divulgados: 0800 648 0005 e (61) 3030-8700.
 2. Guarde o número de protocolo, a data e uma captura da tela.
-3. Prazo de resposta: 20 dias, com prorrogação justificada de mais 10 (art. 11). O recesso de fim de ano pode atrasar.
+3. Prazo de resposta: 20 dias, com prorrogação justificada de mais 10 (art. 11). O recesso de fim de ano pode atrasar. Um pedido de 19/12/2026 tem resposta prevista para 08/01/2027 ou, com prorrogação, 18/01/2027, em contagem corrida simples. As duas datas passam do prazo de 07/01, e a segunda passa também do fim dos lacres, em 12/01.
 4. Se negarem ou responderem pela metade, há recurso em 10 dias contados da ciência (art. 15). Segundo a Ouvidoria, o link para recorrer vem no e-mail da resposta.
 5. Publique protocolo e resposta na [issue #21](https://github.com/alissonlinneker/DataUrnas-BR/issues/21), sem CPF, endereço, telefone ou e-mail.
 
@@ -16,13 +20,15 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 
 > Com base na Lei 12.527/2011, solicito cópia dos documentos abaixo, em formato digital.
 >
-> O certificado da AC URNA (número de série 3, emitido pela AC RAIZ UE) venceu em 18/07/2026 e foi usado nos dois turnos das Eleições 2026. A resposta da Ouvidoria de protocolo 83750013171342, de 27/11/2026, conforme noticiado pela imprensa, informa que ele não foi renovado nem substituído e que o uso foi excepcional.
+> Segundo levantamento público do projeto DataUrnas-BR, o certificado da AC URNA (número de série 3, emitido pela AC RAIZ UE) venceu em 18/07/2026 e foi usado nos dois turnos das Eleições 2026. Conforme noticiado pela imprensa, a resposta da Ouvidoria de protocolo 83750013171342, de 27/11/2026, informa que ele não foi renovado nem substituído, que o uso foi excepcional e que não foi identificado comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos.
 >
 > 1. Ato, despacho, parecer ou ata que autorizou o uso após o vencimento, com data e autoridade responsável.
 > 2. Documento que mostre a data em que a área técnica identificou o vencimento.
 > 3. Análise de risco e justificativa técnica para não renovar o certificado.
 > 4. Norma ou política de certificação que rege a AC URNA, incluindo regras de validade, renovação e guarda da chave privada.
 > 5. Informação sobre se a AC URNA participa de alguma etapa de verificação do software da urna e, em caso positivo, de qual etapa.
+> 6. Documento que defina a regra de validação da cadeia de certificados na recepção dos arquivos de urna: se a autoridade certificadora precisa estar válida no momento da conferência ou apenas no momento em que emitiu o certificado da urna.
+> 7. Análise técnica que fundamentou a afirmação de que não houve comprometimento dos arquivos.
 >
 > Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
 
@@ -30,9 +36,9 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 
 > Com base na Lei 12.527/2011, solicito, em planilha, o registro de emissão da AC URNA para todos os números de série acima de 3452474, com: número de série, identificação da urna, modelo, data e hora de emissão, motivo, situação atual e destino do equipamento (seção, reserva, treinamento, teste, manutenção ou outro).
 >
-> Nos arquivos públicos dos dois turnos aparecem 54 certificados emitidos após 18/07/2026, dentro de uma faixa de 946 números de série. Solicito também:
+> Segundo levantamento público do projeto DataUrnas-BR, aparecem nos arquivos dos dois turnos 54 certificados com data de emissão posterior a 18/07/2026, dentro de uma faixa de 946 números de série. Solicito também:
 >
-> 1. A quantidade total de certificados emitidos após 18/07/2026.
+> 1. A quantidade total de certificados emitidos após 18/07/2026 e a informação sobre quais números de série da faixa não foram usados.
 > 2. A lista de certificados revogados da AC URNA, AC UE2020 e AC UE2022.
 > 3. Os certificados públicos da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2.
 >
@@ -56,8 +62,9 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > 1. Planilha das urnas testadas, com UF, município, zona, seção, modelo, horário de início e de encerramento e resultado.
 > 2. Relação de todas as divergências registradas, com cargo, quantidade de votos, causa apontada e ata, incluindo as noticiadas no Distrito Federal, com as atas e os vídeos dos casos sem conclusão: AP zona 4 seção 68, AP zona 6 seção 134 e RR zona 4 seção 25 (1º turno) e PA zona 73 seção 807 (2º turno).
 > 3. Relatórios do Teste de Autenticidade, com os resumos digitais (hashes) emitidos por cada urna.
-> 4. Laudo técnico das liberações de voto com a digital do operador ("falsos positivos") registradas em SC, MA, DF e CE, e a taxa de falso positivo do leitor biométrico.
+> 4. Laudo técnico das liberações de voto com a digital do operador ("falsos positivos") registradas nos relatórios publicados de SC, MA, DF e CE, e a taxa de falso positivo do leitor biométrico.
 > 5. Relatório consolidado da empresa de auditoria contratada e o respectivo contrato.
+> 6. Relatório consolidado do TSE previsto no art. 66, § 3º, da Resolução 23.673/2021 ou, se ainda não estiver pronto, a data prevista de publicação.
 >
 > Caso o art. 66-J da Resolução 23.673/2021 seja invocado para algum item, solicito a entrega dos demais.
 
@@ -67,7 +74,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 >
 > 1. As seções com boletim gerado pelo Recuperador de Dados (RED) nos dois turnos, entre elas SP 64777/0393/0312, RJ 58696/0027/0139 e ES 57932/0009/0085: quem autorizou, qual urna foi usada e a ata correspondente.
 > 2. A seção SP 71072/0389/0154, 1º turno, em que o log registra, às 12:57:59, "Erro na verificação de assinatura do arquivo - uenux.vsu" e a votação prossegue: o que é esse arquivo e qual é a regra do sistema para essa falha.
-> 3. Os pacotes de arquivos de urna republicados em 03/11/2026 (MG e MA no 1º turno, SP no 2º): o que mudou e por quê.
+> 3. Os pacotes de arquivos de urna republicados em 22/10/2026 (1º turno) e em 03/11/2026 (MG e MA no 1º turno, SP no 2º): o que mudou em cada data, por quê, e se houve aviso público.
 > 4. O significado do horário de recebimento publicado no arquivo `aux.json` de cada seção.
 
 ## Pedido 6: verificação do software
@@ -79,19 +86,50 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > 3. Os relatórios ou registros das entidades que inspecionaram o código-fonte de 2026.
 > 4. Informação sobre a existência de mecanismo que permita provar, depois da eleição, qual software estava em execução em cada urna.
 
-## Representação ao Ministério Público Eleitoral: preservação das urnas
+## Representação ao Ministério Público Eleitoral: verificação e preservação das urnas
 
-Qualquer cidadão pode enviar pelo [MPF Serviços](https://www.mpf.mp.br/mpfservicos), opção de representação ou denúncia. É o pedido **mais urgente**: pelo art. 272 da Resolução TSE 23.751/2026, as urnas e mídias ficam lacradas só até 12/01/2027.
+**É o texto mais urgente desta página.** O Ministério Público é uma das entidades que podem pedir a verificação das urnas depois da eleição, e o prazo dele acaba em **07/01/2027**. Envie com antecedência, porque alguém precisa ler, decidir e montar um plano de trabalho.
 
-> Solicito que o Ministério Público Eleitoral avalie requerer a preservação das urnas, memórias e mídias usadas nas Eleições 2026, com prioridade para as dos modelos 2013 e 2015.
+- **Onde:** [MPF Serviços](https://www.mpf.mp.br/mpfservicos), opção de representação ou denúncia. O Ministério Público Federal é quem exerce a função eleitoral (Lei Complementar 75/1993, art. 72).
+- **Quem pode enviar:** qualquer cidadão. O texto não afirma que você fez a auditoria. Se você conferiu algum item por conta própria, acrescente qual e como.
+- **Antes de enviar:** leia o relatório citado, preencha os campos entre colchetes e guarde o protocolo. Não publique seus dados pessoais.
+
+> **Assunto: URGENTE, prazo em 07/01/2027. Verificação e preservação das urnas das Eleições 2026**
 >
-> Fatos, verificáveis em arquivos públicos do TSE:
+> Ao Ministério Público Eleitoral, Procuradoria-Geral Eleitoral.
 >
-> 1. Os certificados dessas urnas foram emitidos pela AC URNA, vencida em 18/07/2026. Ela está na cadeia de 199.942 boletins dos dois turnos.
-> 2. Há 54 certificados de urna emitidos após o vencimento, usados em 98 boletins.
-> 3. O termo de referência do Pregão TSE 90005/2026, item 3.3.2.1, prevê a saída das urnas do modelo 2013 do contrato de manutenção em dezembro de 2026.
-> 4. O art. 272 da Resolução TSE 23.751/2026 mantém urnas e mídias lacradas somente até 12/01/2027, salvo impedimento decorrente de ação judicial.
+> [Nome completo], [CPF], [e-mail], venho apresentar os fatos abaixo e pedir providências.
 >
-> Não afirmo que houve fraude. A auditoria independente que realizei não encontrou voto, boletim ou soma alterados. O pedido é para que a prova física continue disponível até que as perguntas sejam respondidas.
+> **Origem das informações.** Os fatos 1 a 4 constam de relatório público do projeto DataUrnas-BR, auditoria independente feita sobre arquivos publicados pelo TSE. Eu os apresento com base nesse relatório, cujos dados e código são públicos e podem ser conferidos.
 >
-> Relatório técnico: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/ac-urna-vencida-2026.md
+> **Fatos**
+>
+> 1. Os certificados das urnas dos modelos 2013 e 2015 foram emitidos pela autoridade certificadora AC URNA, cujo próprio certificado venceu em 18/07/2026. Ela está na cadeia de 199.942 boletins dos dois turnos. Quase todos os 101.756 certificados de urna foram emitidos antes dessa data, e 90,7% do total já aparecia em boletins de 2022.
+> 2. Há 54 certificados de urna com data de emissão posterior ao vencimento. Eles foram usados em 98 boletins, que foram totalizados.
+> 3. Os arquivos públicos não permitem provar qual programa estava em execução em cada urna.
+> 4. Relatórios do Teste de Integridade, publicados pelo TSE, registram quatro divergências sem explicação concluída: AP zona 4 seção 68, AP zona 6 seção 134 e RR zona 4 seção 25, no 1º turno, e PA zona 73 seção 807, no 2º turno.
+> 5. Segundo a imprensa, a Ouvidoria do TSE confirmou em 27/11/2026 que o certificado da AC URNA não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Não tive acesso à resposta original.
+> 6. O termo de referência do Pregão TSE 90005/2026, item 3.3.2.1, prevê a saída das urnas do modelo 2013 do contrato de manutenção em dezembro de 2026.
+>
+> **Prazos**
+>
+> 1. 07/01/2027: último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação após o pleito (Resolução TSE 23.673/2021, arts. 6º, III, e 51, § 1º; calendário da Resolução TSE 23.760/2026).
+> 2. 12/01/2027: último dia de lacre obrigatório das urnas e mídias (Resolução TSE 23.751/2026, art. 272). A partir de 13/01/2027, os lacres podem ser removidos e as mídias, formatadas, salvo se o conteúdo for objeto de processo judicial.
+>
+> **Pedidos**
+>
+> 1. Que o Ministério Público Eleitoral avalie requerer, **até 07/01/2027**, a verificação prevista nos arts. 51 e 52 da Resolução TSE 23.673/2021, com o plano de trabalho exigido, nos sistemas instalados nas urnas. Sugiro incluir as urnas dos 54 certificados do fato 2 e uma amostra sorteada dos quatro modelos, com exibição dos logs e reimpressão do boletim.
+> 2. Que avalie requerer a preservação das urnas, memórias e mídias usadas nas Eleições 2026, com prioridade para as dos modelos 2013 e 2015, dos registros do sistema que emitiu os certificados e do material do Teste de Integridade, até que os fatos sejam esclarecidos.
+> 3. Que avalie requisitar ao TSE o ato que autorizou o uso do certificado vencido, a regra de validação adotada na recepção dos boletins e o registro de emissões da AC URNA posteriores a 18/07/2026.
+> 4. Que eu seja informado do número do procedimento e das providências adotadas.
+>
+> **O que não afirmo.** Não afirmo que houve fraude. O relatório citado declara não ter encontrado voto, boletim ou soma alterados. O pedido é para que a verificação prevista em norma seja avaliada no prazo e para que a prova física continue disponível até que as perguntas sejam respondidas.
+>
+> [Cidade], [data].
+>
+> Relatórios técnicos:
+>
+> - Certificado vencido: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/ac-urna-vencida-2026.md
+> - Lista das 53 seções do 2º turno com certificado tardio (a do 54º está no relatório acima): https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/certificados-2turno-2026.md
+> - Falhas de controle: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/falhas-de-controle-2026.md
+> - Relatórios do Teste de Integridade: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/teste-integridade-tcu-2026.md

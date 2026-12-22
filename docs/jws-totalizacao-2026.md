@@ -49,7 +49,7 @@ eleições estão em `https://resultados.tse.jus.br/oficial/comum/config/ele-c.j
 ## Chave pública usada
 
 A chave **não** foi tirada do próprio .jws. Ela foi copiada do documento oficial
-"Manual de verificação dos arquivos JWS" do TSE (versão de 16/09/2026), Apêndice B
+"Manual de verificação dos arquivos JWS" do TSE (datado de 16/09/2026), Apêndice B
 (ambiente oficial), e fixada no script, como o próprio manual recomenda.
 
 | Item | Valor |
@@ -87,7 +87,9 @@ Em 19/12/2026, uma cópia da lista da AC DIVULGACAO foi achada no Internet Archi
 revogado. Essa lista foi emitida em 25/08/2026 e valia até 23/11/2026, período que
 cobre os dois turnos; ela não mostra uma eventual revogação feita depois de 25/08. A
 lista da autoridade raiz (`actot.crl`) não foi obtida. A raiz da confiança é o manual
-publicado pelo TSE em 16/09/2026, antes das duas votações.
+do TSE, que traz a data de 16/09/2026, anterior às duas votações. Essa data é a declarada
+no documento: a cópia arquivada mais antiga que usamos é de 09/10/2026, depois do 1º
+turno e antes do 2º.
 
 ## Método
 

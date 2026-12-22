@@ -5,9 +5,9 @@ Análise de 19/12/2026 dos editais e relatórios do Teste Público de Segurança
 ## Resposta curta
 
 1. **O TSE exclui dos testes a geração de chaves criptográficas.** A exclusão está escrita nos seis editais de 2016, 2017, 2019, 2021, 2023 e 2025.
-2. **A comissão avaliadora pediu para incluir esse item, e o TSE não atendeu.** A recomendação é de 2019. O relatório de 2021 registra: "O TSE não atendeu esta recomendação".
-3. **O ambiente de compilação também fica de fora** nos seis editais. É onde o código inspecionado vira o programa que vai para as urnas.
-4. **Os modelos que usam o certificado vencido não entraram nos dois últimos testes.** O edital de 2023 lista as UE2020 e UE2022. O de 2025, só a UE2022. As UE2013 e UE2015 fizeram 199.942 boletins em 2026. Somando a UE2020, 600.909 boletins (60%) saíram de modelos fora do teste desta eleição.
+2. **A comissão avaliadora recomendou ampliar o teste com oito itens excluídos, entre eles a geração de chaves, e o TSE não atendeu.** A recomendação é de 2019. O relatório de 2021 registra: "O TSE não atendeu esta recomendação". A justificativa publicada não trata das chaves.
+3. **O ambiente de compilação também fica de fora** nos seis editais. É onde o código inspecionado vira o programa que vai para as urnas. O TSE declarou ter atendido, em 2019, outra recomendação sobre compilação ([detalhes](#a-recomendação-não-atendida)).
+4. **Os modelos que usam o certificado vencido não entraram nos dois últimos testes.** O edital de 2023 lista as UE2020 e UE2022. O de 2025, só a UE2022. As UE2013 e UE2015 fizeram 199.942 boletins em 2026. Somando a UE2020, 600.909 boletins (60%) saíram de modelos fora do teste desta eleição. Esses modelos passaram por testes em anos anteriores, com software de outras eleições (tabela abaixo).
 5. **Nenhum dos 25 documentos trata da validade da AC URNA.** O vencimento de 18/07/2026 não aparece como item testado nem como risco.
 
 **O que isso não prova:** que as chaves tenham sido mal usadas ou que o programa tenha sido trocado. Prova que os dois pontos mais sensíveis da cadeia não foram abertos ao teste público.
@@ -16,7 +16,7 @@ Análise de 19/12/2026 dos editais e relatórios do Teste Público de Segurança
 
 A chave criptográfica dá identidade à urna. A compilação transforma o código lido pelos fiscais no programa que roda no dia. Quem controlasse um desses pontos poderia produzir arquivos que passam em todas as conferências públicas (inferência técnica, não fato observado).
 
-É também o ponto em que o controle falhou em 2026: a [AC URNA venceu em 18/07/2026](ac-urna-vencida-2026.md), continuou valendo e assinou 54 certificados de urna depois disso.
+É também o ponto em que o controle falhou em 2026: a [AC URNA venceu em 18/07/2026](ac-urna-vencida-2026.md) e continuou em uso. Há 54 certificados de urna assinados por ela com data posterior a isso. Segundo a imprensa, o TSE afirma que não identificou comprometimento dos arquivos.
 
 ## O que cada edital diz
 
@@ -42,6 +42,8 @@ O [relatório da comissão de 2021](https://web.archive.org/web/20211216234458/h
 > O TSE não atendeu esta recomendação.
 
 A justificativa transcrita fala da biometria e da totalização ("facilmente auditável e reprodutível a partir do resultado publicado pela urna"). **Ela não diz nada sobre a geração de chaves.** Sobre a totalização, o argumento se confirma: este projeto refez a soma a partir dos boletins, e ela é igual à oficial.
+
+**Sobre a compilação, o TSE declarou ter atendido outra recomendação.** O relatório de 2019 tem o item "5.10) Estudo de ataques via artefatos no processo de compilação", com o registro "O TSE atendeu esta recomendação". A resposta cita a previsão de analisar os binários produzidos, para conferir se correspondem ao código analisado, e a lacração dos compiladores, que são de código aberto. A Resolução TSE 23.673/2021 prevê que a compilação seja feita na cerimônia de lacração (art. 19) e que as entidades fiscalizadoras possam conferir a correspondência entre os binários e o código (art. 23). Isso ocorre dentro do TSE e só para essas entidades. O ambiente de compilação continuou fora do teste público nos editais seguintes.
 
 ## O que as próprias comissões escreveram
 

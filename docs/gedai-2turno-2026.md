@@ -605,6 +605,8 @@ página do conjunto passou a listar os 112 recursos (seção 2).
 
 ## 14. Limitações
 
+- Esta conferência mostra qual carga foi para qual urna. Ela não prova qual
+  programa rodou em cada uma ([falhas de controle](falhas-de-controle-2026.md)).
 - O GEDAI registra a leitura das correspondências, não a carga. A data de carga
   vem do BU.
 - A coleta de BU usada aqui (ClickHouse e partes Parquet de 26/10) cobre 499.207
