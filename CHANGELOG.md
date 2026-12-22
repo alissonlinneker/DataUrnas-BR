@@ -61,6 +61,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Cadeia de confiança (`docs/cadeia-de-confianca-2026.md`) e mapa de verificações (`docs/mapa-verificacoes-2026.md`).
 - Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
 - Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
+- Documentos oficiais (`docs/documentos-oficiais-2026.md`): cofres de chaves sem suporte, sistemas adaptados em 25/10, módulo de divulgação fora da lista de hashes, caderno de votação em Pernambuco e correções do teste público de 2025.
+- Resposta à manifestação do TSE sobre o certificado vencido (`docs/resposta-tse-certificado-2026.md`) e pedidos de informação 7, 8 e 9.
 - Limites de detecção (`docs/limites-deteccao-2026.md`, `scripts/ele2026/poder_deteccao.py`): quais formatos de alteração os testes estatísticos enxergam e quais nenhum enxerga, com o 2º turno de 2022 contra o de 2026 na mesma seção.
 - Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
 - As pendências para o TSE passam de 12 para 13.
