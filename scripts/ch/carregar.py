@@ -319,8 +319,10 @@ def sha256_prefixo(caminho: Path, n: int) -> str:
 def inicio_jsonl(caminho: Path, reg: Optional[Registro]) -> int:
     """Offset where the load continues. It is 0, a full reload that the
     deduplication absorbs, unless the bytes already loaded are still the start
-    of the file: a file rewritten with a larger size would lose its first lines."""
-    if reg is None or not reg.sha256:
+    of the file: a file rewritten with a larger size would lose its first lines.
+    A file with an unreadable line is also read in full, so the line is reported
+    in every cycle until the file is fixed."""
+    if reg is None or not reg.sha256 or reg.status == "erro":
         return 0
     return reg.deslocamento if sha256_prefixo(caminho, reg.deslocamento) == reg.sha256 else 0
 
@@ -438,7 +440,7 @@ def pendentes(fontes: list[Fonte], registro: dict[str, Registro]) -> list[Fonte]
             if (r is None or r.status == "erro" or r.tamanho != f.tamanho
                     or abs(r.mtime - f.mtime) > 1e-3):
                 out.append(f)
-        elif (r is None or f.tamanho != r.deslocamento
+        elif (r is None or r.status == "erro" or f.tamanho != r.deslocamento
               or abs(r.mtime - f.mtime) > 1e-3):  # rewritten with the same size
             out.append(f)
     return out
@@ -532,13 +534,15 @@ def ciclo(banco: Banco, origens: dict[str, Path], workers: int = 8,
         reg = registro.get(str(f.caminho))
         linhas, novo = ler_jsonl_novo(f.caminho, inicio_jsonl(f.caminho, reg))
         conv = (linhas_totais if f.tipo_fonte == "totais" else linhas_alertas)(linhas, f.origem)
-        if len(conv) != len(linhas):
-            log.warning("%s: %d linhas ilegíveis, não carregadas", f.caminho,
-                        len(linhas) - len(conv))
-            resumo["jsonl_ilegiveis"] += len(linhas) - len(conv)
+        ilegiveis = len(linhas) - len(conv)
+        if ilegiveis:
+            log.warning("%s: %d linhas ilegíveis, não carregadas", f.caminho, ilegiveis)
+            resumo["jsonl_ilegiveis"] += ilegiveis
         dados = {"totais_versoes" if f.tipo_fonte == "totais" else "alertas": conv}
         f2 = Fonte(f.caminho, f.origem, f.tipo_fonte, novo, f.mtime)
-        acc.adicionar(dados, [_carga(f2, sha256_prefixo(f.caminho, novo), novo, len(linhas))])
+        acc.adicionar(dados, [_carga(f2, sha256_prefixo(f.caminho, novo), novo, len(linhas),
+                                     *(("erro", f"{ilegiveis} linhas ilegíveis")
+                                       if ilegiveis else ()))])
         resumo["jsonl_linhas"] += len(linhas)
 
     partes = [x for x in pend if x.tipo_fonte == "versoes"]
