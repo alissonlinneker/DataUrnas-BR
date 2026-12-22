@@ -281,6 +281,7 @@ def test_ponta_a_ponta_offline(mod, tmp_path):
     oc = resumo["ocorrencias_por_categoria"]
     assert oc["secao_sem_arquivos_no_pacote"] == 1 and oc["entrada_fora_do_padrao"] == 1
     assert resumo["completo"] is False  # só 1 dos 56 pacotes
+    assert resumo["pacotes_com_secao_faltando"] == {}
     man = json.loads((out / "catalogo_manifest.json").read_text(encoding="utf-8"))
     assert [a["arquivo"] for a in man["arquivos"]] == ["arquivos_t1_ac.parquet"]
     assert man["url_base"].endswith("/v9.9.9") and man["total_linhas"] == 4
@@ -293,6 +294,11 @@ def test_ponta_a_ponta_offline(mod, tmp_path):
         asyncio.run(mod.processar_pacote(args, f, pool, w2, divs, ocors, w2.done_keys(),
                                          1, "ac", erros, prog2))
     assert prog2["n"] == 0 and f.pedidos - pedidos <= 3
+    # processo interrompido: o zip lista mais seções do que as gravadas
+    with open(out / "pacotes.jsonl", encoding="utf-8") as fh:
+        pacote = json.loads(fh.readlines()[-1])
+    mod.registrar_execucao(out, {**pacote, "secoes": 5}, "pacotes.jsonl")
+    assert mod.consolidar(out)["pacotes_com_secao_faltando"] == {"1T/ac": [2, 5]}
 
 
 # --- metadados do banco de 2022 ----------------------------------------------
