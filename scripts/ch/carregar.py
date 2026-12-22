@@ -310,6 +310,21 @@ def ler_jsonl_novo(caminho: Path, deslocamento: int) -> tuple[list[bytes], int]:
     return linhas, deslocamento + len(completos)
 
 
+def sha256_prefixo(caminho: Path, n: int) -> str:
+    """SHA-256 of the first n bytes of a file."""
+    with open(caminho, "rb") as fh:
+        return hashlib.sha256(fh.read(n)).hexdigest()
+
+
+def inicio_jsonl(caminho: Path, reg: Optional[Registro]) -> int:
+    """Offset where the load continues. It is 0, a full reload that the
+    deduplication absorbs, unless the bytes already loaded are still the start
+    of the file: a file rewritten with a larger size would lose its first lines."""
+    if reg is None or not reg.sha256:
+        return 0
+    return reg.deslocamento if sha256_prefixo(caminho, reg.deslocamento) == reg.sha256 else 0
+
+
 def linhas_totais(linhas: Iterable[bytes], origem: str) -> list[tuple]:
     out = []
     for ln in linhas:
@@ -423,7 +438,8 @@ def pendentes(fontes: list[Fonte], registro: dict[str, Registro]) -> list[Fonte]
             if (r is None or r.status == "erro" or r.tamanho != f.tamanho
                     or abs(r.mtime - f.mtime) > 1e-3):
                 out.append(f)
-        elif r is None or f.tamanho != r.deslocamento:
+        elif (r is None or f.tamanho != r.deslocamento
+              or abs(r.mtime - f.mtime) > 1e-3):  # rewritten with the same size
             out.append(f)
     return out
 
@@ -509,17 +525,20 @@ def ciclo(banco: Banco, origens: dict[str, Path], workers: int = 8,
     acc = Acumulador(banco)
     resumo: dict[str, Any] = {"fontes": len(fontes), "pendentes": len(pend),
                               "partes_ok": 0, "partes_repetidas": 0, "partes_erro": 0,
-                              "jsonl_linhas": 0}
+                              "jsonl_linhas": 0, "jsonl_ilegiveis": 0}
 
     # JSONL primeiro: é leve e mantém os totais em dia mesmo durante uma carga longa
     for f in (x for x in pend if x.tipo_fonte != "versoes"):
         reg = registro.get(str(f.caminho))
-        linhas, novo = ler_jsonl_novo(f.caminho, reg.deslocamento if reg else 0)
-        conv = linhas_totais if f.tipo_fonte == "totais" else linhas_alertas
-        dados = {"totais_versoes" if f.tipo_fonte == "totais" else "alertas":
-                 conv(linhas, f.origem)}
+        linhas, novo = ler_jsonl_novo(f.caminho, inicio_jsonl(f.caminho, reg))
+        conv = (linhas_totais if f.tipo_fonte == "totais" else linhas_alertas)(linhas, f.origem)
+        if len(conv) != len(linhas):
+            log.warning("%s: %d linhas ilegíveis, não carregadas", f.caminho,
+                        len(linhas) - len(conv))
+            resumo["jsonl_ilegiveis"] += len(linhas) - len(conv)
+        dados = {"totais_versoes" if f.tipo_fonte == "totais" else "alertas": conv}
         f2 = Fonte(f.caminho, f.origem, f.tipo_fonte, novo, f.mtime)
-        acc.adicionar(dados, [_carga(f2, "", novo, len(linhas))])
+        acc.adicionar(dados, [_carga(f2, sha256_prefixo(f.caminho, novo), novo, len(linhas))])
         resumo["jsonl_linhas"] += len(linhas)
 
     partes = [x for x in pend if x.tipo_fonte == "versoes"]
@@ -581,6 +600,13 @@ def _origens_cli(valores: list[str], home: Path) -> dict[str, Path]:
     return out
 
 
+def codigo_saida(resumo: dict[str, Any]) -> int:
+    """1 when the cycle found no source, or a part or line could not be read."""
+    if not resumo["fontes"]:
+        log.error("nenhuma fonte encontrada")
+    return int(not resumo["fontes"] or bool(resumo["partes_erro"] or resumo["jsonl_ilegiveis"]))
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--host", default="127.0.0.1")
@@ -626,7 +652,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 raise
             log.exception("ciclo falhou; nova tentativa no próximo intervalo")
         if not a.loop:
-            return 0
+            return codigo_saida(r)
         time.sleep(a.loop)
 
 
