@@ -8,7 +8,7 @@ Script: `scripts/ele2026/encerramento_minuto_t2.py` (testes em `tests/ele2026/te
 
 ## Conclusão
 
-**A tabela do perfil está certa, e a conclusão dela está errada.** As seções que encerraram mais tarde deram mais votos ao 13, mas esses mesmos locais já votavam mais no 13 antes. Dentro do mesmo prédio de votação, encerrar às 17:00 ou às 17:03 não muda nada. Cinco testes independentes apontam a mesma coisa:
+**A tabela do perfil está certa, e a conclusão dela está errada.** As seções que encerraram mais tarde deram mais votos ao 13, mas esses mesmos locais já votavam mais no 13 antes. Dentro do mesmo prédio de votação, encerrar às 17:00 ou às 17:03 não muda nada. Cinco verificações apontam a mesma coisa. Elas usam as mesmas seções e os mesmos votos, então não são cinco provas independentes: a mais forte é a comparação dentro do mesmo local (itens 4 e 5).
 
 1. **Os números se reproduzem.** Com os 497.897 BUs do Brasil, ordenados pelo encerramento (horário de Brasília) e cortados em 10 grupos iguais, o 13 vai de 47,93% no primeiro grupo a 56,36% no último. O perfil mostra 47,76% e 56,37%. Até 17:01:00 encerraram 125.624 seções, com 49,01% para o 13 (o perfil diz 129.061 seções e 49,03%). Em SP, 41,86% a 53,19% (perfil: 41,87% a 53,19%).
 2. **O mesmo degrau já estava no 1º turno.** Ordenando as mesmas seções pelo horário em que encerraram no 2º turno, e contando os votos que elas deram em 04/10, o 13 vai de 45,15% a 53,47%. Uma rotina que agisse depois das 17:01 de 25/10 não alcança votos apurados três semanas antes. As seções que encerraram depois das 17:01 no 2º turno já davam 3,60 pontos a mais ao 13 no 1º turno; no 2º turno a diferença é de 3,68 pontos.
