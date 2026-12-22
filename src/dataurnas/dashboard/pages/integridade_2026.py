@@ -19,7 +19,14 @@ from dataurnas.dashboard.components.errors import safe_section
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct, pct
 from dataurnas.dashboard.components.geo import FONTE_GEOJSON, brazil_geojson
 from dataurnas.dashboard.components.tables import show_df
-from dataurnas.dashboard.components.ui import empty_state, grupos_resumo, header, kpi_cards, progress_bar
+from dataurnas.dashboard.components.ui import (
+    REPO_URL,
+    empty_state,
+    grupos_resumo,
+    header,
+    kpi_cards,
+    progress_bar,
+)
 from dataurnas.dashboard.reference import (
     GRUPO_ADULTERACAO,
     GRUPO_INVESTIGAR,
@@ -181,11 +188,19 @@ def secao_grupos(sig: tuple, t: dict, detalhe: bool = True) -> None:
     grupos_resumo(contar_por_grupo(cont), unidade="registro(s)")
     st.caption(
         "Grupo 1: divergências de hash ou de assinatura e arquivos fora da assinatura. Grupo 2: votos do BU "
-        "assinado que não conferem com a coleta de boletins e inconsistências como A03. Grupo 3: registros "
+        "assinado que não conferem com a coleta de boletins, arquivos assinados que o TSE não publicou e "
+        "inconsistências como A03. Grupo 3: registros "
         "de operação (reinícios, horários, biometria) e indicadores estatísticos da auditoria por seção. "
         "Hashes divergentes contam arquivos; assinaturas e votos contam seções; códigos contam ocorrências. "
         "Números parciais enquanto a coleta roda."
     )
+    if n := cont.get("arquivo_ausente_localizado", 0):
+        st.caption(
+            f"{fmt_int(n)} arquivo assinado que faltava na publicação por seção (RDV da seção MA "
+            "07846/0074/0228) está no pacote oficial de 03/11/2026: o SHA-512 é o assinado pela urna e a "
+            "recontagem é igual ao BU. Conta no grupo 3, como resolvido. Detalhes em "
+            f"[republicação do pacote do MA]({REPO_URL}/blob/main/docs/ma-republicacao-2026.md)."
+        )
     if not detalhe:
         return
     linhas = [{"chave": k, "descricao": v[0], "grupo": grupo_nome(v[1]), "total": int(cont.get(k, 0))}

@@ -3,10 +3,11 @@
 import streamlit as st
 import pandas as pd
 
+from dataurnas.dashboard import integridade2026 as ig
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.ui import grupos_resumo, severity_line
 from dataurnas.dashboard.filters import TURNO_LABELS
-from dataurnas.dashboard.reference import TSE_2022, contar_por_grupo
+from dataurnas.dashboard.reference import NOTA_AUSENTES_2022, TSE_2022, contar_por_grupo
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_num, fmt_pct
 from dataurnas.dashboard.components.tables import show_df
@@ -56,6 +57,7 @@ def tab_veredicto(store, f):
             SUM(eleitores_aptos) as eleitores,
             SUM(comparecimento) as comparecimento,
             SUM(reboots) as reboots,
+            SUM(CASE WHEN reboots > 0 THEN 1 ELSE 0 END) as secoes_reboot,
             SUM(n_issues) as total_issues,
             SUM(CASE WHEN has_issues THEN 1 ELSE 0 END) as secoes_issues
         FROM secoes s WHERE {f['where']}
@@ -104,6 +106,8 @@ def tab_veredicto(store, f):
         return
 
     total_nominais = int(votos_base["votos"].sum())
+    # A filtered slice (state, model, type) is not comparable with the national result
+    recorte = bool(f.conditions)
 
     # Tabela comparativa
     comparacao = []
@@ -116,7 +120,7 @@ def tab_veredicto(store, f):
         nome = oficial.get("nome", f"Candidato {cand_id}")
         partido = oficial.get("partido", "?")
         pct_of = oficial.get("pct", 0)
-        desvio = pct_am - pct_of if pct_of > 0 else None
+        desvio = pct_am - pct_of if pct_of > 0 and not recorte else None
 
         comparacao.append({
             "Candidato": f"{nome} ({partido})",
@@ -144,7 +148,13 @@ def tab_veredicto(store, f):
     desvio_lula = abs(pct_lula_am - OFICIAL["candidatos"][13]["pct"])
     desvio_bolso = abs(pct_bolso_am - OFICIAL["candidatos"][22]["pct"])
 
-    if desvio_lula < 1.0 and desvio_bolso < 1.0:
+    if recorte:
+        st.info(
+            "Os filtros selecionam só parte das seções. O percentual oficial da tabela é o nacional, "
+            "portanto a diferença para ele não indica desvio e não é calculada. Para comparar com o "
+            "resultado do TSE, retire os filtros de seção (local, modelo, tipo de urna e inconsistências)."
+        )
+    elif desvio_lula < 1.0 and desvio_bolso < 1.0:
         st.success(
             f"Os totais calculados a partir dos boletins de urna são consistentes com o "
             f"resultado oficial do TSE. "
@@ -174,7 +184,8 @@ def tab_veredicto(store, f):
         GROUP BY i.codigo
     """, f["issue_params"])
     st.markdown("**O que as ocorrências podem dizer sobre manipulação**")
-    grupos_resumo(contar_por_grupo(dict(zip(por_codigo["codigo"], por_codigo["total"], strict=False))))
+    grupos_resumo(contar_por_grupo(ig.contagens_2022(por_codigo, f)))
+    st.caption(NOTA_AUSENTES_2022)
     st.caption(
         "Grupo 1 reúne o que não deveria ocorrer num sistema íntegro; grupo 2, inconsistências com "
         "explicações legítimas conhecidas; grupo 3, registros de operação e estatística. A classificação "
@@ -245,14 +256,17 @@ def tab_veredicto(store, f):
 
         # Risco 4: Reboots
         total_reboots = int(s["reboots"])
-        pct_reboot = total_reboots / total_secoes * 100 if total_secoes > 0 else 0
+        secoes_reboot = int(s["secoes_reboot"])
+        pct_reboot = secoes_reboot / total_secoes * 100
+        texto_reboot = (f"{fmt_int(total_reboots)} reboots em {fmt_int(secoes_reboot)} seções "
+                        f"({fmt_pct(pct_reboot, 1)} das seções)")
         if total_reboots > 0:
             if pct_reboot > 20:
-                riscos.append(("ALTO", f"{total_reboots} reboots ({fmt_pct(pct_reboot, 1)} das seções): taxa muito elevada"))
+                riscos.append(("ALTO", f"{texto_reboot}: taxa muito elevada"))
             elif pct_reboot > 10:
-                riscos.append(("MÉDIO", f"{total_reboots} reboots ({fmt_pct(pct_reboot, 1)} das seções): taxa elevada"))
+                riscos.append(("MÉDIO", f"{texto_reboot}: taxa elevada"))
             else:
-                riscos.append(("BAIXO", f"{total_reboots} reboots ({fmt_pct(pct_reboot, 1)} das seções)"))
+                riscos.append(("BAIXO", texto_reboot))
         else:
             riscos.append(("OK", "Nenhum reboot durante a votação"))
 
@@ -337,9 +351,10 @@ def tab_veredicto(store, f):
         show_df(modelo_voto_df, width="stretch", hide_index=True)
 
         st.caption(
-            "Nota: Variações entre modelos refletem a distribuição geográfica das urnas. "
-            "Modelos mais antigos (UE2009 a UE2013) predominam nas regiões Norte/Nordeste; "
-            "modelos mais novos (UE2020) predominam no Sul/Sudeste."
+            "Nota: a tabela não compara seções equivalentes, então a diferença entre modelos não mede, "
+            "sozinha, efeito do equipamento. A mistura de modelos também não separa Norte e Nordeste de "
+            "Sul e Sudeste: no 1º turno, UE2009 a UE2013 eram de 37,2% (Centro-Oeste) a 42,6% (Nordeste) "
+            "das seções de cada região, e a UE2020, de 39,6% (Sudeste) a 46,0% (Centro-Oeste)."
         )
 
     # ============================================================
@@ -430,7 +445,9 @@ def tab_veredicto(store, f):
         motivos_ok = []
 
         # Fator 1: Consistência com resultado oficial
-        if desvio_lula < 0.5 and desvio_bolso < 1.0:
+        if recorte:
+            pass  # not comparable with the national result
+        elif desvio_lula < 0.5 and desvio_bolso < 1.0:
             motivos_ok.append(
                 f"Resultados dos boletins de urna consistentes com o resultado oficial "
                 f"(desvio max.: {fmt_num(max(desvio_lula, desvio_bolso), 2)} p.p.)"
@@ -460,7 +477,6 @@ def tab_veredicto(store, f):
             motivos_risco.append(f"{int(overflow)} seção(ões) com overflow de votos")
 
         # Fator 4: Reboots
-        pct_reboot = total_reboots / total_secoes * 100 if total_secoes > 0 else 0
         if pct_reboot > 20:
             score -= 15
             motivos_risco.append(f"Taxa elevada de reboots: {fmt_pct(pct_reboot, 1)}")
@@ -601,8 +617,8 @@ def tab_veredicto(store, f):
         {
             "titulo": "Reinicialização durante a votação (C06)",
             "descricao": (
-                f"**{total_reboots} reboots** detectados em {fmt_int(total_secoes)} seções "
-                f"({fmt_pct(pct_reboot, 1)}). Urnas reiniciando durante a votação representam "
+                f"**{fmt_int(total_reboots)} reboots** em {fmt_int(secoes_reboot)} de {fmt_int(total_secoes)} "
+                f"seções ({fmt_pct(pct_reboot, 1)}). Urnas reiniciando durante a votação representam "
                 f"uma vulnerabilidade de disponibilidade. Embora os votos já computados "
                 f"sejam preservados (segundo o TSE), o processo de reinício pode causar "
                 f"filas, inibir eleitores e potencialmente expor a urna a vetores de ataque."
@@ -614,8 +630,8 @@ def tab_veredicto(store, f):
         {
             "titulo": "Software único em todas as urnas",
             "descricao": (
-                "Todas as urnas analisadas executam a mesma versão de software "
-                "(8.26.0.0 Onça-pintada). Isso significa que uma vulnerabilidade "
+                "Das 941.987 seções da base completa, 941.986 registram a mesma versão de software "
+                "(8.26.0.0 Onça-pintada); uma não traz a versão. Isso significa que uma vulnerabilidade "
                 "no software afetaria TODAS as urnas simultaneamente (single point of failure)."
             ),
             "risco": "ALTO",
@@ -638,7 +654,8 @@ def tab_veredicto(store, f):
                 f"{int(div_log)} seção(ões) apresentaram divergência entre o número "
                 f"de votos registrados no log e o total do boletim de urna. "
                 f"Quase todas ocorreram em urnas do tipo 'reservaSecao' (5.040 de 5.047 "
-                f"na base completa), o que é compatível com a divisão do log entre duas urnas."
+                f"na base completa), o que é compatível com a divisão do log entre duas urnas. "
+                f"As 7 em seções normais não têm essa explicação e pedem conferência do log."
             ),
             "risco": "BAIXO",
             "recomendacao": "Documentar procedimento de contingência com urnas reserva.",

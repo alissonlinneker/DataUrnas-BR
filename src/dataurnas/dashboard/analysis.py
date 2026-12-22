@@ -26,7 +26,8 @@ from dataurnas.dashboard.reference import ISSUE_DESCRICOES, oficial_resumo
 # Incrementar quando o resultado de alguma análise mudar de semântica: o valor
 # entra na chave do cache em disco do dashboard (state._run_analysis).
 # 2: score de confiança passa a tratar hashes não verificados.
-ANALYSIS_CACHE_VERSION = "2"
+# 3: the confidence score no longer compares a filtered slice with the national result.
+ANALYSIS_CACHE_VERSION = "3"
 
 # ============================================================
 # Constantes
@@ -699,7 +700,7 @@ def reboot_by_state(store, f) -> pd.DataFrame:
 
     pivot = votos_df.pivot_table(
         index="uf", columns="grupo", values="pct_lula", aggfunc="first"
-    )
+    ).reindex(columns=["reboot", "normal"])  # a slice may have only one of the groups
 
     result = secoes_df.merge(
         pivot.rename(columns={"reboot": "pct_lula_reboot", "normal": "pct_lula_normal"}),
@@ -3537,8 +3538,15 @@ def compute_confidence_score(store, f) -> dict:
     desvio_max = max(desvio_lula, desvio_bolso)
 
     # Veredicto sobre votos
+    # A filtered slice (state, model, type) is not comparable with the national result
+    recorte = f.get("base_where", "1=1") != "1=1"
     if total_nominais == 0:
         veredicto_votos = "Sem dados de votação para avaliar consistência."
+    elif recorte:
+        veredicto_votos = (
+            "Os filtros selecionam só parte das seções. O resultado oficial usado aqui é o nacional, "
+            "portanto a comparação não se aplica a este recorte."
+        )
     elif desvio_max < 1.0:
         veredicto_votos = (
             f"Resultados dos boletins de urna consistentes com o oficial TSE "
@@ -3558,7 +3566,7 @@ def compute_confidence_score(store, f) -> dict:
         )
 
     # Com os dois turnos, o desvio informado é o maior entre eles
-    if len(desvios_turno) > 1:
+    if len(desvios_turno) > 1 and not recorte:
         detalhes = "; ".join(
             f"{t}º turno: Lula {d[0]:.2f} p.p., Bolsonaro {d[1]:.2f} p.p."
             for t, d in sorted(desvios_turno.items())
@@ -3604,7 +3612,7 @@ def compute_confidence_score(store, f) -> dict:
         f"Base de {total_secoes:,} seções "
         f"({total_comp:,} votos, {int(s['ufs'])} UFs)."
     )
-    if total_nominais > 0:
+    if total_nominais > 0 and not recorte:
         justificativa_parts.append(
             f"Desvio máximo vs resultado oficial: {desvio_max:.2f} p.p."
         )

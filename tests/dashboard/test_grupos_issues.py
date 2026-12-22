@@ -81,7 +81,9 @@ def test_catalogo_derivado_e_motivo_preenchido():
 
 def test_categorias_de_integridade_2026_classificadas():
     assert set(CATEGORIAS_DIVERGENCIA) <= set(INTEGRIDADE_CATEGORIAS)
-    for cat in CATEGORIAS_DIVERGENCIA:
+    # A file the TSE did not publish is a gap, not evidence of tampering
+    assert INTEGRIDADE_CATEGORIAS["arquivo_ausente_tse"][1] == GRUPO_INVESTIGAR
+    for cat in set(CATEGORIAS_DIVERGENCIA) - {"arquivo_ausente_tse"}:
         assert INTEGRIDADE_CATEGORIAS[cat][1] == GRUPO_ADULTERACAO
     assert INTEGRIDADE_CATEGORIAS["votos_divergem"][1] == GRUPO_INVESTIGAR
     for _nome, grupo, _motivo in ANALISES_ESTATISTICAS.values():
@@ -168,8 +170,29 @@ def test_contagens_2026(tmp_path):
     t = {"hash_diverge": 2, "assinaturas_invalidas": 1, "votos_divergem": 3}
     cont = ig.contagens_2026(t, pasta=integ, base=tmp_path)
     assert cont == {"hash_diverge": 2, "assinatura_invalida": 1, "votos_divergem": 3,
-                    "hash_assinado_ausente": 1, "arquivo_ausente_tse": 1, "C06": 2, "A03": 1}
-    assert contar_por_grupo(cont) == {GRUPO_ADULTERACAO: 5, GRUPO_INVESTIGAR: 4, GRUPO_OPERACIONAL: 2}
+                    "hash_assinado_ausente": 1, "arquivo_ausente_tse": 1,
+                    "arquivo_ausente_localizado": 0, "C06": 2, "A03": 1}
+    assert contar_por_grupo(cont) == {GRUPO_ADULTERACAO: 4, GRUPO_INVESTIGAR: 5, GRUPO_OPERACIONAL: 2}
+
+
+def test_arquivo_localizado_so_conta_como_resolvido_com_o_hash_assinado(tmp_path):
+    nome, sha = next(iter(ig.ARQUIVOS_LOCALIZADOS.items()))
+    linha = {"categoria": "arquivo_ausente_tse", "arquivo": nome}
+    for assinado, esperado in ((sha, "arquivo_ausente_localizado"), ("0" * 128, "arquivo_ausente_tse"),
+                               (None, "arquivo_ausente_tse")):
+        (tmp_path / "divergencias.jsonl").write_text(json.dumps({**linha, "sha512_assinado": assinado}),
+                                                     encoding="utf-8")
+        assert ig.contar_divergencias(tmp_path) == {esperado: 1}
+
+
+def test_arquivos_ausentes_reais_2022_e_2026():
+    """Published data: no missing file is left in group 1 and both years follow the same rule."""
+    assert ig.contar_divergencias() == {"arquivo_ausente_localizado": 1}
+    assert ig.arquivos_ausentes_2022() == 173
+    assert ig.arquivos_ausentes_2022(1) + ig.arquivos_ausentes_2022(2) == 173
+    vazio = pd.DataFrame({"codigo": [], "total": []})
+    assert contar_por_grupo(ig.contagens_2022(vazio, Filters.build()))[GRUPO_INVESTIGAR] == 173
+    assert ig.contagens_2022(vazio, Filters.build(ufs=["sp"])) == {}  # outside the filtered table
 
 
 def test_contagens_2026_sem_arquivos(tmp_path):

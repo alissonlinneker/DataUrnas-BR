@@ -5,6 +5,7 @@ import pkgutil
 import sys
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -113,6 +114,28 @@ def test_referencia_unica_tse_2022():
     assert analysis.OFICIAL_1T == oficial_resumo(1)
     assert analysis.OFICIAL_2T["lula_pct"] == TSE_2022[2]["candidatos"][13]["pct"]
     assert analysis.ISSUE_DESCRICOES is ISSUE_DESCRICOES
+
+
+def test_totais_oficiais_2022_fecham():
+    for ref in TSE_2022.values():
+        assert ref["votos_validos"] + ref["brancos"] + ref["nulos"] == ref["comparecimento"]
+        votos = [c["votos"] for c in ref["candidatos"].values()]
+        assert votos[0] - votos[1] == ref["diferenca_1_2"]
+    # In a runoff the valid votes are the two candidates
+    assert sum(c["votos"] for c in TSE_2022[2]["candidatos"].values()) == TSE_2022[2]["votos_validos"]
+    assert (TSE_2022[1]["comparecimento"] + TSE_2022[1]["abstencao"]
+            == TSE_2022[2]["comparecimento"] + TSE_2022[2]["abstencao"])
+
+
+def test_municipio_rotulo():
+    from dataurnas.dashboard.components.tables import prepare_display
+    from dataurnas.dashboard.data2026 import municipio_rotulo
+
+    assert municipio_rotulo("71072") == "São Paulo (71072)"
+    assert municipio_rotulo("São Paulo") == "São Paulo" and municipio_rotulo(None) is None
+    df = pd.DataFrame({"municipio": ["71072"]})
+    assert list(prepare_display(df)["municipio"]) == ["São Paulo (71072)"]
+    assert list(df["municipio"]) == ["71072"]  # the cached frame is not changed
 
 
 def test_descricao_i05_segue_limiar_real():
