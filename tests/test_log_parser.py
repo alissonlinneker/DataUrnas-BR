@@ -119,6 +119,18 @@ def test_zip_com_fluxo_corrompido_retorna_vazio():
     assert LogParser().parse_bytes(bytes(raw)) == []
 
 
+def test_log_aninhado_corrompido_nao_perde_o_log_principal(caplog):
+    principal = _log_bytes(("10:00:00", "Urna pronta para receber votos"),
+                           ("10:10:00", "O voto do eleitor foi computado"))
+    for empacotar in (_pacote_7z, _pacote_zip):
+        caplog.clear()
+        nome = "0123456702102022093000" "01MI.jez"
+        truncado = empacotar({"logd.dat": principal})[:60]
+        raw = empacotar({nome: truncado, "logd.dat": principal})
+        assert [e.hora for e in LogParser().parse_bytes(raw)] == ["10:00:00", "10:10:00"]
+        assert nome in caplog.text
+
+
 def test_arquivo_invalido_retorna_vazio(tmp_path):
     path = tmp_path / "x.logjez"
     path.write_bytes(b"nao e 7z")

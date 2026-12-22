@@ -137,7 +137,8 @@ def textos_zip(raw: bytes, nivel: int = 0,
     para que as entradas fiquem na ordem em que as urnas foram usadas. Linhas
     repetidas entre arquivos (o mesmo log copiado mais de uma vez) entram uma
     vez só (ver _sem_linhas_repetidas). Devolve None se o pacote estiver
-    vazio ou passar de MAX_LOG_BYTES descompactado.
+    vazio ou passar de MAX_LOG_BYTES descompactado. A nested log that cannot
+    be read is skipped with a warning, without losing the others.
 
     The same layout exists in the 2022 .logjez files, only packed as 7-zip at
     every level, so both formats are read here. MAX_LOG_BYTES is one budget
@@ -151,10 +152,17 @@ def textos_zip(raw: bytes, nivel: int = 0,
         aninhados: list[str] = []
         proprios: list[str] = []
         membros = _membros(raw, saldo)
-        for _nome, dados in sorted(membros, key=lambda m: _chave_aninhado(m[0])):
+        for nome, dados in sorted(membros, key=lambda m: _chave_aninhado(m[0])):
             if dados.startswith((_MAGIC_ZIP, _MAGIC_7Z)):
                 if nivel < 2:
-                    aninhados.extend(textos_zip(dados, nivel + 1, saldo) or [])
+                    try:
+                        aninhados.extend(textos_zip(dados, nivel + 1, saldo) or [])
+                    except (_LimiteExcedido, ImportError):
+                        raise
+                    except Exception as e:  # noqa: BLE001 - each archive library has its own errors
+                        # The copy of a damaged log is often truncated; the other
+                        # logs of the package are still good
+                        logger.warning("Log aninhado %s ilegível, ignorado: %r", nome, e)
             else:
                 proprios.append(dados.decode("latin-1", errors="replace"))
     except _LimiteExcedido:
