@@ -187,7 +187,8 @@ def test_arquivo_localizado_so_conta_como_resolvido_com_o_hash_assinado(tmp_path
 
 def test_arquivos_ausentes_reais_2022_e_2026():
     """Published data: no missing file is left in group 1 and both years follow the same rule."""
-    assert ig.contar_divergencias() == {"arquivo_ausente_localizado": 1}
+    pasta_2026 = ROOT / "data" / "parquet" / "2026" / "integridade"
+    assert ig.contar_divergencias(pasta_2026) == {"arquivo_ausente_localizado": 1}
     assert ig.arquivos_ausentes_2022() == 173
     assert ig.arquivos_ausentes_2022(1) + ig.arquivos_ausentes_2022(2) == 173
     vazio = pd.DataFrame({"codigo": [], "total": []})
