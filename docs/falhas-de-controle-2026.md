@@ -110,7 +110,7 @@ O segundo problema está na liberação manual. Quando a digital do eleitor não
 
 - **Fato:** se essa digital não é de mesário registrado, a urna libera o voto mesmo assim. O log escreve "Não encontrou digital coletada em nenhum dos arquivos, vai salvar a digital em novo arquivo" ou "Não é possível associar a habilitação a um mesário".
 - **Fato (amostra de 500 seções por turno):** isso ocorreu em 35,9% das liberações manuais do 1º turno (margem de 3,8 pontos) e em 31,8% das do 2º (margem de 3,2).
-- **Estimativa, não contagem:** perto de 3,2 milhões de liberações no 1º turno e 2,8 milhões no 2º.
+- **Estimativa, não contagem:** cerca de 3,0 milhões de liberações no 1º turno (de 2,7 a 3,3) e 2,7 milhões no 2º (de 2,5 a 3,0). É a fração da amostra aplicada ao total de liberações manuais dos boletins do Brasil: 8.342.249 e 8.632.488.
 - **Limite:** o script e o resultado dessa amostra ainda não estão no repositório. Até lá, estes números não podem ser refeitos por terceiros.
 - **Consequência:** nesses casos, o log não permite saber qual mesário autorizou o voto. O controle não barra a liberação nem mostra no log quem a fez.
 - **O que isso não significa:** não são votos falsos. A causa comum pode ser mesário que não registrou a digital. O estudo de biometria não encontrou efeito do voto sem digital a favor de nenhum candidato.
@@ -196,3 +196,4 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 - Os 892 números de série são descritos como lacunas de numeração.
 - A falha 10 passa a citar também a troca de 22/10. A versão anterior usava como prova a comparação com o manifesto de 05/11, que é posterior às trocas.
 - A falha 1 cita a verificação dos arts. 51 e 52, e a falha 5, o que o TSE declarou sobre a compilação.
+- Falha 6: a estimativa passa de 3,2 e 2,8 milhões para 3,0 e 2,7 milhões. Os valores anteriores não correspondiam à fração publicada da amostra.
