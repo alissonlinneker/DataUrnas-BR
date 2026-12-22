@@ -1,5 +1,5 @@
 import pytest
-from conftest import make_bu_bytes
+from conftest import default_log_lines, make_bu_bytes, make_log_7z
 
 from dataurnas.analyzer.batch import BatchAnalyzer, aptos_da_secao
 from dataurnas.database.rows import SECOES_COLUMNS, extract_rows
@@ -133,6 +133,28 @@ def test_analise_em_lote_recusa_2026(raw_tree):
     (sec / "o03220sp7107200010001-bu.dat").write_bytes(b"x")
     with pytest.raises(ValueError, match="scripts/ele2026"):
         BatchAnalyzer(raw_dir=raw_tree).analyze_all()
+
+
+@pytest.mark.parametrize(("nome", "mensagem"), [
+    ("o03220sp7107200010001-bu.dat", "scripts/ele2026"),
+    ("o00452-7107200010001.bu", "mais de uma eleição"),
+])
+def test_busca_de_bus_recusa_eleicoes_que_se_misturam(raw_tree, nome, mensagem):
+    """The scripts call find_bu_files directly, so the refusal lives there."""
+    (raw_tree / "sp" / "71072" / "0001" / "0001" / nome).write_bytes(b"x")
+    with pytest.raises(ValueError, match=mensagem):
+        BatchAnalyzer(raw_dir=raw_tree).find_bu_files()
+
+
+def test_log_sem_linha_do_dia_do_turno_conta_como_nao_lido(raw_tree):
+    sec = raw_tree / "am" / "02291" / "0005" / "0010"
+    log = sec / "o00407-0229100050010.logjez"
+    log.unlink()
+    make_log_7z(log, default_log_lines())  # first round only
+    res = BatchAnalyzer(raw_dir=raw_tree).analyze_section(
+        sec, bu_file=sec / "o00407-0229100050010.bu")
+    assert "E01" in {i.codigo for i in res["issues"]}
+    assert res["log_events"] is None
 
 
 def test_fixture_reutilizavel():

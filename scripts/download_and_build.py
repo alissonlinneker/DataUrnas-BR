@@ -174,7 +174,11 @@ class RealtimeBuilder:
     def compile_remaining_from_disk(self):
         """Compila BUs que existem no disco mas não estão no banco."""
         logger.info("Compilando BUs restantes do disco...")
-        all_bu_files = self._analyzer.find_bu_files()
+        try:
+            all_bu_files = self._analyzer.find_bu_files()
+        except ValueError:  # 2026 or mixed elections: stop the thread, or the process hangs
+            self._done = True
+            raise
         enqueued = 0
         for bu_file in all_bu_files:
             secao_id = DuckDBStore._bu_file_to_secao_id(bu_file, self._analyzer)

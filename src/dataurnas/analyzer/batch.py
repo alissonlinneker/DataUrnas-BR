@@ -41,10 +41,20 @@ MENSAGEM_2026 = (
 )
 
 
-def recusar_2026(bu_files: list[Path]) -> None:
-    """Raise ValueError if any BU belongs to 2026, which would mix with 2022."""
-    if any(BatchAnalyzer.extract_pleito_from_filename(f) in _PLEITOS_2026 for f in bu_files):
+def _recusar_mistura(bu_files: list[Path]) -> None:
+    """Raise ValueError if any BU belongs to 2026 or if there is more than one year.
+
+    The section id has no year, so the sections of two elections would collide.
+    """
+    pleitos = {BatchAnalyzer.extract_pleito_from_filename(f) for f in bu_files}
+    if pleitos & _PLEITOS_2026:
         raise ValueError(MENSAGEM_2026)
+    anos = {_PLEITO_DATAS[p][-4:] for p in pleitos if p in _PLEITO_DATAS}
+    if len(anos) > 1:
+        raise ValueError(
+            f"Há arquivos de mais de uma eleição na mesma pasta ({', '.join(sorted(anos))}): "
+            "a base identifica a seção só por turno, UF, município, zona e seção, e elas se "
+            "misturariam. Use uma pasta e um banco por eleição.")
 
 
 def _pleito_turnos() -> dict[str, int]:
@@ -110,13 +120,18 @@ class BatchAnalyzer:
         return sorted(sections)
 
     def find_bu_files(self, uf: Optional[str] = None) -> list[Path]:
-        """Encontra todos os arquivos BU individuais (um por turno/secao)."""
+        """Encontra todos os arquivos BU individuais (um por turno/secao).
+
+        Raises ValueError for 2026 files and for a folder with more than one
+        election year.
+        """
         base = self._raw_dir
         if uf:
             base = base / uf.lower()
 
         bu_files = sorted(base.rglob("*.bu"))
         bu_files.extend(sorted(base.rglob("*-bu.dat")))
+        _recusar_mistura(bu_files)
         return bu_files
 
     @staticmethod
@@ -182,7 +197,6 @@ class BatchAnalyzer:
     def analyze_all(self, uf: Optional[str] = None) -> dict:
         """Analisa todas as seções (um BU por turno) e gera relatório completo."""
         bu_files = self.find_bu_files(uf)
-        recusar_2026(bu_files)
         logger.info("Encontrados %d BUs para análise", len(bu_files))
         aggregator = VoteAggregator()
 
@@ -442,7 +456,7 @@ class BatchAnalyzer:
 
     def _analyze_log_com(self, analisar, nome: str, result: dict) -> None:
         """Executa analisar() (análise do log) e preenche result."""
-        erro = "nenhuma entrada legível"
+        erro = "nenhuma entrada legível do dia do turno"
         try:
             log_result = analisar()
         except Exception as e:

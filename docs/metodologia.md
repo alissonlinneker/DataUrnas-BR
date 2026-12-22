@@ -61,7 +61,7 @@ A conferência é opcional por ser custosa (`dataurnas analyze batch --hashes`).
 
 A base de 2022 distribuída em `data/parquet` foi compilada sem essa conferência. Ela foi feita depois, à parte, com os pacotes de dados abertos do TSE: 3.776.042 hashes iguais e 0 divergentes em 944.051 seções, com todas as assinaturas de urna válidas. O resultado está registrado em `data/parquet/metadados.parquet`. Para repetir, rode `dataurnas analyze batch --hashes` ou `dataurnas analyze hashes <diretório da seção>` sobre os arquivos brutos, ou recompile com `dataurnas db build --hashes`.
 
-O banco registra se a conferência foi feita na tabela `metadados` (chave `verify_hashes`, `true` ou `false`). `dataurnas db build` grava o valor conforme a opção `--hashes` (padrão: desligada); numa compilação incremental, a base só continua marcada como verificada se a parte anterior também era. `scripts/build_db.py` copia o valor de `metadados.parquet`, que acompanha os Parquet distribuídos e hoje traz `true`; sem esse arquivo, grava `false`, a menos que a opção `--hashes-verificados` declare que os Parquet vieram de uma compilação verificada. Em bancos antigos, sem a tabela, o painel considera a conferência feita apenas se houver alguma ocorrência C01 ou E01, porque só ela gera esses códigos; caso contrário, trata a base como não verificada.
+O banco registra se a conferência foi feita na tabela `metadados` (chave `verify_hashes`, `true` ou `false`). `dataurnas db build` grava o valor conforme a opção `--hashes` (padrão: desligada); numa compilação incremental, a base só continua marcada como verificada se a parte anterior também era. `scripts/build_db.py` copia o valor de `metadados.parquet`, que acompanha os Parquet distribuídos e hoje traz `true`; sem esse arquivo, grava `false`, a menos que a opção `--hashes-verificados` declare que os Parquet vieram de uma compilação verificada. Em bancos antigos, sem a tabela, o painel considera a conferência feita apenas se houver alguma ocorrência C01, porque só ela gera esse código (E01 também vem de log não lido); caso contrário, trata a base como não verificada.
 
 
 ### Integridade em 2026
@@ -123,7 +123,7 @@ O log é extraído em memória, com limite de tamanho descompactado, e as linhas
 - **Reinícios:** cada abertura adicional no mesmo dia conta como um reinício (C06: severidade média com 1, alta com 2 ou mais).
 - **Filtro por turno:** no 2º turno de 2022 o log acumula os eventos do 1º. Só são considerados eventos da data do turno (02/10/2022 ou 30/10/2022).
 - **Troca de urna:** o pacote traz também o log da urna substituída, como `.jez` aninhado. Os dois são lidos, o da urna substituída primeiro, em 2022 (7z) e em 2026 (zip).
-- **Log não lido:** quando o arquivo existe e nenhuma linha pode ser lida, a seção recebe E01 e os campos do log ficam nulos, não zero.
+- **Log não lido:** quando o arquivo existe e nenhuma linha do dia do turno pode ser lida, a seção recebe E01 e os campos do log ficam nulos, não zero.
 
 ### Limitação da base de 2022 distribuída
 
