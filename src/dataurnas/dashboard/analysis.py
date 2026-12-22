@@ -3062,8 +3062,9 @@ def hash_verification_status(store) -> dict:
     Ordem de decisão:
     1. tabela ``metadados`` com a chave ``verify_hashes`` (gravada por
        ``dataurnas db build`` e ``scripts/build_db.py``): valor autoritativo;
-    2. sem esse registro, a existência de qualquer issue C01 ou E01 na base
-       inteira indica que a verificação rodou (só ela gera esses códigos);
+    2. sem esse registro, a existência de qualquer issue C01 na base inteira
+       indica que a verificação rodou (só ela gera esse código; E01 também
+       vem de log não lido);
     3. caso contrário, a base é tratada como NÃO verificada.
 
     Returns:
@@ -3087,7 +3088,7 @@ def hash_verification_status(store) -> dict:
 
     try:
         n = store.query_df(
-            "SELECT COUNT(*) AS n FROM issues WHERE codigo IN ('C01', 'E01')"
+            "SELECT COUNT(*) AS n FROM issues WHERE codigo = 'C01'"
         )
         if not n.empty and int(n.iloc[0]["n"]) > 0:
             return {"verificado": True, "fonte": "issues"}
