@@ -1,7 +1,8 @@
 import pytest
+from conftest import make_bu_bytes
 
-from dataurnas.models import SpecVersion, TipoVoto
-from dataurnas.parsers.bu import BUParseError, BUParser, _parse_tipo_voto
+from dataurnas.models import Fase, SpecVersion, TipoVoto
+from dataurnas.parsers.bu import BUParseError, BUParser, _parse_fase, _parse_tipo_voto
 
 
 @pytest.fixture
@@ -9,6 +10,27 @@ def bu_file(tmp_path, bu_bytes):
     path = tmp_path / "o00406-0229100050010.bu"
     path.write_bytes(bu_bytes)
     return path
+
+
+def test_fase_lida_do_bu():
+    assert BUParser().parse_bytes(make_bu_bytes()).fase is Fase.OFICIAL
+    assert BUParser().parse_bytes(make_bu_bytes(fase="simulado")).fase is Fase.SIMULADO
+    assert _parse_fase(3) is Fase.TREINAMENTO
+    with pytest.raises(BUParseError, match="fase"):
+        _parse_fase("outra")
+
+
+def test_deputado_distrital_tem_nome():
+    votos = {"deputadoDistrital": [("branco", 5, None, None)]}
+    bu = BUParser().parse_bytes(make_bu_bytes(votos=votos))
+    assert bu.resultados_por_eleicao[0].resultados[0].nome_cargo == "Deputado Distrital"
+
+
+def test_cargo_desconhecido_e_erro():
+    res = {"resultadosVotacao": [
+        {"totaisVotosCargo": [{"codigoCargo": ("cargoConstitucional", "sindico")}]}]}
+    with pytest.raises(BUParseError, match="sindico"):
+        BUParser()._parse_resultado_eleicao(res, SpecVersion.V1)
 
 
 def test_parse_bu_v1(bu_file):
