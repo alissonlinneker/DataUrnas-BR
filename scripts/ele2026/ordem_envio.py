@@ -4,6 +4,12 @@ Mede viradas de liderança na ordem real, em 3.000 ordens aleatórias e em orden
 embaralhadas só dentro da mesma janela de tempo (1, 10 e 30 min), e lista os
 maiores vales da curva com o município que domina cada bloco. Roda no London
 sobre a exportação de scripts/ele2026/ordem_envio_ch.sql; saída em resultado.json.
+
+Ties: in 2022 the only clock is the BU emission time, in whole seconds, and about
+1,400 sections share each second. The order inside one second is unknown, so ties are
+broken by a seeded draw. Breaking them by state and municipality, as the first version
+did, creates one artificial valley per second; the script keeps that order only to
+measure the artefact ("desempate").
 """
 import json
 import numpy as np
@@ -34,9 +40,43 @@ def perm_janela(args):
         out.append(viradas(v13[k], v22[k]))
     return out
 
+CHAVE = ["uf", "cd_mun", "zona", "secao"]
+
+def ordenar(df, seed=2026):
+    """Order by time with ties drawn at random; the key sort makes the draw reproducible."""
+    df = df.dropna(subset=["envio"]).sort_values(CHAVE)
+    sorteio = np.random.default_rng(seed).random(len(df))
+    return df.iloc[np.lexsort((sorteio, df.envio.to_numpy()))].reset_index(drop=True)
+
+def forma_da_curva(df, w=300):
+    """Statistics that depend on the order inside a tie: runs of one municipality and valleys."""
+    mun = (df.uf + df.cd_mun.astype(str)).to_numpy()
+    v13, v22 = df.v13.to_numpy(np.int64), df.v22.to_numpy(np.int64)
+    pct22 = np.cumsum(v22) / np.maximum(np.cumsum(v13 + v22), 1)
+    queda = (pct22[w:] - pct22[:-w])[max(20000 - w, 0):]
+    k = len(df) // w
+    b22 = v22[:k * w].reshape(k, w).sum(1)
+    fatia = b22 / np.maximum(b22 + v13[:k * w].reshape(k, w).sum(1), 1)
+    nv, ult = viradas(v13, v22)
+    return {"viradas": nv, "ultima_virada_secao": ult,
+            "mesmo_municipio_que_a_anterior_pct": round(float((mun[1:] == mun[:-1]).mean()) * 100, 1),
+            "maior_queda_300_secoes_pp": round(float(queda.min()) * 100, 3) if len(queda) else None,
+            "dp_fatia22_blocos_de_300_pp": round(float(fatia[min(20000 // w, k - 1):].std()) * 100, 2)}
+
+def zoom(df, ini=72000, fim=83000):
+    """Valleys in the stretch zoomed by the video, and where the clock changes second in it."""
+    pct22 = (df.v22.cumsum() / (df.v13 + df.v22).cumsum()).to_numpy()
+    x = np.arange(ini, fim)
+    resto = pct22[x] - np.polyval(np.polyfit(x - ini, pct22[x], 2), x - ini)
+    y = pd.Series(resto).rolling(200, center=True).mean().to_numpy()
+    vales = [int(x[i]) for i in range(500, len(x) - 500) if y[i] == np.nanmin(y[max(0, i - 600):i + 600])]
+    envio = df.envio.to_numpy()
+    troca = np.flatnonzero(envio[1:] != envio[:-1]) + 1
+    return {"vales": vales, "trocas_de_segundo": [int(i) for i in troca if ini <= i < fim]}
+
 def analisar(ano, arq, pool):
-    df = pd.read_parquet(arq)
-    df = df.dropna(subset=["envio"]).sort_values(["envio", "uf", "cd_mun", "zona", "secao"]).reset_index(drop=True)
+    bruto = pd.read_parquet(arq)
+    df = ordenar(bruto)
     v13, v22 = df.v13.to_numpy(np.int64), df.v22.to_numpy(np.int64)
     n = len(df)
     c13, c22 = np.cumsum(v13), np.cumsum(v22)
@@ -53,12 +93,22 @@ def analisar(ano, arq, pool):
         "viradas_min": int(a[:, 0].min()), "viradas_max": int(a[:, 0].max()),
         "pct_com_1_virada_ou_menos": round(float((a[:, 0] <= 1).mean()) * 100, 1),
         "ultima_virada_mediana_secao": float(np.median(a[:, 1])), "ultima_virada_p99_secao": float(np.percentile(a[:, 1], 99))}
-    for minutos in (1, 10, 30):
-        jan = pd.factorize(df.envio.dt.floor(f"{minutos}min"))[0]
+    por_segundo = df.envio.value_counts()
+    empate = df.envio.map(por_segundo)
+    r["empates"] = {"segundos_distintos": len(por_segundo), "maximo_no_mesmo_segundo": int(por_segundo.max()),
+                    "mediana_no_mesmo_segundo": float(empate.median()),
+                    "pct_secoes_empatadas": round(float((empate > 1).mean()) * 100, 1)}
+    alfabetica = bruto.dropna(subset=["envio"]).sort_values(["envio", *CHAVE]).reset_index(drop=True)
+    r["desempate"] = {"sorteado": forma_da_curva(df), "por_uf_e_municipio": forma_da_curva(alfabetica)}
+    if ano == 2022:
+        r["zoom_72_a_83_mil_desempate_por_uf_e_municipio"] = zoom(alfabetica)
+    for rotulo in ("1s", "1min", "10min", "30min"):
+        jan = pd.factorize(df.envio.dt.floor(rotulo))[0]
         res = [x for b in pool.map(perm_janela, [(s, v13, v22, jan) for s in range(20)]) for x in b]
         a = np.array(res)
-        r[f"embaralhado_dentro_de_{minutos}min_1000"] = {"viradas_media": round(float(a[:, 0].mean()), 2),
+        r[f"embaralhado_dentro_de_{rotulo}_1000"] = {"viradas_media": round(float(a[:, 0].mean()), 2),
             "viradas_min": int(a[:, 0].min()), "viradas_max": int(a[:, 0].max()),
+            "pct_sem_virada": round(float((a[:, 0] == 0).mean()) * 100, 1),
             "ultima_virada_mediana_secao": float(np.median(a[:, 1]))}
     # agrupamento: seções consecutivas do mesmo município
     mun = (df.uf + df.cd_mun.astype(str)).to_numpy()
