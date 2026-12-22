@@ -55,7 +55,7 @@ def tab_reboots_impact(store, f):
 
             col1, col2 = st.columns(2)
             col1.metric("Chi-Quadrado", f"{fmt_num(chi2_val, 4)}")
-            col2.metric("P-Valor", f"{fmt_num(p_val, 4)}")
+            col2.metric("P-Valor", "< 0,0001" if p_val is not None and p_val < 1e-4 else fmt_num(p_val, 4))
 
             if p_val is None:
                 st.info(f"Resultado: {conclusion}")

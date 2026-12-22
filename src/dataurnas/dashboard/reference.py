@@ -224,10 +224,12 @@ INTEGRIDADE_CATEGORIAS: dict[str, tuple[str, str, str]] = {
 }
 
 # 2022 sections whose log was not read when the database was compiled
-# (docs/metodologia.md): their zero reboots mean "unknown", not "none".
+# (docs/metodologia.md): their zero reboots mean "unknown", not "none". The same
+# compilation predates the rule that a swapped machine is not a restart.
 NOTA_LOG_2022 = (
-    "Número mínimo: em 19.354 das 941.987 seções da base de 2022 o log não foi lido na compilação (elas "
-    "aparecem com 0 voto no log), e os reinícios delas ficaram de fora. Votos e totais não mudam."
+    "Número aproximado: em 19.354 das 941.987 seções da base de 2022 o log não foi lido na compilação (elas "
+    "aparecem com 0 voto no log), e os reinícios delas ficaram de fora. Já a troca de urna ainda está contada "
+    "como reinício. Votos e totais não mudam."
 )
 
 # Under the tables that split the vote by a characteristic of the section

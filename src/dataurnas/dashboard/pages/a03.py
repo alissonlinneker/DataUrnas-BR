@@ -4,7 +4,7 @@ import streamlit as st
 
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.errors import show_error
-from dataurnas.dashboard.components.formatting import fmt_pct
+from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct
 from dataurnas.dashboard.components.tables import show_df
 
 
@@ -46,9 +46,9 @@ def tab_a03(store, f):
                 count_val = int(row.get("count", 0))
                 pct_val = row.get("pct_of_secoes", 0)
                 if turno_val == 1:
-                    col1.metric("A03 no 1º Turno", f"{count_val}", f"{fmt_pct(pct_val, 2)} das seções")
+                    col1.metric("A03 no 1º Turno", fmt_int(count_val),f"{fmt_pct(pct_val, 2)} das seções")
                 elif turno_val == 2:
-                    col2.metric("A03 no 2º Turno", f"{count_val}", f"{fmt_pct(pct_val, 2)} das seções")
+                    col2.metric("A03 no 2º Turno", fmt_int(count_val),f"{fmt_pct(pct_val, 2)} das seções")
         else:
             st.info("Nenhuma issue A03 encontrada.")
     except Exception as e:
