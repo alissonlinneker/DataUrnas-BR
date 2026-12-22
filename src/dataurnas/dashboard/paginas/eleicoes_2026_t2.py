@@ -18,8 +18,8 @@ from dataurnas.dashboard.components.errors import safe_section
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct, fmt_pp, pct
 from dataurnas.dashboard.components.tables import show_df
 from dataurnas.dashboard.components.ui import empty_state, hero, kpi_cards
-from dataurnas.dashboard.pages import eleicoes_2026 as t1
-from dataurnas.dashboard.pages import veredicto_2026
+from dataurnas.dashboard.paginas import eleicoes_2026 as t1
+from dataurnas.dashboard.paginas import veredicto_2026
 
 TURNO = 2
 KEY = "2026t2"

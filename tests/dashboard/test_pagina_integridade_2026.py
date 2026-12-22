@@ -151,7 +151,7 @@ def _script(pasta_dados: Path) -> str:
         f"sys.path.insert(0, {str(SRC)!r})\n"
         "from dataurnas.dashboard import integridade2026 as ig\n"
         f"ig.integ_dir = lambda base=None: Path({str(pasta_dados)!r})\n"
-        "from dataurnas.dashboard.pages import integridade_2026\n"
+        "from dataurnas.dashboard.paginas import integridade_2026\n"
         "integridade_2026.render()\n"
     )
 

@@ -197,7 +197,7 @@ def _script(pasta: Path, servidor: Path | None, cache: Path) -> str:
         "from dataurnas.dashboard import integridade2026 as ig\n"
         f"ig.integ_dir = lambda base=None: Path({str(pasta)!r})\n"
         + rede +
-        "from dataurnas.dashboard.pages import integridade_2026\n"
+        "from dataurnas.dashboard.paginas import integridade_2026\n"
         "integridade_2026.render()\n"
     )
 

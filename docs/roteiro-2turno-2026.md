@@ -194,7 +194,7 @@ versão própria do GitHub.
 
 ## 8. Painel
 
-O painel já tem uma página para cada turno em `src/dataurnas/dashboard/pages/`:
+O painel já tem uma página para cada turno em `src/dataurnas/dashboard/paginas/`:
 `eleicoes_2026.py` (1º turno) e `eleicoes_2026_t2.py` (2º turno). As duas usam os
 carregadores de `src/dataurnas/dashboard/data2026.py`. Os dados do 1º turno ficam
 em `data/parquet/2026/` e os do 2º em `data/parquet/2026/t2/`.

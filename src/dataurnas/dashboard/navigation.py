@@ -11,7 +11,7 @@ from dataurnas.dashboard.components import ui
 from dataurnas.dashboard.components.errors import safe_section
 from dataurnas.dashboard.components.kpis import render_kpis
 from dataurnas.dashboard.filters import render_sidebar
-from dataurnas.dashboard.pages import (
+from dataurnas.dashboard.paginas import (
     a03,
     benford,
     biometria,

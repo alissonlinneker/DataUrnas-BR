@@ -78,7 +78,7 @@ def _abrir_2022(monkeypatch, banco, modulo: str, funcao: str, **filtros):
         "import sys\n"
         f"sys.path.insert(0, {str(SRC)!r})\n"
         "from dataurnas.dashboard.navigation import pagina_2022\n"
-        f"from dataurnas.dashboard.pages import {modulo}\n"
+        f"from dataurnas.dashboard.paginas import {modulo}\n"
         f"pagina_2022({modulo}.{funcao}, 'teste')()\n"
     )
     at = AppTest.from_string(script, default_timeout=300)
@@ -274,7 +274,7 @@ def test_explorador_sem_horario_mostra_traco(monkeypatch, banco_2022):
 
 @pytest.mark.parametrize(("uf", "municipio", "abertura"), [("sp", "71072", 8), ("ac", "01000", 6), ("pe", "30015", 9)])
 def test_linha_do_tempo_marca_o_horario_oficial_no_fuso_da_secao(monkeypatch, tmp_path, uf, municipio, abertura):
-    from dataurnas.dashboard.pages import explorador
+    from dataurnas.dashboard.paginas import explorador
 
     dados = dados_grandes(n=1, extremas_13=0, extremas_22=0)
     dados["secoes"] = dados["secoes"].assign(
@@ -413,7 +413,7 @@ def test_pagina_que_soma_os_turnos_avisa(monkeypatch, banco_2022, turno, avisa):
 
 
 def test_graficos_de_modelo_usam_eixo_de_nomes(monkeypatch, banco_2022):
-    from dataurnas.dashboard.pages import modelos
+    from dataurnas.dashboard.paginas import modelos
 
     figuras = []
     monkeypatch.setattr(modelos, "show_chart", lambda fig, **_: figuras.append(fig))
@@ -475,7 +475,7 @@ def test_comparacao_com_2022_exclui_o_exterior_dos_dois_anos():
     at = AppTest.from_string(
         f"import sys\nsys.path.insert(0, {str(SRC)!r})\n"
         "from dataurnas.dashboard import data2026 as d26\n"
-        "from dataurnas.dashboard.pages import eleicoes_2026\n"
+        "from dataurnas.dashboard.paginas import eleicoes_2026\n"
         "eleicoes_2026._comparacao_2022(d26.load_resultado_uf())\n", default_timeout=120).run()
     assert not at.exception
     legenda = next(c.value for c in at.caption if "ordenado pela variação" in c.value)
@@ -493,7 +493,7 @@ def test_pagina_2022_sem_banco_mostra_estado_vazio(monkeypatch, tmp_path):
         "from dataurnas.dashboard import state\n"
         "state.candidate_db_paths = lambda: []\n"
         "import dataurnas.dashboard.navigation as nav\n"
-        "from dataurnas.dashboard.pages import estados\n"
+        "from dataurnas.dashboard.paginas import estados\n"
         "nav.pagina_2022(estados.tab_estados, 'teste')()\n"
     )
     at = AppTest.from_string(script, default_timeout=60)

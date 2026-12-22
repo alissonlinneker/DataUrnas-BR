@@ -118,7 +118,7 @@ def render() -> None:
 def _grupos(res_uf: pd.DataFrame) -> None:
     """Três grupos de leitura, com os mesmos números da página de integridade (cache compartilhado)."""
     from dataurnas.dashboard import integridade2026 as ig
-    from dataurnas.dashboard.pages import integridade_2026 as pg
+    from dataurnas.dashboard.paginas import integridade_2026 as pg
 
     sig = ig.files_signature()
     t = ig.totais(pg._dados(sig).secoes, res_uf)

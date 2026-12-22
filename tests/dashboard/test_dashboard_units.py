@@ -167,7 +167,7 @@ def _modulos(pacote: str) -> list[str]:
 
 @pytest.mark.parametrize(
     "modulo",
-    _modulos("dataurnas.dashboard.pages") + _modulos("dataurnas.dashboard.components")
+    _modulos("dataurnas.dashboard.paginas") + _modulos("dataurnas.dashboard.components")
     + ["dataurnas.dashboard.navigation", "dataurnas.dashboard.state", "dataurnas.dashboard.data2026"],
 )
 def test_importa_modulo(modulo):
@@ -203,3 +203,11 @@ def test_assets_existem_e_geojson_tem_27_ufs():
         assert conteudo.lstrip().startswith("<svg") and "<title" in conteudo
     siglas = {ft["properties"]["sigla"] for ft in brazil_geojson()["features"]}
     assert len(siglas) == 27 and {"SP", "DF", "AC"} <= siglas
+
+
+def test_pasta_das_paginas_nao_se_chama_pages():
+    """Streamlit serves a folder named "pages" next to the app by itself: right after a
+    restart, a first visit to /veredicto ran that file alone and showed a blank page."""
+    import dataurnas.dashboard
+
+    assert not list(Path(dataurnas.dashboard.__file__).parent.glob("pages/*.py"))

@@ -150,7 +150,7 @@ def test_paginas_2026_rodam_sem_excecao(modulo, titulo):
     script = (
         "import sys\n"
         f"sys.path.insert(0, {str(SRC)!r})\n"
-        f"from dataurnas.dashboard.pages import {modulo}\n"
+        f"from dataurnas.dashboard.paginas import {modulo}\n"
         f"{modulo}.render()\n"
     )
     at = AppTest.from_string(script, default_timeout=300)
