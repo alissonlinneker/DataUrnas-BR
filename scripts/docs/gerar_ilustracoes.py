@@ -462,8 +462,11 @@ def cobertura_2022() -> str:
         sec = con.execute(
             "SELECT turno, modelo_urna, COUNT(*) n, COUNT(DISTINCT uf) ufs FROM read_parquet(?) "
             "GROUP BY ALL", [str(PARQUET / "secoes.parquet")]).fetchdf()
-        ufs = con.execute("SELECT COUNT(DISTINCT uf) FROM read_parquet(?)",
-                          [str(PARQUET / "secoes.parquet")]).fetchone()[0]
+        # No vote in the log of a section with turnout: the log was not read (docs/metodologia.md)
+        ufs, sem_log, versao, sem_versao = con.execute(
+            "SELECT COUNT(DISTINCT uf), COUNT(*) FILTER (COALESCE(votos_log, 0) = 0 AND comparecimento > 0), "
+            "COUNT(*) FILTER (starts_with(versao_sw, '8.26.0.0')), COUNT(*) - COUNT(versao_sw) "
+            "FROM read_parquet(?)", [str(PARQUET / "secoes.parquet")]).fetchone()
         votos = sum(con.execute("SELECT COUNT(*) FROM read_parquet(?)", [str(p)]).fetchone()[0]
                     for p in sorted(PARQUET.glob("votos_*.parquet")))
         sev = con.execute("SELECT severidade, COUNT(*) n FROM read_parquet(?) GROUP BY 1",
@@ -525,27 +528,30 @@ def cobertura_2022() -> str:
             corpo.append(text(x + w / 2, y + 36, rot, size=11, weight=700,
                               fill=NAVY if claro else "#FFFFFF", anchor="middle"))
         x += w
-    corpo.append(text(32, y + 70, "Software de votação 8.26.0.0 (Onça-pintada) em 941.986 de "
-                      "941.987 seções; uma sem versão registrada", size=12.5, fill=MUTED))
+    corpo.append(text(32, y + 70, f"Software de votação 8.26.0.0 (Onça-pintada) em {fmt_int(versao)} de "
+                      f"{fmt_int(total)} seções"
+                      + (f"; {'uma' if sem_versao == 1 else fmt_int(sem_versao)} sem versão registrada"
+                         if sem_versao else ""), size=12.5, fill=MUTED))
 
     # Severidade
     y = 444
     corpo.append(text(32, y, "Ocorrências por severidade", size=15, weight=700))
-    ordem = [("alta", "Alta", ORANGE), ("media", "Média", LIGHT_BLUE),
+    ordem = [("critica", "Crítica", "#D55E00"), ("alta", "Alta", ORANGE), ("media", "Média", LIGHT_BLUE),
              ("informativa", "Informativa", "#9FB8CB")]
     maxn = max(sev_n.values())
     for i, (chave, rot, cor) in enumerate(ordem):
         n = sev_n.get(chave, 0)
-        xx = 32 + i * 316
+        xx = 32 + i * (tw + gap)
         corpo.append(text(xx, y + 30, rot, size=13.5, weight=700))
-        corpo.append(text(xx + 290, y + 30, f"{fmt_int(n)} ({fmt_pct(n / n_issues * 100, 1)})",
+        corpo.append(text(xx + tw, y + 30, f"{fmt_int(n)} ({fmt_pct(n / n_issues * 100, 1)})",
                           size=13, fill=MUTED, anchor="end"))
-        corpo.append(rect(xx, y + 40, 290, 10, SOFT, rx=5))
-        corpo.append(rect(xx, y + 40, 290 * n / maxn, 10, cor, rx=5))
-    titulo = "Eleições 2022: cobertura completa da auditoria"
-    subt = "Todos os boletins de urna e logs publicados pelo TSE para Presidente, 1º e 2º turnos"
+        corpo.append(rect(xx, y + 40, tw, 10, SOFT, rx=5))
+        corpo.append(rect(xx, y + 40, tw * n / maxn, 10, cor, rx=5))
+    titulo = "Eleições 2022: cobertura da auditoria"
+    subt = (f"{ufs} UFs para Presidente, 1º e 2º turnos, sem o exterior"
+            + (f"; o log de {fmt_int(sem_log)} seções não pôde ser lido" if sem_log else ""))
     desc = (f"Infográfico: {fmt_int(total)} seções ({fmt_int(t1)} no 1º turno e {fmt_int(t2)} no 2º), "
-            f"{ufs} UFs, {fmt_int(votos)} registros de votos, modelos de urna "
+            f"{subt}, {fmt_int(votos)} registros de votos, modelos de urna "
             + ", ".join(f"UE{m}: {fmt_int(n)}" for m, n in modelos.items())
             + f". {fmt_int(n_issues)} ocorrências: "
             + ", ".join(f"{rot} {fmt_int(sev_n.get(c, 0))}" for c, rot, _ in ordem) + ".")
@@ -781,11 +787,16 @@ def integridade_t2() -> str:
     t = resumo["totais"]
     assin = cert["verificacoes"]["assinaturas_arquivos"]
     bu_hash = int(cert["verificacoes"]["bu_hash_confere"].get("True", 0))
+    sem_rdv = rdv.get("sem_rdv", [])
     con = duckdb.connect()
     try:
         soma_bu = con.execute(
             "SELECT SUM(v13), SUM(v22), SUM(brancos), SUM(nulos), SUM(comparecimento), COUNT(*) "
             "FROM read_parquet(?)", [str(DIR_2026_T2 / "secoes_t2.parquet")]).fetchone()
+        comp_sem_rdv = con.execute(
+            "SELECT COALESCE(SUM(comparecimento), 0) FROM read_parquet(?) "
+            "WHERE list_contains(?, concat_ws('/', uf, cd_mun, zona, secao))",
+            [str(DIR_2026_T2 / "secoes_t2.parquet"), sem_rdv]).fetchone()[0]
     finally:
         con.close()
     nomes = {int(c["numero"]): f"{nome_proprio(c['nome_urna'])} ({c['partido_sigla']})"
@@ -812,11 +823,16 @@ def integridade_t2() -> str:
         (fmt_int(rdv["presidente_diverge"]), "divergências RDV x BU",
          f"{fmt_int(rdv['com_rdv'])} seções recontadas"),
     ]
-    _tiles(corpo, 96, tiles, [BLUE, GREEN, LIGHT_BLUE, GREEN])
+    _tiles(corpo, 96, tiles, [BLUE, ORANGE if assin["falha"] else GREEN, LIGHT_BLUE,
+                              ORANGE if rdv["presidente_diverge"] else GREEN])
 
     # Three independent sums of the same votes
+    difs = [max(abs(int(a) - int(b)), abs(int(b) - int(c)), abs(int(a) - int(c))) for _, a, b, c in linhas]
+    dif_max = max(difs)
     y = 244
-    corpo.append(text(32, y, "Três somas dos mesmos votos, o mesmo resultado", size=15, weight=700))
+    corpo.append(text(32, y, "Três somas dos mesmos votos"
+                      + (f": diferença de até {fmt_int(dif_max)}" if dif_max else ", o mesmo resultado"),
+                      size=15, weight=700))
     cols = [(560, "Recontagem do RDV"), (720, "Soma dos BUs"), (880, "Resultado oficial"),
             (W - 40, "Diferença")]
     y += 34
@@ -824,8 +840,7 @@ def integridade_t2() -> str:
         corpo.append(text(x, y, rot, size=12.5, weight=700, fill=MUTED, anchor="end"))
     corpo.append(f'<line x1="32" y1="{y + 10}" x2="{W - 32}" y2="{y + 10}" stroke="{GRID}"/>')
     y += 16
-    dif_max = 0
-    for i, (rot, a, b, c) in enumerate(linhas):
+    for i, ((rot, a, b, c), dif) in enumerate(zip(linhas, difs, strict=True)):
         yy = y + i * 34
         if i % 2 == 0:
             corpo.append(rect(24, yy, W - 48, 32, SOFT, rx=8))
@@ -834,8 +849,6 @@ def integridade_t2() -> str:
         for (x, _), v in zip(cols[:3], (a, b, c), strict=True):
             corpo.append(text(x, yy + 21, fmt_int(v), size=14, weight=700 if total else 400,
                               anchor="end"))
-        dif = max(abs(int(a) - int(b)), abs(int(b) - int(c)), abs(int(a) - int(c)))
-        dif_max = max(dif_max, dif)
         corpo.append(text(cols[3][0], yy + 21, fmt_int(dif), size=14, weight=800,
                           fill=GREEN if dif == 0 else ORANGE, anchor="end"))
     y += len(linhas) * 34 + 12
@@ -844,9 +857,11 @@ def integridade_t2() -> str:
 
     # RDV recount by UF
     y += 50
-    corpo.append(text(32, y, "Recontagem do RDV por UF: seções recontadas, 0 divergências em todas",
-                      size=15, weight=700))
     por_uf = rdv["por_uf"]
+    com_div = [int(r["diverge"]) for r in por_uf.values() if int(r["diverge"])]
+    corpo.append(text(32, y, "Recontagem do RDV por UF: seções recontadas, "
+                      + (f"{fmt_int(sum(com_div))} divergências em {len(com_div)} UFs" if com_div
+                         else "0 divergências em todas"), size=15, weight=700))
     ufs = sorted(por_uf, key=lambda u: (u == UF_EXTERIOR, u))
     por_linha = 14
     cw = (W - 64 - (por_linha - 1) * 6) / por_linha
@@ -862,9 +877,12 @@ def integridade_t2() -> str:
         corpo.append(text(x + cw / 2, yy + 37, fmt_int(r["com_rdv"]), size=11, fill=MUTED,
                           anchor="middle"))
     y += ((len(ufs) + por_linha - 1) // por_linha) * 54 + 14
-    sem = len(rdv.get("sem_rdv", []))
-    corpo.append(text(32, y + 4, f"EXT: exterior. As {sem} seções do exterior sem RDV tiveram "
-                      "comparecimento 0.", size=12.5, fill=MUTED))
+    sem = len(sem_rdv)
+    corpo.append(text(32, y + 4, "EXT: exterior. "
+                      + (f"As {sem} seções do exterior sem RDV tiveram comparecimento 0."
+                         if not comp_sem_rdv and all(s.startswith(f"{UF_EXTERIOR}/") for s in sem_rdv) else
+                         f"{sem} seções sem RDV, com comparecimento somado de {fmt_int(comp_sem_rdv)}."),
+                      size=12.5, fill=MUTED))
     h = int(y + 70)
     titulo = "Integridade e recontagem, 2º turno de 2026"
     subt = "Assinatura da urna, hash do BU e recontagem voto a voto do RDV em todas as seções com BU"
