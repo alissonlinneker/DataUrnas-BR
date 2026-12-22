@@ -179,12 +179,6 @@ def persist_widget_state() -> None:
             st.session_state[key] = st.session_state[key]
 
 
-def _podar_selecao(chave: str, opcoes: list) -> None:
-    """Drop from a multiselect the values that left its options (region or state changed)."""
-    if chave in st.session_state:
-        st.session_state[chave] = [v for v in st.session_state[chave] if v in opcoes]
-
-
 def render_sidebar(store) -> Filters:
     """Desenha os filtros da auditoria 2022 e devolve um ``Filters``."""
     sb = st.sidebar
@@ -205,13 +199,11 @@ def render_sidebar(store) -> Filters:
     if regioes_sel:
         permitidas = {u for r in regioes_sel for u in REGIOES.get(r, [])}
         ufs_disponiveis = [u for u in ufs_disponiveis if u in permitidas]
-    _podar_selecao(f"{KEY_PREFIX}ufs", ufs_disponiveis)
     ufs_sel = sb.multiselect(
         "Estado (UF)", ufs_disponiveis, key=f"{KEY_PREFIX}ufs", format_func=lambda u: str(u).upper(),
     )
 
     municipios = store.municipios(tuple(ufs_sel)) if ufs_sel else []
-    _podar_selecao(f"{KEY_PREFIX}municipios", municipios)
     municipios_sel = sb.multiselect("Município", municipios, key=f"{KEY_PREFIX}municipios",
                                      format_func=municipio_rotulo)
 
