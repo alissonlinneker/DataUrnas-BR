@@ -113,6 +113,7 @@ def test_conversoes_de_data_e_abrangencia():
     assert (u.hour, u.minute, u.tzinfo) == (17, 5, timezone.utc)
     assert M.dt_urna("lixo") is None
     assert M.dt_coleta("2026-10-26T00:25:38+0000").tzinfo is not None
+    assert M.dt_coleta(5) is None and M.dt_coleta("lixo") is None
     assert M.nivel_abr("br") == ("br", "", "")
     assert M.nivel_abr("SP") == ("uf", "sp", "")
     assert M.nivel_abr("sp71072") == ("municipio", "sp", "71072")
@@ -305,6 +306,21 @@ def test_linha_ilegivel_e_acusada_em_todo_ciclo_ate_ser_corrigida(tmp_path):
         r = M.ciclo(banco, {"a": a}, workers=1, eleicao=ELEICAO_FIXTURE)
         assert M.codigo_saida(r) == 0
     assert r["pendentes"] == 0
+
+
+@pytest.mark.parametrize("ruim", [
+    "null", "[1]", '{"abr": "ac", "cand": {"13": "1.234"}}', '{"abr": "ac", "cand": [13]}',
+    '{"abr": "ac", "cand": {"13": [1]}}',
+])
+def test_linha_malformada_nos_totais_nao_interrompe_o_ciclo(tmp_path, ruim):
+    a = _coleta(tmp_path / "a")
+    p = a / "totais" / "indice.jsonl"
+    p.write_text(ruim + "\n" + p.read_text())
+    banco = BancoFalso()
+    r = M.ciclo(banco, {"a": a}, workers=1, eleicao=ELEICAO_FIXTURE)
+    # The good line and the BU parts are loaded; the bad line is reported, never stored as zero votes
+    assert [x["cand"] for x in banco.tabelas["totais_versoes"]] == [{"13": 2, "22": 1}]
+    assert r["partes_ok"] == 1 and r["jsonl_ilegiveis"] == 1 and M.codigo_saida(r) == 1
 
 
 def test_senha_do_banco_nunca_vai_na_linha_de_comando():
