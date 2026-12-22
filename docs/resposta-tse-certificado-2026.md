@@ -8,6 +8,8 @@ Fonte: [checagem na página Fato ou Boato](https://www.justicaeleitoral.jus.br/f
 
 **Limite desta resposta:** lemos o post, o título e o resumo. O site recusou o acesso ao texto completo. Se ele trouxer documento, data ou explicação técnica, esta página será corrigida.
 
+> **Quer entender o assunto do começo?** Veja a [explicação para leigos](certificado-vencido-explicado.md).
+
 ## Resposta curta
 
 - **O post não nega o vencimento. Ele o admite:** fala em "vencimento" do certificado da AC URNA v1.
@@ -52,6 +54,8 @@ Repetir estes erros ajuda a desacreditar a pergunta legítima:
 
 - **"O certificado vencido prova fraude."** Não prova.
 - **"Todas as urnas estavam vencidas."** São as UE2013 e UE2015, um quinto dos boletins.
-- **"O código foi compilado com certificado vencido."** Esse certificado identifica urnas e entra na assinatura dos boletins. Não encontramos sinal de que assine o programa.
+- **"O código foi compilado com certificado vencido."** Esse certificado identifica urnas e entra na assinatura dos boletins. Não encontramos sinal de que assine o programa, e compilador não confere validade de certificado ([teste](certificado-vencido-explicado.md#etapa-por-etapa-deveria-ter-parado)).
 - **"Os certificados foram criados depois do vencimento."** São 54 de 101.756. Além disso, 90,7% do total já aparecia em boletins de 2022.
+- **"Ninguém estava na lacração."** Confea, Polícia Federal, CNMP, OAB, Defensoria Pública da União e Ministério Público Eleitoral assinaram os sistemas. O que falta saber é se foram avisados do vencimento.
+- **"Mudaram o código para o vencido passar."** Não está provado. A função pública que valida o certificado é a mesma desde 2024.
 - **"Foi de propósito."** [Não está provado](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito).

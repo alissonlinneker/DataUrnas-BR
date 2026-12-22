@@ -35,7 +35,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 > | 🔴 **Crítica** | **[Não dá para provar qual software rodou em cada urna](docs/falhas-de-controle-2026.md#1-os-dados-públicos-não-permitem-provar-qual-software-rodou-crítica)** só com os dados públicos | 998.414 boletins (100%) |
 > | 🔴 **Crítica** | **[Não existe recontagem do voto fora do software da urna](docs/falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)** | 998.414 boletins (100%) |
 > | 🔴 **Crítica** | **[Geração de chaves e compilação excluídas dos testes públicos](docs/testes-publicos-seguranca.md)** nos seis editais de 2016 a 2025. A comissão de 2019 pediu para incluir as chaves; o relatório de 2021 registra: "O TSE não atendeu esta recomendação" | 998.414 boletins (100%) |
-> | 🟠 **Alta** | **[Certificado de autoridade vencido em 18/07/2026 e usado nos dois turnos](docs/ac-urna-vencida-2026.md)**. No 2º turno, todas as urnas dessa autoridade foram [preparadas ao menos 59 dias depois do vencimento](docs/ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado). O TSE tinha a data e o plano de uso [quase dois anos antes](docs/ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito). A Justiça Eleitoral afirma que o vencimento não compromete os resultados nem a segurança. **[Resposta ponto a ponto](docs/resposta-tse-certificado-2026.md)** | 199.942 boletins (20%); 98 pela regra mais branda de validação |
+> | 🟠 **Alta** | **[Certificado de autoridade vencido em 18/07/2026 e usado nos dois turnos](docs/ac-urna-vencida-2026.md)**. No 2º turno, todas as urnas dessa autoridade foram [preparadas ao menos 59 dias depois do vencimento](docs/ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado). O TSE tinha a data e o plano de uso [quase dois anos antes](docs/ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito). A Justiça Eleitoral afirma que o vencimento não compromete os resultados nem a segurança. **[Explicação para leigos](docs/certificado-vencido-explicado.md)** · **[Resposta ponto a ponto](docs/resposta-tse-certificado-2026.md)** | 199.942 boletins (20%); 98 pela regra mais branda de validação |
 > | 🟠 **Alta** | **[Sem registro público do que essa autoridade emitiu](docs/falhas-de-controle-2026.md#4-sem-registro-público-do-que-a-autoridade-emitiu-alta)** | 54 certificados com data posterior ao vencimento; 892 números de série sem registro, o que pode ser rotina |
 > | 🟠 **Alta** | **[Voto liberado sem que o log identifique o mesário](docs/falhas-de-controle-2026.md#6-biometria-que-aceitou-digital-errada-no-teste-e-liberação-sem-mesário-identificado-alta)**. Isso não prova voto falso: pode ser outro dedo do mesário, leitura ruim ou digital de outra pessoa, e o log não diz | Cerca de 3,3 milhões de liberações no 1º turno e 2,8 milhões no 2º, [estimadas por amostra de 5.000 seções por turno](docs/liberacao-manual-nacional-2026.md) |
 > | 🟠 **Alta** | **[Liberados sem digital que não assinaram o caderno](docs/documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno)**, segundo cartórios de Pernambuco, que atribuem a erro dos mesários | Poucas seções examinadas, 1º turno; dimensão no país desconhecida |
@@ -60,8 +60,29 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 
 ---
 
+## O certificado vencido, explicado
+
+<p align="center">
+  <img src="docs/assets/2026-certificado-vencido.svg" alt="Infográfico do certificado vencido: a autoridade AC URNA, do próprio TSE, venceu em 18/07/2026 e foi usada nos dois turnos. Compilar, votar, conferir a assinatura e somar continuam funcionando. Perde-se a garantia do prazo de uso da chave, e 54 certificados foram emitidos com a autoridade já vencida. Alcance de 199.942 boletins, um em cada cinco. Nenhum voto alterado foi encontrado" width="100%">
+</p>
+
+| Pergunta | Resposta |
+|---|---|
+| Para que ele serve? | Para mostrar que a assinatura do boletim é mesmo de uma urna da Justiça Eleitoral. É a autoridade que "reconhece a firma" das urnas |
+| O programa compilaria com ele vencido? | Sim. Compilador não confere certificado; testamos, com 0 avisos. Mas a compilação e a geração de chaves ficaram [fora de todos os testes públicos](docs/testes-publicos-seguranca.md) |
+| A urna funcionaria? A contagem poderia acontecer? | Sim, e aconteceu. Contar votos não depende do certificado. A soma refeita por este projeto é igual à oficial |
+| Alguma coisa deveria ter acusado? | **Sim.** Com a data do 2º turno, um programa livre responde `certificate has expired`. A emissão, a carga e a recepção eram os pontos para barrar, e 54 certificados foram emitidos já com a autoridade vencida |
+| O que se perde? | A garantia do prazo: ou ele vale e deveria ter barrado o uso, ou não é conferido e não protege nada. O TSE não disse qual é o caso |
+| Sabiam? Foi escondido? | O TSE tinha a data e o plano de uso. Que alguém tenha percebido e escondido **não está provado**. Falta o ato, a data e o responsável |
+| Prova fraude? | **Não.** Prova falha de controle |
+
+**[Leia a explicação completa, etapa por etapa, com as possibilidades e o teste que qualquer pessoa pode repetir](docs/certificado-vencido-explicado.md)**
+
+---
+
 ## Sumário
 
+- [O certificado vencido, explicado](#o-certificado-vencido-explicado)
 - [Destaques](#destaques)
 - [Veredicto da auditoria 2026](#veredicto-da-auditoria-2026)
 - [Eleições 2026: Presidente, 1º e 2º turnos](#eleições-2026-presidente-1º-e-2º-turnos)

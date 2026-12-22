@@ -17,6 +17,7 @@ Saídas em ``docs/assets/``:
 - ``2026-t2-comparecimento.svg``: comparecimento por UF, 1º x 2º turno de 2026.
 - ``2026-t2-integridade.svg``: assinaturas, hashes e recontagem do RDV no 2º turno.
 - ``2026-veredicto.svg``: o que foi verificado e o que não pode ser verificado.
+- ``2026-certificado-vencido.svg``: o certificado vencido da AC URNA, explicado para leigos.
 - ``banner.svg`` e ``banner.png``: capa do README.
 - ``social-preview.png``: capa do repositório no GitHub (1280x640).
 
@@ -1255,6 +1256,99 @@ def social_preview() -> str:
                  "Nenhum voto alterado foi encontrado.", corpo)
 
 
+# ----------------------------------------------------------------------
+# h) Certificado vencido, para leigos (docs/certificado-vencido-explicado.md)
+# ----------------------------------------------------------------------
+EXPIRED = "#B3261E"
+
+
+def certificado_vencido() -> str:
+    """Where the expired authority sits, when it was used, and what is kept or lost."""
+    W = 1000
+    corpo: list[str] = [
+        '<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" '
+        f'markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{MUTED}"/>'
+        "</marker></defs>",
+        text(32, 116, "Quem garante quem", size=15, weight=700),
+    ]
+    elos = [
+        ("Autoridade AC URNA", ["Certifica as urnas", "É do próprio TSE"], EXPIRED),
+        ("Certificado da urna", ["Diz de quem é a", "assinatura"], BLUE),
+        ("Assinatura da urna", ["Mostra se o boletim", "foi alterado depois"], BLUE),
+        ("Boletim de urna", ["Votos da seção,", "somados no resultado"], GREEN),
+    ]
+    w, gap = 212, 29.3
+    for i, (titulo, linhas, cor) in enumerate(elos):
+        x = 32 + i * (w + gap)
+        corpo += _caixa(x, 132, w, 92, titulo, linhas, cor)
+        if i:
+            corpo.append(_seta(x - gap + 3, 178, x - 3, 178))
+    corpo.append(rect(32, 232, w, 28, "#FBE9E7", rx=8))
+    corpo.append(text(32 + w / 2, 251, "VENCIDA em 18/07/2026", size=13.5, weight=800,
+                      fill=EXPIRED, anchor="middle"))
+
+    y = 312
+    corpo.append(text(32, y, "O uso veio depois do vencimento", size=15, weight=700))
+    ly = y + 48
+    corpo.append(f'<line x1="60" y1="{ly}" x2="{W - 60}" y2="{ly}" stroke="{EXPIRED}" '
+                 'stroke-width="4" stroke-linecap="round"/>')
+    marcos = [
+        ("18/07", "Autoridade vence", ""),
+        ("04/09", "Sistemas lacrados", "48 dias depois"),
+        ("15/09 a 25/10", "Carga das urnas do 2º turno", "59 a 99 dias depois"),
+        ("04/10", "1º turno", "78 dias depois"),
+        ("25/10", "2º turno", "99 dias depois"),
+    ]
+    passo = (W - 200) / (len(marcos) - 1)
+    for i, (data, rotulo, prazo) in enumerate(marcos):
+        x = 100 + i * passo
+        corpo.append(f'<circle cx="{x:.1f}" cy="{ly}" r="8" fill="#FFFFFF" stroke="{EXPIRED}" '
+                     'stroke-width="4"/>')
+        corpo.append(text(x, ly - 18, data, size=14, weight=700, anchor="middle"))
+        corpo.append(text(x, ly + 28, rotulo, size=12.5, anchor="middle"))
+        corpo.append(text(x, ly + 46, prazo, size=12.5, fill=MUTED, anchor="middle"))
+
+    y = ly + 92
+    colunas = [
+        ("Continua funcionando", GREEN, "#E7F5EF", [
+            "Compilar o programa",
+            "Ligar a urna e votar",
+            "Conferir a assinatura",
+            "Somar os boletins de novo"]),
+        ("Perde a garantia", EXPIRED, "#FBE9E7", [
+            "O prazo de uso da chave",
+            "54 certificados emitidos já",
+            "com a autoridade vencida",
+            "98 boletins assinados com eles"]),
+        ("O público não sabe", "#B07800", "#FFF6E0", [
+            "Qual programa rodou na urna",
+            "Quem usou a chave, e quando",
+            "Quem autorizou o uso vencido",
+            "Se algum alerta apareceu"]),
+    ]
+    cw = (W - 64 - 2 * 20) / 3
+    for i, (titulo, cor, fundo, itens) in enumerate(colunas):
+        x = 32 + i * (cw + 20)
+        corpo.append(rect(x, y, cw, 142, fundo, rx=12))
+        corpo.append(rect(x, y, 6, 142, cor, rx=3))
+        corpo.append(text(x + 20, y + 28, titulo, size=15, weight=700, fill=cor))
+        for k, item in enumerate(itens):
+            corpo.append(text(x + 20, y + 54 + k * 22, item, size=13.5))
+    y += 142 + 20
+    corpo.append(rect(32, y, W - 64, 44, SOFT, rx=10))
+    corpo.append(text(48, y + 27, "Alcance: 199.942 boletins, um em cada cinco. Prova falha de "
+                      "controle. Nenhum voto alterado foi encontrado.", size=14, weight=700))
+    titulo = "O certificado vencido, explicado"
+    subt = "Onde ele entra na votação, quando foi usado e o que muda com o vencimento"
+    desc = ("Infográfico. A autoridade AC URNA, do próprio TSE, certifica as urnas e venceu em "
+            "18/07/2026. Ela garante o certificado da urna, que identifica a assinatura do boletim. "
+            + "Datas: " + "; ".join(" ".join(filter(None, m)) for m in marcos) + ". "
+            + " ".join(f"{t}: {', '.join(it)}." for t, _, _, it in colunas)
+            + " Alcance: 199.942 boletins, um em cada cinco. Nenhum voto alterado foi encontrado.")
+    return documento(W, int(y + 44 + 70), titulo, desc, corpo, subt,
+                     "Fonte: docs/certificado-vencido-explicado.md e arquivos publicados pelo TSE")
+
+
 def rasterizar(svg: Path, png: Path, zoom: float = 1.0) -> bool:
     """Render an SVG to PNG with rsvg-convert and strip every metadata field from the PNG."""
     rsvg = shutil.which("rsvg-convert")
@@ -1282,6 +1376,7 @@ GERADORES = {
     "2026-t2-comparecimento.svg": comparecimento_t2,
     "2026-t2-integridade.svg": integridade_t2,
     "2026-veredicto.svg": veredicto,
+    "2026-certificado-vencido.svg": certificado_vencido,
     "banner.svg": banner,
 }
 

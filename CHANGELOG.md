@@ -72,6 +72,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Documentos oficiais (`docs/documentos-oficiais-2026.md`): cofres de chaves sem suporte, sistemas adaptados em 25/10, módulo de divulgação fora da lista de hashes, caderno de votação em Pernambuco e correções do teste público de 2025.
 - Resposta à manifestação do TSE sobre o certificado vencido (`docs/resposta-tse-certificado-2026.md`) e pedidos de informação 7, 8 e 9.
 - Limites de detecção (`docs/limites-deteccao-2026.md`, `scripts/ele2026/poder_deteccao.py`): quais formatos de alteração os testes estatísticos enxergam e quais nenhum enxerga, com o 2º turno de 2022 contra o de 2026 na mesma seção.
+- Certificado vencido explicado para leigos (`docs/certificado-vencido-explicado.md`), com ilustração, etapa por etapa, possibilidades, o que está e o que não está provado, e dois certificados reais de urna para repetir o teste.
 - Releitura byte a byte concluída nos dois turnos: 1.996.828 BUs e assinaturas servidos pelo TSE entre 19 e 22/12 com o SHA-512 igual ao do acervo de 05/11, sem diferença, ausência ou arquivo novo.
 - Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
 - As pendências para o TSE passam de 12 para 13.
