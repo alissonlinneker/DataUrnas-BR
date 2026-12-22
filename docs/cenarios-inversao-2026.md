@@ -96,15 +96,15 @@ Quando uma seção tem eleitores a mais no 2º turno, esses votos se dividem ent
 
 | Dados | Votos do 13 por eleitor a mais | Votos do 22 | Diferença |
 |---|---:|---:|---:|
-| 2022, real | 0,500 | 0,410 | 0,090 |
-| **2026, real** | **0,471** | **0,398** | **0,073** |
-| 2022 com 500 mil votos criados para o 13 | 0,512 | 0,399 | 0,113 |
-| 2022 com 1 milhão | 0,526 | 0,387 | 0,139 |
-| 2022 com 4,43 milhões | 0,621 | 0,305 | 0,315 |
+| 2022, real | 0,499 | 0,411 | 0,088 |
+| **2026, real** | **0,471** | **0,399** | **0,072** |
+| 2022 com 500 mil votos criados para o 13 | 0,512 | 0,399 | 0,112 |
+| 2022 com 1 milhão | 0,525 | 0,388 | 0,137 |
+| 2022 com 4,43 milhões | 0,621 | 0,305 | 0,316 |
 
-São 445.359 seções iguais nos dois anos, com erro padrão perto de 0,002 em cada inclinação. A vantagem do 13 entre os eleitores a mais foi **menor** em 2026 que em 2022. Nada parecido com o que 4,43 milhões de votos criados causariam.
+São 450.883 seções iguais nos dois anos, com erro padrão perto de 0,002 em cada inclinação. A vantagem do 13 entre os eleitores a mais foi **menor** em 2026 que em 2022. Nada parecido com o que 4,43 milhões de votos criados causariam.
 
-Comparando por zona, e não por local, a diferença subiu de 0,110 em 2022 para 0,235 em 2026. Como ela some dentro do mesmo local, a leitura mais simples é que o comparecimento cresceu mais em bairros onde o 13 é mais forte. É uma interpretação, não uma prova.
+Comparando por zona, e não por local, a diferença subiu de 0,108 em 2022 para 0,234 em 2026. Como ela some dentro do mesmo local, a leitura mais simples é que o comparecimento cresceu mais em bairros onde o 13 é mais forte. É uma interpretação, não uma prova.
 
 **Limite:** a simulação supõe que os votos criados variam ao acaso de seção para seção. Um programa que acrescentasse a mesma quantidade exata em seções vizinhas escaparia deste teste. Ele ainda deixaria eleitores ausentes constando como votantes, o que pode ser conferido no caderno de votação.
 
@@ -165,4 +165,4 @@ Resultado em `data/parquet/2026/t2/cenarios_inversao.json`. As seções entram e
 | 10% | 172.091; 114.651 | praticamente zero nas duas | praticamente zero nas duas |
 
 - **Premissa da simulação.** O texto dizia "não é compatível com os dados" sem avisar que a simulação supõe o 1º turno sem alteração. A conclusão do 1a foi separada em dois casos.
-- **Simulações do 2b.** As consultas não tinham ordem fixa, e o resultado mudava um pouco a cada execução. Com a ordem fixada, três números mudaram na terceira casa (0,513 para 0,512; 0,114 para 0,113; 0,316 para 0,315).
+- **Tabela do 2b.** Dois motivos. As consultas não tinham ordem fixa, e o resultado mudava um pouco a cada execução. E os aptos de 2022 no 1º turno não somavam parte dos eleitores em trânsito, o que tirava seções da comparação (445.359; agora 450.883). A diferença de 2022 passa de 0,090 para 0,088, a de 2026 de 0,073 para 0,072, e as simulações mudam até 0,002. Por zona, de 0,110 e 0,235 para 0,108 e 0,234.

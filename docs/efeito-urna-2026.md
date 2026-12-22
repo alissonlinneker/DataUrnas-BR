@@ -238,8 +238,13 @@ votos). Em todos os casos o volume é irrelevante diante da margem.
 | 1º turno 2026, abstenção, mesmo local | **+0,80 p.p.** | +0,54 a +1,07 | 7.894 eleitores |
 | 1º turno 2026, brancos, mesmo local | -0,08 p.p. | -0,12 a -0,04 | -600 |
 | Reserva no 1º turno, swing do 13 para o 2º turno | +0,02 p.p. | -0,06 a +0,10 | 169 |
-| 2022, 1º turno, abstenção, mesma zona | +0,95 p.p. | +0,82 a +1,06 | |
+| 2022, 1º turno, abstenção, mesma zona | +0,94 p.p. | +0,82 a +1,06 | |
 | 2022, 2º turno, fatia do 13, mesmo local de 2026 | +0,02 p.p. | -0,05 a +0,08 | |
+
+A linha da abstenção de 2022 foi refeita em 22/12/2026 com os aptos corrigidos em
+`data/parquet/secoes.parquet` (antes +0,95; o intervalo não mudou). As demais
+estimativas de 2022 sobre abstenção, que o texto não cita, ainda estão com a
+coluna antiga em `estimativas.parquet`. As de voto não usam aptos.
 
 A troca por urna de contingência não muda a preferência entre 13 e 22. O que
 ela muda, de forma consistente em 2022 e 2026, é o comparecimento no 1º turno:
