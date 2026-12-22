@@ -45,6 +45,8 @@
 | [Efeito da urna](efeito-urna-2026.md) | Modelo, troca, recarga, reserva e contingência de urna e o voto |
 | [Biometria 1º x 2º turno](biometria-1t-2t-2026.md) | Habilitação por biometria no BU e no log e teste de votos inseridos sem digital |
 | [GEDAI do 2º turno](gedai-2turno-2026.md) | Logs de preparação GEDAI-UE e códigos de carga x BUs |
+| [Liberação manual sem mesário identificado](liberacao-manual-nacional-2026.md) | Amostra de 5.000 seções por turno: quantas liberações o log não atribui a ninguém, e a relação com o voto |
+| [Inventário dos dados abertos de 2026](inventario-dados-abertos-2026.md) | Lista datada dos 946 arquivos do TSE, para mostrar no futuro o que saiu do ar ou mudou |
 | [Dados abertos x BU](confronto-dados-abertos-2026.md) | Produtos do portal de dados abertos e correspondências urna x seção confrontados com os BUs |
 | [Cadeia de confiança 2026](cadeia-de-confianca-2026.md) | Software, assinaturas e limites: o que é verificável, o que não é com dados públicos e o que é impossível sem código-fonte e compilação reproduzível |
 | [Hash do software da urna](hash-software-urna-2026.md) | O que os arquivos públicos permitem verificar sobre o software e as listas oficiais de hashes |

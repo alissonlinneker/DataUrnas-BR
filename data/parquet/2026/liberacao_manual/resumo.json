@@ -1,0 +1,2233 @@
+{
+ "ampliada_1": {
+  "secoes": 5000,
+  "liberacoes_manuais": 82654,
+  "sem_mesario": 32307,
+  "fracao": 0.390870375299441,
+  "erro_padrao": 0.006308748516033388,
+  "ic95": [
+   0.3785052282080156,
+   0.40323552239086646
+  ],
+  "nacional_manual_bu": 8342249,
+  "estimativa_nacional": [
+   3260738,
+   3157585,
+   3363891
+  ],
+  "pela_diferenca_com_o_bu": {
+   "secoes": 5000,
+   "liberacoes_manuais": 82603,
+   "sem_mesario": 32268,
+   "fracao": 0.39063956514896553,
+   "erro_padrao": 0.006310378917678946,
+   "ic95": [
+    0.3782712224703148,
+    0.40300790782761625
+   ]
+  },
+  "diferenca_negativa_secoes": 14,
+  "secoes_manual_igual_ao_bu": 4951,
+  "secoes_votos_iguais_ao_bu": 5000,
+  "digital_nova": 15131,
+  "digital_repetida": 17176,
+  "sem_mensagem": 0,
+  "sem_registro_previo": 1260,
+  "secoes_com_10_ou_mais_e_nenhuma_identificada": 557,
+  "secoes_sem_nenhuma_falha_de_identificacao": 1187,
+  "secoes_com_5_ou_mais_digitais_novas": 756,
+  "sem_mesario_nessas_secoes": 11933,
+  "secoes_sorteadas_sem_log": 0,
+  "por": {
+   "modelo_urna": {
+    "UE2013": {
+     "secoes": 110,
+     "liberacoes_manuais": 3110,
+     "sem_mesario": 1191,
+     "fracao": 0.38295819935691316,
+     "erro_padrao": 0.06426381576907571,
+     "ic95": [
+      0.2570011204495248,
+      0.5089152782643016
+     ]
+    },
+    "UE2015": {
+     "secoes": 879,
+     "liberacoes_manuais": 20878,
+     "sem_mesario": 9236,
+     "fracao": 0.44237953826994925,
+     "erro_padrao": 0.013747796587129057,
+     "ic95": [
+      0.4154338569591763,
+      0.4693252195807222
+     ]
+    },
+    "UE2020": {
+     "secoes": 2009,
+     "liberacoes_manuais": 29326,
+     "sem_mesario": 10822,
+     "fracao": 0.36902407420036826,
+     "erro_padrao": 0.009278763997255291,
+     "ic95": [
+      0.3508376967657479,
+      0.38721045163498863
+     ]
+    },
+    "UE2022": {
+     "secoes": 1983,
+     "liberacoes_manuais": 29061,
+     "sem_mesario": 10966,
+     "fracao": 0.37734420701283505,
+     "erro_padrao": 0.00948757504696051,
+     "ic95": [
+      0.35874855992079246,
+      0.39593985410487764
+     ]
+    }
+   },
+   "mesarios_registrados": {
+    "0": {
+     "secoes": 2,
+     "liberacoes_manuais": 89,
+     "sem_mesario": 89,
+     "fracao": 1.0,
+     "erro_padrao": 0.0,
+     "ic95": [
+      1.0,
+      1.0
+     ]
+    },
+    "2": {
+     "secoes": 25,
+     "liberacoes_manuais": 417,
+     "sem_mesario": 288,
+     "fracao": 0.6906474820143885,
+     "erro_padrao": 0.08969099912296641,
+     "ic95": [
+      0.5148531237333743,
+      0.8664418402954027
+     ]
+    },
+    "3": {
+     "secoes": 303,
+     "liberacoes_manuais": 5003,
+     "sem_mesario": 2029,
+     "fracao": 0.40555666600039975,
+     "erro_padrao": 0.026297185399829663,
+     "ic95": [
+      0.3540141826167336,
+      0.4570991493840659
+     ]
+    },
+    "4": {
+     "secoes": 4375,
+     "liberacoes_manuais": 72208,
+     "sem_mesario": 27729,
+     "fracao": 0.38401562153777974,
+     "erro_padrao": 0.006713641191958538,
+     "ic95": [
+      0.370856884801541,
+      0.3971743582740185
+     ]
+    },
+    "5": {
+     "secoes": 235,
+     "liberacoes_manuais": 3944,
+     "sem_mesario": 1626,
+     "fracao": 0.41227180527383367,
+     "erro_padrao": 0.029249516447288633,
+     "ic95": [
+      0.35494275303714795,
+      0.4696008575105194
+     ]
+    },
+    "6": {
+     "secoes": 50,
+     "liberacoes_manuais": 795,
+     "sem_mesario": 375,
+     "fracao": 0.4716981132075472,
+     "erro_padrao": 0.06359228821930739,
+     "ic95": [
+      0.3470572282977047,
+      0.5963389981173897
+     ]
+    },
+    "7": {
+     "secoes": 6,
+     "liberacoes_manuais": 90,
+     "sem_mesario": 64,
+     "fracao": 0.7111111111111111,
+     "erro_padrao": 0.184417648483234,
+     "ic95": [
+      0.3496525200839725,
+      1.0725697021382499
+     ]
+    },
+    "8": {
+     "secoes": 4,
+     "liberacoes_manuais": 108,
+     "sem_mesario": 107,
+     "fracao": 0.9907407407407407,
+     "erro_padrao": 0.008668843545280872,
+     "ic95": [
+      0.9737498073919902,
+      1.0077316740894913
+     ]
+    }
+   },
+   "urnas_com_voto": {
+    "1": {
+     "secoes": 4975,
+     "liberacoes_manuais": 82087,
+     "sem_mesario": 32107,
+     "fracao": 0.3911337970689634,
+     "erro_padrao": 0.006329095132243331,
+     "ic95": [
+      0.37872877060976645,
+      0.40353882352816034
+     ]
+    },
+    "2": {
+     "secoes": 24,
+     "liberacoes_manuais": 531,
+     "sem_mesario": 200,
+     "fracao": 0.3766478342749529,
+     "erro_padrao": 0.08127838181452152,
+     "ic95": [
+      0.21734220591849074,
+      0.5359534626314151
+     ]
+    }
+   },
+   "uf": {
+    "ac": {
+     "secoes": 31,
+     "liberacoes_manuais": 346,
+     "sem_mesario": 127,
+     "fracao": 0.3670520231213873,
+     "erro_padrao": 0.07387503351653021,
+     "ic95": [
+      0.22225695742898807,
+      0.5118470888137865
+     ]
+    },
+    "al": {
+     "secoes": 71,
+     "liberacoes_manuais": 1380,
+     "sem_mesario": 484,
+     "fracao": 0.3507246376811594,
+     "erro_padrao": 0.06435764673547952,
+     "ic95": [
+      0.22458365007961956,
+      0.47686562528269927
+     ]
+    },
+    "am": {
+     "secoes": 76,
+     "liberacoes_manuais": 1116,
+     "sem_mesario": 460,
+     "fracao": 0.4121863799283154,
+     "erro_padrao": 0.05484316294644866,
+     "ic95": [
+      0.304693780553276,
+      0.5196789793033548
+     ]
+    },
+    "ap": {
+     "secoes": 21,
+     "liberacoes_manuais": 263,
+     "sem_mesario": 79,
+     "fracao": 0.30038022813688214,
+     "erro_padrao": 0.08513024566084379,
+     "ic95": [
+      0.1335249466416283,
+      0.467235509632136
+     ]
+    },
+    "ba": {
+     "secoes": 391,
+     "liberacoes_manuais": 6830,
+     "sem_mesario": 2889,
+     "fracao": 0.42298682284040995,
+     "erro_padrao": 0.023031784989211004,
+     "ic95": [
+      0.3778445242615564,
+      0.4681291214192635
+     ]
+    },
+    "ce": {
+     "secoes": 248,
+     "liberacoes_manuais": 4183,
+     "sem_mesario": 1454,
+     "fracao": 0.34759741812096584,
+     "erro_padrao": 0.026185588563964888,
+     "ic95": [
+      0.29627366453559467,
+      0.398921171706337
+     ]
+    },
+    "df": {
+     "secoes": 78,
+     "liberacoes_manuais": 1068,
+     "sem_mesario": 390,
+     "fracao": 0.3651685393258427,
+     "erro_padrao": 0.04418105246524314,
+     "ic95": [
+      0.27857367649396614,
+      0.45176340215771926
+     ]
+    },
+    "es": {
+     "secoes": 85,
+     "liberacoes_manuais": 1631,
+     "sem_mesario": 850,
+     "fracao": 0.5211526670754139,
+     "erro_padrao": 0.091502521806775,
+     "ic95": [
+      0.34180772433413487,
+      0.7004976098166928
+     ]
+    },
+    "go": {
+     "secoes": 143,
+     "liberacoes_manuais": 2392,
+     "sem_mesario": 883,
+     "fracao": 0.36914715719063546,
+     "erro_padrao": 0.03317139540437437,
+     "ic95": [
+      0.3041312221980617,
+      0.4341630921832092
+     ]
+    },
+    "ma": {
+     "secoes": 182,
+     "liberacoes_manuais": 2389,
+     "sem_mesario": 1012,
+     "fracao": 0.42360820426956886,
+     "erro_padrao": 0.033903116326799106,
+     "ic95": [
+      0.3571580962690426,
+      0.4900583122700951
+     ]
+    },
+    "mg": {
+     "secoes": 517,
+     "liberacoes_manuais": 8435,
+     "sem_mesario": 3609,
+     "fracao": 0.42786010669828095,
+     "erro_padrao": 0.019164807846518753,
+     "ic95": [
+      0.3902970833191042,
+      0.4654231300774577
+     ]
+    },
+    "ms": {
+     "secoes": 70,
+     "liberacoes_manuais": 1146,
+     "sem_mesario": 391,
+     "fracao": 0.3411867364746946,
+     "erro_padrao": 0.047693502788542806,
+     "ic95": [
+      0.2477074710091507,
+      0.4346660019402385
+     ]
+    },
+    "mt": {
+     "secoes": 73,
+     "liberacoes_manuais": 1105,
+     "sem_mesario": 442,
+     "fracao": 0.4,
+     "erro_padrao": 0.04830560152114642,
+     "ic95": [
+      0.305321021018553,
+      0.494678978981447
+     ]
+    },
+    "pa": {
+     "secoes": 227,
+     "liberacoes_manuais": 3047,
+     "sem_mesario": 1339,
+     "fracao": 0.43944863800459466,
+     "erro_padrao": 0.02980660803809454,
+     "ic95": [
+      0.3810276862499294,
+      0.49786958975925993
+     ]
+    },
+    "pb": {
+     "secoes": 111,
+     "liberacoes_manuais": 1997,
+     "sem_mesario": 554,
+     "fracao": 0.2774161241862794,
+     "erro_padrao": 0.03254908205023137,
+     "ic95": [
+      0.21361992336782593,
+      0.3412123250047329
+     ]
+    },
+    "pe": {
+     "secoes": 218,
+     "liberacoes_manuais": 3756,
+     "sem_mesario": 1351,
+     "fracao": 0.3596911608093717,
+     "erro_padrao": 0.031617988705313425,
+     "ic95": [
+      0.2977199029469574,
+      0.421662418671786
+     ]
+    },
+    "pi": {
+     "secoes": 98,
+     "liberacoes_manuais": 1663,
+     "sem_mesario": 581,
+     "fracao": 0.34936861094407695,
+     "erro_padrao": 0.05002987603450196,
+     "ic95": [
+      0.2513100539164531,
+      0.4474271679717008
+     ]
+    },
+    "pr": {
+     "secoes": 284,
+     "liberacoes_manuais": 5236,
+     "sem_mesario": 1463,
+     "fracao": 0.27941176470588236,
+     "erro_padrao": 0.019581203390978002,
+     "ic95": [
+      0.24103260605956547,
+      0.3177909233521993
+     ]
+    },
+    "rj": {
+     "secoes": 361,
+     "liberacoes_manuais": 6444,
+     "sem_mesario": 2655,
+     "fracao": 0.41201117318435754,
+     "erro_padrao": 0.02219758178357242,
+     "ic95": [
+      0.3685039128885556,
+      0.45551843348015947
+     ]
+    },
+    "rn": {
+     "secoes": 76,
+     "liberacoes_manuais": 1587,
+     "sem_mesario": 354,
+     "fracao": 0.22306238185255198,
+     "erro_padrao": 0.03516026633638621,
+     "ic95": [
+      0.154148259833235,
+      0.29197650387186896
+     ]
+    },
+    "ro": {
+     "secoes": 44,
+     "liberacoes_manuais": 629,
+     "sem_mesario": 208,
+     "fracao": 0.33068362480127184,
+     "erro_padrao": 0.05803106857888584,
+     "ic95": [
+      0.2169427303866556,
+      0.4444245192158881
+     ]
+    },
+    "rr": {
+     "secoes": 22,
+     "liberacoes_manuais": 202,
+     "sem_mesario": 79,
+     "fracao": 0.3910891089108911,
+     "erro_padrao": 0.08513210904789704,
+     "ic95": [
+      0.2242301751770129,
+      0.5579480426447693
+     ]
+    },
+    "rs": {
+     "secoes": 244,
+     "liberacoes_manuais": 4922,
+     "sem_mesario": 1962,
+     "fracao": 0.3986184477854531,
+     "erro_padrao": 0.026399345106905878,
+     "ic95": [
+      0.34687573137591754,
+      0.4503611641949886
+     ]
+    },
+    "sc": {
+     "secoes": 188,
+     "liberacoes_manuais": 3769,
+     "sem_mesario": 1362,
+     "fracao": 0.3613690634120456,
+     "erro_padrao": 0.02864035369680714,
+     "ic95": [
+      0.3052339701663036,
+      0.4175041566577876
+     ]
+    },
+    "se": {
+     "secoes": 66,
+     "liberacoes_manuais": 1090,
+     "sem_mesario": 380,
+     "fracao": 0.3486238532110092,
+     "erro_padrao": 0.05015623139235691,
+     "ic95": [
+      0.2503176396819896,
+      0.4469300667400288
+     ]
+    },
+    "sp": {
+     "secoes": 1032,
+     "liberacoes_manuais": 15550,
+     "sem_mesario": 6820,
+     "fracao": 0.43858520900321546,
+     "erro_padrao": 0.012932476893960114,
+     "ic95": [
+      0.41323755429105363,
+      0.4639328637153773
+     ]
+    },
+    "to": {
+     "secoes": 43,
+     "liberacoes_manuais": 478,
+     "sem_mesario": 129,
+     "fracao": 0.2698744769874477,
+     "erro_padrao": 0.04943995519618517,
+     "ic95": [
+      0.17297216480292477,
+      0.36677678917197065
+     ]
+    }
+   }
+  }
+ },
+ "ampliada_2": {
+  "secoes": 5000,
+  "liberacoes_manuais": 85402,
+  "sem_mesario": 27345,
+  "fracao": 0.32019156460036063,
+  "erro_padrao": 0.00541138677816866,
+  "ic95": [
+   0.30958524651515007,
+   0.3307978826855712
+  ],
+  "nacional_manual_bu": 8632488,
+  "estimativa_nacional": [
+   2764050,
+   2672491,
+   2855609
+  ],
+  "pela_diferenca_com_o_bu": {
+   "secoes": 5000,
+   "liberacoes_manuais": 85396,
+   "sem_mesario": 27338,
+   "fracao": 0.32013209049604197,
+   "erro_padrao": 0.0054121386995319345,
+   "ic95": [
+    0.3095242986449594,
+    0.33073988234712454
+   ]
+  },
+  "diferenca_negativa_secoes": 0,
+  "secoes_manual_igual_ao_bu": 4994,
+  "secoes_votos_iguais_ao_bu": 5000,
+  "digital_nova": 12488,
+  "digital_repetida": 14857,
+  "sem_mensagem": 0,
+  "sem_registro_previo": 418,
+  "secoes_com_10_ou_mais_e_nenhuma_identificada": 301,
+  "secoes_sem_nenhuma_falha_de_identificacao": 1303,
+  "secoes_com_5_ou_mais_digitais_novas": 545,
+  "sem_mesario_nessas_secoes": 8605,
+  "secoes_sorteadas_sem_log": 0,
+  "por": {
+   "modelo_urna": {
+    "UE2013": {
+     "secoes": 114,
+     "liberacoes_manuais": 3174,
+     "sem_mesario": 796,
+     "fracao": 0.25078764965343414,
+     "erro_padrao": 0.03388967692781059,
+     "ic95": [
+      0.1843638828749254,
+      0.3172114164319429
+     ]
+    },
+    "UE2015": {
+     "secoes": 874,
+     "liberacoes_manuais": 21672,
+     "sem_mesario": 7976,
+     "fracao": 0.36803248431155405,
+     "erro_padrao": 0.012636759948029855,
+     "ic95": [
+      0.3432644348134155,
+      0.3928005338096926
+     ]
+    },
+    "UE2020": {
+     "secoes": 2010,
+     "liberacoes_manuais": 30120,
+     "sem_mesario": 9351,
+     "fracao": 0.31045816733067727,
+     "erro_padrao": 0.008410973114529655,
+     "ic95": [
+      0.29397266002619915,
+      0.3269436746351554
+     ]
+    },
+    "UE2022": {
+     "secoes": 1983,
+     "liberacoes_manuais": 30185,
+     "sem_mesario": 9146,
+     "fracao": 0.30299817790293193,
+     "erro_padrao": 0.00825772280530443,
+     "ic95": [
+      0.28681304120453527,
+      0.3191833146013286
+     ]
+    }
+   },
+   "mesarios_registrados": {
+    "2": {
+     "secoes": 16,
+     "liberacoes_manuais": 181,
+     "sem_mesario": 86,
+     "fracao": 0.47513812154696133,
+     "erro_padrao": 0.12003120234185705,
+     "ic95": [
+      0.23987696495692154,
+      0.7103992781370011
+     ]
+    },
+    "3": {
+     "secoes": 309,
+     "liberacoes_manuais": 5485,
+     "sem_mesario": 1946,
+     "fracao": 0.35478577939835915,
+     "erro_padrao": 0.023901953492439145,
+     "ic95": [
+      0.3079379505531784,
+      0.4016336082435399
+     ]
+    },
+    "4": {
+     "secoes": 4418,
+     "liberacoes_manuais": 75488,
+     "sem_mesario": 23877,
+     "fracao": 0.3163019287833828,
+     "erro_padrao": 0.005688499516385243,
+     "ic95": [
+      0.30515246973126775,
+      0.3274513878354979
+     ]
+    },
+    "5": {
+     "secoes": 212,
+     "liberacoes_manuais": 3548,
+     "sem_mesario": 1192,
+     "fracao": 0.3359639233370913,
+     "erro_padrao": 0.02832962877694003,
+     "ic95": [
+      0.28043785093428886,
+      0.39148999573989374
+     ]
+    },
+    "6": {
+     "secoes": 39,
+     "liberacoes_manuais": 616,
+     "sem_mesario": 178,
+     "fracao": 0.288961038961039,
+     "erro_padrao": 0.05569183416680472,
+     "ic95": [
+      0.17980504399410174,
+      0.3981170339279762
+     ]
+    },
+    "7": {
+     "secoes": 4,
+     "liberacoes_manuais": 60,
+     "sem_mesario": 43,
+     "fracao": 0.7166666666666667,
+     "erro_padrao": 0.2382453795227123,
+     "ic95": [
+      0.2497057228021506,
+      1.1836276105311827
+     ]
+    }
+   },
+   "urnas_com_voto": {
+    "1": {
+     "secoes": 4984,
+     "liberacoes_manuais": 85072,
+     "sem_mesario": 27244,
+     "fracao": 0.3202463795373331,
+     "erro_padrao": 0.005424899183862306,
+     "ic95": [
+      0.30961357713696297,
+      0.3308791819377032
+     ]
+    },
+    "2": {
+     "secoes": 15,
+     "liberacoes_manuais": 282,
+     "sem_mesario": 77,
+     "fracao": 0.2730496453900709,
+     "erro_padrao": 0.08145745379807307,
+     "ic95": [
+      0.11339303594584774,
+      0.43270625483429415
+     ]
+    }
+   },
+   "uf": {
+    "ac": {
+     "secoes": 31,
+     "liberacoes_manuais": 318,
+     "sem_mesario": 91,
+     "fracao": 0.2861635220125786,
+     "erro_padrao": 0.0670087851338085,
+     "ic95": [
+      0.15482630315031395,
+      0.41750074087484323
+     ]
+    },
+    "al": {
+     "secoes": 71,
+     "liberacoes_manuais": 1524,
+     "sem_mesario": 455,
+     "fracao": 0.29855643044619423,
+     "erro_padrao": 0.038603265429917065,
+     "ic95": [
+      0.2228940302035568,
+      0.37421883068883166
+     ]
+    },
+    "am": {
+     "secoes": 76,
+     "liberacoes_manuais": 1140,
+     "sem_mesario": 409,
+     "fracao": 0.3587719298245614,
+     "erro_padrao": 0.052088397119984586,
+     "ic95": [
+      0.2566786714693916,
+      0.4608651881797312
+     ]
+    },
+    "ap": {
+     "secoes": 21,
+     "liberacoes_manuais": 244,
+     "sem_mesario": 61,
+     "fracao": 0.25,
+     "erro_padrao": 0.06761686743439228,
+     "ic95": [
+      0.11747093982859114,
+      0.38252906017140886
+     ]
+    },
+    "ba": {
+     "secoes": 391,
+     "liberacoes_manuais": 7292,
+     "sem_mesario": 2582,
+     "fracao": 0.3540866703236423,
+     "erro_padrao": 0.0219931425268534,
+     "ic95": [
+      0.31098011097100964,
+      0.397193229676275
+     ]
+    },
+    "ce": {
+     "secoes": 248,
+     "liberacoes_manuais": 4352,
+     "sem_mesario": 1276,
+     "fracao": 0.2931985294117647,
+     "erro_padrao": 0.023114650101205055,
+     "ic95": [
+      0.2478938152134028,
+      0.3385032436101266
+     ]
+    },
+    "df": {
+     "secoes": 78,
+     "liberacoes_manuais": 1011,
+     "sem_mesario": 402,
+     "fracao": 0.39762611275964393,
+     "erro_padrao": 0.04134328083682113,
+     "ic95": [
+      0.31659328231947453,
+      0.47865894319981334
+     ]
+    },
+    "es": {
+     "secoes": 85,
+     "liberacoes_manuais": 1354,
+     "sem_mesario": 450,
+     "fracao": 0.33234859675036926,
+     "erro_padrao": 0.04534978162310307,
+     "ic95": [
+      0.24346302476908727,
+      0.42123416873165126
+     ]
+    },
+    "go": {
+     "secoes": 143,
+     "liberacoes_manuais": 2322,
+     "sem_mesario": 710,
+     "fracao": 0.305770887166236,
+     "erro_padrao": 0.03232668390498268,
+     "ic95": [
+      0.24241058671246996,
+      0.3691311876200021
+     ]
+    },
+    "ma": {
+     "secoes": 182,
+     "liberacoes_manuais": 2504,
+     "sem_mesario": 818,
+     "fracao": 0.3266773162939297,
+     "erro_padrao": 0.031230134739874994,
+     "ic95": [
+      0.26546625220377473,
+      0.3878883803840847
+     ]
+    },
+    "mg": {
+     "secoes": 517,
+     "liberacoes_manuais": 8887,
+     "sem_mesario": 3174,
+     "fracao": 0.3571508945650951,
+     "erro_padrao": 0.017373208410821257,
+     "ic95": [
+      0.3230994060798854,
+      0.39120238305030475
+     ]
+    },
+    "ms": {
+     "secoes": 70,
+     "liberacoes_manuais": 1174,
+     "sem_mesario": 313,
+     "fracao": 0.2666098807495741,
+     "erro_padrao": 0.04529285282306578,
+     "ic95": [
+      0.17783588921636517,
+      0.355383872282783
+     ]
+    },
+    "mt": {
+     "secoes": 73,
+     "liberacoes_manuais": 1151,
+     "sem_mesario": 315,
+     "fracao": 0.2736750651607298,
+     "erro_padrao": 0.046658291389411334,
+     "ic95": [
+      0.18222481403748358,
+      0.36512531628397604
+     ]
+    },
+    "pa": {
+     "secoes": 227,
+     "liberacoes_manuais": 3024,
+     "sem_mesario": 1051,
+     "fracao": 0.34755291005291006,
+     "erro_padrao": 0.027962070930499603,
+     "ic95": [
+      0.29274725102913085,
+      0.40235856907668927
+     ]
+    },
+    "pb": {
+     "secoes": 111,
+     "liberacoes_manuais": 2184,
+     "sem_mesario": 624,
+     "fracao": 0.2857142857142857,
+     "erro_padrao": 0.03118506495184223,
+     "ic95": [
+      0.22459155840867492,
+      0.34683701301989645
+     ]
+    },
+    "pe": {
+     "secoes": 218,
+     "liberacoes_manuais": 3914,
+     "sem_mesario": 1166,
+     "fracao": 0.2979049565661727,
+     "erro_padrao": 0.024544364744582145,
+     "ic95": [
+      0.24979800166679172,
+      0.3460119114655537
+     ]
+    },
+    "pi": {
+     "secoes": 98,
+     "liberacoes_manuais": 1732,
+     "sem_mesario": 427,
+     "fracao": 0.24653579676674364,
+     "erro_padrao": 0.036707573592982524,
+     "ic95": [
+      0.1745889525244979,
+      0.3184826410089894
+     ]
+    },
+    "pr": {
+     "secoes": 284,
+     "liberacoes_manuais": 5048,
+     "sem_mesario": 1305,
+     "fracao": 0.25851822503961963,
+     "erro_padrao": 0.0209236826338216,
+     "ic95": [
+      0.2175078070773293,
+      0.29952864300190996
+     ]
+    },
+    "rj": {
+     "secoes": 361,
+     "liberacoes_manuais": 6874,
+     "sem_mesario": 2151,
+     "fracao": 0.3129182426534769,
+     "erro_padrao": 0.0186244042660555,
+     "ic95": [
+      0.27641441029200814,
+      0.34942207501494565
+     ]
+    },
+    "rn": {
+     "secoes": 76,
+     "liberacoes_manuais": 1740,
+     "sem_mesario": 401,
+     "fracao": 0.23045977011494254,
+     "erro_padrao": 0.03152809210200802,
+     "ic95": [
+      0.16866470959500682,
+      0.2922548306348782
+     ]
+    },
+    "ro": {
+     "secoes": 44,
+     "liberacoes_manuais": 652,
+     "sem_mesario": 159,
+     "fracao": 0.24386503067484663,
+     "erro_padrao": 0.0642049898587651,
+     "ic95": [
+      0.11802325055166704,
+      0.36970681079802625
+     ]
+    },
+    "rr": {
+     "secoes": 22,
+     "liberacoes_manuais": 216,
+     "sem_mesario": 74,
+     "fracao": 0.3425925925925926,
+     "erro_padrao": 0.09004102255990241,
+     "ic95": [
+      0.16611218837518388,
+      0.5190729968100014
+     ]
+    },
+    "rs": {
+     "secoes": 244,
+     "liberacoes_manuais": 5232,
+     "sem_mesario": 1655,
+     "fracao": 0.31632262996941896,
+     "erro_padrao": 0.02387614416628904,
+     "ic95": [
+      0.2695253874034924,
+      0.3631198725353455
+     ]
+    },
+    "sc": {
+     "secoes": 188,
+     "liberacoes_manuais": 3905,
+     "sem_mesario": 905,
+     "fracao": 0.23175416133162613,
+     "erro_padrao": 0.02401162678755641,
+     "ic95": [
+      0.18469137282801557,
+      0.2788169498352367
+     ]
+    },
+    "se": {
+     "secoes": 66,
+     "liberacoes_manuais": 1112,
+     "sem_mesario": 403,
+     "fracao": 0.36241007194244607,
+     "erro_padrao": 0.043668327435565736,
+     "ic95": [
+      0.27682015016873723,
+      0.4479999937161549
+     ]
+    },
+    "sp": {
+     "secoes": 1032,
+     "liberacoes_manuais": 16077,
+     "sem_mesario": 5874,
+     "fracao": 0.3653666728867326,
+     "erro_padrao": 0.011953511243116081,
+     "ic95": [
+      0.3419377908502251,
+      0.3887955549232401
+     ]
+    },
+    "to": {
+     "secoes": 43,
+     "liberacoes_manuais": 419,
+     "sem_mesario": 94,
+     "fracao": 0.2243436754176611,
+     "erro_padrao": 0.045455621302201786,
+     "ic95": [
+      0.1352506576653456,
+      0.3134366931699766
+     ]
+    }
+   }
+  }
+ },
+ "original_1": {
+  "secoes": 500,
+  "liberacoes_manuais": 8325,
+  "sem_mesario": 2991,
+  "fracao": 0.3592792792792793,
+  "erro_padrao": 0.019381937476800365,
+  "ic95": [
+   0.32129068182475057,
+   0.397267876733808
+  ],
+  "nacional_manual_bu": 8342249,
+  "estimativa_nacional": [
+   2997197,
+   2680287,
+   3314108
+  ],
+  "pela_diferenca_com_o_bu": {
+   "secoes": 500,
+   "liberacoes_manuais": 8321,
+   "sem_mesario": 2989,
+   "fracao": 0.3592116332171614,
+   "erro_padrao": 0.019391048647633937,
+   "ic95": [
+    0.32120517786779884,
+    0.3972180885665239
+   ]
+  },
+  "diferenca_negativa_secoes": 2,
+  "secoes_manual_igual_ao_bu": 496,
+  "secoes_votos_iguais_ao_bu": 500,
+  "digital_nova": 1443,
+  "digital_repetida": 1548,
+  "sem_mensagem": 0,
+  "sem_registro_previo": 116,
+  "secoes_com_10_ou_mais_e_nenhuma_identificada": 35,
+  "secoes_sem_nenhuma_falha_de_identificacao": 133,
+  "secoes_com_5_ou_mais_digitais_novas": 80,
+  "sem_mesario_nessas_secoes": 1340,
+  "secoes_sorteadas_sem_log": 0,
+  "por": {
+   "modelo_urna": {
+    "UE2013": {
+     "secoes": 11,
+     "liberacoes_manuais": 289,
+     "sem_mesario": 130,
+     "fracao": 0.44982698961937717,
+     "erro_padrao": 0.13072631632557571,
+     "ic95": [
+      0.19360340962124878,
+      0.7060505696175056
+     ]
+    },
+    "UE2015": {
+     "secoes": 91,
+     "liberacoes_manuais": 2041,
+     "sem_mesario": 771,
+     "fracao": 0.3777560019598236,
+     "erro_padrao": 0.04493540624205531,
+     "ic95": [
+      0.2896826057253952,
+      0.465829398194252
+     ]
+    },
+    "UE2020": {
+     "secoes": 193,
+     "liberacoes_manuais": 2918,
+     "sem_mesario": 847,
+     "fracao": 0.29026730637422893,
+     "erro_padrao": 0.02824474500877875,
+     "ic95": [
+      0.23490760615702258,
+      0.3456270065914353
+     ]
+    },
+    "UE2022": {
+     "secoes": 203,
+     "liberacoes_manuais": 3010,
+     "sem_mesario": 1242,
+     "fracao": 0.412624584717608,
+     "erro_padrao": 0.031005551607310708,
+     "ic95": [
+      0.351853703567279,
+      0.47339546586793696
+     ]
+    }
+   },
+   "mesarios_registrados": {
+    "1": {
+     "secoes": 2,
+     "liberacoes_manuais": 7,
+     "sem_mesario": 5,
+     "fracao": 0.7142857142857143,
+     "erro_padrao": 0.408162445527504,
+     "ic95": [
+      -0.08571267894819357,
+      1.514284107519622
+     ]
+    },
+    "2": {
+     "secoes": 3,
+     "liberacoes_manuais": 105,
+     "sem_mesario": 98,
+     "fracao": 0.9333333333333333,
+     "erro_padrao": 0.038584047832210915,
+     "ic95": [
+      0.8577085995821999,
+      1.0089580670844667
+     ]
+    },
+    "3": {
+     "secoes": 32,
+     "liberacoes_manuais": 517,
+     "sem_mesario": 184,
+     "fracao": 0.35589941972920697,
+     "erro_padrao": 0.06898980815694107,
+     "ic95": [
+      0.22067939574160247,
+      0.4911194437168115
+     ]
+    },
+    "4": {
+     "secoes": 440,
+     "liberacoes_manuais": 7285,
+     "sem_mesario": 2530,
+     "fracao": 0.3472889498970487,
+     "erro_padrao": 0.02024586898866719,
+     "ic95": [
+      0.30760704667926103,
+      0.3869708531148364
+     ]
+    },
+    "5": {
+     "secoes": 20,
+     "liberacoes_manuais": 361,
+     "sem_mesario": 129,
+     "fracao": 0.3573407202216066,
+     "erro_padrao": 0.09310380855996338,
+     "ic95": [
+      0.1748572554440784,
+      0.5398241849991349
+     ]
+    },
+    "6": {
+     "secoes": 2,
+     "liberacoes_manuais": 36,
+     "sem_mesario": 31,
+     "fracao": 0.8611111111111112,
+     "erro_padrao": 0.17592557258616026,
+     "ic95": [
+      0.5162969888422371,
+      1.2059252333799853
+     ]
+    }
+   },
+   "urnas_com_voto": {
+    "1": {
+     "secoes": 497,
+     "liberacoes_manuais": 8285,
+     "sem_mesario": 2959,
+     "fracao": 0.3571514785757393,
+     "erro_padrao": 0.019417087011771878,
+     "ic95": [
+      0.3190939880326664,
+      0.3952089691188122
+     ]
+    },
+    "2": {
+     "secoes": 3,
+     "liberacoes_manuais": 40,
+     "sem_mesario": 32,
+     "fracao": 0.8,
+     "erro_padrao": 0.06538328717307626,
+     "ic95": [
+      0.6718487571407705,
+      0.9281512428592296
+     ]
+    }
+   },
+   "uf": {
+    "ac": {
+     "secoes": 3,
+     "liberacoes_manuais": 31,
+     "sem_mesario": 3,
+     "fracao": 0.0967741935483871,
+     "erro_padrao": 0.06088057611205519,
+     "ic95": [
+      -0.022551735631241077,
+      0.21610012272801526
+     ]
+    },
+    "al": {
+     "secoes": 6,
+     "liberacoes_manuais": 121,
+     "sem_mesario": 73,
+     "fracao": 0.6033057851239669,
+     "erro_padrao": 0.22305288986190985,
+     "ic95": [
+      0.16612212099462365,
+      1.04048944925331
+     ]
+    },
+    "am": {
+     "secoes": 12,
+     "liberacoes_manuais": 176,
+     "sem_mesario": 57,
+     "fracao": 0.32386363636363635,
+     "erro_padrao": 0.1414586376042488,
+     "ic95": [
+      0.046604706659308714,
+      0.601122566067964
+     ]
+    },
+    "ba": {
+     "secoes": 41,
+     "liberacoes_manuais": 695,
+     "sem_mesario": 256,
+     "fracao": 0.3683453237410072,
+     "erro_padrao": 0.06886281051406513,
+     "ic95": [
+      0.23337421513343953,
+      0.5033164323485748
+     ]
+    },
+    "ce": {
+     "secoes": 25,
+     "liberacoes_manuais": 470,
+     "sem_mesario": 134,
+     "fracao": 0.2851063829787234,
+     "erro_padrao": 0.0864346455176001,
+     "ic95": [
+      0.11569447776422723,
+      0.4545182881932196
+     ]
+    },
+    "df": {
+     "secoes": 12,
+     "liberacoes_manuais": 112,
+     "sem_mesario": 46,
+     "fracao": 0.4107142857142857,
+     "erro_padrao": 0.13864497360707878,
+     "ic95": [
+      0.13897013744441128,
+      0.6824584339841602
+     ]
+    },
+    "es": {
+     "secoes": 13,
+     "liberacoes_manuais": 211,
+     "sem_mesario": 96,
+     "fracao": 0.4549763033175355,
+     "erro_padrao": 0.12858856014918327,
+     "ic95": [
+      0.2029427254251363,
+      0.7070098812099348
+     ]
+    },
+    "go": {
+     "secoes": 10,
+     "liberacoes_manuais": 141,
+     "sem_mesario": 31,
+     "fracao": 0.2198581560283688,
+     "erro_padrao": 0.04757825794689774,
+     "ic95": [
+      0.12660477045244922,
+      0.3131115416042884
+     ]
+    },
+    "ma": {
+     "secoes": 25,
+     "liberacoes_manuais": 336,
+     "sem_mesario": 124,
+     "fracao": 0.36904761904761907,
+     "erro_padrao": 0.08210288803664027,
+     "ic95": [
+      0.20812595849580415,
+      0.529969279599434
+     ]
+    },
+    "mg": {
+     "secoes": 52,
+     "liberacoes_manuais": 830,
+     "sem_mesario": 302,
+     "fracao": 0.363855421686747,
+     "erro_padrao": 0.05864600669962293,
+     "ic95": [
+      0.24890924855548607,
+      0.47880159481800794
+     ]
+    },
+    "ms": {
+     "secoes": 8,
+     "liberacoes_manuais": 133,
+     "sem_mesario": 19,
+     "fracao": 0.14285714285714285,
+     "erro_padrao": 0.06818423267074951,
+     "ic95": [
+      0.009216046822473817,
+      0.2764982388918119
+     ]
+    },
+    "mt": {
+     "secoes": 6,
+     "liberacoes_manuais": 108,
+     "sem_mesario": 35,
+     "fracao": 0.32407407407407407,
+     "erro_padrao": 0.18265505078509076,
+     "ic95": [
+      -0.0339298254647038,
+      0.6820779736128519
+     ]
+    },
+    "pa": {
+     "secoes": 9,
+     "liberacoes_manuais": 87,
+     "sem_mesario": 27,
+     "fracao": 0.3103448275862069,
+     "erro_padrao": 0.09380880269304803,
+     "ic95": [
+      0.12647957430783277,
+      0.49421008086458107
+     ]
+    },
+    "pb": {
+     "secoes": 12,
+     "liberacoes_manuais": 164,
+     "sem_mesario": 34,
+     "fracao": 0.2073170731707317,
+     "erro_padrao": 0.08585723542137443,
+     "ic95": [
+      0.03903689174483782,
+      0.3755972545966256
+     ]
+    },
+    "pe": {
+     "secoes": 27,
+     "liberacoes_manuais": 510,
+     "sem_mesario": 202,
+     "fracao": 0.396078431372549,
+     "erro_padrao": 0.07730179428200425,
+     "ic95": [
+      0.2445669145798207,
+      0.5475899481652773
+     ]
+    },
+    "pi": {
+     "secoes": 11,
+     "liberacoes_manuais": 178,
+     "sem_mesario": 65,
+     "fracao": 0.3651685393258427,
+     "erro_padrao": 0.11756646567009245,
+     "ic95": [
+      0.1347382666124615,
+      0.5955988120392239
+     ]
+    },
+    "pr": {
+     "secoes": 26,
+     "liberacoes_manuais": 464,
+     "sem_mesario": 169,
+     "fracao": 0.3642241379310345,
+     "erro_padrao": 0.08566288014505472,
+     "ic95": [
+      0.19632489284672724,
+      0.5321233830153417
+     ]
+    },
+    "rj": {
+     "secoes": 41,
+     "liberacoes_manuais": 763,
+     "sem_mesario": 300,
+     "fracao": 0.3931847968545216,
+     "erro_padrao": 0.06486859940460993,
+     "ic95": [
+      0.26604234202148613,
+      0.5203272516875571
+     ]
+    },
+    "rn": {
+     "secoes": 9,
+     "liberacoes_manuais": 216,
+     "sem_mesario": 77,
+     "fracao": 0.35648148148148145,
+     "erro_padrao": 0.15700680585141177,
+     "ic95": [
+      0.04874814201271438,
+      0.6642148209502485
+     ]
+    },
+    "ro": {
+     "secoes": 3,
+     "liberacoes_manuais": 43,
+     "sem_mesario": 24,
+     "fracao": 0.5581395348837209,
+     "erro_padrao": 0.2189845713382331,
+     "ic95": [
+      0.12892977506078407,
+      0.9873492947066578
+     ]
+    },
+    "rr": {
+     "secoes": 2,
+     "liberacoes_manuais": 16,
+     "sem_mesario": 0,
+     "fracao": 0.0,
+     "erro_padrao": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "rs": {
+     "secoes": 27,
+     "liberacoes_manuais": 586,
+     "sem_mesario": 251,
+     "fracao": 0.4283276450511945,
+     "erro_padrao": 0.08546000155325843,
+     "ic95": [
+      0.26082604200680803,
+      0.595829248095581
+     ]
+    },
+    "sc": {
+     "secoes": 17,
+     "liberacoes_manuais": 353,
+     "sem_mesario": 98,
+     "fracao": 0.2776203966005666,
+     "erro_padrao": 0.08501182994206556,
+     "ic95": [
+      0.1109972099141181,
+      0.4442435832870151
+     ]
+    },
+    "se": {
+     "secoes": 8,
+     "liberacoes_manuais": 89,
+     "sem_mesario": 40,
+     "fracao": 0.449438202247191,
+     "erro_padrao": 0.1236759937600207,
+     "ic95": [
+      0.20703325447755044,
+      0.6918431500168316
+     ]
+    },
+    "sp": {
+     "secoes": 95,
+     "liberacoes_manuais": 1492,
+     "sem_mesario": 528,
+     "fracao": 0.353887399463807,
+     "erro_padrao": 0.045958424341480834,
+     "ic95": [
+      0.26380888775450456,
+      0.4439659111731094
+     ]
+    }
+   }
+  }
+ },
+ "original_2": {
+  "secoes": 500,
+  "liberacoes_manuais": 8744,
+  "sem_mesario": 2781,
+  "fracao": 0.3180466605672461,
+  "erro_padrao": 0.01640038332279522,
+  "ic95": [
+   0.2859019092545675,
+   0.35019141187992475
+  ],
+  "nacional_manual_bu": 8632488,
+  "estimativa_nacional": [
+   2745534,
+   2468045,
+   3023023
+  ],
+  "pela_diferenca_com_o_bu": {
+   "secoes": 500,
+   "liberacoes_manuais": 8743,
+   "sem_mesario": 2780,
+   "fracao": 0.31796866064279994,
+   "erro_padrao": 0.01640422230539944,
+   "ic95": [
+    0.285816384924217,
+    0.35012093636138286
+   ]
+  },
+  "diferenca_negativa_secoes": 0,
+  "secoes_manual_igual_ao_bu": 499,
+  "secoes_votos_iguais_ao_bu": 500,
+  "digital_nova": 1325,
+  "digital_repetida": 1456,
+  "sem_mensagem": 0,
+  "sem_registro_previo": 80,
+  "secoes_com_10_ou_mais_e_nenhuma_identificada": 26,
+  "secoes_sem_nenhuma_falha_de_identificacao": 117,
+  "secoes_com_5_ou_mais_digitais_novas": 58,
+  "sem_mesario_nessas_secoes": 907,
+  "secoes_sorteadas_sem_log": 0,
+  "por": {
+   "modelo_urna": {
+    "UE2013": {
+     "secoes": 7,
+     "liberacoes_manuais": 125,
+     "sem_mesario": 31,
+     "fracao": 0.248,
+     "erro_padrao": 0.13293200076759407,
+     "ic95": [
+      -0.012546721504484382,
+      0.5085467215044843
+     ]
+    },
+    "UE2015": {
+     "secoes": 73,
+     "liberacoes_manuais": 1915,
+     "sem_mesario": 652,
+     "fracao": 0.34046997389033945,
+     "erro_padrao": 0.037788561449823496,
+     "ic95": [
+      0.2664043934486854,
+      0.4145355543319935
+     ]
+    },
+    "UE2020": {
+     "secoes": 207,
+     "liberacoes_manuais": 3291,
+     "sem_mesario": 1052,
+     "fracao": 0.31965967790945,
+     "erro_padrao": 0.027724366190370272,
+     "ic95": [
+      0.2653199201763243,
+      0.3739994356425757
+     ]
+    },
+    "UE2022": {
+     "secoes": 212,
+     "liberacoes_manuais": 3406,
+     "sem_mesario": 1045,
+     "fracao": 0.30681150910158544,
+     "erro_padrao": 0.024328728531026626,
+     "ic95": [
+      0.25912720118077326,
+      0.35449581702239763
+     ]
+    }
+   },
+   "mesarios_registrados": {
+    "3": {
+     "secoes": 37,
+     "liberacoes_manuais": 600,
+     "sem_mesario": 183,
+     "fracao": 0.305,
+     "erro_padrao": 0.051044320496932256,
+     "ic95": [
+      0.20495313182601277,
+      0.4050468681739872
+     ]
+    },
+    "4": {
+     "secoes": 439,
+     "liberacoes_manuais": 7718,
+     "sem_mesario": 2465,
+     "fracao": 0.31938325991189426,
+     "erro_padrao": 0.017552000699799696,
+     "ic95": [
+      0.28498133854028684,
+      0.35378518128350167
+     ]
+    },
+    "5": {
+     "secoes": 21,
+     "liberacoes_manuais": 394,
+     "sem_mesario": 107,
+     "fracao": 0.2715736040609137,
+     "erro_padrao": 0.0874167928882699,
+     "ic95": [
+      0.1002366899999047,
+      0.44291051812192267
+     ]
+    },
+    "6": {
+     "secoes": 2,
+     "liberacoes_manuais": 14,
+     "sem_mesario": 8,
+     "fracao": 0.5714285714285714,
+     "erro_padrao": 0.32652995642463767,
+     "ic95": [
+      -0.06857014316371846,
+      1.2114272860208612
+     ]
+    }
+   },
+   "urnas_com_voto": {
+    "1": {
+     "secoes": 497,
+     "liberacoes_manuais": 8679,
+     "sem_mesario": 2746,
+     "fracao": 0.31639589814494756,
+     "erro_padrao": 0.016371031311595344,
+     "ic95": [
+      0.28430867677422067,
+      0.34848311951567446
+     ]
+    },
+    "2": {
+     "secoes": 3,
+     "liberacoes_manuais": 65,
+     "sem_mesario": 35,
+     "fracao": 0.5384615384615384,
+     "erro_padrao": 0.36957087276763867,
+     "ic95": [
+      -0.18589737216303337,
+      1.2628204490861101
+     ]
+    }
+   },
+   "uf": {
+    "ac": {
+     "secoes": 2,
+     "liberacoes_manuais": 7,
+     "sem_mesario": 5,
+     "fracao": 0.7142857142857143,
+     "erro_padrao": 0.408162445530797,
+     "ic95": [
+      -0.08571267895464785,
+      1.5142841075260765
+     ]
+    },
+    "al": {
+     "secoes": 5,
+     "liberacoes_manuais": 90,
+     "sem_mesario": 22,
+     "fracao": 0.24444444444444444,
+     "erro_padrao": 0.12164160948574056,
+     "ic95": [
+      0.0060268898523929415,
+      0.48286199903649596
+     ]
+    },
+    "am": {
+     "secoes": 3,
+     "liberacoes_manuais": 31,
+     "sem_mesario": 6,
+     "fracao": 0.1935483870967742,
+     "erro_padrao": 0.08675588575815686,
+     "ic95": [
+      0.023506851010786756,
+      0.3635899231827616
+     ]
+    },
+    "ap": {
+     "secoes": 2,
+     "liberacoes_manuais": 24,
+     "sem_mesario": 15,
+     "fracao": 0.625,
+     "erro_padrao": 0.3541659553407854,
+     "ic95": [
+      -0.06916527246793935,
+      1.3191652724679392
+     ]
+    },
+    "ba": {
+     "secoes": 44,
+     "liberacoes_manuais": 864,
+     "sem_mesario": 248,
+     "fracao": 0.28703703703703703,
+     "erro_padrao": 0.058455106009338655,
+     "ic95": [
+      0.17246502925873328,
+      0.40160904481534077
+     ]
+    },
+    "ce": {
+     "secoes": 20,
+     "liberacoes_manuais": 397,
+     "sem_mesario": 147,
+     "fracao": 0.3702770780856423,
+     "erro_padrao": 0.09858211225008248,
+     "ic95": [
+      0.17705613807548065,
+      0.563498018095804
+     ]
+    },
+    "df": {
+     "secoes": 5,
+     "liberacoes_manuais": 54,
+     "sem_mesario": 20,
+     "fracao": 0.37037037037037035,
+     "erro_padrao": 0.22993705312216958,
+     "ic95": [
+      -0.08030625374908201,
+      0.8210469944898227
+     ]
+    },
+    "es": {
+     "secoes": 14,
+     "liberacoes_manuais": 190,
+     "sem_mesario": 76,
+     "fracao": 0.4,
+     "erro_padrao": 0.10180580516443077,
+     "ic95": [
+      0.2004606218777157,
+      0.5995393781222843
+     ]
+    },
+    "go": {
+     "secoes": 16,
+     "liberacoes_manuais": 265,
+     "sem_mesario": 58,
+     "fracao": 0.2188679245283019,
+     "erro_padrao": 0.09370315850148658,
+     "ic95": [
+      0.0352097338653882,
+      0.4025261151912156
+     ]
+    },
+    "ma": {
+     "secoes": 17,
+     "liberacoes_manuais": 254,
+     "sem_mesario": 101,
+     "fracao": 0.39763779527559057,
+     "erro_padrao": 0.0986281586841878,
+     "ic95": [
+      0.2043266042545825,
+      0.5909489862965986
+     ]
+    },
+    "mg": {
+     "secoes": 47,
+     "liberacoes_manuais": 820,
+     "sem_mesario": 273,
+     "fracao": 0.3329268292682927,
+     "erro_padrao": 0.057572869935707885,
+     "ic95": [
+      0.22008400419430524,
+      0.44576965434228016
+     ]
+    },
+    "ms": {
+     "secoes": 2,
+     "liberacoes_manuais": 36,
+     "sem_mesario": 4,
+     "fracao": 0.1111111111111111,
+     "erro_padrao": 0.0432097897583529,
+     "ic95": [
+      0.026419923184739416,
+      0.1958022990374828
+     ]
+    },
+    "mt": {
+     "secoes": 7,
+     "liberacoes_manuais": 144,
+     "sem_mesario": 45,
+     "fracao": 0.3125,
+     "erro_padrao": 0.11009522926270388,
+     "ic95": [
+      0.09671335064510042,
+      0.5282866493548996
+     ]
+    },
+    "pa": {
+     "secoes": 22,
+     "liberacoes_manuais": 321,
+     "sem_mesario": 102,
+     "fracao": 0.3177570093457944,
+     "erro_padrao": 0.07568316828516977,
+     "ic95": [
+      0.16941799950686162,
+      0.4660960191847271
+     ]
+    },
+    "pb": {
+     "secoes": 11,
+     "liberacoes_manuais": 218,
+     "sem_mesario": 88,
+     "fracao": 0.4036697247706422,
+     "erro_padrao": 0.06504789772626156,
+     "ic95": [
+      0.27617584522716954,
+      0.5311636043141149
+     ]
+    },
+    "pe": {
+     "secoes": 15,
+     "liberacoes_manuais": 330,
+     "sem_mesario": 109,
+     "fracao": 0.3303030303030303,
+     "erro_padrao": 0.08763107091874403,
+     "ic95": [
+      0.15854613130229203,
+      0.5020599293037686
+     ]
+    },
+    "pi": {
+     "secoes": 8,
+     "liberacoes_manuais": 127,
+     "sem_mesario": 44,
+     "fracao": 0.3464566929133858,
+     "erro_padrao": 0.11267525612043298,
+     "ic95": [
+      0.12561319091733716,
+      0.5673001949094345
+     ]
+    },
+    "pr": {
+     "secoes": 30,
+     "liberacoes_manuais": 567,
+     "sem_mesario": 129,
+     "fracao": 0.2275132275132275,
+     "erro_padrao": 0.035689749236648353,
+     "ic95": [
+      0.15756131900939674,
+      0.29746513601705826
+     ]
+    },
+    "rj": {
+     "secoes": 41,
+     "liberacoes_manuais": 813,
+     "sem_mesario": 262,
+     "fracao": 0.32226322263222634,
+     "erro_padrao": 0.06632295129697999,
+     "ic95": [
+      0.19227023809014557,
+      0.45225620717430715
+     ]
+    },
+    "rn": {
+     "secoes": 11,
+     "liberacoes_manuais": 234,
+     "sem_mesario": 70,
+     "fracao": 0.29914529914529914,
+     "erro_padrao": 0.11409314917355862,
+     "ic95": [
+      0.07552272676512425,
+      0.522767871525474
+     ]
+    },
+    "ro": {
+     "secoes": 7,
+     "liberacoes_manuais": 113,
+     "sem_mesario": 34,
+     "fracao": 0.3008849557522124,
+     "erro_padrao": 0.16109833962263698,
+     "ic95": [
+      -0.01486778990815607,
+      0.6166377014125809
+     ]
+    },
+    "rs": {
+     "secoes": 37,
+     "liberacoes_manuais": 706,
+     "sem_mesario": 236,
+     "fracao": 0.3342776203966006,
+     "erro_padrao": 0.06069716322445483,
+     "ic95": [
+      0.21531118047666914,
+      0.453244060316532
+     ]
+    },
+    "sc": {
+     "secoes": 22,
+     "liberacoes_manuais": 405,
+     "sem_mesario": 139,
+     "fracao": 0.3432098765432099,
+     "erro_padrao": 0.08311069902832645,
+     "ic95": [
+      0.18031290644769005,
+      0.5061068466387297
+     ]
+    },
+    "se": {
+     "secoes": 5,
+     "liberacoes_manuais": 62,
+     "sem_mesario": 21,
+     "fracao": 0.3387096774193548,
+     "erro_padrao": 0.13085223291427905,
+     "ic95": [
+      0.08223930090736786,
+      0.5951800539313418
+     ]
+    },
+    "sp": {
+     "secoes": 103,
+     "liberacoes_manuais": 1645,
+     "sem_mesario": 519,
+     "fracao": 0.31550151975683893,
+     "erro_padrao": 0.034394003415425464,
+     "ic95": [
+      0.24808927306260503,
+      0.38291376645107283
+     ]
+    },
+    "to": {
+     "secoes": 3,
+     "liberacoes_manuais": 19,
+     "sem_mesario": 8,
+     "fracao": 0.42105263157894735,
+     "erro_padrao": 0.23888582504746403,
+     "ic95": [
+      -0.04716358551408212,
+      0.8892688486719769
+     ]
+    }
+   }
+  }
+ },
+ "associacoes_ampliada": {
+  "voto13_turno1": {
+   "principal": {
+    "secoes": 3751,
+    "municipios": 787,
+    "F": {
+     "coef": 0.12761350643514938,
+     "erro_padrao": 0.038586366334392386,
+     "ic95": [
+      0.051984228419740305,
+      0.20324278445055843
+     ],
+     "p": 0.0009422769569989031,
+     "efeito_minimo": 0.10804182573629867,
+     "p_holm": 0.005653661741993419
+    }
+   },
+   "efeito_de_uf": {
+    "secoes": 4978,
+    "municipios": 2014,
+    "F": {
+     "coef": 0.2041603636119264,
+     "erro_padrao": 0.05561701483328409,
+     "ic95": [
+      0.0951510145386896,
+      0.31316971268516325
+     ],
+     "p": 0.0002417682391905393,
+     "efeito_minimo": 0.15572764153319543
+    }
+   },
+   "por_100_votantes": {
+    "secoes": 3753,
+    "municipios": 787,
+    "sem_por_100": {
+     "coef": 0.07049846483434892,
+     "erro_padrao": 0.05496908166790361,
+     "ic95": [
+      -0.03724093523474216,
+      0.17823786490344
+     ],
+     "p": 0.19966336621156378,
+     "efeito_minimo": 0.1539134286701301
+    },
+    "com_por_100": {
+     "coef": -0.09414257378195198,
+     "erro_padrao": 0.0802605243649035,
+     "ic95": [
+      -0.25145320153716283,
+      0.06316805397325886
+     ],
+     "p": 0.24081090169909825,
+     "efeito_minimo": 0.22472946822172976
+    }
+   }
+  },
+  "voto13_turno2": {
+   "principal": {
+    "secoes": 3746,
+    "municipios": 787,
+    "F": {
+     "coef": 0.06871574345036648,
+     "erro_padrao": 0.048866904136420544,
+     "ic95": [
+      -0.027063388657017795,
+      0.16449487555775075
+     ],
+     "p": 0.15967019431903076,
+     "efeito_minimo": 0.13682733158197752,
+     "p_holm": 0.6195042739095115
+    }
+   },
+   "efeito_de_uf": {
+    "secoes": 4974,
+    "municipios": 2015,
+    "F": {
+     "coef": 0.07720638563169299,
+     "erro_padrao": 0.05907121892671941,
+     "ic95": [
+      -0.03857320346467705,
+      0.19298597472806303
+     ],
+     "p": 0.19121097232833142,
+     "efeito_minimo": 0.16539941299481434
+    }
+   },
+   "por_100_votantes": {
+    "secoes": 3752,
+    "municipios": 788,
+    "sem_por_100": {
+     "coef": -0.03650536142799375,
+     "erro_padrao": 0.07952621894882617,
+     "ic95": [
+      -0.19237675056769304,
+      0.11936602771170553
+     ],
+     "p": 0.646208639504877,
+     "efeito_minimo": 0.22267341305671326
+    },
+    "com_por_100": {
+     "coef": -0.11781416970077419,
+     "erro_padrao": 0.08924672777161258,
+     "ic95": [
+      -0.2927377561331348,
+      0.057109416731586454
+     ],
+     "p": 0.18680326227620464,
+     "efeito_minimo": 0.2498908377605152
+    }
+   }
+  },
+  "voto13_mudanca": {
+   "principal": {
+    "secoes": 3746,
+    "municipios": 787,
+    "F": {
+     "coef": 0.014030619578368222,
+     "erro_padrao": 0.009863231461070068,
+     "ic95": [
+      -0.00530131408532911,
+      0.03336255324206555
+     ],
+     "p": 0.15487606847737787,
+     "efeito_minimo": 0.027617048090996188,
+     "p_holm": 0.6195042739095115
+    }
+   },
+   "efeito_de_uf": {
+    "secoes": 4974,
+    "municipios": 2015,
+    "F": {
+     "coef": 0.008053297027745888,
+     "erro_padrao": 0.008247584407937911,
+     "ic95": [
+      -0.008111968411812416,
+      0.024218562467304194
+     ],
+     "p": 0.32884492346023353,
+     "efeito_minimo": 0.02309323634222615
+    }
+   },
+   "por_100_votantes": {
+    "secoes": 3752,
+    "municipios": 788,
+    "sem_por_100": {
+     "coef": 0.01011221933064248,
+     "erro_padrao": 0.009628950472404776,
+     "ic95": [
+      -0.00876052359527088,
+      0.028984962256555842
+     ],
+     "p": 0.2936311560841716,
+     "efeito_minimo": 0.02696106132273337
+    },
+    "com_por_100": {
+     "coef": -0.0076944139364380024,
+     "erro_padrao": 0.013520431883840417,
+     "ic95": [
+      -0.03419446042876522,
+      0.018805632555889212
+     ],
+     "p": 0.5692914829706706,
+     "efeito_minimo": 0.03785720927475317
+    }
+   }
+  },
+  "comparecimento_pct_turno1": {
+   "principal": {
+    "secoes": 3751,
+    "municipios": 787,
+    "F": {
+     "coef": -0.02435445024116247,
+     "erro_padrao": 0.024849684600138595,
+     "ic95": [
+      -0.07305983205743412,
+      0.024350931575109175
+     ],
+     "p": 0.32705117213342555,
+     "efeito_minimo": 0.06957911688038806,
+     "p_holm": 0.6541023442668511
+    }
+   },
+   "efeito_de_uf": {
+    "secoes": 4978,
+    "municipios": 2014,
+    "F": {
+     "coef": -0.078701458898683,
+     "erro_padrao": 0.02268735590594449,
+     "ic95": [
+      -0.1231686764743342,
+      -0.03423424132303181
+     ],
+     "p": 0.0005224833448250092,
+     "efeito_minimo": 0.06352459653664456
+    }
+   },
+   "por_100_votantes": {
+    "secoes": 3753,
+    "municipios": 787,
+    "sem_por_100": {
+     "coef": -0.19156724332212477,
+     "erro_padrao": 0.04958670502537677,
+     "ic95": [
+      -0.2887571851718632,
+      -0.0943773014723863
+     ],
+     "p": 0.00011187541119600591,
+     "efeito_minimo": 0.13884277407105494
+    },
+    "com_por_100": {
+     "coef": -0.20907645331678137,
+     "erro_padrao": 0.04101155395841202,
+     "ic95": [
+      -0.28945909907526896,
+      -0.1286938075582938
+     ],
+     "p": 3.43280656991812e-07,
+     "efeito_minimo": 0.11483235108355365
+    }
+   }
+  },
+  "comparecimento_pct_turno2": {
+   "principal": {
+    "secoes": 3746,
+    "municipios": 787,
+    "F": {
+     "coef": 0.048678794866604556,
+     "erro_padrao": 0.02857755945105437,
+     "ic95": [
+      -0.007333221657462009,
+      0.10469081139067113
+     ],
+     "p": 0.08849467677580898,
+     "efeito_minimo": 0.08001716646295223,
+     "p_holm": 0.4424733838790449
+    }
+   },
+   "efeito_de_uf": {
+    "secoes": 4974,
+    "municipios": 2015,
+    "F": {
+     "coef": -0.023566182577647032,
+     "erro_padrao": 0.025796928575371438,
+     "ic95": [
+      -0.07412816258537505,
+      0.026995797430080987
+     ],
+     "p": 0.36096560693512303,
+     "efeito_minimo": 0.07223140001104002
+    }
+   },
+   "por_100_votantes": {
+    "secoes": 3752,
+    "municipios": 788,
+    "sem_por_100": {
+     "coef": -0.14261304871703404,
+     "erro_padrao": 0.04746457127282518,
+     "ic95": [
+      -0.2356436084117714,
+      -0.04958248902229667
+     ],
+     "p": 0.0026591194600982856,
+     "efeito_minimo": 0.13290079956391052
+    },
+    "com_por_100": {
+     "coef": -0.21743588279974457,
+     "erro_padrao": 0.038267271408203116,
+     "ic95": [
+      -0.29243973475982266,
+      -0.14243203083966646
+     ],
+     "p": 1.3310329860767891e-08,
+     "efeito_minimo": 0.10714835994296872
+    }
+   }
+  },
+  "comparecimento_pct_mudanca": {
+   "principal": {
+    "secoes": 3746,
+    "municipios": 787,
+    "F": {
+     "coef": -0.001893884426227937,
+     "erro_padrao": 0.011093087941966378,
+     "ic95": [
+      -0.023636336792482036,
+      0.019848567940026162
+     ],
+     "p": 0.8644388001053782,
+     "efeito_minimo": 0.031060646237505856,
+     "p_holm": 0.8644388001053782
+    }
+   },
+   "efeito_de_uf": {
+    "secoes": 4974,
+    "municipios": 2015,
+    "F": {
+     "coef": -0.008036250804417116,
+     "erro_padrao": 0.00976380347897266,
+     "ic95": [
+      -0.027173305623203532,
+      0.011100804014369298
+     ],
+     "p": 0.41047068763341715,
+     "efeito_minimo": 0.027338649741123447
+    }
+   },
+   "por_100_votantes": {
+    "secoes": 3752,
+    "municipios": 788,
+    "sem_por_100": {
+     "coef": -0.023490694089526615,
+     "erro_padrao": 0.015434740916578107,
+     "ic95": [
+      -0.05374278628601971,
+      0.006761398106966476
+     ],
+     "p": 0.12802501641508005,
+     "efeito_minimo": 0.0432172745664187
+    },
+    "com_por_100": {
+     "coef": -0.004937344605748333,
+     "erro_padrao": 0.016191707514130637,
+     "ic95": [
+      -0.036673091333444374,
+      0.02679840212194771
+     ],
+     "p": 0.7604191262313694,
+     "efeito_minimo": 0.04533678103956578
+    }
+   }
+  },
+  "exploratorio_voto13_turno2_sobre_F_do_turno1": {
+   "principal": {
+    "secoes": 3750,
+    "municipios": 788,
+    "F_1": {
+     "coef": 0.10997634013603833,
+     "erro_padrao": 0.0381749289835057,
+     "ic95": [
+      0.035153479328367154,
+      0.1847992009437095
+     ],
+     "p": 0.00396601175527192,
+     "efeito_minimo": 0.10688980115381595
+    }
+   }
+  }
+ }
+}
