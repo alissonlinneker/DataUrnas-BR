@@ -8,7 +8,7 @@ Em 19/12/2026 o projeto refez as conferências centrais, para responder a duas p
 |---|---|
 | Os votos por seção mudaram? | Não. Boletins servidos hoje iguais aos guardados em outubro e novembro |
 | Os totais oficiais mudaram? | Não. 23.144 arquivos iguais byte a byte |
-| Os boletins do 2º turno servidos hoje são os mesmos de novembro? | Sim. 998.414 arquivos com o SHA-512 igual ao do acervo |
+| Os boletins servidos hoje são os mesmos de novembro? | Sim, nos dois turnos. 1.996.828 arquivos (998.414 por turno) com o SHA-512 igual ao do acervo |
 | O projeto leu errado os boletins? | Não. Um segundo leitor, escrito do zero, chegou aos mesmos votos |
 | O TSE trocou pacotes do 1º turno? | Sim, em 22/10 e 03/11, sem mudar nenhum boletim nos estados conferidos |
 | O TSE excluiu algum arquivo dos dados abertos? | Nenhum encontrado |
@@ -89,12 +89,12 @@ Detalhes em [dados abertos x BU](confronto-dados-abertos-2026.md).
 
 ## 6. Releitura byte a byte dos boletins
 
-Entre 19 e 20/12/2026, cada BU e cada arquivo de assinatura foi baixado de novo dos zips do TSE e teve o SHA-512 comparado com o [acervo de 05/11](acervo-bu-2026.md). Igualdade de SHA-512 significa os mesmos bytes, então a conferência de assinatura feita em novembro continua valendo para o que o TSE servia no momento em que cada UF foi lida. As UFs foram lidas em horas e dias diferentes.
+Entre 19 e 22/12/2026, cada BU e cada arquivo de assinatura foi baixado de novo dos zips do TSE e teve o SHA-512 comparado com o [acervo de 05/11](acervo-bu-2026.md). Igualdade de SHA-512 significa os mesmos bytes, então a conferência de assinatura feita em novembro continua valendo para o que o TSE servia no momento em que cada UF foi lida. As UFs foram lidas em horas e dias diferentes.
 
 - **2º turno, concluído:** 998.414 arquivos nas 28 UFs (499.178 `-bu.dat`, 499.178 `-vota.vsc`, 29 `-busa.dat` e 29 `-sa.vsc`), o mesmo número de linhas do manifesto. **0 diferença, 0 ausente, 0 novo.**
-- **1º turno, em andamento:** AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI e PR concluídos, sem nenhum problema. As demais UFs ainda não têm resultado registrado aqui.
+- **1º turno, concluído em 22/12:** 998.414 arquivos nas 28 UFs (499.176 `-bu.dat`, 499.176 `-vota.vsc`, 31 `-busa.dat` e 31 `-sa.vsc`), com a contagem de cada UF igual à do manifesto. **0 diferença, 0 ausente, 0 novo.** De AC a PR, em ordem alfabética, a leitura foi entre 19 e 20/12; de RJ em diante, entre 21 e 22/12.
 
-**Como essa leitura foi feita.** Um script de uso único leu só os trechos necessários de cada zip (requisições com `Range` e `If-Range`), com no máximo três conexões ao TSE, e comparou o SHA-512 com o manifesto. Ele não registrou o `ETag` de cada zip, e recomeçava a UF se o servidor respondesse com outra versão. Nomes fora do padrão `-bu.dat`, `-busa.dat`, `-vota.vsc` e `-sa.vsc` não eram contados. As linhas de registro de AC, AL, AM e AP do 2º turno (38.884 arquivos) foram refeitas à mão a partir da saída original, então não servem como registro bruto. Por isso essas quatro UFs, e também o exterior, foram lidas de novo com o comando abaixo entre 21 e 22/12: 41.504 arquivos, todos com o SHA-512 do manifesto e assinatura válida. As outras 23 UFs do 2º turno ainda não foram relidas com ele.
+**Como essa leitura foi feita.** Um script de uso único leu só os trechos necessários de cada zip (requisições com `Range` e `If-Range`), com no máximo três conexões ao TSE, e comparou o SHA-512 com o manifesto. Ele não registrou o `ETag` de cada zip, e recomeçava a UF se o servidor respondesse com outra versão. Nomes fora do padrão `-bu.dat`, `-busa.dat`, `-vota.vsc` e `-sa.vsc` não eram contados. As linhas de registro de AC, AL, AM e AP do 2º turno (38.884 arquivos) foram refeitas à mão a partir da saída original, então não servem como registro bruto. Por isso essas quatro UFs, e também o exterior, foram lidas de novo com o comando abaixo entre 21 e 22/12: 41.504 arquivos, todos com o SHA-512 do manifesto e assinatura válida. As outras 23 UFs do 2º turno e todo o 1º turno ainda não foram relidos com ele.
 
 **Nomes fora do padrão, conferidos em 21/12.** O índice dos 56 zips foi lido de novo com `conferir_acervo_bu.py confrontar`. Os 1.996.828 BUs e assinaturas têm o tamanho e o CRC-32 do manifesto, e os 56 `ETag` são os mesmos de novembro. Nenhum nome aparece repetido. O 1º turno não tem nenhum arquivo além dos esperados. O 2º turno tem **77 arquivos `.id`** de 47 bytes, em 19 UFs. Todos foram lidos: o conteúdo é só o próprio nome, que é o identificador do pacote de uma seção no portal de resultados. Não têm voto nem assinatura. Em 76 deles o identificador contém por acaso o trecho `-bu` e no outro `-log`, o que sugere que entraram por um filtro de nomes na montagem do zip. Isso é inferência, não informação do TSE.
 

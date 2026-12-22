@@ -105,24 +105,21 @@
 <circle cx="523.0" cy="907.0" r="10" fill="#009E73"/><path d="M518.5,907.2 L521.8,910.5 L527.8,903.4" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="542.0" y="906.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">31. Logs das seções assinadas com atraso</text>
 <text x="542.0" y="925.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">184 seções; 0 voto depois da emissão</text>
-<circle cx="523.0" cy="957.0" r="10" fill="#009E73"/><path d="M518.5,957.2 L521.8,960.5 L527.8,953.4" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="523" cy="957" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/><text x="523.0" y="962.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
 <text x="542.0" y="956.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">32. Relatórios do Teste de Integridade (TCU)</text>
 <text x="542.0" y="975.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">divergência em ao menos 120 urnas; 4 sem conclusão</text>
-<circle cx="523.0" cy="1007.0" r="10" fill="#009E73"/><path d="M518.5,1007.2 L521.8,1010.5 L527.8,1003.4" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="523" cy="1007" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/><text x="523.0" y="1012.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
 <text x="542.0" y="1006.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">33. Cenários de inversão do resultado</text>
 <text x="542.0" y="1025.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">programa adulterado na origem não pode ser descartado</text>
 <line x1="32" y1="1112" x2="968" y2="1112" stroke="#D9E3EB"/>
 <text x="32.0" y="1140.0" font-size="15" font-weight="700" fill="#0B3A5B" text-anchor="start">Não pode ser verificado com dados públicos (3)</text>
-<circle cx="43" cy="1177" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/>
-<text x="43.0" y="1182.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
+<circle cx="43" cy="1177" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/><text x="43.0" y="1182.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
 <text x="62.0" y="1176.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">Qual software rodou em cada urna</text>
 <text x="62.0" y="1195.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">a ligação com a lista lacrada só é feita por amostragem, com relatórios não publicados</text>
-<circle cx="43" cy="1227" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/>
-<text x="43.0" y="1232.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
+<circle cx="43" cy="1227" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/><text x="43.0" y="1232.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
 <text x="62.0" y="1226.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">Adulteração idêntica em todas as urnas</text>
 <text x="62.0" y="1245.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">não deixa diferença entre grupos; relatórios do Teste de Integridade lidos, arquivos das urnas vedados</text>
-<circle cx="43" cy="1277" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/>
-<text x="43.0" y="1282.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
+<circle cx="43" cy="1277" r="10" fill="#FFFFFF" stroke="#B07800" stroke-width="2"/><text x="43.0" y="1282.0" font-size="13" font-weight="800" fill="#B07800" text-anchor="middle">?</text>
 <text x="62.0" y="1276.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">O que aconteceu na seção fora do arquivo</text>
 <text x="62.0" y="1295.0" font-size="12.5" font-weight="400" fill="#4F6B80" text-anchor="start">por exemplo, a demora de uma mesa para emitir o BU: está nas atas, não nos arquivos</text>
 <rect x="32.0" y="1322.0" width="936.0" height="40.0" rx="10" fill="#F2F6F9"/>
