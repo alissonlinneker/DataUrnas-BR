@@ -1,29 +1,40 @@
 #!/usr/bin/env python3
 """Eleitores aptos de 2022 pela eleição de Presidente, sem baixar nada de novo.
 
-A coluna `eleitores_aptos` de data/parquet/secoes.parquet veio da primeira
-eleição listada no BU. Onde há voto em trânsito, a eleição estadual tem menos
-aptos que a de Presidente e, em parte das seções, aparece primeiro; o
-comparecimento, porém, é o da eleição de Presidente. O valor correto já está nos
-detalhes das ocorrências A01 (aptos por eleição) de issues.parquet: 544 é a
-eleição de Presidente no 1º turno e 545 no 2º.
+A coluna `eleitores_aptos` de data/parquet/secoes.parquet vinha da primeira
+eleição listada no BU, e foi corrigida por este script. Onde há voto em trânsito,
+a eleição estadual tem menos aptos que a de Presidente e, em parte das seções,
+aparece primeiro; o comparecimento, porém, é o da eleição de Presidente. O valor
+correto já está nos detalhes das ocorrências A01 (aptos por eleição) de
+issues.parquet: 544 é a eleição de Presidente no 1º turno e 545 no 2º.
 
 Imprime em JSON os totais e as comparações publicadas que dependem dessa coluna,
 antes e depois da correção. Com --saida, grava uma cópia de secoes.parquet com
-`eleitores_aptos` e `pct_abstencao` corrigidos; o arquivo do repositório nunca é
-alterado.
+`eleitores_aptos` e `pct_abstencao` corrigidos nas seções em que os aptos mudam;
+o arquivo lido nunca é alterado.
+
+O Parquet do repositório já está corrigido: sobre ele, "corrigidas" sai vazio e
+"antes" é igual a "depois". Para comparar com os valores antigos, use --dados com
+uma cópia de data/parquet em que secoes.parquet seja a versão do commit 0c99507
+(`git show 0c99507:data/parquet/secoes.parquet`).
 
 Uso:
-  python scripts/ele2022/corrigir_aptos.py [--saida /caminho/secoes.parquet]
+  python scripts/ele2022/corrigir_aptos.py [--dados /copia/de/data/parquet]
+      [--saida /caminho/secoes.parquet]
 """
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import duckdb
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from dataurnas.database.rows import taxa_abstencao  # noqa: E402
+
 MESMA_SECAO = ("a.turno = 1 AND b.turno = 2 AND a.uf = b.uf AND a.municipio = b.municipio "
                "AND a.zona = b.zona AND a.secao = b.secao")
 
@@ -129,11 +140,15 @@ def main() -> None:
         "depois": resumo(con, a.dados, "aptos"),
     }, ensure_ascii=False, indent=1))
     if a.saida:
+        # Same rounding as rows.py: DuckDB rounds some ties the other way
+        con.create_function("taxa_abstencao", taxa_abstencao, ["INTEGER", "INTEGER"], "DOUBLE",
+                            null_handling="special")
         con.execute(f"""
             COPY (SELECT * EXCLUDE (aptos) REPLACE (
                       aptos AS eleitores_aptos,
-                      CASE WHEN aptos > 0 THEN ROUND(100.0 * (aptos - comparecimento) / aptos, 2)
-                      END::FLOAT AS pct_abstencao)
+                      CASE WHEN aptos <> eleitores_aptos
+                           THEN taxa_abstencao(aptos, comparecimento)::FLOAT
+                           ELSE pct_abstencao END AS pct_abstencao)
                   FROM s ORDER BY id) TO '{a.saida}' (FORMAT PARQUET, COMPRESSION ZSTD)""")
 
 
