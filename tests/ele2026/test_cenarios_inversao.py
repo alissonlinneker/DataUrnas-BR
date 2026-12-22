@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 _P = Path(__file__).resolve().parents[2] / "scripts" / "ele2026" / "cenarios_inversao.py"
 _spec = importlib.util.spec_from_file_location("cenarios_inversao", _P)
@@ -22,6 +23,14 @@ def test_miss_probability_matches_the_exact_draw():
     exact = math.comb(90, 5) / math.comb(100, 5)
     assert math.isclose(C.miss_probability(100, 10, 5), exact)
     assert C.miss_probability(10, 6, 5) == 0.0
+
+
+def test_fewest_urns_starts_from_the_largest_and_takes_whole_votes():
+    votes = np.array([1, 1, 1, 1, 9, 5])  # average of 3: 14 votes would take 5 average urns
+    assert C.fewest_urns(votes, 1.0, 14) == (2, 14)
+    assert C.fewest_urns(votes, 0.5, 6) == (2, 6)  # 4 + 2, not 4.5 + 2.5
+    with pytest.raises(ValueError, match="enough votes"):
+        C.fewest_urns(votes, 0.5, 7)
 
 
 def test_slopes_see_votes_created_for_one_side():

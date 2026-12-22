@@ -6,7 +6,7 @@ Estudo de 19/12/2026 com os dados das 499.207 seções do 2º turno. Todas as si
 
 **Com os arquivos públicos, não dá para descartar por completo que o vencedor tenha sido outro. Também não há nenhuma evidência de que tenha sido.** As duas frases precisam andar juntas.
 
-Testamos as formas de inverter o resultado. Quase todas deixariam rastro, e o rastro não aparece. Sobra um tipo de cenário: **um programa adulterado na origem, igual em quase todas as urnas, que soubesse quando estava sendo testado.** Ele exigiria participação interna. Não encontramos sinal dele, mas os dados publicados não permitem excluí-lo.
+Testamos as formas de inverter o resultado. Quase todas deixariam rastro, e o rastro não aparece. Sobra um tipo de cenário: **um programa adulterado na origem, que soubesse quando estava sendo testado e agisse igual em quase todas as urnas, ou em boa parte delas nos dois turnos.** Ele exigiria participação interna. Não encontramos sinal dele, mas os dados publicados não permitem excluí-lo.
 
 Esse cenário não tem lado. O mesmo programa poderia ter aumentado a votação do 22, e a vitória real do 13 ter sido maior.
 
@@ -25,16 +25,26 @@ A margem foi de 4.430.191 votos.
 
 Uma urna só pode trocar os votos que tem. Por isso há um mínimo de urnas, e elas poderiam cair no teste de integridade, que examinou 648 urnas no 2º turno.
 
-| Parte dos votos do vencedor trocada em cada urna | Votos por urna | Mínimo de urnas | Chance de nenhuma cair entre as 648 | Entre as 51 com biometria |
+| Parte dos votos do vencedor trocada em cada urna | Votos por urna, em média | Mínimo de urnas | Chance de nenhuma cair entre as 648 | Entre as 51 com biometria |
 |---|---:|---:|---:|---:|
-| 100% (impossível de esconder) | 128,7 | 17.210 (3,4%) | 1 em 7,6 bilhões | 16,7% |
-| 50% | 64,4 | 34.419 (6,9%) | praticamente zero | 2,6% |
-| 25% | 32,2 | 68.837 (13,8%) | praticamente zero | 0,05% |
-| 10% | 12,9 | 172.091 (34,5%) | praticamente zero | praticamente zero |
+| 100% (impossível de esconder) | 261,3 | 8.478 (1,7%) | 1 em 67 mil | 41,7% |
+| 50% | 122,6 | 18.071 (3,6%) | 4 em 100 bilhões | 15,3% |
+| 25% | 56,6 | 39.113 (7,8%) | praticamente zero | 1,6% |
+| 10% | 19,3 | 114.651 (23,0%) | praticamente zero | praticamente zero |
+| 5% | 7,6 | 293.344 (58,8%) | praticamente zero | praticamente zero |
+
+**Regra do mínimo.** As urnas são tomadas da que tem mais votos do vencedor para a que tem menos. De cada uma sai a parte indicada, em votos inteiros, arredondada para baixo. A soma para quando chega a 2.215.096. É o caso mais favorável a quem quisesse alterar poucas urnas: se as urnas fossem as médias, e não as maiores, seriam 17.210 com 100% e 34.419 com 50%.
+
+**As 51 urnas com biometria, sozinhas, não bastam.** Uma troca de 100% nas maiores urnas teria 41,7% de chance de não passar por nenhuma delas. Quem sustenta a conclusão são as 648.
 
 A conta supõe sorteio simples. No teste real, parte das urnas foi escolhida por entidades, e algumas seções foram excluídas do sorteio. A coluna da biometria importa porque é o teste mais parecido com a votação real.
 
-Além do teste, há os dados. A [simulação anterior](virada-2026-probabilidades.md#6-quanta-fraude-seria-necessária-e-se-ela-apareceria) mostra que trocas em 50% das seções ou menos espalhariam a variação entre os turnos muito além do observado. **Conclusão: não é compatível com os dados.**
+Além do teste, há os dados, e o que eles dizem depende de quando a troca teria sido feita:
+
+- **Só no 2º turno.** A [simulação](virada-2026-probabilidades.md#6-quanta-fraude-seria-necessária-e-se-ela-apareceria) mostra que uma troca em 50% das seções ou menos não combina com a dispersão da variação entre os turnos.
+- **Nos dois turnos, nas mesmas urnas.** A variação entre turnos cancela a troca e não mostra nada. A comparação do 2º turno de 2022 com o de 2026 exclui a troca em 25% das seções ou menos, mas não a espalhada por metade delas ([limites de detecção](limites-deteccao-2026.md)). Nesse caso, o argumento é o teste de integridade, que também houve no 1º turno.
+
+**Conclusão: não combina com os dados se feita só no 2º turno. Se feita nos dois, é muito improvável pelo teste de integridade, desde que o programa não distinguisse o teste (ver 1d).**
 
 ### 1b. Só nas urnas do certificado vencido
 
@@ -88,9 +98,9 @@ Quando uma seção tem eleitores a mais no 2º turno, esses votos se dividem ent
 |---|---:|---:|---:|
 | 2022, real | 0,500 | 0,410 | 0,090 |
 | **2026, real** | **0,471** | **0,398** | **0,073** |
-| 2022 com 500 mil votos criados para o 13 | 0,513 | 0,399 | 0,114 |
+| 2022 com 500 mil votos criados para o 13 | 0,512 | 0,399 | 0,113 |
 | 2022 com 1 milhão | 0,526 | 0,387 | 0,139 |
-| 2022 com 4,43 milhões | 0,621 | 0,305 | 0,316 |
+| 2022 com 4,43 milhões | 0,621 | 0,305 | 0,315 |
 
 São 445.359 seções iguais nos dois anos, com erro padrão perto de 0,002 em cada inclinação. A vantagem do 13 entre os eleitores a mais foi **menor** em 2026 que em 2022. Nada parecido com o que 4,43 milhões de votos criados causariam.
 
@@ -108,10 +118,11 @@ Trocar boletins ou mexer na soma deixaria diferença entre o boletim assinado, o
 
 | Cenário | Inverteria o resultado? | Deixaria rastro? | Rastro encontrado? |
 |---|---|---|---|
-| 1a. Troca em parte das urnas | Sim | Sim | Não |
+| 1a. Troca em parte das urnas, só no 2º turno | Sim | Sim, nos votos e no teste de integridade | Não |
+| 1a. Troca em parte das urnas, nos dois turnos | Sim | Sim, no teste de integridade; nos votos, só se concentrada em cerca de 25% das seções ou menos | Não |
 | 1b. Só nas urnas do certificado vencido | Sim, com 8,88 pontos | Sim | Não |
 | 1c. Troca em todas, sem distinguir o teste | Sim | Sim, no teste de integridade | Não |
-| **1d. Troca em todas, menos no teste** | **Sim** | **Não nos arquivos públicos** | **Não verificável** |
+| **1d. Troca em todas, ou em metade delas nos dois turnos, menos no teste** | **Sim** | **Não nos arquivos públicos** | **Não verificável** |
 | 2a. Mesas enchendo seções | Não alcança | Sim | Não |
 | 2b. Votos criados pelo programa | Sim | Sim, e no caderno de votação | Não |
 | 3. Alteração depois da urna | Sim | Sim | Não |
@@ -140,4 +151,18 @@ uv run --no-project --with duckdb --with pandas --with numpy --with pytz \
   python scripts/ele2026/cenarios_inversao.py
 ```
 
-Resultado em `data/parquet/2026/t2/cenarios_inversao.json`.
+Resultado em `data/parquet/2026/t2/cenarios_inversao.json`. As seções entram em ordem fixa e a semente é fixa, então duas execuções na mesma máquina dão o mesmo arquivo.
+
+## Correções de 21/12/2026
+
+- **Mínimo de urnas do cenário 1a.** A tabela dividia o total pela média de votos do vencedor por urna, e isso não é o mínimo. Agora parte das urnas com mais votos.
+
+| Parte trocada | Urnas, antes e agora | Nenhuma entre as 648, antes e agora | Nenhuma entre as 51, antes e agora |
+|---|---|---|---|
+| 100% | 17.210; 8.478 | 1 em 7,6 bilhões; 1 em 67 mil | 16,7%; 41,7% |
+| 50% | 34.419; 18.071 | praticamente zero; 4 em 100 bilhões | 2,6%; 15,3% |
+| 25% | 68.837; 39.113 | praticamente zero nas duas | 0,05%; 1,6% |
+| 10% | 172.091; 114.651 | praticamente zero nas duas | praticamente zero nas duas |
+
+- **Premissa da simulação.** O texto dizia "não é compatível com os dados" sem avisar que a simulação supõe o 1º turno sem alteração. A conclusão do 1a foi separada em dois casos.
+- **Simulações do 2b.** As consultas não tinham ordem fixa, e o resultado mudava um pouco a cada execução. Com a ordem fixada, três números mudaram na terceira casa (0,513 para 0,512; 0,114 para 0,113; 0,316 para 0,315).
