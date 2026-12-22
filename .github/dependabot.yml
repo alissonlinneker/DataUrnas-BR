@@ -1,4 +1,6 @@
 version: 2
+# No "labels" key: Dependabot creates and applies its default labels by itself,
+# while a custom label that does not exist in the repository is an error.
 updates:
   - package-ecosystem: pip
     directory: "/"
@@ -7,7 +9,6 @@ updates:
       day: monday
       timezone: America/Sao_Paulo
     open-pull-requests-limit: 5
-    labels: ["dependencies"]
     commit-message:
       prefix: "chore(deps)"
     groups:
@@ -20,9 +21,22 @@ updates:
       interval: weekly
       day: monday
       timezone: America/Sao_Paulo
-    labels: ["dependencies"]
     commit-message:
       prefix: "chore(ci)"
     groups:
       actions:
         patterns: ["*"]
+
+  # Base image digest pinned in the Dockerfile
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: America/Sao_Paulo
+    commit-message:
+      prefix: "chore(docker)"
+    # requirements-image.txt is locked for Python 3.11: only refresh the digest
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
