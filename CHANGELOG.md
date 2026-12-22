@@ -51,6 +51,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Capa do README e imagem de prévia do repositório com as 10 falhas de controle, a gravidade de cada uma e o prazo de 07/01/2027. O texto e os números saem dos documentos e dos resultados versionados.
 - Amostra reproduzível das liberações manuais sem mesário identificado (`scripts/ele2026/liberacao_manual_amostra.py`).
 - Inventário datado dos 946 arquivos de dados abertos de 2026, com comparador (`scripts/ele2026/inventario_tse.py`).
 - Verificação das assinaturas dos 18.201 logs de preparação do GEDAI-UE (`scripts/ele2026/gedai_assinaturas.py`). O emissor `Coruscant_Assinatura` não tem certificado público.

@@ -21,3 +21,14 @@ def test_verdict_illustration_lists_every_check_of_the_document():
 def test_published_verdict_svg_is_up_to_date():
     svg = (ROOT / "docs/assets/2026-veredicto.svg").read_text(encoding="utf-8")
     assert svg.strip() == gerar.veredicto().strip()
+
+
+def test_covers_follow_the_published_documents():
+    # The cover must not drift from the failures document nor from the published counts
+    failures = gerar.falhas_de_controle()
+    assert [n for n, _, _ in failures] == [1, 2, 5, 3, 4, 6, 7, 8, 9, 10]
+    doc = (ROOT / "docs/falhas-de-controle-2026.md").read_text(encoding="utf-8")
+    assert gerar.fmt_int(gerar.BUS_CERTIFICADO_VENCIDO) in doc
+    assert gerar.PRAZO_VERIFICACAO in doc
+    svg = (ROOT / "docs/assets/banner.svg").read_text(encoding="utf-8")
+    assert svg.strip() == gerar.banner().strip()
