@@ -202,9 +202,9 @@ class ConsistencyAnalyzer:
                         )
                     )
 
-                # Verificar comparecimento vs votos
-                if (resultado.comparecimento > 0
-                        and total_votos > resultado.comparecimento * vagas):
+                # Verificar comparecimento vs votos (the turnout is mandatory in the
+                # BU, so zero is a real value and votes without turnout are a finding)
+                if total_votos > resultado.comparecimento * vagas:
                     issues.append(
                         Issue(
                             codigo="A02",
@@ -285,10 +285,7 @@ class ConsistencyAnalyzer:
         issues = []
 
         for eleicao in bu.resultados_por_eleicao:
-            comps = {}
-            for resultado in eleicao.resultados:
-                if resultado.comparecimento > 0:
-                    comps[resultado.nome_cargo] = resultado.comparecimento
+            comps = {r.nome_cargo: r.comparecimento for r in eleicao.resultados}
 
             valores = list(comps.values())
             if len(valores) >= 2 and len(set(valores)) > 1:
