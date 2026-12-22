@@ -384,6 +384,7 @@ SELECT 2 AS turno, u.uf AS uf, u.cd_mun AS cd_mun, u.zona AS zona, u.secao AS se
        u.aptos AS aptos, u.aptos_secao AS aptos_secao, u.aptos_tte AS aptos_tte,
        u.comparecimento AS comparecimento, u.comp_sem_biometria AS comp_sem_biometria,
        u.habilitados_biometria AS habilitados_biometria,
+       u.habilitados_biografia AS habilitados_biografia,
        v.v13 AS v13, v.v22 AS v22, v.outros AS outros, v.brancos AS brancos,
        v.nulos AS nulos, v.total AS total, m.modelo AS modelo
 FROM v_bu_ultima AS u
@@ -419,6 +420,7 @@ SELECT 1 AS turno, s.uf AS uf, s.cd_mun AS cd_mun, s.zona AS zona, s.secao AS se
        s.aptos AS aptos, s.aptos_secao AS aptos_secao, s.aptos_tte AS aptos_tte,
        s.comparecimento AS comparecimento, s.comp_sem_biometria AS comp_sem_biometria,
        s.habilitados_biometria AS habilitados_biometria,
+       s.habilitados_biografia AS habilitados_biografia,
        v.v13 AS v13, v.v22 AS v22, v.outros AS outros, v.brancos AS brancos,
        v.nulos AS nulos, v.total AS total, s.modelo_urna_cod AS modelo
 FROM ref_secoes_2026_t1 AS s
@@ -512,6 +514,18 @@ CONFRONTOS = [
         ("local_votacao", "p.local_votacao", "b.local_votacao"),
     ]),
 ]
+
+
+# turno, sections with the biometric detail in the BU, equal, different, both sums, and
+# sections without the detail in the BU
+SQL_BWEB_BIOMETRIA = f"""
+    SELECT p.turno, count(b.habilitados_biografia),
+           count() FILTER (WHERE p.biom_sem_habilitacao = b.habilitados_biografia),
+           count() FILTER (WHERE b.habilitados_biografia IS NOT NULL
+                             AND p.biom_sem_habilitacao IS DISTINCT FROM b.habilitados_biografia),
+           sum(p.biom_sem_habilitacao) FILTER (WHERE b.habilitados_biografia IS NOT NULL),
+           sum(b.habilitados_biografia), count() FILTER (WHERE b.habilitados_biografia IS NULL)
+    FROM bweb p JOIN bu_ok b ON {ON} GROUP BY 1 ORDER BY 1"""
 
 
 def cmd_confrontar(a) -> None:
@@ -668,10 +682,9 @@ def cmd_confrontar(a) -> None:
 
     # biometria: o bweb traz QT_ELEI_BIOM_SEM_HABILITACAO; o BU, comparecimento sem
     # biometria. Só informativo (os conceitos podem não ser iguais).
-    r["confrontos"]["bweb_biometria"] = q(f"""
-        SELECT p.turno, count(), count() FILTER (WHERE p.biom_sem_habilitacao = b.comp_sem_biometria),
-               sum(p.biom_sem_habilitacao), sum(b.comp_sem_biometria)
-        FROM bweb p JOIN bu_ok b ON {ON} GROUP BY 1""")
+    # The field that matches is habilitados_biografia (voters with a fingerprint on file
+    # released by year of birth). Sections abroad have no biometric detail in the BU.
+    r["confrontos"]["bweb_biometria"] = q(SQL_BWEB_BIOMETRIA)
 
     # --- correspondências: urna esperada, efetivada e a do BU ---------------
     lp = "lpad({c}, 24, '0')"

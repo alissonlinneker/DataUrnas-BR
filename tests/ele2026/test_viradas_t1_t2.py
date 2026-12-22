@@ -206,9 +206,12 @@ def test_resumir_grupo_taxas_e_esperado():
         "p_faixa": [0.5, 0.1, 0.5, 0.0], "p_troca": [0.0] * 4,
         "atip_troca": [False] * 4, "atip_estrita": [False] * 4,
         "atip_desvio": [False, False, True, False], "atipico": [False, False, True, False],
-        "aptos_mudou": [False] * 4,
+        "aptos_mudou": [False] * 4, "uf": ["ac", "ac", "ba", "ba"], "cd_mun": ["1", "2", "3", "3"],
     })
     r = M.resumir_grupo(g)
+    # one municipality 0.4 above the model, the other 0.1 below
+    assert r["diferenca_22_13_dp_municipio"] == pytest.approx(0.5, abs=0.05)
+    assert r["diferenca_13_22_dp_municipio"] is None
     assert r["viradas_22_13"] == 1 and r["viradas_13_22"] == 1
     assert r["taxa_22_13"] == 0.5
     assert r["esperado_22_13"] == pytest.approx(0.7)

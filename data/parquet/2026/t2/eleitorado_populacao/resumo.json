@@ -10,6 +10,14 @@
   "correlacao_razao_delta_comparecimento": -0.319,
   "correlacao_dentro_uf_razao_swing": -0.236,
   "correlacao_dentro_uf_razao_delta_comparecimento": -0.353,
+  "efeito_razao_swing_dentro_uf": [
+    -1.51,
+    0.1
+  ],
+  "efeito_razao_swing_dentro_uf_e_porte": [
+    0.02,
+    0.11
+  ],
   "swing_acima_x_resto_pp": [
     2.05,
     3.15
