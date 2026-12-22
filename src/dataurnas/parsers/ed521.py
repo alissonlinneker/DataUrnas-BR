@@ -171,7 +171,7 @@ def verificar(chave_publica: bytes, mensagem: bytes, assinatura: bytes,
     # Low-order public key (4*A = neutral): one signature would fit any message
     if _iguais(_dobro(_dobro(_estendido(*a))), _NEUTRO):
         return False
-    s =int.from_bytes(assinatura[TAMANHO_CHAVE:], "little")
+    s = int.from_bytes(assinatura[TAMANHO_CHAVE:], "little")
     if s >= L:
         return False
     h = hashlib.shake_256(

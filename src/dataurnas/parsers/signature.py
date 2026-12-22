@@ -562,7 +562,7 @@ def verificar_vsc(raw: bytes, arquivos_verificar: set[str] | None = None) -> dic
     # has a hash that no verified signature covers.
     if set(hs_sw) != set(hs_hw):
         out["motivos"].append("listas de arquivos diferentes nas partes SW e HW")
-    for nome in sorted(arquivos_verificar or ()):
+    for nome in sorted(hs_sw if arquivos_verificar is None else arquivos_verificar):
         if nome in hs_hw:
             continue
         if nome in hs_sw:

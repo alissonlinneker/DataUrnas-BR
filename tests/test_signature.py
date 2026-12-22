@@ -143,8 +143,10 @@ def test_verificar_vsc_arquivo_so_na_parte_sw():
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(signature, "parse_vsc", sem_bu_na_hw)
         r = verificar_vsc(vsc, {nome, "inexistente.dat"})
+        todos = verificar_vsc(vsc)  # None = every file
     assert r["assinatura_valida"] is False
     assert any(nome in f and "parte SW" in f for f in r["falhas"])
+    assert todos["assinatura_valida"] is False and todos["falhas"] == r["falhas"]
     assert any("inexistente.dat" in m for m in r["motivos"])
 
 
