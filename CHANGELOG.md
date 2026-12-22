@@ -17,6 +17,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Assinatura de software descrita como da família Dilithium, nível 5, porque o teste não separa o Dilithium5 do ML-DSA-87.
 - Relatório do CE no Teste de Integridade: retirada uma menção a risco de fraude que vinha de reconhecimento de texto e não pôde ser conferida.
 - Ordem de envio: os "vales" de 2022 eram atribuídos a lotes de um mesmo município. Eram efeito do desempate por UF e município entre seções do mesmo segundo. As janelas de 10 e 30 minutos passam a ser publicadas.
+- Comparecimento entre turnos: 2026 teve mais quedas fortes que 2022 (42 contra 18 seções com 30 pontos ou mais), e não menos. O texto anterior usava os aptos errados de 2022.
 - Virada e probabilidades: a chance de virada pela margem do 1º turno passa de "perto de 50%" para 30% a 48%, conforme o modelo.
 - Cenários de inversão: o "mínimo de urnas" usava a média por urna. O mínimo real é 8.478 urnas com 100% dos votos trocados (antes 17.210) e 18.071 com 50% (antes 34.419).
 - Biometria: o controle de 2022 do voto sem digital deixava de fora os liberados à mão. A parcela de 2022 passa de 16,00% e 16,07% para 24,7% e 24,1%. O limite de 200 mil votos passa a valer só para inserção concentrada em 20% das seções.
@@ -60,6 +61,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Cadeia de confiança (`docs/cadeia-de-confianca-2026.md`) e mapa de verificações (`docs/mapa-verificacoes-2026.md`).
 - Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
 - Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
+- Limites de detecção (`docs/limites-deteccao-2026.md`, `scripts/ele2026/poder_deteccao.py`): quais formatos de alteração os testes estatísticos enxergam e quais nenhum enxerga, com o 2º turno de 2022 contra o de 2026 na mesma seção.
 - Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
 - As pendências para o TSE passam de 12 para 13.
 

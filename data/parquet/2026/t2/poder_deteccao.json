@@ -1,0 +1,1408 @@
+{
+ "fontes_antigas_sha256": {
+  "votacao_secao_2014_BR.zip": "69dc044a47ffb9f1b0f1a0109ba49c812bc58997caccb71be5ee96c9ec797f71",
+  "votacao_secao_2018_BR.zip": "dde2250058a7efa3b7ee336520556905456cb75d7debf99ea4badfc4d598a48c"
+ },
+ "minimo_de_votos_por_secao": 50,
+ "entre_turnos": {
+  "2014": {
+   "secoes": 424356,
+   "media": -3.5612486039310576,
+   "secao_no_municipio": 3.916484236566747,
+   "ep_secao_no_municipio": 0.07487465215778595,
+   "municipio_na_uf": 2.9804018619469312,
+   "ep_municipio_na_uf": 0.05343383110070418,
+   "uf": 3.1885416817845376,
+   "ep_uf": 0.6670816275451714
+  },
+  "2018": {
+   "secoes": 449591,
+   "media": 6.3016117654138375,
+   "secao_no_municipio": 4.154124618010805,
+   "ep_secao_no_municipio": 0.0915310997389592,
+   "municipio_na_uf": 2.9791182006028754,
+   "ep_municipio_na_uf": 0.035915360151753534,
+   "uf": 3.2094384248471384,
+   "ep_uf": 0.6972621185419525
+  },
+  "2022": {
+   "secoes": 469933,
+   "media": -1.63878426437656,
+   "secao_no_municipio": 2.032592775167145,
+   "ep_secao_no_municipio": 0.02077594091760122,
+   "municipio_na_uf": 0.8822477317787117,
+   "ep_municipio_na_uf": 0.015053614528333478,
+   "uf": 0.5040439879039904,
+   "ep_uf": 0.071511334448629
+  },
+  "2026": {
+   "secoes": 497002,
+   "media": 2.9079018556715264,
+   "secao_no_municipio": 2.085479885265555,
+   "ep_secao_no_municipio": 0.013414795338062545,
+   "municipio_na_uf": 0.985034489335741,
+   "ep_municipio_na_uf": 0.01780551481683852,
+   "uf": 0.7203506063074603,
+   "ep_uf": 0.09846369903123786
+  }
+ },
+ "entre_segundos_turnos": {
+  "2014_2018": {
+   "secoes": 348212,
+   "media": -7.023807836312405,
+   "secao_no_municipio": 6.56088771562572,
+   "ep_secao_no_municipio": 0.26519578085915607,
+   "municipio_na_uf": 6.465529215403735,
+   "ep_municipio_na_uf": 0.08378852936515563,
+   "uf": 6.3479245379238876,
+   "ep_uf": 0.8004578903740127
+  },
+  "2018_2022": {
+   "secoes": 435421,
+   "media": 5.649137956258083,
+   "secao_no_municipio": 4.210072764274027,
+   "ep_secao_no_municipio": 0.055086299303951466,
+   "municipio_na_uf": 3.4616961041813723,
+   "ep_municipio_na_uf": 0.042575994320434477,
+   "uf": 4.928888659412277,
+   "ep_uf": 0.7325906113193079
+  },
+  "2022_2026": {
+   "secoes": 459489,
+   "media": 0.27069682949740753,
+   "secao_no_municipio": 3.0417747769647256,
+   "ep_secao_no_municipio": 0.015295500357573948,
+   "municipio_na_uf": 2.4115824883021375,
+   "ep_municipio_na_uf": 0.02813662773095421,
+   "uf": 1.9858191785451085,
+   "ep_uf": 0.29895615209275345
+  }
+ },
+ "comparecimento_entre_turnos": {
+  "2022": {
+   "media": 0.2662065520304866,
+   "secao_no_municipio": 1.9310191089476203,
+   "ep_secao_no_municipio": 0.01683885540572886,
+   "municipio_na_uf": 1.3255195398928077,
+   "ep_municipio_na_uf": 0.02777686312912087,
+   "uf": 3.2877518903012484,
+   "ep_uf": 0.7091931689929528
+  },
+  "2026": {
+   "media": 1.7140888061630677,
+   "secao_no_municipio": 2.147281078025038,
+   "ep_secao_no_municipio": 0.015530000528432213,
+   "municipio_na_uf": 1.5280612320745115,
+   "ep_municipio_na_uf": 0.026942504008065124,
+   "uf": 4.004191148461752,
+   "ep_uf": 0.9193324717299202
+  }
+ },
+ "piso_da_dispersao_real": {
+  "secao_no_municipio": 2.032592775167145,
+  "municipio_na_uf": 0.8822477317787117,
+  "uf": 0.5040439879039904
+ },
+ "folga": {
+  "entre_turnos": {
+   "secao_no_municipio": 0.574819913095692,
+   "municipio_na_uf": 0.5131824384794079,
+   "uf": 0.766380189957135
+  },
+  "entre_eleicoes": {
+   "secao_no_municipio": 2.3039093042471914,
+   "municipio_na_uf": 2.3047669972907263,
+   "uf": 2.5340891920197257
+  },
+  "comparecimento_entre_turnos": {
+   "secao_no_municipio": 1.0081344442557478,
+   "municipio_na_uf": 0.863453447441886,
+   "uf": 4.830078137952412
+  }
+ },
+ "troca": [
+  {
+   "formato": "50% das seções, sorteadas",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 31994702,
+   "entre_turnos": {
+    "votos_para_ser_notada": 668033,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 2454844,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 1.906,
+     "municipio_na_uf": 0.5,
+     "uf": 0.571
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 2692705,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 3590843,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 1.895,
+     "municipio_na_uf": 0.516,
+     "uf": 0.58
+    }
+   }
+  },
+  {
+   "formato": "50% das seções, sorteadas",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 31994702,
+   "entre_turnos": {
+    "votos_para_ser_notada": 8611873,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 31646329,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.148,
+     "municipio_na_uf": 0.041,
+     "uf": 0.025
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 2692705,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 3590843,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 1.895,
+     "municipio_na_uf": 0.516,
+     "uf": 0.58
+    }
+   }
+  },
+  {
+   "formato": "25% das seções, sorteadas",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 16065223,
+   "entre_turnos": {
+    "votos_para_ser_notada": 389184,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 1430147,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 3.272,
+     "municipio_na_uf": 0.732,
+     "uf": 0.573
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 1568770,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 2092025,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 3.253,
+     "municipio_na_uf": 0.751,
+     "uf": 0.572
+    }
+   }
+  },
+  {
+   "formato": "25% das seções, sorteadas",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 16065223,
+   "entre_turnos": {
+    "votos_para_ser_notada": 5437857,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 19982671,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.234,
+     "municipio_na_uf": 0.052,
+     "uf": 0.026
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 1568770,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 2092025,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 3.253,
+     "municipio_na_uf": 0.751,
+     "uf": 0.572
+    }
+   }
+  },
+  {
+   "formato": "10% das seções, sorteadas",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 6362731,
+   "entre_turnos": {
+    "votos_para_ser_notada": 224031,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 823256,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 5.683,
+     "municipio_na_uf": 1.185,
+     "uf": 0.605
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 901479,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 1202162,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 5.661,
+     "municipio_na_uf": 1.231,
+     "uf": 0.613
+    }
+   }
+  },
+  {
+   "formato": "10% das seções, sorteadas",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 6362731,
+   "entre_turnos": {
+    "votos_para_ser_notada": 3217714,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 11824237,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.396,
+     "municipio_na_uf": 0.073,
+     "uf": 0.024
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 901479,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 1202162,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 5.661,
+     "municipio_na_uf": 1.231,
+     "uf": 0.613
+    }
+   }
+  },
+  {
+   "formato": "5% das seções, sorteadas",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 3200410,
+   "entre_turnos": {
+    "votos_para_ser_notada": 154729,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 568587,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 8.229,
+     "municipio_na_uf": 1.671,
+     "uf": 0.603
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 622762,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 830482,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 8.195,
+     "municipio_na_uf": 1.736,
+     "uf": 0.603
+    }
+   }
+  },
+  {
+   "formato": "5% das seções, sorteadas",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 3200410,
+   "entre_turnos": {
+    "votos_para_ser_notada": 2258370,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 8298904,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.564,
+     "municipio_na_uf": 0.103,
+     "uf": 0.025
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 622762,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 830482,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 8.195,
+     "municipio_na_uf": 1.736,
+     "uf": 0.603
+    }
+   }
+  },
+  {
+   "formato": "50% dos municípios, inteiros",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 33245835,
+   "entre_turnos": {
+    "votos_para_ser_notada": 589780,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 1172986,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.371,
+     "municipio_na_uf": 1.927,
+     "uf": 0.677
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 2648835,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 2836270,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.362,
+     "municipio_na_uf": 1.927,
+     "uf": 0.688
+    }
+   }
+  },
+  {
+   "formato": "50% dos municípios, inteiros",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 33245835,
+   "entre_turnos": {
+    "votos_para_ser_notada": 12305645,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 24474145,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.1,
+     "municipio_na_uf": 0.092,
+     "uf": 0.028
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 2648835,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 2836270,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.362,
+     "municipio_na_uf": 1.927,
+     "uf": 0.688
+    }
+   }
+  },
+  {
+   "formato": "25% dos municípios, inteiros",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 17222047,
+   "entre_turnos": {
+    "votos_para_ser_notada": 354586,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 705220,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.514,
+     "municipio_na_uf": 3.206,
+     "uf": 0.821
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 1592869,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 1705583,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.502,
+     "municipio_na_uf": 3.205,
+     "uf": 0.822
+    }
+   }
+  },
+  {
+   "formato": "25% dos municípios, inteiros",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 17222047,
+   "entre_turnos": {
+    "votos_para_ser_notada": 7771477,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 15456342,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.139,
+     "municipio_na_uf": 0.146,
+     "uf": 0.026
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 1592869,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 1705583,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.502,
+     "municipio_na_uf": 3.205,
+     "uf": 0.822
+    }
+   }
+  },
+  {
+   "formato": "10% dos municípios, inteiros",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 7203890,
+   "entre_turnos": {
+    "votos_para_ser_notada": 217291,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 432160,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.752,
+     "municipio_na_uf": 5.231,
+     "uf": 0.813
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 976450,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 1045545,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.732,
+     "municipio_na_uf": 5.228,
+     "uf": 0.807
+    }
+   }
+  },
+  {
+   "formato": "10% dos municípios, inteiros",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 7203890,
+   "entre_turnos": {
+    "votos_para_ser_notada": 4649625,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 9247431,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.21,
+     "municipio_na_uf": 0.244,
+     "uf": 0.034
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 976450,
+    "nivel": "municipio_na_uf",
+    "sem_piso": 1045545,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.732,
+     "municipio_na_uf": 5.228,
+     "uf": 0.807
+    }
+   }
+  },
+  {
+   "formato": "um estado inteiro (SP)",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 12119274,
+   "entre_turnos": {
+    "votos_para_ser_notada": 1228964,
+    "nivel": "uf",
+    "sem_piso": 1470943,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.592,
+     "municipio_na_uf": 0.467,
+     "uf": 1.381
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 4077631,
+    "nivel": "uf",
+    "sem_piso": 4157511,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.582,
+     "municipio_na_uf": 0.466,
+     "uf": 1.377
+    }
+   }
+  },
+  {
+   "formato": "um estado inteiro (SP)",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 12119274,
+   "entre_turnos": {
+    "votos_para_ser_notada": 7051623,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 16772523,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.181,
+     "municipio_na_uf": 0.057,
+     "uf": 0.121
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 4077631,
+    "nivel": "uf",
+    "sem_piso": 4157511,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.582,
+     "municipio_na_uf": 0.466,
+     "uf": 1.377
+    }
+   }
+  },
+  {
+   "formato": "só o Nordeste",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 24450432,
+   "entre_turnos": {
+    "votos_para_ser_notada": 533194,
+    "nivel": "uf",
+    "sem_piso": 638178,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.349,
+     "municipio_na_uf": 0.401,
+     "uf": 3.184
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 1762413,
+    "nivel": "uf",
+    "sem_piso": 1796938,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.343,
+     "municipio_na_uf": 0.404,
+     "uf": 3.185
+    }
+   }
+  },
+  {
+   "formato": "só o Nordeste",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 24450432,
+   "entre_turnos": {
+    "votos_para_ser_notada": 13786506,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 25133938,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.092,
+     "municipio_na_uf": 0.05,
+     "uf": 0.081
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 1762413,
+    "nivel": "uf",
+    "sem_piso": 1796938,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.343,
+     "municipio_na_uf": 0.404,
+     "uf": 3.185
+    }
+   }
+  },
+  {
+   "formato": "só o Sudeste",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 24037731,
+   "entre_turnos": {
+    "votos_para_ser_notada": 1131521,
+    "nivel": "uf",
+    "sem_piso": 1354314,
+    "ve_a_inversao": true,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.427,
+     "municipio_na_uf": 0.491,
+     "uf": 1.5
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 3759084,
+    "nivel": "uf",
+    "sem_piso": 3832724,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.42,
+     "municipio_na_uf": 0.494,
+     "uf": 1.493
+    }
+   }
+  },
+  {
+   "formato": "só o Sudeste",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 24037731,
+   "entre_turnos": {
+    "votos_para_ser_notada": 9944495,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 19594386,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.128,
+     "municipio_na_uf": 0.053,
+     "uf": 0.104
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 3759084,
+    "nivel": "uf",
+    "sem_piso": 3832724,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.42,
+     "municipio_na_uf": 0.494,
+     "uf": 1.493
+    }
+   }
+  },
+  {
+   "formato": "todas as seções",
+   "nos_dois_turnos": false,
+   "maximo_que_cabe_no_formato": 64056078,
+   "entre_turnos": {
+    "votos_para_ser_notada": 2944759,
+    "nivel": "uf",
+    "sem_piso": 3524573,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.262,
+     "municipio_na_uf": 0.322,
+     "uf": 0.576
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 9642542,
+    "nivel": "uf",
+    "sem_piso": 9831437,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.256,
+     "municipio_na_uf": 0.324,
+     "uf": 0.582
+    }
+   }
+  },
+  {
+   "formato": "todas as seções",
+   "nos_dois_turnos": true,
+   "maximo_que_cabe_no_formato": 64056078,
+   "entre_turnos": {
+    "votos_para_ser_notada": 17655749,
+    "nivel": "secao_no_municipio",
+    "sem_piso": 64880156,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.072,
+     "municipio_na_uf": 0.034,
+     "uf": 0.025
+    }
+   },
+   "entre_eleicoes": {
+    "votos_para_ser_notada": 9642542,
+    "nivel": "uf",
+    "sem_piso": 9831437,
+    "ve_a_inversao": false,
+    "dp_da_troca_que_inverte": {
+     "secao_no_municipio": 0.256,
+     "municipio_na_uf": 0.324,
+     "uf": 0.582
+    }
+   }
+  }
+ ],
+ "inclinacao_no_local": {
+  "secoes": 457867,
+  "2022": {
+   "13": 0.4981106331901148,
+   "ep_13": 0.0015454108082874082,
+   "22": 0.4107242328156049,
+   "ep_22": 0.0015177487110313685,
+   "diferenca_13_menos_22": 0.0873864003745099
+  },
+  "2026": {
+   "13": 0.47076227092335826,
+   "ep_13": 0.0014936517205686914,
+   "22": 0.3984382178795454,
+   "ep_22": 0.0013730945853676737,
+   "diferenca_13_menos_22": 0.07232405304381284
+  },
+  "limite": 0.10244874770520696
+ },
+ "divisao_do_voto_2022": {
+  "fatia_13_extra_sem_digital": 0.5475,
+  "fatia_13_extra_com_digital": 0.5451,
+  "diferenca": 0.0025,
+  "ic95_diferenca": [
+   -0.0003,
+   0.0053
+  ]
+ },
+ "votos_criados": [
+  {
+   "formato": "50% das seções, sorteadas",
+   "totais_simulados": [
+    200059,
+    200151,
+    499968,
+    1000072,
+    2000160,
+    4430316
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 1000072,
+    "inclinacao_no_local": 1000072,
+    "dispersao_do_comparecimento": 2000160,
+    "dispersao_da_fatia_entre_turnos": 2000160,
+    "dispersao_da_fatia_entre_eleicoes": null
+   }
+  },
+  {
+   "formato": "25% das seções, sorteadas",
+   "totais_simulados": [
+    99938,
+    200582,
+    499968,
+    1000004,
+    2000028,
+    4430162
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 499968,
+    "inclinacao_no_local": 499968,
+    "dispersao_do_comparecimento": 1000004,
+    "dispersao_da_fatia_entre_turnos": 1000004,
+    "dispersao_da_fatia_entre_eleicoes": 4430162
+   }
+  },
+  {
+   "formato": "10% das seções, sorteadas",
+   "totais_simulados": [
+    100029,
+    200037,
+    499866,
+    999882,
+    1999978,
+    2983255
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 200037,
+    "inclinacao_no_local": 200037,
+    "dispersao_do_comparecimento": 499866,
+    "dispersao_da_fatia_entre_turnos": 499866,
+    "dispersao_da_fatia_entre_eleicoes": 2983255
+   }
+  },
+  {
+   "formato": "5% das seções, sorteadas",
+   "totais_simulados": [
+    99999,
+    200021,
+    500039,
+    1000027,
+    1496228,
+    1496228
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 200021,
+    "inclinacao_no_local": 200021,
+    "dispersao_do_comparecimento": 500039,
+    "dispersao_da_fatia_entre_turnos": 500039,
+    "dispersao_da_fatia_entre_eleicoes": null
+   }
+  },
+  {
+   "formato": "50% dos municípios, inteiros",
+   "totais_simulados": [
+    99734,
+    200269,
+    500242,
+    1000773,
+    1999756,
+    4430120
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": null,
+    "inclinacao_no_local": null,
+    "dispersao_do_comparecimento": 1999756,
+    "dispersao_da_fatia_entre_turnos": 1999756,
+    "dispersao_da_fatia_entre_eleicoes": null
+   }
+  },
+  {
+   "formato": "25% dos municípios, inteiros",
+   "totais_simulados": [
+    99999,
+    200303,
+    499793,
+    1000210,
+    2000226,
+    4430263
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 4430263,
+    "inclinacao_no_local": null,
+    "dispersao_do_comparecimento": 1000210,
+    "dispersao_da_fatia_entre_turnos": 1000210,
+    "dispersao_da_fatia_entre_eleicoes": 4430263
+   }
+  },
+  {
+   "formato": "10% dos municípios, inteiros",
+   "totais_simulados": [
+    100004,
+    200030,
+    499902,
+    1000044,
+    1999976,
+    2736921
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 1999976,
+    "inclinacao_no_local": 2736921,
+    "dispersao_do_comparecimento": 499902,
+    "dispersao_da_fatia_entre_turnos": 499902,
+    "dispersao_da_fatia_entre_eleicoes": 1999976
+   }
+  },
+  {
+   "formato": "um estado inteiro (SP)",
+   "totais_simulados": [
+    99851,
+    199995,
+    499907,
+    1000010,
+    1999930,
+    4430496
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 4430496,
+    "inclinacao_no_local": null,
+    "dispersao_do_comparecimento": null,
+    "dispersao_da_fatia_entre_turnos": 1999930,
+    "dispersao_da_fatia_entre_eleicoes": null
+   }
+  },
+  {
+   "formato": "só o Nordeste",
+   "totais_simulados": [
+    99976,
+    200160,
+    500328,
+    999884,
+    1999929,
+    4430561
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": 4430561,
+    "inclinacao_no_local": null,
+    "dispersao_do_comparecimento": 4430561,
+    "dispersao_da_fatia_entre_turnos": 4430561,
+    "dispersao_da_fatia_entre_eleicoes": null
+   }
+  },
+  {
+   "formato": "só o Sudeste",
+   "totais_simulados": [
+    99947,
+    200069,
+    500274,
+    999975,
+    2000027,
+    4430188
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": null,
+    "inclinacao_no_local": null,
+    "dispersao_do_comparecimento": null,
+    "dispersao_da_fatia_entre_turnos": 2000027,
+    "dispersao_da_fatia_entre_eleicoes": null
+   }
+  },
+  {
+   "formato": "todas as seções",
+   "totais_simulados": [
+    99660,
+    199919,
+    499943,
+    999909,
+    1999966,
+    4430099
+   ],
+   "notado": {
+    "divisao_do_voto_sem_digital": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "inclinacao_no_local": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_do_comparecimento": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_da_fatia_entre_turnos": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "dispersao_da_fatia_entre_eleicoes": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "notado_a_partir_de": {
+    "divisao_do_voto_sem_digital": null,
+    "inclinacao_no_local": null,
+    "dispersao_do_comparecimento": null,
+    "dispersao_da_fatia_entre_turnos": null,
+    "dispersao_da_fatia_entre_eleicoes": null
+   }
+  }
+ ]
+}

@@ -9,15 +9,15 @@ Este documento junta os estudos feitos para responder a isso. Cada item remete a
 | Pergunta | Resposta curta | Estudo |
 |---|---|---|
 | A virada fecha nos números? | Sim, voto a voto. Lula ganhou 10.376.694 votos entre os turnos e Flávio 3.721.538. A soma (14.098.232) é exatamente o que ficou disponível: eleitores dos outros candidatos, brancos e nulos a menos e comparecimento maior. | seção 1 |
-| Algum candidato ganhou mais votos do que havia para ganhar, em alguma seção? | Não nas seções com o mesmo eleitorado nos dois turnos. | [viradas por seção](viradas-1t-2t-2026.md), [forense estatística](forense-estatistica-2026.md) |
+| Algum candidato ganhou mais votos do que havia para ganhar, em alguma seção? | Em 11 das 497.897 seções, sim: 10 a favor de Lula (20 votos somados) e 1 a favor de Flávio (24 votos). Nelas, algum eleitor teve de trocar de um finalista para o outro, o que é permitido. Em 2022 também foram 11 seções. | [viradas por seção](viradas-1t-2t-2026.md), [forense estatística](forense-estatistica-2026.md) |
 | O líder do 1º turno nunca perdeu o 2º? | Para presidente, no Brasil, de fato nunca tinha perdido (6 de 6 desde 2002, mais 1989). Para governador, perdeu 29 vezes em 103 disputas. Em disputas com margem abaixo de 3 pontos, o líder perdeu em 12 de 23. Fora do Brasil, há 31 casos conferidos de líder que perdeu o 2º turno, 7 deles com margem menor que a de 2026. | seção 2 |
 | A fatia de Lula nos votos disponíveis (73,6%) é anormal? | Não. Em 2022, quem estava atrás (Bolsonaro) ficou com 69,8%. Entre as 103 disputas de governador, 73,6% está no percentil 81. | seção 3 |
 | As pesquisas indicavam outro resultado? | As de véspera davam Flávio com 50,8% a 51% dos válidos; Lula fez 51,79%. Erro de cerca de 2,8 pontos, menor que o de 7,2 pontos da última Datafolha sobre Bolsonaro no 1º turno de 2022. | seção 4 |
 | Os apoios a Flávio não deveriam ter levado os votos? | Apoio declarado não transfere voto de forma automática. A estimativa por seção indica que os eleitores do 3º colocado foram mais para Lula. Brancos e nulos que voltaram foram, em boa parte, para Lula. | seção 5 |
-| Quanta fraude seria necessária para inverter o resultado, e ela apareceria? | No mínimo 2.215.096 votos trocados. Concentrada em parte das seções ou numa região, apareceria. Só uma troca quase igual em todas as urnas, de 4 a 5 votos por seção, passaria sem deixar padrão estatístico. | seção 6 |
+| Quanta fraude seria necessária para inverter o resultado, e ela apareceria? | No mínimo 2.215.096 votos trocados. Feita só no 2º turno e concentrada em parte das seções ou numa região, apareceria. Passariam sem padrão estatístico: uma troca quase igual em todas as urnas, de 4 a 5 votos por seção, e algumas trocas feitas nos dois turnos nas mesmas urnas. | seção 6, [limites de detecção](limites-deteccao-2026.md) |
 | A ordem de chegada dos BUs mostra injeção? | Não. A curva da noite é reproduzida só com a geografia de chegada e o voto esperado de cada seção. | [chegada dos BUs](chegada-bus-2026.md) |
-| Votos sem biometria foram inseridos? | Nenhum valor impossível, e os eleitores extras sem digital votaram como os com digital. O teste não distingue inserções abaixo de cerca de 200 mil votos. | [biometria](biometria-1t-2t-2026.md) |
-| Eleitorado maior que a população favoreceu Lula? | O contrário: nesses municípios a virada para Lula foi menor. | seção 7 |
+| Votos sem biometria foram inseridos? | Nenhum valor impossível, e os eleitores extras sem digital votaram como os com digital. O teste enxerga a partir de um ponto entre 200 mil e 600 mil votos, se eles estiverem concentrados em 20% das seções. Espalhados por igual em todas, não enxerga nem 2 milhões. | [biometria](biometria-1t-2t-2026.md) |
+| Eleitorado maior que a população favoreceu Lula? | Não há relação. Nesses municípios a virada para Lula foi menor, mas porque são municípios pequenos: comparando municípios do mesmo porte, a diferença some. | seção 7 |
 | Os arquivos das urnas conferem entre si? | Sim. Imagem do BU, BU e RDV conferem em todas as seções com esses arquivos. O log confere em todas as seções de urna, menos 16, com causa descrita e RDV igual ao BU. | [pacote nacional](pacote-nacional-imgbu-logs-2026.md), [RDV e log](rdv-log-2026.md) |
 | Qual a probabilidade de Flávio ter vencido de verdade? | Não existe número honesto para isso. A estatística descarta as fraudes grandes que deixam rastro; a fraude que não deixa rastro estatístico só pode ser descartada pela verificação do software. | seção 8 |
 
@@ -69,7 +69,7 @@ São 454 disputas de 1994 a 2024, das quais 116 foram viradas (25,6%).
 
 Viradas de governador com margem abaixo de 3 pontos: DF 1994, PA 1994, SE 1994, RS 1998, RR 2002, AP 2010, RR 2010, AM 2014, PA 2014, PB 2014, SC 2018 e MS 2022. Em 2026, além da Presidência, houve virada para governador no RN (margem de 0,78 ponto) e no TO (1,58).
 
-**Modelo logístico.** A probabilidade de o líder perder, ajustada só pela margem do 1º turno, nas 109 disputas de presidente e governador, é de **48%** para a margem de 2026 (intervalo de 95%: 34% a 63%). Incluindo a fatia dos outros candidatos, 40% (24% a 59%). Com todas as 454 disputas, 30% a 40%, conforme o modelo. Em nenhum modelo a virada de 2026 é rara: é perto de cara ou coroa. Detalhes em [modelo_logistico.json](../data/parquet/historico/modelo_logistico.json).
+**Modelo logístico.** A probabilidade de o líder perder, ajustada só pela margem do 1º turno, nas 109 disputas de presidente e governador, é de **48%** para a margem de 2026 (intervalo de 95%: 34% a 63%). Incluindo a fatia dos outros candidatos, 40% (24% a 59%). Com todas as 454 disputas, 30% a 40%, conforme o modelo. Fora dos modelos com a margem, a chance é menor: 16% a 19% nos que usam só a votação do líder, com ajuste pior, e 7% a 30% só com prefeitos de capital. O de 48% é o maior de todos os ajustados. Uma virada como a de 2026 é menos provável do que a manutenção do líder, mas não é rara. Detalhes em [modelo_logistico.json](../data/parquet/historico/modelo_logistico.json).
 
 **Outros países.** Uma pesquisa em fontes abertas (resultados conferidos página a página) achou 31 eleições presidenciais em que o líder do 1º turno perdeu o 2º. Em 7 delas a margem do 1º turno era menor que a do Brasil em 2026:
 
@@ -137,24 +137,29 @@ Lula e Flávio mantiveram praticamente todos os seus eleitores do 1º turno (coe
 
 ## 6. Quanta fraude seria necessária, e se ela apareceria
 
-Para Flávio vencer, pelo menos 2.215.096 votos teriam de ter saído dele e ido para Lula (metade da margem, mais um). A simulação aplicou essa troca aos votos do 1º turno de cada seção, de várias formas, e mediu se a distribuição da variação entre turnos ficaria diferente da observada. Script: [scripts/ele2026/simulacao_inversao.py](../scripts/ele2026/simulacao_inversao.py). Dados: [simulacao_inversao.json](../data/parquet/2026/t2/simulacao_inversao.json).
+Para Flávio vencer, pelo menos 2.215.096 votos teriam de ter saído dele e ido para Lula (metade da margem, mais um). A simulação parte do 2º turno publicado e desfaz essa troca de várias formas: devolve os votos de Lula a Flávio nas seções escolhidas. O resultado é a eleição que teria existido antes de uma fraude com aquele formato. A pergunta é se ela seria plausível. Script: [scripts/ele2026/simulacao_inversao.py](../scripts/ele2026/simulacao_inversao.py). Dados: [simulacao_inversao.json](../data/parquet/2026/t2/simulacao_inversao.json).
 
-| Cenário | Votos trocados por seção alterada | Desvio-padrão da variação (pontos) | Seções acima de 4 desvios |
-|---|---:|---:|---:|
-| Observado em 2026 | | 2,37 | 664 |
-| Todas as seções, troca uniforme | 4,4 | 2,61 | 667 |
-| 50% das seções, sorteadas | 8,9 | 3,22 | 125 |
-| 25% das seções | 17,8 | 4,18 | 1.008 |
-| 10% das seções | 44,5 | 6,24 | 43.079 |
-| 5% das seções | 89,0 | 8,66 | 24.816 |
-| Só no Nordeste | | 3,54 | |
+O número comparado é o desvio-padrão, entre seções, da variação da fatia de Lula do 1º para o 2º turno. Observado em 2026: 2,37 pontos. Em 2022: 2,20.
 
-- Uma fraude concentrada em parte das seções, ou numa região, deixaria a variação entre seções muito mais espalhada que a observada e que a de 2022. Isso não aparece.
-- Só uma troca quase igual em todas as urnas, de 4 a 5 votos por seção, passaria sem padrão estatístico visível. Isso exigiria adulterar o software de todas as urnas, e nenhum teste estatístico consegue descartar essa hipótese. O teste de integridade ajuda: um programa que trocasse votos sempre, inclusive no teste, teria sido percebido ali. Sobra o programa que se comportasse bem só quando testado ([cenários 1c e 1d](cenarios-inversao-2026.md#1c-em-todas-as-urnas-pouco-em-cada-uma)).
+| Onde a troca teria ocorrido | Votos por seção alterada | Dispersão que a troca sozinha cria | Dispersão que sobraria para a mudança real do voto | Dispersão com a troca desfeita, só no 2º turno | Dispersão com a troca desfeita nos dois turnos |
+|---|---:|---:|---:|---:|---:|
+| Todas as seções, mesma proporção | 4,4 | 0,60 | 2,29 | 2,58 | 2,29 |
+| 50% das seções, sorteadas | 8,9 | 1,99 | 1,28 | 3,21 | 2,29 |
+| 25% das seções | 17,8 | 3,34 | não cabe | 4,18 | 2,30 |
+| 10% das seções | 44,5 | 5,74 | não cabe | 6,26 | 2,32 |
+| 5% das seções | 89,0 | 8,30 | não cabe | 8,67 | 2,36 |
+| Só no Nordeste | 15,7 | 2,92 | não cabe | 4,22 | 2,34 |
+| Só no Sudeste | 10,9 | 2,25 | 0,75 | 2,96 | 2,25 |
+
+"Não cabe" quer dizer que a troca sozinha espalharia mais do que tudo o que se observou. A coluna do que sobraria supõe que a troca não dependia da mudança real do voto em cada seção.
+
+- **Só no 2º turno, concentrada em parte das seções ou numa região: não combina com os dados.** Ou a troca não cabe na dispersão observada, ou sobraria para a mudança real do voto muito menos do que se viu em 2022 (1,28 ou 0,75 ponto contra 2,20).
+- **Nos dois turnos, nas mesmas seções: esta comparação não vê.** A variação entre turnos cancela a troca, e a última coluna fica igual ao normal em todos os formatos. Para esse caso existe a comparação do 2º turno de 2022 com o de 2026, que exclui a troca concentrada em 25% das seções ou menos, mas não a espalhada por metade delas ([limites de detecção](limites-deteccao-2026.md)).
+- **Uma troca quase igual em todas as urnas, de 4 a 5 votos por seção, passaria sem padrão estatístico visível.** Isso exigiria adulterar o software de todas as urnas, e nenhum teste estatístico consegue descartar essa hipótese. O teste de integridade ajuda: um programa que trocasse votos sempre, inclusive no teste, teria sido percebido ali. Sobra o programa que se comportasse bem só quando testado ([cenários 1c e 1d](cenarios-inversao-2026.md#1c-em-todas-as-urnas-pouco-em-cada-uma)).
 
 ## 7. Eleitorado maior que a população adulta
 
-Em 2.866 municípios, o eleitorado de 2026 é maior que a população com 12 anos ou mais no Censo 2022 (excesso somado de 2,44 milhões). Se votos em nome de ausentes tivessem favorecido Lula, esses municípios teriam virada maior. Aconteceu o contrário: variação da fatia de Lula de 2,05 pontos nesses municípios, contra 3,15 no resto. A correlação entre o excesso de eleitores e a virada é negativa (-0,24 dentro de cada UF). Os casos extremos, como Davinópolis (GO), com 2,5 eleitores por pessoa de 12 anos ou mais, merecem esclarecimento da Justiça Eleitoral. Script: [scripts/ele2026/eleitorado_populacao.py](../scripts/ele2026/eleitorado_populacao.py).
+Em 2.866 municípios, o eleitorado de 2026 é maior que a população com 12 anos ou mais no Censo 2022 (excesso somado de 2,44 milhões). Se votos em nome de ausentes tivessem favorecido Lula, esses municípios teriam virada maior. Não tiveram: a variação da fatia de Lula foi de 2,05 pontos neles, contra 3,15 no resto. Essa diferença também não indica o contrário, porque vem do porte: municípios pequenos têm mais eleitores por morador e se moveram menos. Dentro de cada UF, o efeito da razão entre eleitorado e população é de -1,51 ponto por unidade (erro de 0,10); entre municípios da mesma UF e do mesmo porte, cai para +0,02 (erro de 0,11). Ou seja, sem relação com o voto. Os casos extremos, como Davinópolis (GO), com 2,5 eleitores por pessoa de 12 anos ou mais, merecem esclarecimento da Justiça Eleitoral. Script: [scripts/ele2026/eleitorado_populacao.py](../scripts/ele2026/eleitorado_populacao.py).
 
 ## 8. A probabilidade de Flávio ter sido o vencedor real
 
@@ -166,10 +171,22 @@ Não existe um número honesto para essa probabilidade. Qualquer valor exigiria 
    - imagem do BU, BU e RDV conferem entre si em todas as seções com esses arquivos, e o log em todas as seções de urna, menos 16, com causa descrita e RDV igual ao BU;
    - os arquivos assinados conferem com as assinaturas das urnas;
    - os totais oficiais conferem com a soma dos BUs;
-   - a variação entre turnos não tem a dispersão que uma troca concentrada de 2,2 milhões de votos produziria;
+   - a variação entre turnos não tem a dispersão que uma troca concentrada de 2,2 milhões de votos, feita só no 2º turno, produziria;
    - nem a ordem de chegada, nem a biometria, nem o eleitorado inflado mostram efeito a favor de Lula.
 
-   Para esse tipo, os testes teriam detectado uma fraude capaz de inverter o resultado nas formas simuladas. O poder de detecção está medido em cada estudo, por exemplo cerca de 200 mil votos para inserção sem biometria.
-2. **Fraude que não deixa rastro estatístico:** um software adulterado que trocasse poucos votos por urna, de forma igual, e assinasse tudo de forma coerente. RDV, BU e log concordariam entre si e com a assinatura. Isso não pode ser descartado pelos dados; só pela verificação do software (código-fonte, compilação e lacração, hashes publicados) e pelos Testes de Integridade feitos no dia da eleição. Os limites dessa verificação estão em [cadeia de confiança](cadeia-de-confianca-2026.md) e no [alerta de falhas de controle](falhas-de-controle-2026.md). A geração de chaves e a compilação, por exemplo, ficam [fora dos testes públicos](testes-publicos-seguranca.md). Sobre os relatórios dos Testes de Integridade, o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída.
+   Para esse tipo, os testes teriam detectado uma fraude capaz de inverter o resultado se ela fosse desigual entre seções e feita só no 2º turno. O poder de detecção depende do formato: a inserção de votos sem digital é vista a partir de um ponto entre 200 mil e 600 mil votos se concentrada em 20% das seções, e não é vista nem com 2 milhões se for igual em todas. A tabela por formato está nos [limites de detecção](limites-deteccao-2026.md).
+2. **Fraude que não deixa rastro estatístico:** um software adulterado que trocasse poucos votos por urna, de forma igual ou espalhada por boa parte das urnas nos dois turnos, e assinasse tudo de forma coerente. RDV, BU e log concordariam entre si e com a assinatura. Isso não pode ser descartado pelos dados; só pela verificação do software (código-fonte, compilação e lacração, hashes publicados) e pelos Testes de Integridade feitos no dia da eleição. Os limites dessa verificação estão em [cadeia de confiança](cadeia-de-confianca-2026.md) e no [alerta de falhas de controle](falhas-de-controle-2026.md). A geração de chaves e a compilação, por exemplo, ficam [fora dos testes públicos](testes-publicos-seguranca.md). Sobre os relatórios dos Testes de Integridade, o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída.
 
-Conclusão: a virada não é matematicamente impossível nem estatisticamente rara. Pela margem do 1º turno, a história do Brasil e de outros países dá algo perto de 50% de chance de virada. A fatia dos votos disponíveis que Lula conquistou é alta, mas próxima da de 2022 e dentro do que acontece em disputas de governador. As fraudes que deixariam rastro não aparecem. A que não deixaria rastro depende da auditoria do software, que este projeto documenta mas não consegue fazer sozinho.
+Conclusão: a virada não é matematicamente impossível nem estatisticamente rara. Pela margem do 1º turno, a história das disputas brasileiras dá de 30% a 48% de chance de virada, conforme o modelo (o de presidente e governador só com a margem dá 48%; com a fatia dos outros candidatos, 40%, com ajuste praticamente igual). A fatia dos votos disponíveis que Lula conquistou é alta, mas próxima da de 2022 e dentro do que acontece em disputas de governador. As fraudes que deixariam rastro não aparecem. A que não deixaria rastro depende da auditoria do software, que este projeto documenta mas não consegue fazer sozinho.
+
+## Correções de 21/12/2026
+
+| Onde | Antes | Agora | Motivo |
+|---|---|---|---|
+| Resumo, ganho acima do disponível | "Não nas seções com o mesmo eleitorado" | 11 seções, todas com o mesmo eleitorado nos dois turnos | A frase contrariava os dois estudos citados |
+| Seção 6, descrição | troca aplicada "aos votos do 1º turno" | troca desfeita no 2º turno | O texto não descrevia o código, e o código somava uma fraude ao resultado já publicado. O sentido foi invertido: 50% das seções, 3,22 para 3,21; Nordeste, 3,54 para 4,22; todas, 2,61 para 2,58 |
+| Seção 6, "seções acima de 4 desvios" | coluna publicada | retirada | A escala era recalculada em cada cenário, então a contagem podia cair com mais fraude (125 com 50% das seções, contra 664 observadas) |
+| Seção 6, premissa | não declarada | vale só para troca no 2º turno | Uma troca igual nos dois turnos se cancela na variação |
+| Biometria | cerca de 200 mil votos, sem condição | entre 200 mil e 600 mil, e só se concentrados em 20% das seções | A simulação testava um único formato, e com 200 mil o resultado ainda cabe no que o controle de 2022 mostra |
+| Seção 7 | "aconteceu o contrário" (-0,24) | sem relação | A correlação vinha do porte do município |
+| Conclusão | "perto de 50%" | de 30% a 48%, conforme o modelo | 50% era o maior dos modelos |

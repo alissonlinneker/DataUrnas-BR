@@ -125,10 +125,12 @@ Explicação benigna possível: a urna falhou durante o dia, a mesa passou a cé
 
 | | 2026 1º turno | 2026 2º turno | 2022 1º turno | 2022 2º turno |
 |---|---:|---:|---:|---:|
-| Comparecimento igual aos aptos | 15 | 12 | 32 | 4 |
-| Comparecimento de 98% ou mais | 60 | 66 | 796 | 16 |
+| Comparecimento igual aos aptos | 15 | 12 | 9 | 4 |
+| Comparecimento de 98% ou mais | 60 | 66 | 24 | 16 |
 
-(Na base de 2022 o 1º turno tem 644 seções com comparecimento acima dos aptos, porque a coluna de aptos daquela base não soma os eleitores em trânsito; por isso o 98% de 2022 no 1º turno fica inflado. Em 2026 não há nenhuma.)
+Nos dois turnos, 2026 tem mais seções com comparecimento quase total que 2022: 60 contra 24 no 1º e 66 contra 16 no 2º. São 0,01% das seções, em geral pequenas, listadas e comentadas abaixo.
+
+(Até 21/12/2026 a coluna de 2022 no 1º turno trazia 32 e 796, porque os aptos daquela base não somavam os eleitores em trânsito e 644 seções apareciam com comparecimento acima dos aptos. Com os aptos da eleição de Presidente, nenhuma seção de 2022 passa dos aptos. Em 2026 também não há nenhuma.)
 
 As 12 seções do 2º turno com 100%:
 
@@ -149,7 +151,7 @@ As 12 seções do 2º turno com 100%:
 
 As 15 do 1º turno: BA 38750 0143/0230, BA 39659 0041/0400, CE 13307 0067/0275, CE 15415 0044/0193, CE 15970 0055/0163, CE 15989 0055/0160, MG 40690 0016/0347, MG 43591 0085/0151, PA 04235 0035/0238, PA 04430 0025/0364, PA 05258 0003/0153, PA 05452 0053/0266 (só trânsito), RR 03107 0007/0124, SP 61557 0299/0229 (só trânsito), SP 61565 0190/0154 (só trânsito).
 
-Leitura: nas 12 seções do 2º turno, 771 dos 862 eleitores (89%) foram identificados pela digital, 86 foram habilitados por ano de nascimento depois de a digital não ser reconhecida e 5 votaram sem biometria cadastrada. A digital exige a presença física do eleitor, o que torna improvável voto em nome de ausente na grande maioria desses comparecimentos. Seção pequena com 100% acontece (2022 teve 32 no 1º turno). A de Vitória da Conquista é de eleitores em trânsito, que pediram para votar ali e por isso comparecem quase todos. **Precisam esclarecimento**, com baixa prioridade, as três seções sem trânsito com 100% nos dois turnos: Santana do Acaraú 0044/0193 (69), Deputado Irapuan Pinheiro 0055/0160 (127) e Baião 0035/0238 (51). A explicação benigna mais comum é um cadastro recém-revisado em comunidade pequena, com quem se mudou já transferido; a lista de eleitores da seção e a ata confirmariam.
+Leitura: nas 12 seções do 2º turno, 771 dos 862 eleitores (89%) foram identificados pela digital, 86 foram habilitados por ano de nascimento depois de a digital não ser reconhecida e 5 votaram sem biometria cadastrada. A digital exige a presença física do eleitor, o que torna improvável voto em nome de ausente na grande maioria desses comparecimentos. Seção pequena com 100% acontece (2022 teve 9 no 1º turno e 4 no 2º). A de Vitória da Conquista é de eleitores em trânsito, que pediram para votar ali e por isso comparecem quase todos. **Precisam esclarecimento**, com baixa prioridade, as três seções sem trânsito com 100% nos dois turnos: Santana do Acaraú 0044/0193 (69), Deputado Irapuan Pinheiro 0055/0160 (127) e Baião 0035/0238 (51). A explicação benigna mais comum é um cadastro recém-revisado em comunidade pequena, com quem se mudou já transferido; a lista de eleitores da seção e a ata confirmariam.
 
 ### Quedas e altas fortes de comparecimento entre turnos
 
@@ -157,12 +159,12 @@ Seções do Brasil com 50 aptos ou mais no 2º turno:
 
 | Variação do comparecimento (1º para 2º turno) | 2026 | 2022 |
 |---|---:|---:|
-| Queda de 30 pontos ou mais | 42 | 300 |
-| Queda de 20 pontos ou mais | 283 | 688 |
+| Queda de 30 pontos ou mais | 42 | 18 |
+| Queda de 20 pontos ou mais | 283 | 202 |
 | Alta de 20 pontos ou mais | 8 | 6 |
 | Alta de 30 pontos ou mais | 0 | 3 |
 
-Há menos casos extremos que em 2022. As 42 quedas de 30 pontos ou mais estão concentradas em municípios ribeirinhos e de acesso difícil: AC (Marechal Thaumaturgo, Porto Walter, Sena Madureira, Jordão, Tarauacá, Cruzeiro do Sul, Mâncio Lima), AP (Itaubal, Cutias, Pracuúba, Mazagão, Macapá), RR (Rorainópolis, Normandia, Caracaraí) e AM (Novo Airão). Explicável por transporte e clima. Dois casos fogem do padrão e entram como **a esclarecer, baixa prioridade**:
+Há mais quedas fortes que em 2022: 42 contra 18 de 30 pontos ou mais, e 283 contra 202 de 20 pontos ou mais. Até 21/12/2026 este texto dizia o contrário (300 e 688 em 2022), porque os aptos de 2022 não somavam os eleitores em trânsito e o comparecimento do 1º turno daquele ano saía inflado nessas seções. As 42 quedas de 30 pontos ou mais estão concentradas em municípios ribeirinhos e de acesso difícil: AC (Marechal Thaumaturgo, Porto Walter, Sena Madureira, Jordão, Tarauacá, Cruzeiro do Sul, Mâncio Lima), AP (Itaubal, Cutias, Pracuúba, Mazagão, Macapá), RR (Rorainópolis, Normandia, Caracaraí) e AM (Novo Airão). Explicável por transporte e clima. Dois casos fogem do padrão e entram como **a esclarecer, baixa prioridade**:
 
 - PR Inácio Martins (75990) 0034/0133: 170 de 215 no 1º turno, **18 de 215 (8,4%)** no 2º, com abertura às 10:05. Na mesma zona, as seções 0014, 0117 e 0189 abriram entre 10:02 e 10:49 e a 0182 às 10:58; a 0117 caiu de 83,7% para 51,7%. Compatível com o problema de chuva e falta de energia que a campanha do 22 relatou no PR (ver [prorrogação](prorrogacao-votacao-2turno-2026.md)), mas o BU não diz a causa.
 - RJ Mangaratiba (58513) 0054/0140: 89 de 131 no 1º turno, **18 de 131 (13,7%)** no 2º, com abertura normal às 8h; a 0054/0126 caiu de 78,2% para 45,4%.
@@ -213,7 +215,7 @@ Casos que mais se afastam do próprio histórico:
 | Seções com a mesma urna (número interno) nos dois turnos | 494.772 (99,1%) |
 | Soma dos aptos, 1º turno | 158.745.079 |
 | Soma dos aptos, 2º turno | 158.745.079 |
-| Seções com aptos diferentes entre turnos | 55.722 (2022: 58.714) |
+| Seções com aptos diferentes entre turnos | 55.722 (2022: 49.463) |
 | Seções com aptos da própria seção diferentes | 47.207 |
 | Seções em que só os aptos em trânsito mudaram | 9.079 |
 | Variação somada dos aptos da própria seção | +11.039 |
@@ -245,7 +247,7 @@ O número de 2026 é o dobro do de 2022, por isso foi decomposto. Pares de seç�
 | Chave | 2022 | 2026 | 2026 ÷ 2022 |
 |---|---:|---:|---:|
 | comparecimento | 573.949.840 | 690.312.108 | 1,20 |
-| aptos e comparecimento | 8.499.874 | 10.857.967 | 1,28 |
+| aptos e comparecimento | 8.499.910 | 10.857.967 | 1,28 |
 | comparecimento, 13 e 22 | 212.096 | 361.260 | 1,70 |
 | comparecimento, 13, 22, brancos e nulos | 36.983 | 73.596 | 1,99 |
 | aptos, comparecimento, 13, 22, brancos e nulos | 551 | 1.180 | 2,14 |
@@ -406,7 +408,7 @@ Nenhum desses pontos, isolado ou somado, chega perto de alterar o resultado: o m
 - Este relatório trata só do cargo de Presidente. A coerência entre os cargos foi verificada depois, sem divergência ([coerência entre cargos](coerencia-cargos-2026.md)).
 - O BU não guarda o motivo de atraso, troca de urna ou contingência. Esses motivos estão no log da urna e na ata da mesa. Os logs das 368 seções foram lidos (última parte deste documento), e os de todas as seções, no [pacote nacional](pacote-nacional-imgbu-logs-2026.md). As atas não são publicadas junto com os arquivos de urna.
 - Estas contas valem do BU em diante. Elas não mostram o que ocorreu dentro da urna antes de ela gerar o BU ([falhas de controle](falhas-de-controle-2026.md)).
-- A comparação com 2022 usa a base local de 2022 (`ref_secoes_2022`), cuja coluna de aptos não soma os eleitores em trânsito no 1º turno. Por isso as contagens de 2022 que dependem de aptos (100% e 98% de comparecimento no 1º turno) são só indicativas.
+- A comparação com 2022 usa a base local de 2022. As contagens que dependem de aptos (comparecimento de 98% e 100%, quedas e altas, aptos diferentes entre turnos e coincidência de aptos) foram refeitas em 22/12/2026 com `data/parquet/secoes.parquet` corrigido. A tabela `ref_secoes_2022` do ClickHouse ainda tem a coluna antiga: as consultas de `auditoria_consistencia.sql` só reproduzem os números novos depois de recarregá-la.
 - O pareamento com 2022 é pela chave UF, município, zona e seção. Seção renumerada ou agregada entre 2022 e 2026 fica sem par (45 das 106 seções sem voto no 22).
 - O horário de Brasília das urnas do exterior não é calculado; os testes de horário do exterior usam o horário local.
 

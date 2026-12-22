@@ -149,6 +149,7 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 | 31 | Logs das seções assinadas mais de 1 h depois da emissão | 184 seções do 2º turno e 184 controles | Causa mecânica no log em todas; 0 voto ou habilitação depois da emissão | [Reconferência de dezembro](docs/reconferencia-dezembro-2026.md) |
 | 32 | Relatórios do TCU sobre o Teste de Integridade | 54 relatórios, 648 urnas por turno | Divergência em ao menos 82 urnas no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação; 4 sem explicação concluída; urna aceitou a digital do operador em 4 UFs | [Teste de Integridade](docs/teste-integridade-tcu-2026.md) |
 | 33 | Cenários de inversão do resultado, nos dois sentidos | 499.207 seções do 2º turno, com 2022 de controle | Os cenários que deixariam rastro não têm rastro; um programa adulterado na origem que reconhecesse o teste não pode ser descartado com dados públicos | [Cenários de inversão](docs/cenarios-inversao-2026.md) |
+| [Limites de detecção](docs/limites-deteccao-2026.md) | Quais formatos de alteração os testes estatísticos enxergam, a partir de quantos votos, e quais nenhum enxerga |
 
 O texto completo, com o que não pode ser verificado e as 13 pendências para o TSE, está em [docs/veredicto-auditoria-2026.md](docs/veredicto-auditoria-2026.md).
 

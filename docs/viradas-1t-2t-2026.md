@@ -36,9 +36,9 @@ python scripts/ele2026/viradas_t1_t2.py --t2 t2.parquet --software t2.parquet --
 | Movimento médio da fatia do 13 (13 ÷ (13 + 22)) entre turnos, por seção | **+2,91 pontos** | **-1,64 ponto** |
 | Desvio padrão desse movimento entre seções | 2,37 pontos | 2,20 pontos |
 | Viradas no sentido do movimento geral | 22 para 13: **31.341** (11,3% das 278.222 seções em que o 22 liderou) | 13 para 22: **19.383** (7,9% das 243.847 seções em que o 13 liderou) |
-| Esperado pelo modelo de 2022 | 32.604 (desvio 107); observado ÷ esperado **0,96** | 18.898; observado ÷ esperado 1,03 |
+| Esperado pelo modelo de 2022 | 32.604 (desvio 399); observado ÷ esperado **0,96** | 18.898; observado ÷ esperado 1,03 |
 | Viradas no sentido contrário | 13 para 22: **555** (0,26% das 217.536) | 22 para 13: 1.491 (0,66%) |
-| Esperado pelo modelo de 2022 | 798 (desvio 27); observado ÷ esperado 0,70 | 1.976; observado ÷ esperado 0,75 |
+| Esperado pelo modelo de 2022 | 798 (desvio 39); observado ÷ esperado 0,70 | 1.976; observado ÷ esperado 0,75 |
 | Margem média no 1º turno das seções que viraram | 11,0 votos (mediana 9) | 8,6 votos (mediana 7) |
 | Viradas com margem de até 10 votos no 1º turno | 56% | 68% |
 | Viradas com troca mínima zero | 87% | 86% |
@@ -50,7 +50,7 @@ python scripts/ele2026/viradas_t1_t2.py --t2 t2.parquet --software t2.parquet --
 
 Em poucas linhas:
 
-1. **O número de viradas é o esperado.** O 13 ganhou fatia em todas as regiões entre os turnos (+2,0 pontos no Nordeste, +2,6 no Norte, +3,0 no Sul, +3,25 no Centro-Oeste, +3,5 no Sudeste, em média por seção), e com isso as seções em que o 22 tinha liderado por poucos votos tendem a virar. O modelo ajustado em 2022, que usa só a margem do 1º turno, o movimento do município e o volume de outros, brancos e nulos, esperava 32.604 viradas de 22 para 13; foram 31.341 (4% a menos). Por UF, a razão observado ÷ esperado ficou entre 0,62 (RO) e 1,22 (RR). Em 2022, no sentido principal (13 para 22), ela foi de 0,44 a 1,38 por UF, e no sentido contrário de 0,29 a 4,02.
+1. **O número de viradas fica 4% abaixo do que o modelo de 2022 previa.** Não há excesso. O 13 ganhou fatia em todas as regiões entre os turnos (+2,0 pontos no Nordeste, +2,6 no Norte, +3,0 no Sul, +3,25 no Centro-Oeste, +3,5 no Sudeste, em média por seção), e com isso as seções em que o 22 tinha liderado por poucos votos tendem a virar. O modelo ajustado em 2022, que usa só a margem do 1º turno, o movimento do município e o volume de outros, brancos e nulos, esperava 32.604 viradas de 22 para 13; foram 31.341 (4% a menos). A diferença é de 3,2 desvios, maior que o acaso: o modelo de 2022 superestima um pouco as viradas de 2026. O desvio (399) conta cada município como uma unidade, porque as seções de um município se movem juntas, e não inclui o erro do próprio modelo. Por UF, a razão observado ÷ esperado ficou entre 0,62 (RO) e 1,22 (RR). Em 2022, no sentido principal (13 para 22), ela foi de 0,44 a 1,38 por UF, e no sentido contrário de 0,29 a 4,02.
 2. **O sentido contrário (13 para 22) teve menos viradas do que o esperado**, 555 contra 798 (0,70), praticamente a mesma razão de 2022 no sentido contrário (0,75). O modelo superestima viradas contra o movimento geral. A exceção regional é o Centro-Oeste, com 88 viradas de 13 para 22 contra 46 esperadas (DF 24 contra 8,6; GO 39 contra 22,4; MT 11 contra 6,0; MS 14 contra 9,4). São números pequenos e da mesma ordem dos desvios regionais de 2022 no sentido contrário (Nordeste 1,33; CE 4,02).
 3. **A dispersão do movimento entre seções é a mesma de 2022.** O desvio padrão da variação da fatia do 13 foi 2,37 pontos em 2026 e 2,20 em 2022; entre p1 e p99 a largura é 11,25 pontos em 2026 e 10,5 em 2022. O que mudou foi o sentido do movimento, não a forma da distribuição.
 4. **Troca mínima alta ficou abaixo do esperado no país.** Em 2026, 330 seções exigiriam pelo menos 10 eleitores (e 5% do comparecimento) passando diretamente de um candidato para o outro se só se contasse a reserva líquida; a taxa de 2022 por faixa de movimento e de reserva previa 659. O excesso está concentrado no Nordeste (193 contra 133), sobretudo CE (52 contra 17,6), RN (32 contra 16,9) e MA (35 contra 27,5). No Sudeste, no Sul e no Centro-Oeste ficou muito abaixo (88 contra 450). O maior caso de 2026 tem 55 votos; o de 2022, 129.
@@ -61,7 +61,7 @@ Em poucas linhas:
 
 O que este método não vê: uma troca pequena e igual em quase todas as seções se confundiria com o movimento geral. Esse limite está nos [cenários de inversão](cenarios-inversao-2026.md), de 19/12/2026.
 
-Conclusão descritiva: com o país inteiro, o número de viradas de 2026 é o que se espera de um movimento de cerca de 3 pontos a favor do 13 aplicado a seções com margem de poucos votos. Não há excesso de viradas, nem no total nem por UF. A troca mínima alta e a troca estrita estão no nível de 2022 ou abaixo dele; o que fica acima da referência é um grupo pequeno de seções no Nordeste (CE, RN, MA) e alguns municípios pequenos inteiros que se moveram contra ou muito além da tendência do estado. Essas seções estão listadas abaixo para conferência; a explicação mais comum para casos assim é local (município que mudou de lado, eleitores que votaram em um turno e não no outro, agregação de seções), mas isso só se confirma caso a caso.
+Conclusão descritiva: com o país inteiro, o número de viradas de 2026 fica perto do que se espera (4% abaixo) de um movimento de cerca de 3 pontos a favor do 13 aplicado a seções com margem de poucos votos. Não há excesso de viradas, nem no total nem por UF. A troca mínima alta e a troca estrita estão no nível de 2022 ou abaixo dele; o que fica acima da referência é um grupo pequeno de seções no Nordeste (CE, RN, MA) e alguns municípios pequenos inteiros que se moveram contra ou muito além da tendência do estado. Essas seções estão listadas abaixo para conferência; a explicação mais comum para casos assim é local (município que mudou de lado, eleitores que votaram em um turno e não no outro, agregação de seções), mas isso só se confirma caso a caso.
 
 ## Variação de votos por grupo de virada
 
@@ -156,9 +156,9 @@ Em 2022 o movimento foi para o 22, e as viradas no sentido do movimento foram as
 | Brancos | -115 (-2,0%) | -13.221 (-13,6%) | -182.756 (-9,8%) | -196.092 (-10,0%) |
 | Nulos | +1.532 (+13,9%) | +17.400 (+11,6%) | +422.368 (+12,7%) | +441.300 (+12,7%) |
 | Inválidos (brancos + nulos) | +1.417 (+8,4%) | +4.179 (+1,7%) | +239.612 (+4,6%) | +245.208 (+4,5%) |
-| Abstenção | +807 (+0,8%) | -14.332 (-1,0%) | -349.873 (-1,1%) | -363.398 (-1,1%) |
+| Abstenção | -1.739 (-1,6%) | -20.959 (-1,5%) | -541.557 (-1,8%) | -564.255 (-1,7%) |
 | Comparecimento | +1.448 (+0,4%) | +21.076 (+0,4%) | +541.493 (+0,5%) | +564.017 (+0,5%) |
-| Taxa de abstenção, 1º para 2º | 21,5% para 21,6% | 20,9% para 20,7% | 20,7% para 20,4% | 20,7% para 20,4% |
+| Taxa de abstenção, 1º para 2º | 21,9% para 21,6% | 21,0% para 20,7% | 20,8% para 20,4% | 20,8% para 20,4% |
 | Inválidos ÷ comparecimento, 1º para 2º | 4,4% para 4,7% | 4,8% para 4,8% | 4,4% para 4,6% | 4,4% para 4,6% |
 
 ### Por região e UF, 2026
@@ -361,7 +361,7 @@ Regressão logística ajustada nas 468.682 seções de 2022 com líder no 1º tu
 - a reserva do 1º turno ((outros + brancos + nulos) ÷ comparecimento);
 - o logaritmo do número de votos 13 + 22.
 
-Coeficientes (2022): intercepto -1,187; excesso × raiz(n) +7,315; excesso -19,515; margem × raiz(n) +0,096; reserva -1,244; log(n) +0,237. O modelo é aplicado a 2026 com o movimento observado em 2026 em cada município: a pergunta é se, dado o movimento geral, a quantidade de viradas seção a seção é a normal. O esperado de um grupo é a soma das probabilidades; o desvio informado é o da soma de eventos independentes.
+Coeficientes (2022): intercepto -1,187; excesso × raiz(n) +7,315; excesso -19,515; margem × raiz(n) +0,096; reserva -1,244; log(n) +0,237. O modelo é aplicado a 2026 com o movimento observado em 2026 em cada município: a pergunta é se, dado o movimento geral, a quantidade de viradas seção a seção é a normal. O esperado de um grupo é a soma das probabilidades; o desvio informado no resumo é o da diferença entre observado e esperado com o município como unidade (`diferenca_22_13_dp_municipio`).
 
 Calibração por decil de probabilidade (observado contra esperado). Em 2022: 8º decil 87 contra 198; 9º decil 1.704 contra 1.706; 10º decil 19.076 contra 18.945. Em 2026: 8º decil 216 contra 344; 9º decil 3.234 contra 3.205; 10º decil 28.430 contra 29.805. O modelo exagera um pouco as probabilidades intermediárias e, em 2026, também as mais altas (5% no último decil).
 
@@ -661,10 +661,15 @@ FROM dataurnas.v_totais_ultima WHERE nivel = 'br';
 ## Limitações
 
 - **Versão de BU.** O 2º turno usa a última versão de BU de cada seção (`v_bu_ultima`, pelo recebimento no TSE). Seção com pacote substituto pode exigir análise caso a caso (`v_bu_versoes_por_secao`).
-- **Seções agregadas.** O pareamento é por UF, município, zona e seção. Se a agregação de seções mudou entre os turnos, aptos e comparecimento mudam e a seção pode parecer atípica sem que nada tenha acontecido com os votos. Há 55.406 seções de 2026 (e 58.701 de 2022) com aptos diferentes entre turnos, na maioria por diferença pequena; a coluna `aptos_1` / `aptos_2` está nas listas.
+- **Seções agregadas.** O pareamento é por UF, município, zona e seção. Se a agregação de seções mudou entre os turnos, aptos e comparecimento mudam e a seção pode parecer atípica sem que nada tenha acontecido com os votos. Há 55.406 seções de 2026 (e 49.450 de 2022) com aptos diferentes entre turnos, na maioria por diferença pequena; a coluna `aptos_1` / `aptos_2` está nas listas.
 - **Troca mínima é conta líquida.** Ela não identifica eleitores. Uma troca mínima alta é compatível com eleitores que faltaram em um turno e outros que vieram no outro. Só a troca estrita é obrigatória, e ela ainda supõe que o eleitorado da seção é o mesmo (salvo agregação).
 - **O modelo de esperado é simples.** É uma regressão logística com cinco variáveis, ajustada em uma única eleição. Ele acerta o total de viradas no sentido do movimento (1,03 em 2022, 0,96 em 2026), mas superestima as viradas contra o movimento geral (0,75 em 2022 e 0,70 em 2026) e as probabilidades intermediárias. Razões observado ÷ esperado por UF entre 0,3 e 4 aconteceram em 2022.
 - **2022 e 2026 não são eleições iguais.** Em 2022 o movimento entre turnos foi para o 22; em 2026, para o 13, e mais forte (+2,9 contra -1,6 pontos). Os candidatos 22 são diferentes. A régua é a mesma, mas a comparação é com o comportamento normal de seções entre dois turnos, não com o mesmo eleitorado.
 - **Critérios de atípico são de triagem.** Os limiares (10 votos e 5% do comparecimento; \|z\| > 4; 30 seções por município) foram fixados antes de olhar as seções e aplicados igualmente aos dois anos. Com quase 500 mil seções, casos extremos são esperados por acaso; ser atípico não é evidência de irregularidade, é motivo para conferir o boletim impresso.
 - **Fonte única.** Os votos vêm dos BUs publicados pelo TSE. Em 19/12/2026 eles foram recontados com um segundo decodificador, escrito do zero, sem diferença em nenhuma seção. Isso confirma a leitura dos arquivos, não o que o eleitor digitou ([falhas de controle](falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)). A conferência independente (QR Code do boletim impresso, ata da mesa) não foi feita aqui para as seções listadas.
 - **Exterior.** O exterior entra só na tabela por grupo e na decomposição nacional; o modelo, os atípicos e as tabelas por UF tratam só do Brasil, como em 2022 (o Parquet de 2022 não tem o exterior).
+
+## Correções
+
+- **21/12/2026, desvio do número esperado de viradas.** O texto publicava 32.604 com desvio 107 e dizia que 31.341 era "o esperado", mas a diferença era de 11,8 desvios. O desvio supunha seções independentes. Com o município como unidade, ele é 399 (e 39 no sentido contrário, antes 27), e a diferença é de 3,2 desvios. O sentido não mudou: houve menos viradas que o previsto, não mais.
+- **21/12/2026, abstenção de 2022.** A coluna de aptos de 2022 não somava todos os eleitores em trânsito no 1º turno (201.149 a menos em 19.153 seções). A queda da abstenção entre turnos passa de 363.398 (-1,1%) para 564.255 (-1,7%), quase igual ao aumento do comparecimento (+564.017), e as seções de 2022 com aptos diferentes entre turnos passam de 58.701 para 49.450. Votos, viradas e modelo não mudam: nenhum deles usa os aptos.

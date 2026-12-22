@@ -41,16 +41,31 @@ def miss_probability(urns: int, changed: int, tested: int) -> float:
     return math.exp(sum(math.log1p(-changed / (urns - i)) for i in range(tested)))
 
 
-def swap_scenarios(mean_v13: float) -> list[dict]:
+def fewest_urns(winner_votes: np.ndarray, share: float, needed: int) -> tuple[int, int]:
+    """Fewest urns that reach `needed` votes, and the votes taken there.
+
+    Each urn gives at most `share` of the winner's votes, in whole votes (rounded down).
+    The minimum starts from the urns that can give the most, not from the average urn.
+    """
+    take = np.sort(np.floor(np.asarray(winner_votes) * share + 1e-9).astype(np.int64))[::-1]
+    total = np.cumsum(take)
+    if not len(total) or total[-1] < needed:
+        raise ValueError("the urns do not hold enough votes")
+    urns = int(np.searchsorted(total, needed)) + 1
+    return urns, int(total[urns - 1])
+
+
+def swap_scenarios(winner_votes: np.ndarray) -> list[dict]:
     """Minimum share of urns for each share of the winner's votes swapped in a changed urn."""
     out = []
     for share in (1.0, 0.5, 0.25, 0.10, 0.05):
-        urns = math.ceil(SWAP / (share * mean_v13))
+        urns, taken = fewest_urns(winner_votes, share, SWAP)
         out.append({
             "parte_dos_votos_do_vencedor_trocada": share,
-            "votos_por_urna": round(share * mean_v13, 1),
+            "votos_por_urna": round(taken / urns, 1),
             "urnas_minimas": urns,
             "parte_das_urnas": urns / SECTIONS,
+            "urnas_se_fossem_medias": math.ceil(SWAP / (share * winner_votes.sum() / SECTIONS)),
             "prob_teste_648_nao_sortear": miss_probability(SECTIONS, urns, TEST_URNS),
             "prob_teste_51_nao_sortear": miss_probability(SECTIONS, urns, TEST_BIOMETRIC),
         })
@@ -143,7 +158,8 @@ def control_2022(con, data: Path, seed: int = 2026) -> dict:
         join s22_2 b on (b.m, b.z, b.s) = (a.m, a.z, a.s)
         where estavel and v13_t1 is not null and v13_t2 is not null and comp_t1 > 0
           and comp_t2 > 0 and a.c > 0 and b.c > 0 and abs(a.aptos - b.aptos) <= 5
-          and abs(aptos_t2 - aptos_t1) <= 5""").df()
+          and abs(aptos_t2 - aptos_t1) <= 5
+        order by x.uf, a.m, a.z, a.s""").df()  # fixed row order: the seeded draws depend on it
     groups = {"zona": df.groupby(["m", "z"]).ngroup().to_numpy(),
               "local": df.groupby("loc").ngroup().to_numpy()}
     rng = np.random.default_rng(seed)
@@ -185,11 +201,13 @@ def main() -> None:
             v13_t1, v22_t1, comp_t1, v13_t2, v22_t2, comp_t2, aptos_t2
         from '{sec}' where estavel and v13_t1 is not null and v13_t2 is not null
           and comp_t1 > 0 and comp_t2 > 0 and abs(aptos_t2 - aptos_t1) <= 5
-        qualify count(*) over (partition by local_fe_t2) > 1""").df()
+        qualify count(*) over (partition by local_fe_t2) > 1
+        order by uf, cd_mun, zona, secao""").df()  # fixed row order: the seeded draws depend on it
+    winner = con.execute(f"select v13 from '{bu}' where v13 > 0").df().v13.to_numpy()
     out = {
         "necessario": {"margem": MARGIN, "troca": SWAP, "troca_por_secao": SWAP / SECTIONS,
                        "criados": GHOSTS, "criados_por_secao": GHOSTS / SECTIONS},
-        "troca": swap_scenarios(V13 / SECTIONS),
+        "troca": swap_scenarios(winner),
         "troca_uniforme_no_teste": uniform_swap_in_test(aptos / SECTIONS),
         "criados": {
             "ausentes": int(aptos - comp),
