@@ -114,13 +114,17 @@ Em 2022, Bolsonaro, que estava atrás, ficou com 69,8% dos votos disponíveis e 
 
 As últimas pesquisas antes do 2º turno davam Flávio na frente: Datafolha com 51% x 49% dos válidos e AtlasIntel com 49,9% x 48,4% do total. Lula fez 51,79% dos válidos. O erro foi de cerca de 2,8 pontos na fatia de Lula.
 
-Erro maior que esse já aconteceu no Brasil sem contestação dos números: no 1º turno de 2022, a última Datafolha dava Bolsonaro com 36% dos válidos, e ele teve 43,2%. Erro de pesquisa não é prova de nada, para nenhum lado. Ele mostra só que a disputa estava dentro da margem que as pesquisas conseguem medir.
+**Esse erro foi incomum para um 2º turno.** No Datafolha de véspera, 2026 (2,8 pontos) fica no nível de 2002 (2,7), os dois maiores da [série desde 1989](https://sportdeverdade.com.br/politica/datafolha-compare-as-pesquisas-com-os-resultados-oficiais-desde-1989/). Em 2022 o erro foi de 1,1. E foi no mesmo sentido em todos: os 19 institutos com campo encerrado a partir de 20/10 deram a Lula menos do que ele teve ([tabela da Wikipédia](https://pt.wikipedia.org/wiki/Pesquisas_de_opini%C3%A3o_para_a_elei%C3%A7%C3%A3o_presidencial_no_Brasil_em_2026)).
+
+**O que isso significa:** a virada nesse tamanho não estava prevista por nenhuma pesquisa, e não sabemos se a causa foi erro comum das pesquisas ou mudança de última hora. Não houve boca de urna no 2º turno. Isso não é prova nem indício de fraude: três semanas antes, no 1º turno, o Datafolha errou cerca de 5 pontos no sentido contrário, contra Flávio.
+
+**Correção de 22/12/2026:** a versão anterior comparava com o 1º turno de 2022 e dizia que a disputa "estava dentro da margem que as pesquisas conseguem medir". A comparação adequada é com outros 2ºs turnos, e nela o erro de 2026 está entre os maiores.
 
 Fontes: [Datafolha de véspera, Bem Paraná](https://www.bemparana.com.br/eleicoes-2026/datafolha-flavio-bolsonaro-tem-51-dos-votos-validos-e-lula-49-na-vespera-do-2o-turno/), [última AtlasIntel, BP Money](https://bpmoney.com.br/politica/flavio-499-lula-484-ultima-atlasintel-antes-urnas/), [Datafolha de véspera de 2022, O Povo](https://www.opovo.com.br/eleicoes-2022/2022/10/29/pesquisa-datafolha-lula-52-bolsonaro-48-no-2-turno.html).
 
 ## 5. Apoios declarados e para onde foram os votos
 
-Os principais derrotados do 1º turno apoiaram Flávio (Cury, Caiado, Zema e Clariana); Renan Santos ficou neutro ([Viva](https://viva.com.br/politica/lula-x-flavio-bolsonaro-quem-os-candidatos-derrotados-apoiam-no-segundo-turno.html)). Apoio de candidato não obriga o eleitor.
+Cinco dos dez derrotados apoiaram Flávio (Cury, Caiado, Zema, Clariana e [Wilson Grassi](https://www.metropoles.com/brasil/eleicoes-2026-wilson-grassi-anuncia-apoio-a-flavio-bolsonaro-no-2o-turno)). Juntos tiveram 6.437.129 votos, 69,1% dos votos dos derrotados. Flávio cresceu 3.721.538. Renan Santos ficou neutro ([Viva](https://viva.com.br/politica/lula-x-flavio-bolsonaro-quem-os-candidatos-derrotados-apoiam-no-segundo-turno.html)). Apoio de candidato não obriga o eleitor.
 
 A regressão ecológica (Goodman) sobre as seções estima para onde foi cada grupo do 1º turno. Valores com efeito fixo de município entre parênteses. Detalhes em [forense estatística](forense-estatistica-2026.md#regressão-ecológica-goodman).
 
@@ -133,7 +137,7 @@ A regressão ecológica (Goodman) sobre as seções estima para onde foi cada gr
 | Nulo | 0,661 (0,608) | 0,113 (0,114) |
 | Abstenção | 0,089 (0,119) | 0,038 (0,044) |
 
-Lula e Flávio mantiveram praticamente todos os seus eleitores do 1º turno (coeficientes de 0,99 a 1,03). A diferença veio dos eleitores do 3º colocado, dos brancos e nulos que voltaram a escolher e dos ausentes do 1º turno. Isso é compatível com mobilização e voto útil, mas a regressão não prova a causa. O movimento aparece espalhado pelo país, não concentrado em seções. É inferência ecológica: não identifica eleitor nenhum e é frágil para candidatos pequenos.
+Nessa estimativa, Lula e Flávio mantiveram praticamente todos os seus eleitores do 1º turno (coeficientes de 0,99 a 1,03). **Limite:** em eleições simuladas, um método desse tipo errou a fidelidade do eleitor de Flávio em até 8 pontos. Ele não confirma nem exclui uma passagem direta de votos entre os finalistas. Sem nenhuma suposição, os totais por seção provam só que ao menos 382.939 eleitores de Flávio no 1º turno não repetiram o voto (e 58.796 de Lula), por falta, anulação ou troca. A conta soma a queda de votos de cada um nas seções em que caiu, sem o exterior. A diferença veio dos eleitores do 3º colocado, dos brancos e nulos que voltaram a escolher e dos ausentes do 1º turno. Isso é compatível com mobilização e voto útil, mas a regressão não prova a causa. O movimento aparece espalhado pelo país, não concentrado em seções. É inferência ecológica: não identifica eleitor nenhum e é frágil para candidatos pequenos.
 
 ## 6. Quanta fraude seria necessária, e se ela apareceria
 
