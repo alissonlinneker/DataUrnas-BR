@@ -8,6 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Virada: o erro das pesquisas de véspera passa a ser comparado com outros 2ºs turnos, e está entre os maiores. Entra o quinto apoio a Flávio (Wilson Grassi) e o limite da regressão sobre a troca direta entre finalistas.
 - Liberações manuais sem mesário identificado: 39,1% no 1º turno e 32,0% no 2º, em amostra de 5.000 seções por turno (antes 35,9% e 31,8%, com 500). A estimativa passa a 3,3 e 2,8 milhões (antes 3,0 e 2,7). A frase de que não havia efeito a favor de nenhum candidato foi retirada: há relação pequena com o voto no 13 no 1º turno.
 - **Prazo:** passa a ser 07/01/2027, último dia para as entidades fiscalizadoras pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51, e calendário da Res. 23.760/2026). Os documentos citavam só 12/01/2027, data dos lacres.
 - Certificado vencido da AC URNA: entram a posição do TSE relatada pela imprensa, os dois modelos de validação (199.942 boletins falham pela RFC 5280 e 98 pelo modelo de cadeia) e a prova de que 90,7% dos certificados já constavam de boletins de 2022. A ausência das 54 urnas nos boletins de 2022 deixa de ser tratada como anomalia, os 892 números de série passam a ser descritos como lacunas de numeração, e os certificados sem data passam de 1.827 para 1.732.
