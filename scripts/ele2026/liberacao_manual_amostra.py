@@ -212,8 +212,8 @@ def cmd_coletar(a: argparse.Namespace) -> None:
                 with trava(a.trava), parcial.open("a") as f:
                     for k, info in alvo[i:i + LOTE]:
                         fim = info[1] + 30 + len(info[0]) + FOLGA + info[2]
-                        texto = texto_log(membro(baixar_range(url, info[1], fim, tamanho),
-                                                 info[1], info))
+                        dados = baixar_range(url, info[1], fim, tamanho, limite_s=20)
+                        texto = texto_log(membro(dados, info[1], info))
                         if not texto:
                             raise ValueError(f"unreadable log {info[0]}")
                         linha = {"turno": turno, **dict(zip(CHAVE, k)), **contar(texto, turno)}

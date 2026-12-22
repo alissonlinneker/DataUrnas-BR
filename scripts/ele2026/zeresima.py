@@ -323,14 +323,14 @@ def planejar(logs: list[tuple], chunk: int, gap: int) -> list[tuple[int, int, li
     return out
 
 
-def baixar_range(url: str, ini: int, fim: int, tamanho: int) -> bytes:
+def baixar_range(url: str, ini: int, fim: int, tamanho: int, limite_s: int = 180) -> bytes:
     """One HTTP range with retries; backs off on 403/429 (never bypasses limits)."""
     fim = min(fim, tamanho) - 1
     espera = 5
     for tentativa in range(12):
         try:
             req = urllib.request.Request(url, headers={"Range": f"bytes={ini}-{fim}"})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=limite_s) as r:
                 d = r.read()
             if len(d) == fim - ini + 1:
                 return d
