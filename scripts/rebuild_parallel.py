@@ -110,7 +110,8 @@ def main() -> None:
         sys.exit(1)
 
     # Resume: filtrar antes do parse
-    pendentes = [str(f) for f in bu_files if analyzer.secao_id_for(f) not in existing_ids]
+    completos = store.ids_completos()
+    pendentes = [str(f) for f in bu_files if analyzer.secao_id_for(f) not in completos]
     skipped = total_disk - len(pendentes)
     logger.info("A processar: %d | pulados (já no banco): %d | workers: %d",
                 len(pendentes), skipped, args.workers)

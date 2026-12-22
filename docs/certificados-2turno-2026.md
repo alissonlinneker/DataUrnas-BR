@@ -14,7 +14,7 @@ Auditoria independente dos arquivos públicos do 2º turno das Eleições Gerais
 
 ## Resultado
 
-Nenhuma divergência de hash, nenhuma assinatura inválida e nenhuma cadeia quebrada nas 499.207 seções verificadas. "Cadeia conferida" quer dizer que as assinaturas batem. Não quer dizer que a autoridade estava dentro da validade: em 99.957 seções ela estava vencida.
+Nenhuma divergência de hash, nenhuma assinatura inválida e nenhuma cadeia quebrada nas 499.207 seções verificadas. "Cadeia conferida" quer dizer que as assinaturas batem. Não quer dizer que a autoridade estava dentro da validade: em 99.957 seções ela estava vencida no dia da eleição. Em 53 delas, estava vencida também na data de emissão do certificado da urna. O que isso muda depende da [regra de validação](ac-urna-vencida-2026.md#os-dois-modelos-de-validação).
 
 | Verificação | Resultado |
 |---|---|
@@ -146,13 +146,15 @@ Certificados distintos: 499.179; chaves públicas distintas: 499.179; pares emis
 | AC URNA | UE2013 | 12.455 | 30/07/2013 a 19/10/2026 | 08/04/2027 a 15/01/2038 | 5000: 12.405, 4222: 7, 4182: 6, 4838: 4 | 18/07/2026 |
 | AC URNA | UE2015 | 87.502 | 14/06/2016 a 18/10/2026 | 21/02/2030 a 15/01/2038 | 5000: 87.374, 4185: 14, 4222: 12, 4882: 12 | 18/07/2026 |
 
+**Certificados que passam da validade da autoridade.** São todos os da AC URNA (99.957 seções) e 2.248 da AC UE2020, emitidos desde 31/10/2023. Na AC UE2022 não há nenhum. O desenho de 5.000 dias, portanto, não é exclusivo da autoridade vencida. Os certificados emitidos desde 03/06/2024 pelas três autoridades vencem todos no mesmo instante, 31/12/2037 às 23h UTC, o que explica as durações menores da tabela. Esse teto não acompanha a validade da autoridade. O motivo não é público.
+
 **Extensões.** Conjuntos encontrados: `authorityKeyIdentifier,basicConstraints,cRLDistributionPoints,certificatePolicies,keyUsage,subjectKeyIdentifier` (499.207). Extensões fora do conjunto esperado (basicConstraints, keyUsage, subjectKeyIdentifier, authorityKeyIdentifier, cRLDistributionPoints, certificatePolicies): nenhum. Extensões marcadas como críticas: nenhuma: 499.207. basicConstraints com CA: não: 499.207. keyUsage: digital_signature,key_encipherment,data_encipherment: 499.207.
 
 **Emissão por ano:** 2013: 12.039, 2014: 133, 2015: 10, 2016: 86.853, 2017: 91, 2018: 253, 2019: 38, 2020: 144, 2022: 197.507, 2023: 151.919, 2024: 48.809, 2025: 898, 2026: 513.
 
 **Emissão a partir de junho de 2026, por mês:** 2026-06: 64, 2026-07: 71, 2026-08: 133, 2026-09: 86, 2026-10: 12.
 
-**Assinatura de software.** Algoritmo: cepesc: 499.207; usuário: SEVIN: 499.207; conjunto de chaves: 202607021654: 499.207. O TSE identifica o algoritmo só como CEPESC e não divulga a chave pública, por isso essa assinatura não pode ser conferida; só o hash do conteúdo da parte de software é conferido. Em 19/12/2026 o projeto verificou que o formato segue o do ML-DSA-87, um padrão público, sem confirmação oficial do algoritmo ([hash do software](hash-software-urna-2026.md#chave-da-parte-de-software)).
+**Assinatura de software.** Algoritmo: cepesc: 499.207; usuário: SEVIN: 499.207; conjunto de chaves: 202607021654: 499.207. O TSE identifica o algoritmo só como CEPESC e não divulga a chave pública, por isso essa assinatura não pode ser conferida; só o hash do conteúdo da parte de software é conferido. Em 19/12/2026 o projeto verificou que o formato segue o da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), que é pública, sem confirmação oficial do algoritmo ([hash do software](hash-software-urna-2026.md#chave-da-parte-de-software)).
 
 ### Autoridades certificadoras
 
@@ -226,7 +228,7 @@ Seções com certificado emitido pela AC URNA: 99.957. Cadeia conferida: sim: 99
 | `SP/71072/0004/0114` | ueao01847509 | 18/10/2026 | UE2015 | True |
 | `SP/62634/0214/0003` | ueao01682541 | 19/10/2026 | UE2013 | True |
 
-A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)).
+A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)).
 
 ### CN do certificado diferente do número interno da carga
 
@@ -666,7 +668,7 @@ A data da carga não está no banco; ela vem do extrato do BU gravado por `certi
 ## O que não pode ser verificado com dados públicos
 
 - **Raízes e AC URNA v2.** Os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2 não estão publicados para download; só o SHA-512 deles consta do resumo digital do TSE. A cadeia termina na AC intermediária (AC URNA, AC UE2020, AC UE2022). O script sobe até a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.
-- **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não há registro público do que a AC emitiu depois dessa data.
+- **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não localizamos registro público do que a AC emitiu depois dessa data.
 - **Revogação.** Os certificados apontam para listas de revogação (cRLDistributionPoints) que não são públicas na internet; não foi possível conferir se algum certificado de urna foi revogado. A lista achada no Internet Archive em 19/12/2026 é de outra autoridade, a AC DIVULGACAO, que assina os arquivos de resultado ([verificações externas](verificacoes-externas-2turno-2026.md#64-reconferência-de-19122026)).
 - **Assinatura de software (CEPESC).** A chave pública não é divulgada e o algoritmo não tem confirmação oficial.
 - **Arquivos fora deste estudo.** Só o `bu.dat` e o `.vsc` estão no versionamento da apuração. O hash dos demais arquivos listados no `.vsc` (RDV, log, imagens do BU) não foi comparado aqui, apenas a assinatura sobre a lista de hashes. O conteúdo desses arquivos foi lido depois, em todas as seções: [imagem do BU e log](pacote-nacional-imgbu-logs-2026.md) e [RDV](rdv-log-2026.md).

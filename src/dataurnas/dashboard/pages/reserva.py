@@ -98,10 +98,11 @@ def tab_reserva(store, f):
                     "é causada pelo processo de contingência, e não por adulteração."
                 )
             else:
-                st.error(
-                    f"ANOMALIA: {a03['a03_normal']} issue(s) A03 em seções NORMAIS! "
-                    f"Isso é inesperado e requer investigação detalhada, pois A03 "
-                    f"deveria ocorrer apenas em urnas reserva."
+                st.warning(
+                    f"{fmt_int(a03['a03_normal'])} de {fmt_int(a03['total_a03'])} ocorrências A03 estão em "
+                    "seções normais. A troca de urna, que explica os casos em urnas reserva, não está "
+                    "registrada nelas: cada uma pede conferência do log. A03 é do grupo 2 (inconsistência "
+                    "a investigar) e, sozinha, não indica adulteração."
                 )
     except Exception as e:
         show_error("Erro ao verificar A03 em seções reserva", e)

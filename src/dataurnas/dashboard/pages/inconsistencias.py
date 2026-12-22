@@ -3,6 +3,7 @@
 import plotly.graph_objects as go
 import streamlit as st
 
+from dataurnas.dashboard import integridade2026 as ig
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import C_GREY, C_ORANGE, C_VERMILLION, SEVERITY_COLORS, show_chart
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_pct, severidade_label
@@ -17,6 +18,7 @@ from dataurnas.dashboard.reference import (
     ISSUE_DESCRICOES,
     ISSUE_GRUPOS,
     ISSUE_MOTIVOS,
+    NOTA_AUSENTES_2022,
     contar_por_grupo,
     grupo_label,
     grupo_nome,
@@ -60,7 +62,8 @@ def tab_inconsistencias(store, f):
     """, f["issue_params"])
 
     st.markdown("**Por grupo de leitura**")
-    grupos_resumo(contar_por_grupo(dict(zip(cod_df["codigo"], cod_df["total"], strict=False))))
+    grupos_resumo(contar_por_grupo(ig.contagens_2022(cod_df, f)))
+    st.caption(NOTA_AUSENTES_2022)
     st.caption(LEITURA_GRUPOS)
 
     col1, col2 = st.columns(2)

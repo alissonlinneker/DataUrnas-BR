@@ -16,6 +16,7 @@ from dataclasses import dataclass, field, replace
 import streamlit as st
 
 from dataurnas.config import REGIOES
+from dataurnas.dashboard.data2026 import municipio_rotulo
 from dataurnas.dashboard.reference import GRUPOS_ORDEM, ISSUE_DESCRICOES, codigos_do_grupo, grupo_nome, issue_label
 
 Condition = tuple[str, tuple]  # (fragmento SQL com alias "s.", parâmetros)
@@ -203,7 +204,8 @@ def render_sidebar(store) -> Filters:
     )
 
     municipios = store.municipios(tuple(ufs_sel)) if ufs_sel else []
-    municipios_sel = sb.multiselect("Município", municipios, key=f"{KEY_PREFIX}municipios")
+    municipios_sel = sb.multiselect("Município", municipios, key=f"{KEY_PREFIX}municipios",
+                                     format_func=municipio_rotulo)
 
     modelos_sel = sb.multiselect(
         "Modelo de urna", options.get("modelos", []), key=f"{KEY_PREFIX}modelos",

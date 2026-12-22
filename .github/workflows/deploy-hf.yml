@@ -19,6 +19,8 @@ jobs:
 
   sync-to-hf:
     needs: test
+    # workflow_dispatch accepts any branch; only main goes to production
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -75,5 +77,8 @@ jobs:
           # Token no header HTTP, não na URL (não aparece em argv nem em mensagens de erro do git)
           AUTH="$(printf '%s:%s' "${HF_USERNAME}" "${HF_TOKEN}" | base64 -w0)"
           echo "::add-mask::${AUTH}"
-          git -c "http.https://huggingface.co/.extraheader=Authorization: Basic ${AUTH}" \
-            push --force "https://huggingface.co/spaces/${HF_USERNAME}/${SPACE_NAME}" main
+          # Passed through the environment: "git -c" would put the value in argv
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://huggingface.co/.extraheader"
+          export GIT_CONFIG_VALUE_0="Authorization: Basic ${AUTH}"
+          git push --force "https://huggingface.co/spaces/${HF_USERNAME}/${SPACE_NAME}" main

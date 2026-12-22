@@ -26,7 +26,8 @@ from dataurnas.dashboard.reference import ISSUE_DESCRICOES, oficial_resumo
 # Incrementar quando o resultado de alguma análise mudar de semântica: o valor
 # entra na chave do cache em disco do dashboard (state._run_analysis).
 # 2: score de confiança passa a tratar hashes não verificados.
-ANALYSIS_CACHE_VERSION = "2"
+# 3: the confidence score no longer compares a filtered slice with the national result.
+ANALYSIS_CACHE_VERSION = "3"
 
 # ============================================================
 # Constantes
@@ -619,6 +620,11 @@ def outlier_summary(store, f) -> pd.DataFrame:
 # 3. Análise de Impacto de Reboots
 # ============================================================
 
+# False when the section has votes but none in the log: the log was not read, so
+# the reboot count is unknown (docs/metodologia.md). A rebuilt database has NULL.
+_LOG_LIDO = "(s.reboots IS NOT NULL AND (s.votos_log > 0 OR s.comparecimento = 0))"
+
+
 def reboot_vote_distribution(store, f) -> pd.DataFrame:
     """Distribuição de votos para Presidente em seções com/sem reboot.
 
@@ -628,8 +634,9 @@ def reboot_vote_distribution(store, f) -> pd.DataFrame:
     cols = ["grupo", "candidato", "votos", "pct"]
 
     df = votos_13_22_por_grupo(
-        store, f, "CASE WHEN s.reboots > 0 THEN 'Com Reboot' ELSE 'Sem Reboot' END",
+        store, f, f"CASE WHEN s.reboots > 0 THEN 'Com Reboot' WHEN {_LOG_LIDO} THEN 'Sem Reboot' END",
     )
+    df = df[df["grupo"].notna()].copy()  # log not read: the section belongs to neither group
 
     if df.empty:
         return _empty_df(cols)
@@ -677,7 +684,7 @@ def reboot_by_state(store, f) -> pd.DataFrame:
     votos_df = store.query_df(f"""
         SELECT
             s.uf,
-            CASE WHEN s.reboots > 0 THEN 'reboot' ELSE 'normal' END AS grupo,
+            CASE WHEN s.reboots > 0 THEN 'reboot' WHEN {_LOG_LIDO} THEN 'normal' END AS grupo,
             SUM({_P13}) AS lula,
             SUM({_P13} + {_P22}) AS total
         FROM {_pres_join(store)}
@@ -699,7 +706,7 @@ def reboot_by_state(store, f) -> pd.DataFrame:
 
     pivot = votos_df.pivot_table(
         index="uf", columns="grupo", values="pct_lula", aggfunc="first"
-    )
+    ).reindex(columns=["reboot", "normal"])  # a slice may have only one of the groups
 
     result = secoes_df.merge(
         pivot.rename(columns={"reboot": "pct_lula_reboot", "normal": "pct_lula_normal"}),
@@ -3055,8 +3062,9 @@ def hash_verification_status(store) -> dict:
     Ordem de decisão:
     1. tabela ``metadados`` com a chave ``verify_hashes`` (gravada por
        ``dataurnas db build`` e ``scripts/build_db.py``): valor autoritativo;
-    2. sem esse registro, a existência de qualquer issue C01 ou E01 na base
-       inteira indica que a verificação rodou (só ela gera esses códigos);
+    2. sem esse registro, a existência de qualquer issue C01 na base inteira
+       indica que a verificação rodou (só ela gera esse código; E01 também
+       vem de log não lido);
     3. caso contrário, a base é tratada como NÃO verificada.
 
     Returns:
@@ -3080,7 +3088,7 @@ def hash_verification_status(store) -> dict:
 
     try:
         n = store.query_df(
-            "SELECT COUNT(*) AS n FROM issues WHERE codigo IN ('C01', 'E01')"
+            "SELECT COUNT(*) AS n FROM issues WHERE codigo = 'C01'"
         )
         if not n.empty and int(n.iloc[0]["n"]) > 0:
             return {"verificado": True, "fonte": "issues"}
@@ -3537,8 +3545,15 @@ def compute_confidence_score(store, f) -> dict:
     desvio_max = max(desvio_lula, desvio_bolso)
 
     # Veredicto sobre votos
+    # A filtered slice (state, model, type) is not comparable with the national result
+    recorte = f.get("base_where", "1=1") != "1=1"
     if total_nominais == 0:
         veredicto_votos = "Sem dados de votação para avaliar consistência."
+    elif recorte:
+        veredicto_votos = (
+            "Os filtros selecionam só parte das seções. O resultado oficial usado aqui é o nacional, "
+            "portanto a comparação não se aplica a este recorte."
+        )
     elif desvio_max < 1.0:
         veredicto_votos = (
             f"Resultados dos boletins de urna consistentes com o oficial TSE "
@@ -3558,7 +3573,7 @@ def compute_confidence_score(store, f) -> dict:
         )
 
     # Com os dois turnos, o desvio informado é o maior entre eles
-    if len(desvios_turno) > 1:
+    if len(desvios_turno) > 1 and not recorte:
         detalhes = "; ".join(
             f"{t}º turno: Lula {d[0]:.2f} p.p., Bolsonaro {d[1]:.2f} p.p."
             for t, d in sorted(desvios_turno.items())
@@ -3604,7 +3619,7 @@ def compute_confidence_score(store, f) -> dict:
         f"Base de {total_secoes:,} seções "
         f"({total_comp:,} votos, {int(s['ufs'])} UFs)."
     )
-    if total_nominais > 0:
+    if total_nominais > 0 and not recorte:
         justificativa_parts.append(
             f"Desvio máximo vs resultado oficial: {desvio_max:.2f} p.p."
         )

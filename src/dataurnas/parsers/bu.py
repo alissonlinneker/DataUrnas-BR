@@ -86,6 +86,20 @@ def _parse_tipo_voto(vv: dict) -> TipoVoto:
         raise BUParseError(f"tipoVoto desconhecido: {tipo_raw!r}") from None
 
 
+def _parse_fase(fase_raw) -> Fase:
+    """Convert the decoded phase, given as name ("oficial") or number.
+
+    An unknown phase raises BUParseError: assuming "oficial" would count
+    rehearsal or training files as real results.
+    """
+    if isinstance(fase_raw, tuple):
+        fase_raw = fase_raw[1]
+    try:
+        return Fase[fase_raw.upper()] if isinstance(fase_raw, str) else Fase(fase_raw)
+    except (KeyError, ValueError):
+        raise BUParseError(f"fase desconhecida: {fase_raw!r}") from None
+
+
 def _numero_serie(raw) -> int | None:
     """NumeroSerieFlash (OCTET STRING de 4 bytes) para inteiro."""
     if isinstance(raw, (bytes, bytearray)) and raw:
@@ -163,12 +177,7 @@ class BUParser:
 
         # Fase
         fase_raw = bu.get("fase", envelope.get("fase", 2))
-        if isinstance(fase_raw, tuple):
-            fase_raw = fase_raw[1]
-        try:
-            fase = Fase(fase_raw) if isinstance(fase_raw, int) else Fase.OFICIAL
-        except ValueError:
-            fase = Fase.OFICIAL
+        fase = _parse_fase(fase_raw)
 
         # Dados de SA (abertura/encerramento) - vem como tupla ('dadosSecao', {...})
         dados_sa_raw = bu.get("dadosSecaoSA", None)
@@ -235,7 +244,9 @@ class BUParser:
                     cargo_val = codigo_cargo_raw[1]
                     if isinstance(cargo_val, str):
                         # Mapear nome para código numérico
-                        codigo_cargo = _CARGO_NAME_MAP.get(cargo_val, 0)
+                        if cargo_val not in _CARGO_NAME_MAP:
+                            raise BUParseError(f"cargo desconhecido: {cargo_val!r}")
+                        codigo_cargo = _CARGO_NAME_MAP[cargo_val]
                     else:
                         codigo_cargo = cargo_val
                 else:
