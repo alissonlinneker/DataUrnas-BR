@@ -284,13 +284,13 @@ class ApiComConjuntos:
         return f"https://tse.test/{hash_}/{filename}"
 
 
-async def _processar(manager, api, handler=None):
+async def _processar(manager, api, handler=None, file_types=None):
     def padrao(request: httpx.Request) -> httpx.Response:
         return httpx.Response(200, content=request.url.path.split("/")[1].encode())
 
     async with make_client(handler or padrao) as c:
         await manager._process_one_section(
-            asyncio.Semaphore(1), c, api, "ele", "406", SECAO, None, "df", 1)
+            asyncio.Semaphore(1), c, api, "ele", "406", SECAO, file_types, "df", 1)
 
 
 async def test_manager_grava_o_conjunto_totalizado(tmp_path):
@@ -309,6 +309,33 @@ async def test_manager_grava_o_conjunto_totalizado(tmp_path):
     # The TSE publishes a new set later on
     await _processar(manager, ApiComConjuntos(_urna("DDD", "Totalizado", "a.bu")))
     assert bu.read_bytes() == b"DDD"
+
+
+async def test_manager_filtrado_nao_mistura_conjuntos(tmp_path):
+    """A filtered run on a replaced set must not make the other files look current."""
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path)
+    pasta = manager._section_dir(SECAO)
+    novo = ApiComConjuntos(_urna("BBB", "Totalizado", "a.bu", "a.logjez"))
+    await _processar(manager, ApiComConjuntos(_urna("AAA", "Totalizado", "a.bu", "a.logjez")))
+    await _processar(manager, novo, file_types=[".bu"])
+    await _processar(manager, novo)
+    assert [(pasta / n).read_bytes() for n in ("a.bu", "a.logjez")] == [b"BBB", b"BBB"]
+
+
+async def test_manager_filtrado_identifica_pasta_nova(tmp_path):
+    """The set of a first filtered run is recorded, so a later change is noticed."""
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path)
+    bu = manager._section_dir(SECAO) / "a.bu"
+    await _processar(manager, ApiComConjuntos(_urna("AAA", "Totalizado", "a.bu")),
+                     file_types=[".bu"])
+    await _processar(manager, ApiComConjuntos(_urna("BBB", "Totalizado", "a.bu")))
+    assert bu.read_bytes() == b"BBB"
+
+
+async def test_manager_aceita_status_nulo(tmp_path):
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path)
+    await _processar(manager, ApiComConjuntos(_urna("AAA", None, "a.bu")))
+    assert (manager._section_dir(SECAO) / "a.bu").read_bytes() == b"AAA"
 
 
 async def test_manager_so_avisa_secao_completa(tmp_path):

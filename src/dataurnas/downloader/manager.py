@@ -36,7 +36,7 @@ def escolher_conjunto(urnas: list[UrnaMeta]) -> UrnaMeta:
     ("Totalizado"), or the last one listed. File names repeat across sets, so
     only one of them fits in the folder of the section.
     """
-    totalizados = [u for u in urnas if u.status.lower().startswith("totalizad")]
+    totalizados = [u for u in urnas if str(u.status).lower().startswith("totalizad")]
     return (totalizados or urnas)[-1]
 
 
@@ -145,7 +145,10 @@ class DownloadManager:
                     self._stats["skipped"] += results["skip"]
                     self._stats["errors"] += results["fail"]
                     completa = results["fail"] == 0
-                    if completa and results["ok"] + results["skip"]:
+                    # A filtered run on another set replaces only part of the files,
+                    # so the marker must keep pointing to the old set.
+                    if (completa and results["ok"] + results["skip"]
+                            and (mesmo or not file_types)):
                         marca.write_text(urna.hash)
                 else:
                     self._stats["sections_without_files"] += 1
