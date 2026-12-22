@@ -8,6 +8,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- **Prazo:** passa a ser 07/01/2027, último dia para as entidades fiscalizadoras pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51, e calendário da Res. 23.760/2026). Os documentos citavam só 12/01/2027, data dos lacres.
+- Certificado vencido da AC URNA: entram a posição do TSE relatada pela imprensa, os dois modelos de validação (199.942 boletins falham pela RFC 5280 e 98 pelo modelo de cadeia) e a prova de que 90,7% dos certificados já constavam de boletins de 2022. A ausência das 54 urnas nos boletins de 2022 deixa de ser tratada como anomalia, os 892 números de série passam a ser descritos como lacunas de numeração, e os certificados sem data passam de 1.827 para 1.732.
+- `docs/cadeia-de-confianca-2026.md` e `docs/hash-software-urna-2026.md` diziam que os 28 itens verificados na inicialização tinham sucesso em todas as amostras. Isso vale só para os pacotes de programa: houve falhas em arquivos de dado ou de mídia.
+- Falha de controle nº 10: passa a citar a troca de pacotes de 22/10 e deixa de usar como prova a comparação com o manifesto de 05/11, posterior às trocas.
+- README: 517.179 seções processadas no 1º turno, e não 502.388. Votos e as 499.207 seções com BU não mudam.
+- Ilustração do veredicto: lista as 33 verificações (parava na 27), corrige a linha do tempo e informa que os relatórios do Teste de Integridade foram lidos.
+- Assinatura de software descrita como da família Dilithium, nível 5, porque o teste não separa o Dilithium5 do ML-DSA-87.
+- Relatório do CE no Teste de Integridade: retirada uma menção a risco de fraude que vinha de reconhecimento de texto e não pôde ser conferida.
+- Data da versão 0.3.0: 02/11/2026, a da etiqueta e da release, e não 30/10/2026.
 - Verificação 15 do veredicto: 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à totalização da própria seção, ligada na maioria dos casos a relógio de urna adiantado.
 - Revisão dos documentos de 2026: hora da totalização final (23:26:38), contagem completa dos votos depois das 17h (34.747), pior caso do efeito do modelo de urna (477.208 votos), escopo da linha do tempo, indicadores forenses maiores que em 2022, relógio adiantado na zona 0053 de MT no 1º turno e erro de assinatura em que a votação seguiu (SP 71072/0389/0154).
 
@@ -19,10 +28,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Cenários de inversão do resultado (`docs/cenarios-inversao-2026.md`, `scripts/ele2026/cenarios_inversao.py`): troca e criação de votos, simuladas nos dois sentidos, contra o teste de integridade, os dados por seção e 2022.
 - Alcance das falhas de controle em boletins e votos (`scripts/ele2026/alcance_falhas.py`): 998.414 dependem do software e das chaves, 600.909 saíram de modelos fora do teste público desta eleição e 199.942 dependem da autoridade vencida. A exclusão de chaves e compilação passa a crítica.
 - Leitura dos 54 relatórios do TCU sobre o Teste de Integridade (`docs/teste-integridade-tcu-2026.md`): divergências, 4 casos sem explicação concluída e liberações com a digital do operador. Corrige a afirmação de que uma rotina ativada depois das 17h não seria vista no teste.
-- Textos para pedidos de acesso à informação e representação ao Ministério Público (`docs/pedidos-lai-tse-2026.md`).
+- Textos para pedidos de acesso à informação e representação ao Ministério Público Eleitoral (`docs/pedidos-lai-tse-2026.md`). A representação pede que se avalie requerer a verificação das urnas até 07/01/2027 e pode ser usada por quem não fez a auditoria.
+- Certificado vencido da AC URNA e urnas trituradas (`docs/ac-urna-vencida-2026.md`, `scripts/ele2026/ac_urna_vencida.py`), com checklist do que preservar e publicar.
+- Cadeia de confiança (`docs/cadeia-de-confianca-2026.md`) e mapa de verificações (`docs/mapa-verificacoes-2026.md`).
+- Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
+- Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
+- As pendências para o TSE passam de 12 para 13.
 - Confronto da correspondência efetivada do 2º turno com os BUs (`docs/confronto-dados-abertos-2026.md`, seção 4.7): urna e código de carga iguais nas 499.207 seções; as 17 seções assinadas por outra urna constam como BU gerado pelo Recuperador de Dados.
 
-## [0.3.0] - 2026-10-30
+## [0.3.0] - 2026-11-02
 
 Auditoria completa do 2º turno da eleição presidencial de 2026 (25/10/2026, eleição 6258, pleito 3221) e veredicto da auditoria dos dois turnos. Resultado oficial do 2º turno: Lula (13) 64.256.232, Flávio Bolsonaro (22) 59.826.041, margem de 4.430.191 votos.
 
@@ -74,7 +88,7 @@ Auditoria completa do 2º turno da eleição presidencial de 2026 (25/10/2026, e
 - Documento `docs/integridade-2022.md`, gerado por `scripts/docs/gerar_relatorio_integridade_2022.py`, com totais por turno e UF, divergências por categoria, UF e turno e a lista dos 173 arquivos assinados pela urna e ausentes do pacote do TSE (64 seções, 162 deles no exterior), base do pedido de esclarecimento ao TSE.
 - Cadeia de certificados das urnas de 2022 numa amostra estratificada de 5% por turno e UF (`scripts/ele2022/analisar_certificados.py`, semente 20221002, sorteio pelo SHA-256 da chave da seção): 47.230 seções de 944.051, com o `.vscmr` (ou o `.vscsa`, nas 5 seções do sistema de apuração) lido por faixas de bytes, em memória. Todos os 47.230 certificados foram emitidos pela AC indicada (AC URNA, ECDSA P-521, em 27.972 seções; AC UE2020, Ed521, em 19.258), estavam válidos no dia do turno, têm uso de chave de entidade final e validam a assinatura de hardware do arquivo; nenhuma falha. A conferência vai até a AC intermediária, porque as raízes (AC RAIZ UE, AC RAIZ UE v2) e a AC URNA v2 não estão disponíveis para download (HTTP 403 em 15/10/2026). Resultado em `data/parquet/2022/integridade/certificados_amostra.json` e `certificados_amostra.parquet`, e seção nova em `docs/integridade-2022.md`.
 - Parser do Registro Digital do Voto de 2026 (`parsers/rdv.py`, spec v2) e recontagem do RDV contra o BU da mesma seção em todos os cargos (`scripts/ele2026/fetch_rdv.py`, `analyzer/rdv_recontagem.py`), com conferência dos registros contra o comparecimento, da estrutura do RDV e do SHA-512 contra o catálogo de integridade. Rodada nacional concluída: 749.119.391 registros em 499.206 seções, todos os cargos conferem com o BU, nenhuma divergência (a seção restante é a do RDV não publicado).
-- Auditoria de BU e log de 2026 regerada no mesmo download, com o log de contingência lido por inteiro, substituindo a publicada em `data/parquet/2026/auditoria/` (mesmo esquema; `comparacao.json` traz as diferenças por coluna e por código em relação à versão anterior).
+- Auditoria de BU e log de 2026 regerada no mesmo download, com o log de contingência lido por inteiro, substituindo a publicada em `data/parquet/2026/auditoria/` (mesmo esquema; `comparacao_versao_anterior.json` traz as diferenças por coluna e por código em relação à versão anterior).
 - Linha do tempo dos votos no log por seção: votos computados x comparecimento do BU, votos antes das 8h de Brasília, fora da sequência de abertura e encerramento, pico por minuto, intervalos e lacunas. Resultados em `data/parquet/2026/rdv/`. Log e BU conferem em todas as seções de urna, exceto 9 (soma -59), todas explicadas em `docs/investigacao-log-bu-2026.md`; nas 31 seções com BU do Sistema de Apuração a comparação não se aplica.
 - Confronto dos BUs do TSE com leituras independentes do QR Code dos boletins impressos (Totalização Paralela do CMInd), com verificação da assinatura da urna no QR Code: 38 de 38 conferem (`scripts/externo/confrontar_bu_externo.py`, `docs/confronto-fontes-externas.md`).
 - Pedido ao TSE ampliado com os logs de urna ausentes ou trocados no pacote publicado (BA 39934/0183/0175, SP 71072/0002/0035, RS 89036/0083/0044).
@@ -150,7 +164,7 @@ Auditoria completa do 2º turno da eleição presidencial de 2026 (25/10/2026, e
 - `.env` e arquivos locais não entram mais na imagem Docker.
 - Ações do GitHub fixadas por hash de commit e permissões mínimas nos workflows.
 
-## [0.1.0] - 2026-02-19
+## 0.1.0 - 2026-02-19
 
 ### Adicionado
 
@@ -166,5 +180,4 @@ Auditoria completa do 2º turno da eleição presidencial de 2026 (25/10/2026, e
 [0.3.0]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/alissonlinneker/DataUrnas-BR/releases/tag/v0.1.0
+[0.2.0]: https://github.com/alissonlinneker/DataUrnas-BR/releases/tag/v0.2.0
