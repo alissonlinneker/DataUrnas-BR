@@ -1,6 +1,8 @@
+import pytest
 from conftest import make_bu_bytes
 
-from dataurnas.analyzer.batch import BatchAnalyzer
+from dataurnas.analyzer.batch import BatchAnalyzer, aptos_da_secao
+from dataurnas.database.rows import SECOES_COLUMNS, extract_rows
 
 
 def test_find_e_locate(raw_tree):
@@ -73,13 +75,64 @@ def test_verify_hashes_opcional(raw_tree, monkeypatch):
     from dataurnas.analyzer.integrity import IntegrityAnalyzer
 
     chamadas = []
-    monkeypatch.setattr(IntegrityAnalyzer, "verify_section_hashes",
-                        lambda self, d: chamadas.append(d) or [])
+    monkeypatch.setattr(IntegrityAnalyzer, "check_section_hashes",
+                        lambda self, d, prefixo: chamadas.append((d, prefixo)) or ([], 0))
     sec = raw_tree / "sp" / "71072" / "0001" / "0001"
     BatchAnalyzer(raw_dir=raw_tree).analyze_section(sec)
     assert chamadas == []
     BatchAnalyzer(raw_dir=raw_tree, verify_hashes=True).analyze_section(sec)
-    assert chamadas == [sec]
+    assert chamadas == [(sec, "o00406-7107200010001")]
+
+
+def test_aptos_vem_da_eleicao_de_presidente():
+    """Voters in transit: the state election comes first and has fewer voters."""
+    loc = {"uf": "sp", "municipio": "71072", "zona": "0001", "secao": "0001"}
+    res = BatchAnalyzer().analyze_section_bytes(
+        loc, make_bu_bytes(aptos=300, aptos_estadual=200), turno=1)
+    linha = dict(zip(SECOES_COLUMNS, extract_rows(res).secao, strict=True))
+    assert (linha["eleitores_aptos"], linha["comparecimento"]) == (300, 235)
+    assert linha["pct_abstencao"] == 21.67
+
+
+def test_aptos_sem_presidente_usa_o_maior():
+    eleicoes = [{"aptos": 200, "cargos": [{"codigo": 3}]},
+                {"aptos": 210, "cargos": [{"codigo": 11}]}]
+    assert aptos_da_secao(eleicoes) == 210
+    assert aptos_da_secao([]) == 0
+
+
+@pytest.mark.parametrize("fase", ["simulado", "treinamento"])
+def test_bu_nao_oficial_fica_fora_dos_totais(fase):
+    loc = {"uf": "sp", "municipio": "71072", "zona": "0001", "secao": "0001"}
+    res = BatchAnalyzer().analyze_section_bytes(loc, make_bu_bytes(fase=fase))
+    assert res["bu_obj"] is None and res["bu"] is None
+    assert [i.codigo for i in res["issues"]] == ["E02"]
+    assert fase in res["issues"][0].detalhes["erro"]
+
+
+def test_log_ilegivel_vira_e01_e_nulos(raw_tree):
+    sec = raw_tree / "am" / "02291" / "0005" / "0010"
+    (sec / "o00406-0229100050010.logjez").write_bytes(b"7z\xbc\xaf\x27\x1clixo")
+    res = BatchAnalyzer(raw_dir=raw_tree).analyze_section(
+        sec, bu_file=sec / "o00406-0229100050010.bu")
+    assert "E01" in {i.codigo for i in res["issues"]}
+    linha = dict(zip(SECOES_COLUMNS, extract_rows(res).secao, strict=True))
+    assert linha["votos_log"] is None and linha["reboots"] is None
+
+
+def test_nomes_de_2026(tmp_path):
+    bu = tmp_path / "ac" / "01007" / "0009" / "0001" / "o03221ac0100700090001-bu.dat"
+    assert BatchAnalyzer.extract_pleito_from_filename(bu) == "3221"
+    assert BatchAnalyzer.extract_pleito_from_filename(bu.with_name("o03221-1-bu.dat")) == "3221"
+    assert BatchAnalyzer.pleito_to_date("3221") == "25/10/2026"
+    assert BatchAnalyzer(raw_dir=tmp_path).secao_id_for(bu) == "2T/ac/01007/0009/0001"
+
+
+def test_analise_em_lote_recusa_2026(raw_tree):
+    sec = raw_tree / "sp" / "71072" / "0001" / "0001"
+    (sec / "o03220sp7107200010001-bu.dat").write_bytes(b"x")
+    with pytest.raises(ValueError, match="scripts/ele2026"):
+        BatchAnalyzer(raw_dir=raw_tree).analyze_all()
 
 
 def test_fixture_reutilizavel():

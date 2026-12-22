@@ -120,6 +120,8 @@ class LogAnalyzer:
             "events": events,
             "issues": issues,
             "timing": timing,
+            # False when the file yielded no log line at all (unreadable log)
+            "lido": bool(entries),
         }
 
     def _check_timing(self, events: dict, uf: str = "", municipio=None) -> list[Issue]:
