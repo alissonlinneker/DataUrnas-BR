@@ -1062,6 +1062,9 @@ FALHAS_CURTAS = {
     8: "Urnas destruídas sem lista de números de série",
     9: "Hashes oficiais sem assinatura digital",
     10: "Pacotes de resultados trocados sem aviso",
+    11: "Biometria aceitou a digital errada no teste",
+    12: "Liberados sem digital e sem assinar o caderno",
+    13: "Sistemas adaptados na noite do 2º turno",
 }
 
 # BUs signed under the expired AC URNA in both rounds (docs/ac-urna-vencida-2026.md)
@@ -1158,11 +1161,12 @@ def banner() -> str:
     corpo.append(_alerta(624, 58, 48, laranja))
     corpo.append(text(686, 95, f"{len(falhas)} falhas de controle em 2026", size=33, weight=800,
                       fill="#FFFFFF"))
-    y = 124.0
+    y = 120.0
+    step = 416 / len(falhas)
     for _, gravidade, rot in falhas:
-        corpo.append(_selo(626, y, 92, 27, gravidade, 14))
-        corpo.append(text(732, y + 20.5, rot, size=20, weight=600, fill="#FFFFFF"))
-        y += 41
+        corpo.append(_selo(626, y, 88, 24, gravidade, 13))
+        corpo.append(text(728, y + 18.5, rot, size=19, weight=600, fill="#FFFFFF"))
+        y += step
 
     # Numbers
     cards = [

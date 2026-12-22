@@ -8,6 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Falhas de controle: a lista passa de 10 para 13 (3 críticas, 7 altas e 3 médias), sem achado novo. Digital errada aceita no teste, caderno sem assinatura e sistemas adaptados estavam reunidos nas falhas 6 e 9 e passam a ser as falhas 11, 12 e 13.
 - Ilustração do veredicto: as verificações 32 e 33, que terminam com pergunta aberta, deixam de ter selo verde.
 - Ordem de chegada: a tabela de trocas de liderança passa a informar que o número depende do desempate entre seções do mesmo segundo.
 - Virada: o erro das pesquisas de véspera passa a ser comparado com outros 2ºs turnos, e está entre os maiores. Entra o quinto apoio a Flávio (Wilson Grassi) e o limite da regressão sobre a troca direta entre finalistas.

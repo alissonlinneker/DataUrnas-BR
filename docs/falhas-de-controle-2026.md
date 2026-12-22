@@ -17,11 +17,16 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 | 3 | Autoridade certificadora vencida continuou valendo | **Alta** | Provado |
 | 4 | Não há registro público do que essa autoridade emitiu | **Alta** | Nenhum registro localizado |
 | 5 | Geração de chaves e compilação excluídas dos testes públicos | **Crítica** | Provado nos editais lidos |
-| 6 | Biometria que aceitou digital errada no teste e liberação sem mesário identificado no log | **Alta** | Provado nos relatórios do TCU e em amostra de logs |
+| 6 | Voto liberado sem mesário identificado no log | **Alta** | Provado em amostra de logs; total estimado |
 | 7 | Teste de integridade com divergências sem explicação e arquivos vedados | **Alta** | Provado nos relatórios do TCU |
 | 8 | Urnas destruídas sem lista pública de números de série | **Alta** | Nenhuma lista localizada |
 | 9 | Hashes oficiais do software sem assinatura digital e com lacunas | **Média** | Provado |
 | 10 | Pacotes de resultados trocados sem aviso | **Média** | Provado |
+| 11 | Biometria que aceitou a digital errada no teste oficial | **Alta** | Provado nos relatórios do TCU |
+| 12 | Liberados sem digital que não assinaram o caderno | **Alta** | Informado por cartórios de Pernambuco |
+| 13 | Sistemas adaptados na noite do 2º turno, sem registro público do que mudou | **Média** | Declarado pelo TSE; nenhum registro localizado |
+
+**Por que eram 10 e agora são 13.** Nenhuma falha nova foi descoberta. As falhas 11 e 12 estavam dentro da 6, e a 13, dentro da 9. Como são problemas diferentes, com prova e alcance próprios, passaram a ser contadas em separado em 22/12/2026. Os números de 1 a 10 não mudaram.
 
 ## Alcance: quantos boletins dependem de cada controle
 
@@ -107,13 +112,11 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **Prova:** [o que os testes públicos deixam de fora](testes-publicos-seguranca.md).
 
 <a id="6-biometria-que-aceita-digital-errada-e-liberação-sem-responsável-alta"></a>
+<a id="6-biometria-que-aceitou-digital-errada-no-teste-e-liberação-sem-mesário-identificado-alta"></a>
 
-## 6. Biometria que aceitou digital errada no teste e liberação sem mesário identificado (alta)
+## 6. Voto liberado sem mesário identificado no log (alta)
 
-- **Fato:** no teste de integridade, a urna liberou o voto com a digital de quem operava o teste, como se fosse a do eleitor, em SC, MA, DF e CE. O relatório do DF registra: "O sistema reconheceu a impressão digital do mesário como se fosse a do eleitor".
-- **O que não se sabe:** com que frequência isso ocorreu na eleição real. Não localizamos a taxa de erro do leitor.
-
-O segundo problema está na liberação manual. Quando a digital do eleitor não é reconhecida, a urna aceita um dado pessoal dele e pede a digital do mesário.
+Quando a digital do eleitor não é reconhecida, a urna aceita um dado pessoal dele e pede a digital do mesário.
 
 - **Fato:** se essa digital não é de mesário registrado, a urna libera o voto mesmo assim. O log escreve "Não encontrou digital coletada em nenhum dos arquivos, vai salvar a digital em novo arquivo" ou "Não é possível associar a habilitação a um mesário".
 - **Fato (amostra de 5.000 seções por turno):** isso ocorreu em 39,1% das liberações manuais do 1º turno (margem de 1,2 ponto) e em 32,0% das do 2º (margem de 1,1).
@@ -121,10 +124,9 @@ O segundo problema está na liberação manual. Quando a digital do eleitor não
 - **Correção de 22/12/2026:** a versão anterior usava 500 seções por turno e dizia 35,9% e 31,8%, com 3,0 e 2,7 milhões. O script novo refaz aquele sorteio e chega aos mesmos valores. A amostra maior tem margem menor.
 - **Consequência:** nesses casos, o log não permite saber qual mesário autorizou o voto. O controle não barra a liberação nem mostra no log quem a fez.
 - **Fato: o TSE confirma o limite.** "A urna verifica se o número informado é de um título eleitoral. Essa verificação não equivale a confirmar que a pessoa diante do equipamento é a titular daquela inscrição."
-- **Fato: o controle em papel também falhou onde foi examinado.** Em seções de Caruaru (PE), o cartório informou liberados sem digital que não assinaram o caderno, em uma delas "a grande maioria dos 14". Os cartórios atribuem a erro dos mesários ([documentos oficiais](documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno)). São poucas seções, escolhidas por já parecerem estranhas.
 - **O que isso não significa:** não é prova de voto falso. O log não diz de quem era a digital. Falta de registro do mesário explica pouco: mais de 92% desses casos ocorreram em seções com quatro mesários ou mais registrados. Pode ser outro dedo do mesário, leitura ruim ou digital de outra pessoa.
 - **Relação com o voto:** no 1º turno, seções com mais liberações desse tipo votaram um pouco mais no 13 (0,13 ponto a cada 10 pontos de diferença). No 2º turno, na mudança entre os turnos e no comparecimento, a amostra não mostra relação. O padrão aponta para o perfil da seção, não para voto acrescentado, mas não exclui casos isolados ([amostra](liberacao-manual-nacional-2026.md#relação-com-o-voto-e-com-o-comparecimento)).
-- **Prova:** [relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto), mensagens do log público de cada seção, [amostra com script e resultado](liberacao-manual-nacional-2026.md) e [biometria](biometria-1t-2t-2026.md).
+- **Prova:** mensagens do log público de cada seção, [amostra com script e resultado](liberacao-manual-nacional-2026.md) e [biometria](biometria-1t-2t-2026.md).
 
 ## 7. Teste de integridade com divergências sem explicação (alta)
 
@@ -149,7 +151,6 @@ O segundo problema está na liberação manual. Quando a digital do eleitor não
 
 - **Fato:** as listas de hashes do software foram publicadas em páginas sem assinatura digital. Há arquivos verificados na carga das urnas que não estão nas listas pelo nome.
 - **Fato:** o programa que divulga os resultados na internet travou no 1º turno e teria "nova rotina técnica". Ele não aparece nas 32 listas oficiais de hashes.
-- **Fato:** o TSE declarou "adaptações nos sistemas e nas rotinas de apuração" na noite de 25/10, um dia depois da conferência pública. Não localizamos ata nem aviso do que mudou. Pode ter sido só pausa ou configuração. A soma refeita por este projeto é igual à oficial ([documentos oficiais](documentos-oficiais-2026.md)).
 - **Prova:** [hash do software](hash-software-urna-2026.md).
 
 ## 10. Pacotes de resultados trocados sem aviso (média)
@@ -165,6 +166,26 @@ Houve duas trocas, e não encontramos aviso de nenhuma:
 - Depois de 05/11 não houve mudança: em 19/12/2026, 1.996.828 arquivos servidos pelo TSE foram comparados, por tamanho e CRC-32, com o manifesto daquela data, com 0 diferenças. Como o manifesto é posterior às trocas, essa conta não serve para examiná-las.
 
 **Prova:** [reconferência de dezembro](reconferencia-dezembro-2026.md), [pacote nacional](pacote-nacional-imgbu-logs-2026.md), [republicação do MA](ma-republicacao-2026.md), [acervo](acervo-bu-2026.md).
+
+## 11. Biometria que aceitou a digital errada no teste oficial (alta)
+
+- **Fato:** no teste de integridade, a urna liberou o voto com a digital de quem operava o teste, como se fosse a do eleitor, em SC, MA, DF e CE. O relatório do DF registra: "O sistema reconheceu a impressão digital do mesário como se fosse a do eleitor".
+- **O que não se sabe:** com que frequência isso ocorreu na eleição real. Não localizamos a taxa de erro do leitor.
+- **O que isso não significa:** não é prova de voto no lugar de outra pessoa na eleição. São casos do teste.
+- **Prova:** [relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto).
+
+## 12. Liberados sem digital que não assinaram o caderno (alta)
+
+- **Fato: o controle em papel também falhou onde foi examinado.** Em seções de Caruaru (PE), no 1º turno, o cartório informou liberados sem digital que não assinaram o caderno, em uma delas "a grande maioria dos 14". Os cartórios atribuem a erro dos mesários.
+- **Limite:** são poucas seções, escolhidas por já parecerem estranhas. A dimensão no país é desconhecida.
+- **O que isso não significa:** falta de assinatura não prova voto falso. Mostra que, ali, nem a biometria nem o papel confirmam quem votou.
+- **Prova:** [documentos oficiais](documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno).
+
+## 13. Sistemas adaptados na noite do 2º turno sem registro público (média)
+
+- **Fato:** o TSE declarou "adaptações nos sistemas e nas rotinas de apuração" na noite de 25/10, um dia depois da conferência pública. Não localizamos ata nem aviso do que mudou.
+- **O que isso não significa:** pode ter sido só pausa ou configuração. A soma refeita por este projeto é igual à oficial.
+- **Prova:** [documentos oficiais](documentos-oficiais-2026.md#2-sistemas-adaptados-na-noite-do-2º-turno-sem-registro-público-do-que-mudou).
 
 ## Item retirado da lista
 
@@ -203,6 +224,7 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 
 ## Correções de 21/12/2026
 
+- A lista passa de 10 para 13 falhas (22/12/2026), sem achado novo: as falhas 6 e 9 reuniam problemas diferentes, agora separados nas falhas 11, 12 e 13. As correções abaixo usam a numeração anterior.
 - O prazo passa a ser 07/01/2027. A versão anterior citava só 12/01/2027, data dos lacres.
 - Entram a posição do TSE relatada pela imprensa, os dois modelos de validação e a prova de que 90,7% dos certificados da AC URNA já existiam em 2022.
 - Os 892 números de série são descritos como lacunas de numeração.
