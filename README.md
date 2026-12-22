@@ -86,7 +86,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 - [Destaques](#destaques)
 - [Veredicto da auditoria 2026](#veredicto-da-auditoria-2026)
 - [Eleições 2026: Presidente, 1º e 2º turnos](#eleições-2026-presidente-1º-e-2º-turnos)
-- [Eleições 2022: cobertura completa](#eleições-2022-cobertura-completa)
+- [Eleições 2022: cobertura da auditoria](#eleições-2022-cobertura-da-auditoria)
 - [Arquitetura](#arquitetura)
 - [Pipeline](#pipeline)
 - [Metodologia](#metodologia)
@@ -398,10 +398,10 @@ A única fonte pública e independente de boletins de 2026 encontrada é a Total
 
 ---
 
-## Eleições 2022: cobertura completa
+## Eleições 2022: cobertura da auditoria
 
 <p align="center">
-  <img src="docs/assets/2022-cobertura.svg" alt="Infográfico da cobertura de 2022: 941.987 seções auditadas nos dois turnos, 27 UFs, 72.943.229 registros de votos e 499.294 ocorrências (38.984 de severidade alta, 134.479 média e 325.831 informativa); urnas dos modelos UE2009 a UE2020, com o UE2020 em 40,9% das seções" width="100%">
+  <img src="docs/assets/2022-cobertura.svg" alt="Infográfico da cobertura de 2022: 941.987 seções auditadas nos dois turnos, 27 UFs, sem o exterior; 72.943.229 registros de votos e 499.294 ocorrências (38.984 de severidade alta, 134.479 média e 325.831 informativa); urnas dos modelos UE2009 a UE2020, com o UE2020 em 40,9% das seções" width="100%">
 </p>
 
 | Métrica | Valor |

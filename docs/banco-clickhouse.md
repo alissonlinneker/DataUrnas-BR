@@ -130,17 +130,18 @@ resultados derivados do Mac (`~/dataurnas-mac/parquet-t2/`) não estão no banco
   (517.179 seções; votos de Presidente).
 - **`ref_resultado_municipio_2026_t1`**: resultado oficial do 1º turno por município.
 - **`ref_secoes_2022`** e **`ref_votos_2022`**: 2022, dois turnos (`turno` 1 ou 2),
-  seções com horários, modelo e reinícios; votos de Presidente por seção.
+  seções com horários, modelo e reinícios; votos de Presidente por seção. Duração e
+  reinícios ficam nulos quando o log da seção não foi lido.
 
 ## Views
 
 | View | Conteúdo |
 |---|---|
-| `v_bu_ultima` | última versão de BU de cada seção (recebimento mais recente; empate, a coletada por último), só as decodificadas |
+| `v_bu_ultima` | versão de BU que vale em cada seção: a do pacote que o TSE totalizou; sem ele, a de recebimento mais recente (empate, a coletada por último). Só as decodificadas |
 | `v_bu_versoes_por_secao` | quantas versões e pacotes cada seção teve, com o primeiro e o último recebimento |
-| `v_votos_t2_secao` | votos da última versão por seção: `votos_13`, `votos_22`, `brancos`, `nulos`, `total`, aptos, comparecimento, encerramento |
-| `v_votos_t1_secao` | o mesmo para o 1º turno (com `votos_outros`) |
-| `v_comparacao_t1_t2` | seção a seção: aptos, comparecimento e votos nos dois turnos, líder de cada turno e `virada` |
+| `v_votos_t2_secao` | votos da última versão por seção: `votos_13`, `votos_22`, `brancos`, `nulos`, `total`, aptos, comparecimento, encerramento. Inclui seção sem nenhum voto |
+| `v_votos_t1_secao` | o mesmo para o 1º turno (com `votos_outros`), só para seções com BU |
+| `v_comparacao_t1_t2` | seção a seção, só as que têm dados nos dois turnos: aptos, comparecimento e votos nos dois turnos, líder de cada turno e `virada` |
 | `v_totais_ultima` | versão mais recente dos totais de cada abrangência, pela hora de totalização. Não ordene por `idg`: ele não cresce com o tempo ([exemplo](jws-totalizacao-2026.md#payload-x-json)) |
 | `v_bu_municipio_x_oficial` | soma dos BUs por município x último total publicado, com as diferenças |
 | `v_contagem_uf` | seções com BU, versões e BUs com erro por UF |
@@ -281,7 +282,7 @@ Subir ou recriar o servidor (idempotente, preserva dados e senha):
 ssh <servidor> 'bash -s' < scripts/ch/subir_clickhouse.sh
 ```
 
-Aplicar o esquema e recarregar as referências:
+Aplicar o esquema e recarregar as referências, nesta ordem. Na ordem inversa, a tabela de 2022 fica vazia:
 
 ```sh
 ssh <servidor> '~/dataurnas-ch/app/scripts/ch/ch.sh' < scripts/ch/schema.sql
@@ -375,7 +376,7 @@ Parquet com pyarrow (mesmas seções, por UF):
   não foi usado porque a sessão do usuário não tem `linger` habilitado.
 - Até a fusão de partes, as tabelas podem ter linhas repetidas; consultas exatas
   precisam de `FINAL` ou das views.
-- `v_bu_ultima` escolhe a versão pelo recebimento no TSE. Seção com pacote
+- `v_bu_ultima` prefere o pacote totalizado e, sem ele, o recebimento mais recente no TSE. Seção com pacote
   substituto (`busa`) e original pode exigir análise caso a caso
   (`v_bu_versoes_por_secao`).
 - `v_votos_t2_secao` e `v_bu_municipio_x_oficial` olham só os candidatos 13 e 22
