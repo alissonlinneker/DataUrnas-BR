@@ -39,6 +39,10 @@ from dataurnas.dashboard.reference import (
 
 TTL_COLETA = 300
 
+# Certificate authority of the UE2013 and UE2015 machines, expired on 18/07/2026 (docs/ac-urna-vencida-2026.md)
+EMISSOR_VENCIDO = "CN=AC URNA"
+LINK_AC_URNA = f"[AC URNA vencida]({REPO_URL}/blob/main/docs/ac-urna-vencida-2026.md)"
+
 EXPLICACAO = (
     "Ao encerrar a votação, cada urna grava o Boletim de Urna (BU), o Registro Digital do Voto (RDV) e o "
     "log, e gera um arquivo de assinatura (`.vsc`) que contém o resumo **SHA-512** desses três arquivos "
@@ -50,6 +54,8 @@ DETALHES = """
 - **Hash confere:** o arquivo publicado tem exatamente o conteúdo que a urna resumiu e assinou.
 - **Assinatura válida:** o arquivo `.vsc` (com os hashes dentro) foi assinado pela chave correspondente ao
   certificado que o acompanha e não foi alterado depois.
+- **Validade do certificado:** "Válida" quer dizer que a assinatura confere. Não quer dizer que a autoridade
+  que emitiu o certificado da urna estava dentro do prazo: a AC URNA venceu em 18/07/2026, antes da eleição.
 - **O que isso não mostra:** que o software da urna é íntegro, que o certificado pertence a uma urna
   específica do TSE além do que os campos dele declaram, nem que os votos registrados correspondem à
   intenção dos eleitores. Mostra apenas a correspondência entre o que foi publicado e o que a urna assinou.
@@ -100,10 +106,16 @@ def _csv(sig: tuple, uf: str, cd_mun: str | None, zona: str | None, divergentes:
 # ----------------------------------------------------------------------
 def render() -> None:
     sig = ig.files_signature()
-    header("Integridade dos arquivos (2026)",
+    header("Integridade dos arquivos (2026, 1º turno)",
            "Hashes SHA-512 e assinatura digital de cada urna, conferidos a partir dos arquivos publicados",
            eyebrow="Eleições 2026")
     st.markdown(EXPLICACAO)
+    st.caption(
+        "Esta página cobre o 1º turno. No 2º turno, as 5.487.289 assinaturas verificadas são válidas "
+        f"([certificados do 2º turno]({REPO_URL}/blob/main/docs/certificados-2turno-2026.md)). Em 22/12/2026, os "
+        "1.996.828 boletins e arquivos de assinatura dos dois turnos foram baixados de novo e têm o mesmo SHA-512 "
+        f"([reconferência]({REPO_URL}/blob/main/docs/reconferencia-dezembro-2026.md))."
+    )
     with st.expander("O que a conferência mostra e o que não mostra"):
         st.markdown(DETALHES)
 
@@ -125,6 +137,7 @@ def render() -> None:
         _cobertura(t, dados, resumo)
     with safe_section("os indicadores de integridade"):
         _kpis(t)
+        _aviso_emissor_vencido(dados.secoes)
     with safe_section("a leitura por grupo"):
         secao_grupos(sig, t)
     with safe_section("o resumo por UF"):
@@ -181,6 +194,16 @@ def _kpis(t: dict) -> None:
     ])
 
 
+def _aviso_emissor_vencido(secoes: pd.DataFrame) -> None:
+    """Sections whose machine certificate was issued by the expired authority."""
+    if "cert_issuer" not in secoes.columns:
+        return
+    n = int(secoes["cert_issuer"].astype("string").str.contains(EMISSOR_VENCIDO, regex=False, na=False).sum())
+    if n:
+        st.warning(f"Em {fmt_int(n)} seções deste turno a assinatura confere, mas a autoridade que emitiu o "
+                   f"certificado da urna (AC URNA) venceu em 18/07/2026. Detalhes em {LINK_AC_URNA}.")
+
+
 def secao_grupos(sig: tuple, t: dict, detalhe: bool = True) -> None:
     """Resumo em três grupos de leitura (integridade dos arquivos e auditoria por seção de 2026)."""
     st.markdown("### O que as ocorrências podem dizer sobre manipulação")
@@ -191,8 +214,8 @@ def secao_grupos(sig: tuple, t: dict, detalhe: bool = True) -> None:
         "assinado que não conferem com a coleta de boletins, arquivos assinados que o TSE não publicou e "
         "inconsistências como A03. Grupo 3: registros "
         "de operação (reinícios, horários, biometria) e indicadores estatísticos da auditoria por seção. "
-        "Hashes divergentes contam arquivos; assinaturas e votos contam seções; códigos contam ocorrências. "
-        "Números parciais enquanto a coleta roda."
+        "Hashes divergentes contam arquivos; assinaturas e votos contam seções; códigos contam ocorrências."
+        + (" Números parciais enquanto a coleta roda." if t["cobertura_pct"] < 100 else "")
     )
     if n := cont.get("arquivo_ausente_localizado", 0):
         st.caption(
@@ -371,6 +394,9 @@ def _detalhe_secao(sig: tuple, linha: pd.Series, municipio: str) -> None:
     ])
     if status != "ok":
         st.info("Seção sem arquivos próprios para conferir (agregada a outra, não instalada ou sem publicação).")
+    if EMISSOR_VENCIDO in (_txt(linha.get("cert_issuer")) or ""):
+        st.warning("A autoridade que emitiu o certificado desta urna (AC URNA) venceu em 18/07/2026. A assinatura "
+                   f"confere; a autoridade estava fora do prazo no dia da eleição. Detalhes em {LINK_AC_URNA}.")
 
     arquivos = _com_catalogo(uf, lambda: _arquivos_secao(sig, uf, mun, zona, secao))
     if arquivos is not None and arquivos.empty:
