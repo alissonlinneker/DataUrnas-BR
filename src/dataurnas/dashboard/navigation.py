@@ -35,6 +35,21 @@ from dataurnas.dashboard.pages import (
 from dataurnas.dashboard.state import clear_caches, get_store
 
 
+# 2022 pages whose vote shares are added over the rounds selected in the sidebar
+PAGINAS_COM_VOTOS_SOMADOS = {
+    votacao.tab_nulos_brancos,
+    votacao.tab_distribuicao_candidato,
+    reboots.tab_reboots_impact,
+    biometria.tab_biometria_timing,
+    timing.tab_timing,
+    modelos.tab_modelos,
+    reserva.tab_reserva,
+    reserva.tab_substituicoes_erros,
+    geografia.tab_mapa,
+    geografia.tab_geographic,
+}
+
+
 def pagina_2022(render_fn: Callable, nome: str) -> Callable[[], None]:
     """Envolve uma análise de 2022: banco, filtros, cabeçalho, KPIs e isolamento de erros."""
 
@@ -64,6 +79,9 @@ def pagina_2022(render_fn: Callable, nome: str) -> Callable[[], None]:
         )
         if not render_kpis(store, filtros):
             return
+        if filtros.turno is None and render_fn in PAGINAS_COM_VOTOS_SOMADOS:
+            st.info("Os números de voto desta página somam os dois turnos, o que não é resultado de nenhuma "
+                    "eleição. Escolha um turno na barra lateral.")
         with safe_section(nome.lower()):
             render_fn(store, filtros)
 

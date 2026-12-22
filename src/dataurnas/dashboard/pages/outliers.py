@@ -7,7 +7,7 @@ from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.charts import show_chart
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.formatting import fmt_int
-from dataurnas.dashboard.components.tables import show_df
+from dataurnas.dashboard.components.tables import METRICAS_LABEL, show_df
 from dataurnas.dashboard.components.ui import nota_grupo_analise
 
 
@@ -88,7 +88,7 @@ def extend_tab_outliers(store, f):
             resumo = state_outliers_df.groupby(["uf", "metrica"]).size().unstack(fill_value=0)
             if not resumo.empty:
                 st.markdown("**Resumo por UF e Métrica**")
-                show_df(resumo, width="stretch")
+                show_df(resumo.rename(columns=METRICAS_LABEL), width="stretch")
 
             limited = state_outliers_df.head(200)
             fig = px.scatter(

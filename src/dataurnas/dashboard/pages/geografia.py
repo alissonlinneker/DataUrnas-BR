@@ -9,6 +9,7 @@ from dataurnas.dashboard.components.charts import C_BLUE, C_ORANGE, C_VERMILLION
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.geo import FONTE_GEOJSON, brazil_geojson
 from dataurnas.dashboard.components.tables import show_df
+from dataurnas.dashboard.reference import NOTA_CORRELACAO, NOTA_TAXA_LOG
 
 
 def tab_geographic(store, f):
@@ -79,10 +80,7 @@ def tab_geographic(store, f):
 
             show_df(corr_df, width="stretch", hide_index=True)
 
-            st.caption(
-                "Se a densidade de issues não apresentar correlação com o resultado eleitoral, "
-                "isso indica que as issues são de natureza operacional e não direcionadas."
-            )
+            st.caption(NOTA_CORRELACAO)
         else:
             st.info("Sem dados para correlação.")
     except Exception as e:
@@ -188,7 +186,7 @@ def tab_mapa(store, f):
     display_df["uf"] = display_df["uf"].str.upper()
     display_cols = [
         "uf", "secoes", "pct_reboots", "pct_issues", "pct_abstencao",
-        "media_biometria", "density_issues",
+        "media_biometria", "density_issues", "z_density",
     ]
     if "pct_lula" in display_df.columns:
         display_cols.extend(["pct_lula", "pct_bolso"])
@@ -202,6 +200,7 @@ def tab_mapa(store, f):
     )
 
     st.caption(
-        "z_density: z-score da densidade de issues. "
-        "Valores > 2 indicam estados com concentração atípica de issues."
+        "Z-score da densidade: distância da UF para a média de ocorrências por seção, em desvios padrão. "
+        "Valores > 2 indicam estados com concentração atípica de ocorrências. "
+        "Lula (%) e Bolsonaro (%) são sobre os votos válidos. " + NOTA_TAXA_LOG
     )

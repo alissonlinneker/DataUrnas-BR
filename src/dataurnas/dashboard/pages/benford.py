@@ -9,6 +9,7 @@ from dataurnas.dashboard.components.charts import C_BLUE, C_VERMILLION, show_cha
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.tables import show_df
 from dataurnas.dashboard.components.ui import nota_grupo_analise
+from dataurnas.dashboard.reference import CARGOS_SEM_NOME_NA_BASE, candidato_label
 
 
 def tab_benford_v2(store, f):
@@ -63,7 +64,7 @@ def tab_benford_v2(store, f):
                     marker_color=C_VERMILLION,
                 ))
                 fig.update_layout(
-                    title=f"Candidato {cand}: 1º Dígito",
+                    title=f"{candidato_label(cand)}: 1º Dígito",
                     xaxis_title="Primeiro Dígito",
                     yaxis_title="Frequência (%)",
                     barmode="group",
@@ -157,7 +158,7 @@ def tab_benford_v2(store, f):
                     marker_color=C_VERMILLION,
                 ))
                 fig.update_layout(
-                    title=f"Candidato {cand}: 2º Dígito",
+                    title=f"{candidato_label(cand)}: 2º Dígito",
                     xaxis_title="Segundo Dígito",
                     yaxis_title="Frequência (%)",
                     barmode="group",
@@ -238,8 +239,8 @@ def tab_benford_v2(store, f):
             if not altos_v.empty:
                 st.info(
                     f"{len(altos_v)} cargo(s) com Cramér's V >= 0,10: "
-                    f"{', '.join(altos_v['cargo'].tolist())}. "
-                    "Investigação adicional pode ser útil."
+                    f"{', '.join(altos_v['cargo'].replace(CARGOS_SEM_NOME_NA_BASE))}. "
+                    "É o esperado em votos por seção e não indica fraude."
                 )
         else:
             st.info("Sem dados suficientes para análise por cargo.")
