@@ -19,6 +19,8 @@ import time
 import logging
 from pathlib import Path
 
+import duckdb
+
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from dataurnas.database.duckdb_store import DuckDBStore, DEFAULT_DB_PATH
@@ -66,6 +68,9 @@ def main():
     backup = proximo_backup(BACKUP)
     if DEFAULT_DB_PATH.exists():
         logger.info("Fazendo backup: %s -> %s", DEFAULT_DB_PATH.name, backup.name)
+        # The last writes may still be in the .wal file, which is not copied
+        with duckdb.connect(str(DEFAULT_DB_PATH)) as con:
+            con.execute("CHECKPOINT")
         shutil.copy2(str(DEFAULT_DB_PATH), str(backup))
         size_gb = backup.stat().st_size / 1e9
         logger.info("Backup criado com sucesso (%.2f GB)", size_gb)
@@ -98,6 +103,7 @@ def main():
     # Snapshot para dashboard
     logger.info("Criando snapshot para dashboard...")
     tmp_snapshot = SNAPSHOT.with_suffix(".duckdb.tmp")
+    store._conn.execute("CHECKPOINT")  # only the .duckdb file is copied, without the .wal
     shutil.copy2(str(DEFAULT_DB_PATH), str(tmp_snapshot))
     os.replace(tmp_snapshot, SNAPSHOT)
     wal = SNAPSHOT.with_suffix(".duckdb.wal")

@@ -188,6 +188,11 @@ def secao_certificados(pasta: Path) -> list[str]:
     return L
 
 
+def tudo_confere(secoes: pd.DataFrame) -> bool:
+    """Whether all these sections have a valid signature and no SHA-512 mismatch."""
+    return bool((secoes["n_hash_diverge"].eq(0) & secoes["assinatura_valida"].eq(True)).all())
+
+
 def gerar(pasta: Path) -> str:
     r = json.loads((pasta / "resumo.json").read_text(encoding="utf-8"))
     secoes = pd.read_parquet(pasta / "secoes.parquet")
@@ -216,8 +221,11 @@ def gerar(pasta: Path) -> str:
     n_secoes_aus = len({d["secao_id"] for d in divs if d.get("categoria") == "arquivo_ausente_tse"})
     L += ["## Resultado", ""]
     L.append(f"- **{fi(t['hash_diverge'])} SHA-512 divergentes** em {fi(t['hash_confere'] + t['hash_diverge'])} "
-             "comparados (BU, RDV, log e imagem do BU de cada seção, ou o BU do sistema de apuração): todo arquivo publicado tem o conteúdo "
-             "que a urna resumiu e assinou.")
+             "comparados (BU, RDV, log e imagem do BU de cada seção, ou o BU do sistema de apuração): "
+             + ("nem todo arquivo publicado tem o conteúdo que a urna resumiu e assinou; "
+                "ver [Divergências](#divergências)."
+                if t["hash_diverge"] or cat.get("hash_assinado_ausente") else
+                "todo arquivo publicado tem o conteúdo que a urna resumiu e assinou."))
     L.append(f"- **{fi(t['assinatura_invalida'])} assinaturas inválidas**: {fi(t['assinatura_valida'])} "
              f"assinaturas de urna válidas ({alg_txt}); {fi(t['assinaturas_arquivos_validas'])} assinaturas "
              f"por arquivo válidas e {fi(t['assinaturas_arquivos_invalidas'])} inválidas.")
@@ -229,8 +237,12 @@ def gerar(pasta: Path) -> str:
              "(#arquivos-assinados-e-ausentes-do-pacote-do-tse).")
     L.append(f"- **Divergências graves** (hash divergente, assinatura inválida ou arquivo sem hash assinado): "
              f"{fi(graves)}.")
-    L.append(f"- **{fi(r.get('n_ocorrencias_publicacao'))} ocorrências de publicação**, todas seções presentes "
-             "no pacote e ausentes do banco de 2022: ver [Ocorrências de publicação](#ocorrências-de-publicação).")
+    oc_cat = r.get("ocorrencias_por_categoria") or {}
+    outras_oc = any(v for k, v in oc_cat.items() if k != "secao_fora_do_banco")
+    L.append(f"- **{fi(r.get('n_ocorrencias_publicacao'))} ocorrências de publicação**"
+             + (" (" + "; ".join(f"{ROTULO_OCORRENCIA.get(k, k)}: {fi(v)}" for k, v in oc_cat.items() if v) + ")"
+                if outras_oc else ", todas seções presentes no pacote e ausentes do banco de 2022")
+             + ": ver [Ocorrências de publicação](#ocorrências-de-publicação).")
     L.append("")
 
     # Fonte e método
@@ -304,6 +316,7 @@ def gerar(pasta: Path) -> str:
     # Por UF
     L += ["## Por UF", ""]
     div_uf = Counter((d["turno"], d["uf"]) for d in divs)
+    aus_uf = Counter((d["turno"], d["uf"]) for d in divs if d.get("categoria") == "arquivo_ausente_tse")
     for tr in TURNOS:
         n = int(tr[0])
         L += [f"### {n}º turno", ""]
@@ -311,11 +324,11 @@ def gerar(pasta: Path) -> str:
         for uf, v in sorted(r["por_turno"][tr]["por_uf"].items()):
             linhas.append([uf_rotulo(uf), fi(v["secoes"]), fi(v["fora_do_banco"]), fi(v["arquivos"]),
                            fi(v["hash_confere"]), fi(v["hash_diverge"]), fi(v["assinatura_valida"]),
-                           fi(v["assinatura_invalida"]), fi(div_uf.get((n, uf), 0))])
+                           fi(v["assinatura_invalida"]), fi(aus_uf.get((n, uf), 0))])
         a = tot_turno[tr]
         linhas.append(["**Total**", fi(a["secoes"]), fi(a["fora_do_banco"]), fi(a["arquivos"]),
                        fi(a["hash_confere"]), fi(a["hash_diverge"]), fi(a["assinatura_valida"]),
-                       fi(a["assinatura_invalida"]), fi(sum(c for (tt, _u), c in div_uf.items() if tt == n))])
+                       fi(a["assinatura_invalida"]), fi(sum(c for (tt, _u), c in aus_uf.items() if tt == n))])
         L += tabela(["UF", "Seções", "Fora do banco", "Arquivos", "SHA-512 iguais", "SHA-512 divergentes",
                      "Assinaturas válidas", "Assinaturas inválidas", "Arquivos ausentes do pacote"], linhas)
         L.append("")
@@ -335,11 +348,16 @@ def gerar(pasta: Path) -> str:
     # Lista para o TSE
     aus = sorted((d for d in divs if d.get("categoria") == "arquivo_ausente_tse"),
                  key=lambda d: (d["turno"], d["uf"], d["cd_mun"], d["zona"], d["secao"], d["arquivo"]))
+    ids_aus = {d["secao_id"] for d in aus}
+    # Counted section by section: a section missing from the table is not a verified signature
+    assinaturas_ok = int(secoes[secoes["secao_id"].isin(ids_aus)]["assinatura_valida"].eq(True).sum())
     L += ["## Arquivos assinados e ausentes do pacote do TSE", ""]
     L.append(f"Cada linha é um arquivo que a urna listou e assinou no `.vscmr` (com o SHA-512 abaixo) e que "
              f"não está no zip de dados abertos do TSE da UF e do turno. São {fi(len(aus))} arquivos em "
-             f"{fi(len({d['secao_id'] for d in aus}))} seções. O arquivo de assinatura dessas seções foi "
-             "verificado e é válido; o que falta é o próprio arquivo, então não há como conferir o conteúdo. "
+             f"{fi(len(ids_aus))} seções. O arquivo de assinatura "
+             + ("dessas seções foi verificado e é válido" if assinaturas_ok == len(ids_aus) else
+                f"foi verificado e é válido em {fi(assinaturas_ok)} dessas seções")
+             + "; o que falta é o próprio arquivo, então não há como conferir o conteúdo. "
              "Esta tabela é a base do pedido de esclarecimento ao TSE: publicação dos arquivos ou explicação "
              "da ausência. A coluna SHA-512 mostra os 16 primeiros caracteres; o valor completo está em "
              "`data/parquet/2022/integridade/divergencias.jsonl` (campo `sha512_assinado`).")
@@ -351,7 +369,6 @@ def gerar(pasta: Path) -> str:
     L.append("")
 
     # Ocorrências
-    oc_cat = r.get("ocorrencias_por_categoria") or {}
     L += ["## Ocorrências de publicação", ""]
     L += tabela(["Categoria", "Descrição", "Ocorrências"],
                 [[f"`{k}`", ROTULO_OCORRENCIA.get(k, k), fi(v)] for k, v in oc_cat.items()], "llr")
@@ -359,11 +376,15 @@ def gerar(pasta: Path) -> str:
     n_zz = int((fora["uf"] == "zz").sum())
     L += ["", f"Há {fi(len(fora))} seções no pacote e fora do banco de 2022: {fi(n_zz)} do exterior (o banco "
           f"de 2022 não traz o exterior; não são registradas como ocorrência) e {fi(len(fora) - n_zz)} no "
-          "Brasil, listadas abaixo. Todas foram verificadas normalmente (hash e assinatura); só não há votos "
-          "da base para comparar.", ""]
+          "Brasil, listadas abaixo. "
+          + ("Todas foram verificadas normalmente (hash e assinatura); só não há votos da base para comparar."
+             if tudo_confere(fora) else
+             "Não há votos da base para comparar, e nem todas conferem no hash e na assinatura: ver "
+             "[Divergências](#divergências)."), ""]
     L += tabela(["Turno", "UF", "Município", "Zona", "Seção"],
                 [[f"{o['turno']}º", uf_rotulo(o["uf"]), o["cd_mun"], o["zona"], o["secao"]]
-                 for o in sorted(ocors, key=lambda o: (o["turno"], o["uf"], o["cd_mun"], o["zona"], o["secao"]))],
+                 for o in sorted((o for o in ocors if o.get("categoria") == "secao_fora_do_banco"),
+                                 key=lambda o: (o["turno"], o["uf"], o["cd_mun"], o["zona"], o["secao"]))],
                 "lllll")
     L.append("")
 
@@ -378,14 +399,22 @@ def gerar(pasta: Path) -> str:
              f"banco; as outras {fi(len(no_banco_sem_votos))} estão no banco, mas a base Parquet "
              "(`votos_t*.parquet`) não traz votos de Presidente para elas (traz os demais cargos): "
              + "; ".join(f"{tt}º turno {uf_rotulo(u)}: {fi(c)}" for (tt, u), c in sorted(sv.items()))
-             + ". É uma lacuna da base do projeto, não do arquivo da urna; o hash e a assinatura dessas "
-             "seções conferem.")
+             + ". É uma lacuna da base do projeto, não do arquivo da urna; "
+             + ("o hash e a assinatura dessas seções conferem." if tudo_confere(no_banco_sem_votos) else
+                "nem todas conferem no hash e na assinatura: ver [Divergências](#divergências)."))
+    # ``motivo`` also records unreadable files, invalid signatures and different votes
+    so_cn = motivos["motivo"].str.startswith("CN do certificado") & motivos["assinatura_valida"].eq(True)
+    motivos, outros = motivos[so_cn], motivos[~so_cn]
     if len(motivos):
         L.append(f"- **Certificado com CN diferente do usuário registrado ({fi(len(motivos))} seções):** "
                  "a assinatura é válida; o nome comum do certificado difere do identificador de usuário "
                  "gravado no arquivo de assinatura. Seções: "
                  + "; ".join(f"`{m.secao_id}` ({m.modelo_urna}: {m.motivo})" for m in motivos.itertuples())
                  + ".")
+    if len(outros):
+        L.append(f"- **Outras seções com motivo registrado ({fi(len(outros))}):** "
+                 + "; ".join(f"`{m.secao_id}` ({m.motivo})" for m in outros.head(50).itertuples())
+                 + ("; e outras" if len(outros) > 50 else "") + ".")
     L.append("- **Assinatura de software (CEPESC):** algoritmo de governo não publicado; não verificada.")
     if (pasta / "certificados_amostra.json").exists():
         L.append("- **Cadeia de certificados:** conferida numa amostra de 5% (ver [Cadeia de certificados]"

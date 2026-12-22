@@ -96,6 +96,7 @@ class RealtimeBuilder:
         self._compiled = 0
         self._errors = 0
         self._done = False
+        self._terminou = False  # True only when the compile thread reached the end of the queue
         self._lock = threading.Lock()
         self._last_snapshot = 0
 
@@ -158,7 +159,10 @@ class RealtimeBuilder:
                 except Exception as e:
                     self._errors += len(rows)
                     logger.warning("Builder: lote descartado (%d seções): %s", len(rows), e)
-                self._store._conn.execute("CHECKPOINT")
+                try:
+                    self._store._conn.execute("CHECKPOINT")
+                except Exception as e:  # the batch is safe in the .wal; the next CHECKPOINT tries again
+                    logger.warning("Builder: CHECKPOINT falhou, nova tentativa no próximo lote: %s", e)
 
             logger.info(
                 "Builder: +%d batch, total %d compiladas (%d erros), fila: %d",
@@ -170,6 +174,7 @@ class RealtimeBuilder:
                 with self._lock:
                     create_snapshot(self._store)
                 self._last_snapshot = self._compiled
+        self._terminou = True
 
     def compile_remaining_from_disk(self):
         """Compila BUs que existem no disco mas não estão no banco."""
@@ -209,6 +214,9 @@ class RealtimeBuilder:
             "Builder final: +%d compilados, %d erros. Total DB: %d (1T: %d, 2T: %d)",
             self._compiled, self._errors, count, t1, t2,
         )
+        if not self._terminou:
+            raise RuntimeError("a thread de compilação parou antes do fim: há seções baixadas fora do "
+                               "banco; rode o script de novo para compilá-las")
 
     @property
     def stats(self):

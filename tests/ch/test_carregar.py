@@ -9,6 +9,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import signal
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -113,6 +115,7 @@ def test_conversoes_de_data_e_abrangencia():
     assert (u.hour, u.minute, u.tzinfo) == (17, 5, timezone.utc)
     assert M.dt_urna("lixo") is None
     assert M.dt_coleta("2026-10-26T00:25:38+0000").tzinfo is not None
+    assert M.dt_coleta(5) is None and M.dt_coleta("lixo") is None
     assert M.nivel_abr("br") == ("br", "", "")
     assert M.nivel_abr("SP") == ("uf", "sp", "")
     assert M.nivel_abr("sp71072") == ("municipio", "sp", "71072")
@@ -307,6 +310,21 @@ def test_linha_ilegivel_e_acusada_em_todo_ciclo_ate_ser_corrigida(tmp_path):
     assert r["pendentes"] == 0
 
 
+@pytest.mark.parametrize("ruim", [
+    "null", "[1]", '{"abr": "ac", "cand": {"13": "1.234"}}', '{"abr": "ac", "cand": [13]}',
+    '{"abr": "ac", "cand": {"13": [1]}}',
+])
+def test_linha_malformada_nos_totais_nao_interrompe_o_ciclo(tmp_path, ruim):
+    a = _coleta(tmp_path / "a")
+    p = a / "totais" / "indice.jsonl"
+    p.write_text(ruim + "\n" + p.read_text())
+    banco = BancoFalso()
+    r = M.ciclo(banco, {"a": a}, workers=1, eleicao=ELEICAO_FIXTURE)
+    # The good line and the BU parts are loaded; the bad line is reported, never stored as zero votes
+    assert [x["cand"] for x in banco.tabelas["totais_versoes"]] == [{"13": 2, "22": 1}]
+    assert r["partes_ok"] == 1 and r["jsonl_ilegiveis"] == 1 and M.codigo_saida(r) == 1
+
+
 def test_senha_do_banco_nunca_vai_na_linha_de_comando():
     for p in (RAIZ / "scripts" / "ch").iterdir():
         if p.suffix in (".sh", ".sql"):
@@ -326,3 +344,31 @@ def test_parte_corrompida_vira_erro_e_e_tentada_de_novo(tmp_path):
     assert r["partes_erro"] == 1
     assert banco.registro()[str(p)].status == "erro"
     assert M.pendentes(M.listar_fontes({"c": base}), banco.registro())
+
+
+@pytest.mark.skipif(not Path("/proc/self/cmdline").exists(), reason="script do servidor, só Linux")
+def test_iniciar_carregador_ignora_pid_reaproveitado(tmp_path):
+    py = tmp_path / "venv" / "bin" / "python"
+    py.parent.mkdir(parents=True)
+    py.write_text("#!/bin/sh\nsleep 60\n")
+    py.chmod(0o755)
+    pidf = tmp_path / "carregador.pid"
+
+    def iniciar():
+        return subprocess.run(["bash", str(RAIZ / "scripts" / "ch" / "iniciar_carregador.sh")],
+                              env={**os.environ, "DATAURNAS_CH_BASE": str(tmp_path)},
+                              capture_output=True, text=True, check=True, timeout=30).stdout
+
+    outro = subprocess.Popen(["sleep", "60"])  # unrelated process that got the old PID
+    pid = None
+    try:
+        pidf.write_text(f"{outro.pid}\n")
+        assert "carregador iniciado" in iniciar()
+        pid = int(pidf.read_text())
+        assert pid != outro.pid
+        assert "já rodando" in iniciar() and int(pidf.read_text()) == pid
+    finally:
+        outro.kill()
+        outro.wait()
+        if pid:
+            os.killpg(pid, signal.SIGKILL)  # setsid made the loader the leader of its group
