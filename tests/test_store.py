@@ -1,4 +1,8 @@
+import importlib.util
+from pathlib import Path
+
 import pytest
+from conftest import default_log_lines, make_log_7z
 
 from dataurnas.analyzer.batch import BatchAnalyzer
 from dataurnas.database.duckdb_store import DuckDBStore
@@ -45,6 +49,8 @@ def test_reprocessar_e_idempotente(store, raw_tree):
 
 
 def test_incremental_pula_existentes(store, raw_tree, monkeypatch):
+    sp = raw_tree / "sp" / "71072" / "0001" / "0001"  # the only section without a log
+    make_log_7z(sp / "o00406-7107200010001.logjez", default_log_lines())
     store.build_from_raw(raw_dir=raw_tree)
     chamadas = []
     original = BatchAnalyzer.analyze_section
@@ -56,6 +62,63 @@ def test_incremental_pula_existentes(store, raw_tree, monkeypatch):
     monkeypatch.setattr(BatchAnalyzer, "analyze_section", espiao)
     assert store.build_incremental(raw_dir=raw_tree) == 3
     assert chamadas == []  # nada reparseado
+
+
+def test_build_sem_bu_preserva_o_banco(store, raw_tree, tmp_path):
+    store.build_from_raw(raw_dir=raw_tree)
+    vazio = tmp_path / "vazio"
+    vazio.mkdir()
+    with pytest.raises(ValueError, match="nenhum arquivo BU"):
+        store.build_from_raw(raw_dir=vazio)
+    assert _counts(store)["secoes"] == 3
+
+
+def test_build_interrompido_preserva_o_banco(store, raw_tree, monkeypatch):
+    store.build_from_raw(raw_dir=raw_tree)
+
+    def interrompe(self, *a, **kw):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(DuckDBStore, "build_from_bu_files", interrompe)
+    with pytest.raises(KeyboardInterrupt):
+        store.build_from_raw(raw_dir=raw_tree)
+    assert _counts(store)["secoes"] == 3
+    assert [p.name for p in store._db_path.parent.glob("*.rebuild*")] == []
+
+
+def test_build_recusa_2026(store, raw_tree):
+    sec = raw_tree / "sp" / "71072" / "0001" / "0001"
+    (sec / "o03220sp7107200010001-bu.dat").write_bytes(b"x")
+    for build in (store.build_from_raw, store.build_incremental):
+        with pytest.raises(ValueError, match="2026"):
+            build(raw_dir=raw_tree)
+
+
+def test_incremental_refaz_secao_incompleta(store, raw_tree):
+    """A damaged BU or log must not freeze the section after it is repaired."""
+    am = raw_tree / "am" / "02291" / "0005" / "0010"
+    log = am / "o00406-0229100050010.logjez"
+    bu = am / "o00407-0229100050010.bu"
+    bons = log.read_bytes(), bu.read_bytes()
+    log.write_bytes(b"lixo")
+    bu.write_bytes(b"lixo")
+    store.build_from_raw(raw_dir=raw_tree)
+    log.write_bytes(bons[0])
+    bu.write_bytes(bons[1])
+    store.build_incremental(raw_dir=raw_tree)
+    linhas = store.query("SELECT comparecimento, votos_log FROM secoes WHERE uf = 'am'")
+    assert linhas == [{"comparecimento": 235, "votos_log": 235}] * 2
+
+
+def test_rebuild_db_nunca_sobrescreve_backup(tmp_path):
+    path = Path(__file__).parent.parent / "scripts" / "rebuild_db.py"
+    spec = importlib.util.spec_from_file_location("rebuild_db", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    base = tmp_path / "b.duckdb"
+    assert mod.proximo_backup(base) == base
+    base.write_bytes(b"bom")
+    assert mod.proximo_backup(base) == tmp_path / "b-2.duckdb"
 
 
 def test_lote_com_erro_e_desfeito(store, raw_tree):

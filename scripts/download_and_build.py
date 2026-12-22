@@ -100,8 +100,9 @@ class RealtimeBuilder:
         self._last_snapshot = 0
 
         # Carregar IDs existentes
-        rows = self._store._conn.execute("SELECT id FROM secoes").fetchall()
-        self._existing = {r[0] for r in rows}
+        # (sections stored without a readable BU or log are compiled again)
+        self._secoes_anteriores = len(self._store.existing_ids())
+        self._existing = self._store.ids_completos()
         logger.info("Builder: %d seções já compiladas no DB", len(self._existing))
 
         # Criar snapshot inicial
@@ -192,7 +193,7 @@ class RealtimeBuilder:
         with self._lock:
             self._store.registrar_verificacao_hashes(
                 self._analyzer.verify_hashes, incremental=True,
-                secoes_anteriores=len(self._existing),
+                secoes_anteriores=self._secoes_anteriores,
             )
             create_snapshot(self._store)
 
