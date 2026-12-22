@@ -51,6 +51,13 @@ A amostra é fixa: depois de criado, `amostra.parquet` é reaproveitado. O downl
 4. **Os extremos são de urna, não de voto.** Das 140 seções em que a parcela habilitada por ano de nascimento mudou 30 pontos ou mais entre os turnos, 116 usaram urna **UE2013** e 21 a UE2015. A UE2013 é 2,2% das seções pareadas e responde por 130 das 153 seções do 1º turno em que a maioria dos cadastrados foi habilitada por ano de nascimento (119 por 10 mil urnas desse modelo, contra 0,05 por 10 mil nas UE2020 e UE2022). Nessas seções o log mostra 1,62 falha de reconhecimento por eleitor, quase o triplo da amostra aleatória. O padrão é compatível com leitor de digitais que não reconhece, e não com mudança do eleitorado.
 5. **Sem relação com o voto, com as seções tardias ou com as 968 seções atípicas de viradas.** A correlação entre a variação da parcela habilitada por ano de nascimento e a variação da fatia do 13 é -0,0085 no país e -0,0009 dentro de cada município (p = 0,51). As 968 seções atípicas têm 13 seções com variação de 10 pontos ou mais; o esperado só pelo tamanho delas é 13,6. As 7.581 seções tardias têm 13, contra 9,6 esperadas.
 
+**Atualização de 19/12/2026: dois limites do controle biométrico.** Eles não mudam as contagens acima, mas mudam o que se pode concluir delas.
+
+- **Quem autorizou nem sempre é identificado.** Na liberação manual, a urna pede a digital do mesário. Se a digital não é de mesário registrado, o voto é liberado mesmo assim. Numa amostra de 500 seções por turno, isso ocorreu em 35,9% das liberações manuais do 1º turno e em 31,8% das do 2º.
+- **A digital errada pode ser aceita.** No teste de integridade, em SC, MA, DF e CE, a urna liberou o voto com a digital de quem operava o teste, como se fosse a do eleitor ([relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto)). Não se sabe com que frequência isso ocorre na eleição real.
+
+Nenhum dos dois pontos é prova de voto falso. A avaliação está em [falhas de controle](falhas-de-controle-2026.md#6-biometria-que-aceita-digital-errada-e-liberação-sem-responsável-alta).
+
 ## 1. Os campos de biometria do BU
 
 O BU de 2026 segue a spec v2 (`spec/v2/bu.asn1`). Dentro de `EntidadeResultadoUrna` há o campo opcional `detalhamentoComparecimento`, do tipo:
@@ -68,7 +75,7 @@ DetalhamentoComparecimento ::= SEQUENCE {
 |---|---|---|---|
 | `comp_sem_biometria` | `qtdEleitoresCompareceramSemBiometria` | eleitores que votaram e **não tinham digital no cadastro** da Justiça Eleitoral; a urna não pede digital a eles | não é "liberado sem biometria por falha"; é falta de cadastro biométrico, uma característica do eleitorado da seção |
 | `habilitados_biometria` | `qtdEleitoresHabilitadosPorBiometria` | eleitores cuja digital foi reconhecida pela urna | |
-| `habilitados_biografia` | `qtdEleitoresHabilitadosPorBiografia` | eleitores **com** digital cadastrada que a urna não reconheceu e que foram habilitados à mão, pela conferência do ano de nascimento e pela digital do mesário | é o indicador de falha da biometria |
+| `habilitados_biografia` | `qtdEleitoresHabilitadosPorBiografia` | eleitores **com** digital cadastrada que a urna não reconheceu e que foram habilitados à mão, pela conferência do ano de nascimento e por uma digital pedida ao mesário (que a urna aceita mesmo quando não é de mesário registrado) | é o indicador de falha da biometria |
 | `comparecimento_bu` | `qtdEleitoresCompareceram` | eleitores que votaram | |
 
 Nos dois turnos, em todas as seções com detalhamento, as três contagens somam exatamente o comparecimento do BU (0 seções inconsistentes no 1º e no 2º turno). Por isso as taxas deste relatório usam o comparecimento do BU:
@@ -392,7 +399,7 @@ Pergunta: o aumento de comparecimento do 1º para o 2º turno tem cara de votos 
 | Seções com comparecimento de 98% ou mais dos aptos | 60 no 1º, 66 no 2º |
 | Seções com 100% de comparecimento | 15 no 1º, 12 no 2º |
 
-Dentro de cada município (diferença de cada seção para a média do município, por eleitor apto), cada eleitor a mais habilitado **sem digital** acompanha +0,103 voto no 13 e +0,073 no 22 (59% e 41%); cada eleitor a mais habilitado **por digital** acompanha +0,307 no 13 e +0,201 no 22 (60% e 40%). O eleitor extra sem digital divide o voto na mesma proporção do eleitor extra com digital, que o mesário não consegue simular. Se houvesse votos inseridos sem digital a favor de um candidato, a primeira divisão seria puxada para ele e se afastaria da segunda.
+Dentro de cada município (diferença de cada seção para a média do município, por eleitor apto), cada eleitor a mais habilitado **sem digital** acompanha +0,103 voto no 13 e +0,073 no 22 (59% e 41%); cada eleitor a mais habilitado **por digital** acompanha +0,307 no 13 e +0,201 no 22 (60% e 40%). O eleitor extra sem digital divide o voto na mesma proporção do eleitor extra com digital, que é bem mais difícil de simular (não impossível: ver os limites no [resumo](#resumo)). Se houvesse votos inseridos sem digital a favor de um candidato, a primeira divisão seria puxada para ele e se afastaria da segunda.
 
 As 62 seções em que a parcela sem digital subiu 15 pontos ou mais tiveram a fatia do 13 subindo de 49,98% para 52,66% (+2,7 pontos), igual ao país (48,98% para 51,78%, +2,8 pontos); 58 delas usam UE2013 ou UE2015, o mesmo padrão de leitor que não reconhece da seção 6.
 
@@ -402,7 +409,7 @@ Conclusão: o voto sem digital não favorece nenhum candidato além do que o vot
 
 Pergunta: o voto sem digital subiu de forma desproporcional no 2º turno, a ponto de indicar votos inseridos por mesários em nome de ausentes ou pelo próprio sistema? Há algum valor impossível?
 
-Um voto sem digital só entra na urna por dois caminhos do BU: eleitor **sem biometria cadastrada** (`comp_sem_biometria`) ou eleitor **com** biometria cadastrada liberado pelo **ano de nascimento** depois de quatro leituras falhas, com a digital do mesário (`habilitados_biografia`). Qualquer voto inserido sem digital tem de aparecer num desses dois campos.
+Um voto sem digital só entra na urna por dois caminhos do BU: eleitor **sem biometria cadastrada** (`comp_sem_biometria`) ou eleitor **com** biometria cadastrada liberado pelo **ano de nascimento** depois de quatro leituras falhas, com uma digital pedida ao mesário (`habilitados_biografia`). Qualquer voto inserido sem digital tem de aparecer num desses dois campos.
 
 Script: `scripts/ele2026/sem_biometria_probabilidade.py`, com as exportações `scripts/ele2026/sem_biometria_ch.sql` (2026) e `scripts/ele2026/sem_biometria_2022_ch.sql` (2022, controle). Resultado completo: `data/parquet/2026/t2/sem_biometria_probabilidade.json`. Base: 497.895 seções do Brasil com o detalhamento nos dois turnos.
 
@@ -416,7 +423,7 @@ Script: `scripts/ele2026/sem_biometria_probabilidade.py`, com as exportações `
 | **Total sem digital** | **15.282.583 (12,23%)** | **15.884.126 (12,42%)** | **+601.543 (+3,94%)** |
 | Com digital | 109.650.927 | 111.969.845 | +2.318.918 (+2,11%) |
 
-O voto sem digital cresceu um pouco mais que o voto com digital (3,9% contra 2,1%), e a parcela dele no comparecimento passou de 12,23% para 12,42% (+0,19 ponto). Em 2022, medido pelos campos do BU daquela versão, a parcela sem digital foi de 16,00% para 16,07%. Não há salto: para inverter o resultado com votos inseridos, seriam necessários pelo menos 4,43 milhões de votos sem digital a mais para um candidato, sete vezes todo o aumento observado (601.543), e a parcela sem digital teria de ir a cerca de 15,2%.
+O voto sem digital cresceu um pouco mais que o voto com digital (3,9% contra 2,1%), e a parcela dele no comparecimento passou de 12,23% para 12,42% (+0,19 ponto). Em 2022, medido pelos campos do BU daquela versão, a parcela sem digital foi de 16,00% para 16,07%. Não há salto: para inverter o resultado com votos inseridos, seriam necessários pelo menos 4,43 milhões de votos sem digital a mais para um candidato, sete vezes todo o aumento observado (601.543), e a parcela sem digital teria de ir a cerca de 15,4%.
 
 ### 10.2 Valores impossíveis
 
@@ -458,7 +465,7 @@ Dentro de cada município, a variação de votos do 13 e do 22 em cada seção f
 | 2026 | 63,02% | 63,02% | 0,00 ponto (-0,30 a +0,36) |
 | 2022 (controle) | 56,46% | 54,17% | +2,29 pontos (-0,08 a +5,03) |
 
-O eleitor a mais sem digital votou exatamente como o eleitor a mais com digital. Um mesário não consegue falsificar o voto de quem tem a digital reconhecida, então essa é a referência do eleitor real. Se houvesse votos inseridos sem digital a favor de um candidato, a primeira coluna se afastaria da segunda.
+O eleitor a mais sem digital votou exatamente como o eleitor a mais com digital. O voto com digital reconhecida é o mais difícil de falsificar, por isso serve de referência do eleitor real. A referência não é perfeita: no teste de integridade houve digital errada aceita como se fosse a do eleitor ([relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto)). Se houvesse votos inseridos sem digital a favor de um candidato, a primeira coluna se afastaria da segunda.
 
 Nas seções com excesso de voto sem digital (z > 4), a fatia do 13 subiu **0,17 ponto a menos** que no resto do mesmo município. Nas 660 com excesso de liberação pelo ano de nascimento, subiu 0,05 ponto a menos. A correlação, dentro do município, entre a variação da liberação pelo ano de nascimento e a variação da fatia do 13 é -0,001.
 
@@ -482,4 +489,4 @@ O teste detecta, com 95% de confiança, uma inserção a partir de cerca de 200 
 - **Nada impossível:** 0 violações do cadastro fechado em 442.489 seções e 0 seções com mais votantes que aptos.
 - **Nada desproporcional:** o voto sem digital subiu 0,19 ponto na parcela do comparecimento, e o comparecimento dos eleitores sem biometria cadastrada é quase idêntico entre turnos em cada seção.
 - **Nada direcionado:** o eleitor extra sem digital votou na mesma proporção do eleitor extra com digital (63,02% e 63,02%), e as seções com excesso de voto sem digital deram **menos** ao 13 que o resto do município.
-- **Limite do método:** inserções abaixo de cerca de 200 mil votos, espalhadas e na mesma proporção do eleitor real, não são distinguíveis pelo BU. Elas não mudariam o resultado (a margem é 22 vezes maior). A identidade de quem votou (falecido, ausente) não está em nenhum arquivo público. A análise do log de cada eleitor em todas as seções (sequências rápidas de liberação sem digital, horários, mesário) está em `docs/pacote-nacional-imgbu-logs-2026.md`.
+- **Limite do método:** inserções abaixo de cerca de 200 mil votos, espalhadas e na mesma proporção do eleitor real, não são distinguíveis pelo BU. Elas não mudariam o resultado (a margem é 22 vezes maior). A identidade de quem votou (falecido, ausente) não está em nenhum arquivo público. A análise do log de cada eleitor em todas as seções (sequências rápidas de liberação sem digital, horários, mesário) está no [pacote nacional](pacote-nacional-imgbu-logs-2026.md). Um voto falso liberado por digital aceita por engano entraria como voto "com digital" e ficaria fora deste teste.

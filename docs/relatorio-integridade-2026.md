@@ -17,6 +17,13 @@ Registro da coleta: gerado em: 2026-10-14T13:41:17.
 - **2.658 arquivos listados e indisponíveis** (HTTP 404), todos fora da conferência de BU, RDV e log: ver [Arquivos listados e indisponíveis](#arquivos-listados-e-indisponíveis-no-servidor-do-tse).
 - **Auditoria do BU e do log:** nenhuma ocorrência do grupo 1; ver [Auditoria do BU e do log](#auditoria-do-bu-e-do-log-de-2026).
 
+**O que mudou desde a geração do relatório (até 19/12/2026):**
+
+- O RDV que faltava está no [pacote do MA republicado em 03/11](ma-republicacao-2026.md) e confere com a assinatura da urna. As imagens do BU estão no [pacote nacional](pacote-nacional-imgbu-logs-2026.md) e são iguais aos BUs. Os dois casos abaixo descrevem o site de resultados em outubro.
+- As 14 seções assinadas por outra urna constam na correspondência oficial como "BU gerado por RED em urna de seção", isto é, pelo Recuperador de Dados ([confronto](confronto-dados-abertos-2026.md#47-correspondência-efetivada-do-2º-turno-confronto-de-19122026)).
+- O 2º turno tem relatório próprio: [certificados e assinaturas](certificados-2turno-2026.md).
+- O que nenhuma conferência de hash alcança está em [falhas de controle](falhas-de-controle-2026.md).
+
 Os pontos que dependem de esclarecimento do TSE estão reunidos em [relatorio-tse-ocorrencias-2026.md](relatorio-tse-ocorrencias-2026.md).
 
 ## Como funciona o mecanismo
@@ -42,7 +49,7 @@ MD5 e SHA-256 não fazem parte do mecanismo da urna: ficam no catálogo para fac
 - que o software da urna é o oficial, nem que funcionou corretamente;
 - que o certificado pertence à urna física daquela seção além do que os campos dele declaram e do que a conferência com a AC emissora mostra (ver [Certificados das urnas](#certificados-das-urnas));
 - que os votos registrados correspondem à intenção dos eleitores;
-- nada sobre os demais arquivos cujo SHA-512 o `.vsc` também traz (imagem do BU, biometria e outros), que o TSE não publica, nem sobre o próprio `.vsc` além da assinatura.
+- nada sobre os demais arquivos cujo SHA-512 o `.vsc` também traz (imagem do BU, biometria e outros), que esta conferência não compara, nem sobre o próprio `.vsc` além da assinatura.
 
 Uma divergência indica que o arquivo publicado não corresponde ao que a urna assinou e merece investigação; não é, por si só, prova de adulteração (pode haver falha de publicação, de download ou de leitura). Ausência de divergência também não prova a lisura da eleição.
 
@@ -142,7 +149,7 @@ O `aux.json` da seção não lista o arquivo e o endereço dele responde HTTP 40
 
 ## Arquivos listados e indisponíveis no servidor do TSE
 
-Na passagem final, 2.658 arquivos listados no `aux.json` responderam HTTP 404 (2.658 imagem do BU), em 2.658 seções. O BU, o RDV e o log dessas seções foram baixados e conferidos normalmente. A imagem do BU tem SHA-512 no `.vsc`, como outros arquivos que a urna grava, mas o TSE não a publica nas demais seções e a conferência do projeto cobre o BU, o RDV e o log; nessas seções ela aparece no `aux.json` e o servidor responde 404. Esses arquivos ficam no catálogo com `disponivel = false` e `http_status = 404`. Não é divergência de hash nem de assinatura: o arquivo não pôde ser verificado porque não estava publicado.
+Na passagem final, 2.658 arquivos listados no `aux.json` responderam HTTP 404 (2.658 imagem do BU), em 2.658 seções. O BU, o RDV e o log dessas seções foram baixados e conferidos normalmente. A imagem do BU tem SHA-512 no `.vsc`, como outros arquivos que a urna grava, mas o site de resultados não a publica nas demais seções e a conferência do projeto cobre o BU, o RDV e o log; nessas seções ela aparece no `aux.json` e o servidor responde 404. Esses arquivos ficam no catálogo com `disponivel = false` e `http_status = 404`. Não é divergência de hash nem de assinatura: o arquivo não pôde ser verificado porque não estava publicado.
 
 | UF | Nome | Arquivos indisponíveis |
 |---|---|---:|
@@ -224,7 +231,7 @@ Cada modelo de urna tem uma única AC emissora e um único algoritmo.
 
 **Certificado em mais de uma seção:** 1 certificado, em 29 seções (ZZ). Todas essas seções têm BU do sistema de apuração (`busa.dat`, votação por cédula), que é emitido e assinado por uma mesma urna de apuração para várias seções; por isso o mesmo certificado aparece em mais de uma seção.
 
-**CN diferente do número interno do BU:** 14 seções. O número interno comparado é o do campo `correspondenciaResultado.carga.numeroInternoUrna` do BU assinado, isto é, a urna para a qual a carga foi gerada. Em todas elas o hash dos arquivos e a assinatura conferem com o certificado que acompanha o `.vsc`. A explicação provável é a urna que votou ser outra que não a da carga original (troca de equipamento antes da votação); é um ponto a confirmar com o TSE, não uma falha de assinatura.
+**CN diferente do número interno do BU:** 14 seções. O número interno comparado é o do campo `correspondenciaResultado.carga.numeroInternoUrna` do BU assinado, isto é, a urna para a qual a carga foi gerada. Em todas elas o hash dos arquivos e a assinatura conferem com o certificado que acompanha o `.vsc`. A correspondência efetivada do TSE registra as 14 como "BU gerado por RED em urna de seção": o Recuperador de Dados (RED) gerou o BU. Que a assinatura saiu de outra urna por causa disso é inferência, e o motivo de cada recuperação não é público. Não é uma falha de assinatura.
 
 | UF | Código do município | Zona | Seção | CN do certificado | Número interno no BU |
 |---|---|---|---|---|---|
@@ -266,9 +273,9 @@ Cada modelo de urna tem uma única AC emissora e um único algoritmo.
 
 **Até onde vai a cadeia.** A conferência chega à AC intermediária (AC URNA, AC UE2020 e AC UE2022). Os certificados das raízes (AC RAIZ UE e AC RAIZ UE v2) e da AC URNA v2 não estão disponíveis publicamente para download; o SHA-512 deles, publicado pelo TSE, já está no script, que sobe até a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.
 
-**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja assinatura confere com a chave dessa AC (por exemplo, seção `sp-66818-0400-0141`: emitido em 2026-08-03; AC URNA válida de 2011-07-22 a 2026-07-18). A explicação mais provável é um certificado renovado da AC URNA, com a mesma chave, que não foi publicado. É um ponto a esclarecer com o TSE (ver [ocorrências para o TSE](relatorio-tse-ocorrencias-2026.md)), não indício de adulteração.
+**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja assinatura confere com a chave dessa AC (por exemplo, seção `sp-66818-0400-0141`: emitido em 2026-08-03; AC URNA válida de 2011-07-22 a 2026-07-18). Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido. Nos dois turnos, 54 certificados de urna foram emitidos depois do vencimento e usados em 98 boletins. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)); sozinha, não indica adulteração.
 
-**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software feita com algoritmo de governo não publicado; ela não pode ser verificada com informação pública. A conferência acima usa a assinatura de hardware de cada urna.
+**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software que o TSE identifica como CEPESC. O formato dela segue o ML-DSA-87, que é público, mas o TSE não confirma o algoritmo nem divulga a chave pública. Por isso ela não pode ser verificada por quem está de fora ([detalhes](hash-software-urna-2026.md#chave-da-parte-de-software)). A conferência acima usa a assinatura de hardware de cada urna.
 
 ## Catálogo de hashes por arquivo
 

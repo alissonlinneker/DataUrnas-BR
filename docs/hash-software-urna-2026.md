@@ -14,6 +14,8 @@ Levantamento feito em 27/10/2026 no servidor de processamento, só com arquivos 
 
 O que dá para conferir publicamente é a consistência: a mesma versão, os mesmos pacotes verificados e o mesmo resultado em todas as urnas da amostra. O que não dá para conferir é se os bytes dos programas eram os lacrados. Essa conferência só existe fora dos arquivos públicos: na lista de hashes que a própria urna emite sob demanda e nas cerimônias do TSE.
 
+Por isso este ponto é a [falha de controle nº 1](falhas-de-controle-2026.md#1-não-dá-para-provar-qual-software-rodou-crítica) do alerta deste projeto. Ele se soma a outro: a compilação dos programas e a geração das chaves ficam [fora dos testes públicos](testes-publicos-seguranca.md). É um limite da conferência, não um indício de que o programa foi trocado.
+
 ## Fontes usadas
 
 | Fonte | Conteúdo | Volume |
@@ -84,7 +86,7 @@ Dos 11 arquivos, o TSE publica por seção só BU, RDV, log, o próprio `.vsc` e
 
 ### Chave da parte de hardware
 
-É uma chave por urna: 499.179 certificados distintos e 499.179 chaves públicas distintas para 499.207 seções (as repetições são as 29 seções do exterior apuradas por duas urnas de contingência; ver `docs/certificados-2turno-2026.md`). O certificado é emitido pela AC do modelo, com validade de cerca de 5.000 dias, e foi gerado anos antes da eleição (2013 a 2026). A assinatura de hardware foi conferida em todas as seções e em todos os 5.487.289 arquivos listados, sem nenhuma falha.
+É uma chave por urna: 499.179 certificados distintos e 499.179 chaves públicas distintas para 499.207 seções (as repetições são as 29 seções do exterior apuradas por duas urnas de contingência e as seções 0085 e 0112 de ES 57932/0009, assinadas pela mesma urna; ver `docs/certificados-2turno-2026.md`). O certificado é emitido pela AC do modelo, com validade de cerca de 5.000 dias, e foi gerado anos antes da eleição (2013 a 2026). A assinatura de hardware foi conferida em todas as seções e em todos os 5.487.289 arquivos listados, sem nenhuma falha.
 
 Essa assinatura prova que os arquivos de resultado foram assinados por um equipamento que guarda a chave privada de uma urna certificada pelo TSE. **Ela não diz nada sobre o software**: a chave assina o que o programa em execução pedir. Não há no `.vsc` nenhuma medição do software (hash do sistema carregado, atestado de inicialização medida ou valor de registrador de TPM).
 
@@ -92,7 +94,9 @@ Essa assinatura prova que os arquivos de resultado foram assinados por um equipa
 
 O descritor é o mesmo em todas as urnas, dos quatro modelos: usuário `SEVIN`, serial `20260708`, conjunto de chaves `202607021654`. O nome SEVIN também aparece no log, na mensagem de erro `Falha ao validar assinatura SEVIN` ligada a pacotes da mídia de votação (ver adiante), e é o nome da pasta do TSE onde ficam os certificados no resumo digital do sistema HOLOCRON (`D:\Aplic\SEVIN\Holocron\certificados`, citado em `scripts/ele2026/analisar_certificados.py`). Pelo descritor da especificação, o serial é a data de geração do conjunto de chaves; o identificador `202607021654` lê-se como 02/07/2026 16:54. Por isso a chave de software é, ao que tudo indica, **uma chave do TSE comum a todas as urnas desta eleição**, distribuída com a carga. De onde exatamente ela vem dentro da urna não é dito nos arquivos públicos; o log mostra um pacote `/dsk/fe/estatico/chave/avusrchave.vst` (na carga) e `/dsk/fi/estatico/chave/avusrchave.vst` (a cada inicialização) verificado com sucesso, o que é compatível com essa hipótese, mas não a prova.
 
-A assinatura em si é opaca. Nas 6.005.636 assinaturas de software examinadas (a do conteúdo e a de cada arquivo, em todas as linhas `vota` e `sa`, com as cópias entre pastas), todas têm 4.765 bytes e começam pelos mesmos 8 bytes ASCII `24.01.03`; o resto varia de uma assinatura para outra. Não há certificado nem chave pública embutidos: numa amostra de 583 `.vsc`, só 20 das 4.765 posições de byte são iguais em todas as assinaturas, o que exclui um bloco comum como um certificado ou uma chave. O algoritmo CEPESC é de governo e não é publicado, e o TSE não publica chave pública para conferir essa parte. Por isso **essa assinatura não pode ser verificada** por quem está fora do TSE; só o SHA-512 do conteúdo da parte de software é conferível (e confere em todas).
+**Formato pós-quântico (19/12/2026).** O final dessas assinaturas segue o formato do ML-DSA-87 (FIPS 204, família Dilithium): 636 de 636 assinaturas de 2026 testadas, das 53 seções com certificado tardio, contra 0 de 200.000 sequências aleatórias de controle. As 24 assinaturas de 2022 das amostras de teste do projeto seguem o mesmo formato. Isso sustenta a afirmação do TSE de que há assinatura pós-quântica nos arquivos da urna, mas prova só o formato: sem a chave pública não dá para verificar nenhuma delas. A assinatura de hardware, que identifica cada urna, usa curvas elípticas (ECDSA P-521 ou Ed521) e **não** é pós-quântica. O reconhecimento está em `dataurnas.parsers.signature.formato_mldsa87`.
+
+O conteúdo da assinatura continua opaco. Nas 6.005.636 assinaturas de software examinadas (a do conteúdo e a de cada arquivo, em todas as linhas `vota` e `sa`, com as cópias entre pastas), todas têm 4.765 bytes e começam pelos mesmos 8 bytes ASCII `24.01.03`; o resto varia de uma assinatura para outra. Não há certificado nem chave pública embutidos: numa amostra de 583 `.vsc`, só 20 das 4.765 posições de byte são iguais em todas as assinaturas, o que exclui um bloco comum como um certificado ou uma chave. O TSE identifica o algoritmo como CEPESC e não publica a chave pública para conferir essa parte; o formato segue o ML-DSA-87, sem confirmação oficial do algoritmo. Por isso **essa assinatura não pode ser verificada** por quem está fora do TSE; só o SHA-512 do conteúdo da parte de software é conferível (e confere em todas).
 
 ### O que dá para afirmar a partir do `.vsc`
 
@@ -156,8 +160,9 @@ Todas as linhas de verificação de assinatura de pacote de software (`.vst`) te
 | `RJ/60011/0007/0460` | UE2013 e UE2015 | `Erro na verificação de assinatura do arquivo - bu.vsu` e `Falha ao validar assinatura UE \| pacote: (/dsk/fi/dinamico/trab1/bu.vsu)` |
 | `MG/48658/0185/0184`, `SP/71072/0328/0007` | UE2020, UE2015 | `GAP erro 73 \| Validação do VOTA \| Erro verificando assinatura do arquivo turno2.jez em /dsk/mr/turno2.vsc` |
 | `BA/38830/0162/0153` | UE2013 | `MSD - MSD com problema ao assinar.: Erro ao inicializar assinatura. - 6` (autoteste) |
+| `SP/71072/0389/0154`, 1º turno | UE2015 | 12:57:59 `Erro na verificação de assinatura do arquivo - uenux.vsu`; às 12:58:26 o aplicativo de votação abriu e a votação seguiu (acrescentado em 19/12/2026) |
 
-São eventos operacionais de mídia (mídia de votação, mídia de resultado, área de trabalho do BU) que a urna detectou e recusou; não indicam software diferente e não trazem hash.
+São eventos operacionais de mídia (mídia de votação, mídia de resultado, área de trabalho do BU) que a urna detectou; não indicam software diferente e não trazem hash. A recusa não é geral: em `SP/71072/0389/0154`, no 1º turno, a urna registrou o erro no `uenux.vsu` depois de reiniciar, o aplicativo de votação abriu 27 segundos depois e 78 dos 210 votos da seção foram computados em seguida. Na mesma inicialização, todos os pacotes de programa (`.vst`) tinham passado na verificação. Que o `uenux.vsu` não seja pacote de programa é inferência pelo sufixo: os pacotes de programa terminam em `.vst`. O log não explica por que a urna seguiu.
 
 ## 3. BU e zerésima
 
@@ -187,16 +192,16 @@ A zerésima não é publicada como arquivo; o log só registra que o relatório 
 | A urna diz ter verificado a assinatura dos seus pacotes? | **Sim**, como registro | log: 25 pacotes na carga e 28 etapas a cada inicialização, todos `[SUCESSO]`, mesmo conjunto em todos os modelos |
 | Versão de firmware (UEFI) | **Sim**, nas UE2020 e UE2022 | log: `IYEA24_P` (UE2020) e `IYEA26_P` (UE2022), uniforme |
 | Hash dos programas que rodaram, para comparar com os resumos digitais lacrados | **Não** | nenhum arquivo público por seção traz esse hash |
-| Assinatura de software (SEVIN, CEPESC) | **Não** | algoritmo e chave pública não publicados |
+| Assinatura de software (SEVIN, CEPESC) | **Não** | chave pública não publicada; o formato segue o ML-DSA-87, sem confirmação oficial do algoritmo |
 | A chave de hardware só assina se o software for o lacrado | **Não** | o `.vsc` não traz medição de inicialização nem atestado do TPM |
 | Conteúdo de `-hash.dat` e `-mr.ver` | **Não** | listados no `.vsc` com SHA-512, mas não publicados |
 
 ## O que seria preciso para fechar a lacuna
 
-1. **Lista oficial de resumos digitais.** O TSE publica os arquivos `path1u13`, `path1u15`, `path1u20` e `path1u22` (ambiente da urna por modelo) na página "Resumos digitais (hashes) das Eleições 2026". Na tentativa registrada em `docs/verificacoes-externas-2turno-2026.md`, o site respondeu 403 e não havia cópia arquivada. A página avisa que `uenux.cfg` e `avbootcfg.vsu` não têm hash publicado por serem gerados pela urna; os dois aparecem no log (`Identificação de assinatura do arquivo UENUX CFG` e a etapa `/boot/boot/avbootcfg.vsu`).
+1. **Lista oficial de resumos digitais.** O TSE publica os arquivos `path1u13`, `path1u15`, `path1u20` e `path1u22` (ambiente da urna por modelo) na página "Resumos digitais (hashes) das Eleições 2026". Na tentativa registrada em `docs/verificacoes-externas-2turno-2026.md`, o site respondeu 403 e não havia cópia arquivada; em 27/10 as 32 listas foram baixadas ([confronto](#confronto-com-a-lista-oficial-de-hashes)). A página avisa que `uenux.cfg` e `avbootcfg.vsu` não têm hash publicado por serem gerados pela urna; os dois aparecem no log (`Identificação de assinatura do arquivo UENUX CFG` e a etapa `/boot/boot/avbootcfg.vsu`).
 2. **Lista emitida pela urna.** A comparação entre essa lista oficial e a urna em uso só acontece quando a urna emite a própria lista (aplicativo `VERIFICAÇÃO DE ASSINATURAS`, Teste de Autenticidade nas seções sorteadas, auditorias de partidos e entidades). O resultado não vai para o log nem para o `.vsc`. Os relatórios do Teste de Autenticidade do 2º turno não foram encontrados (ver `docs/verificacoes-externas-2turno-2026.md`).
 3. **Publicação de `-hash.dat` e `-mr.ver`.** Ambos já são assinados por cada urna; publicá-los permitiria ao menos ver o que contêm.
-4. **Meio de verificar a assinatura SEVIN.** Sem a publicação do algoritmo ou de uma chave pública, a parte de software do `.vsc` continua sem conferência independente.
+4. **Meio de verificar a assinatura SEVIN.** Sem a chave pública e a confirmação do algoritmo, a parte de software do `.vsc` continua sem conferência independente.
 
 ## Limites deste levantamento
 
@@ -299,9 +304,11 @@ Com isso, o item 1 de "O que seria preciso para fechar a lacuna" fica atendido e
 
 ### Pedidos a fazer ao TSE
 
+Textos prontos para enviar em [pedidos de informação](pedidos-lai-tse-2026.md#pedido-6-verificação-do-software). Pontos técnicos:
+
 - Explicação para os nove pacotes da carga ausentes da lista (`avbootcfg.vst` e os `avmodue20NN.vst`/`avusrlibue20NN.vst`) e os hashes deles; papel do `avusrbinof.vst`.
 - Inclusão de `app.ini.vsc` na lista do GEDAI ou explicação de por que não entra; versão do HotSwapFlash lacrada e motivo das estações com 8.10.0.0.
-- Publicação de `versoes.properties`, `99.pub` (e `90`, `91`, `97`), `acurna` (certificado renovado, se houver) e das raízes `acraiz-ue`, `acraizuev2`, `acurnav2`.
+- Publicação de `versoes.properties`, `99.pub` (e `90`, `91`, `97`), `acurna` e das raízes `acraiz-ue`, `acraizuev2`, `acurnav2`.
 - Assinatura digital das listas de resumos, e descrição do cálculo do `HASH GERAL UF`.
 - Acesso aos arquivos sem bloqueio para clientes automatizados (o mesmo endereço responde 403 sem os cabeçalhos de navegador).
 

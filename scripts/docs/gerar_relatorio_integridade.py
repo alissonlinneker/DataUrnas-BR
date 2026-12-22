@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Gera o relatório de integridade dos arquivos de urna de 2026 a partir dos dados coletados.
 
+Warning: the published report also has notes written by hand on 2026-12-19 (what changed
+since October, the RED explanation and the software signature). Merge them back after
+regenerating it.
+
 Lê ``data/parquet/2026/integridade`` (catálogo de arquivos, resumo por seção,
 ``resumo.json``, ``divergencias.jsonl``, ``ocorrencias_publicacao.jsonl`` e
 ``certificados_resumo.json``), a auditoria de BU e log em
@@ -485,10 +489,10 @@ def secao_certificados(pasta: Path, consistencia: dict | None = None) -> str:
                if exemplo.get("secao_id") else "")
     p.append("**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até "
              "18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja "
-             f"assinatura confere com a chave dessa AC{detalhe}. A explicação mais provável é um certificado "
-             "renovado da AC URNA, com a mesma chave, que não foi publicado. É um ponto a esclarecer com "
-             "o TSE (ver [ocorrências para o TSE](relatorio-tse-ocorrencias-2026.md)), não indício de "
-             "adulteração.\n")
+             f"assinatura confere com a chave dessa AC{detalhe}. Segundo resposta da "
+             "Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado "
+             "vencido. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA]"
+             "(ac-urna-vencida-2026.md)); sozinha, não indica adulteração.\n")
     p.append("**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software feita "
              "com algoritmo de governo não publicado; ela não pode ser verificada com informação pública. "
              "A conferência acima usa a assinatura de hardware de cada urna.\n")
@@ -788,7 +792,7 @@ def relatorio_md(t: dict, tab: pd.DataFrame, div: pd.DataFrame, resumo: dict, ex
         "(#certificados-das-urnas));\n"
         "- que os votos registrados correspondem à intenção dos eleitores;\n"
         "- nada sobre os demais arquivos cujo SHA-512 o `.vsc` também traz (imagem do BU, biometria e outros), "
-        "que o TSE não publica, nem sobre o próprio `.vsc` além da assinatura.\n"
+        "que esta conferência não compara, nem sobre o próprio `.vsc` além da assinatura.\n"
     )
     p.append("Uma divergência indica que o arquivo publicado não corresponde ao que a urna assinou e merece "
              "investigação; não é, por si só, prova de adulteração (pode haver falha de publicação, de "

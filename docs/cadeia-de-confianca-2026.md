@@ -10,7 +10,7 @@ Este documento responde, em linguagem direta, às perguntas mais frequentes sobr
 
 ## Resposta curta
 
-1. **A contagem é verificável e foi verificada.** O resultado divulgado é exatamente a soma dos boletins de urna (BU) assinados. Nenhum BU foi alterado depois de publicado. A recontagem pelo registro digital do voto (RDV) bate em todas as seções dos dois turnos. **[verificado]**
+1. **A contagem é verificável e foi verificada.** O resultado divulgado é exatamente a soma dos boletins de urna (BU) assinados. Nenhuma alteração de BU foi detectada desde a primeira coleta do projeto. A recontagem pelo registro digital do voto (RDV) bate em todas as seções dos dois turnos. **[verificado]**
 2. **O software não é verificável por quem está fora do TSE.** Nenhum arquivo público prova que o programa que rodou em cada urna é o mesmo que foi lacrado. A assinatura do BU prova que ele saiu de uma urna certificada, não qual programa a urna executava. **[limite]**
 3. **Quem garante a ligação entre software e resultado é o próprio TSE**, com a participação de entidades fiscalizadoras em etapas e amostras definidas por ele. Os relatórios dessas amostras não são publicados por seção. **[TSE] [limite]**
 4. **Não há como validar o ecossistema de ponta a ponta sem o código-fonte e sem compilação reproduzível.** Mesmo com o código, falta um elo: a urna não publica uma medição assinada do software que executou. **[limite]**
@@ -51,7 +51,7 @@ O que falta:
 |---|---|---|---|
 | Verificação de assinatura dos pacotes na carga e a cada inicialização | o próprio software da urna | que o software se declarou íntegro | só como linha de log (`[SUCESSO]`), sem hash. O log público mostra 25 pacotes na carga e 28 itens por inicialização, todos com sucesso, nas 6.732 amostras **[verificado]** |
 | Teste de Autenticidade | TSE e TREs, com entidades convidadas, em urnas sorteadas | que, naquelas urnas, os hashes emitidos batem com a lista | relatórios em ata, não publicados por seção **[limite]** |
-| Teste de Integridade (votação paralela) | TREs, filmado, em urnas sorteadas | que, naquelas urnas, o BU bate com votos conhecidos | relatório do 2º turno previsto para até 24/11 (TREs) e 23/01/2027 (TSE) **[TSE]** |
+| Teste de Integridade (votação paralela) | TREs, filmado, em urnas sorteadas | que, naquelas urnas, o BU bate com votos conhecidos | o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída **[TSE]** |
 | Verificações a pedido depois da eleição | entidades fiscalizadoras, conforme resolução | idem, nas urnas pedidas | não localizamos relatórios públicos de 2026 **[limite]** |
 
 O problema estrutural é este: **a verificação contínua é feita pelo próprio software que se quer verificar.** Um programa adulterado pode escrever no log as mesmas linhas de sucesso. As verificações independentes do software (Autenticidade e Integridade) são por amostragem, organizadas pela Justiça Eleitoral, e o resultado não vira dado público por seção.
@@ -61,7 +61,7 @@ O problema estrutural é este: **a verificação contínua é feita pelo própri
 **Ninguém, com dados públicos.** O arquivo `.vsc` de cada seção tem duas assinaturas: **[verificado]**
 
 1. **Assinatura de hardware:** uma chave por urna (499.179 certificados distintos), emitida pela autoridade certificadora do TSE, com algoritmo público (ECDSA P-521 nas UE2013 e UE2015, Ed521 nas UE2020 e UE2022). Este projeto conferiu as 5.487.289 assinaturas do 2º turno: nenhuma inválida (`docs/certificados-2turno-2026.md`). Essa chave assina o que o programa em execução mandar assinar. Ela não mede o software: o `.vsc` não traz hash do sistema carregado nem atestado de inicialização medida (como o de um TPM).
-2. **Assinatura de software:** uma chave comum a todas as urnas (descritor `SEVIN`, conjunto `202607021654`), com algoritmo de governo (CEPESC) não publicado e sem chave pública divulgada. **Não pode ser verificada** fora do TSE. Mesmo que pudesse, provaria só que quem assinou tinha a chave, não qual programa rodava.
+2. **Assinatura de software:** uma chave comum a todas as urnas (descritor `SEVIN`, conjunto `202607021654`), com algoritmo de governo (CEPESC) não publicado e sem chave pública divulgada. **Não pode ser verificada** fora do TSE. Mesmo que pudesse, provaria só que quem assinou tinha a chave, não qual programa rodava. O formato segue o ML-DSA-87, um padrão pós-quântico, em 636 de 636 assinaturas testadas (`docs/hash-software-urna-2026.md`). Reconhecer o formato não é verificar a assinatura.
 
 Conclusão: o BU prova **de qual urna** saiu, não **qual software** o produziu.
 
@@ -71,11 +71,12 @@ Conclusão: o BU prova **de qual urna** saiu, não **qual software** o produziu.
 
 - Cada BU é assinado pela urna antes de sair dela. Quem altera o arquivo depois (no pendrive, na leitura do cartório, na transmissão ou no banco do TSE) quebra a assinatura. As assinaturas de todos os arquivos publicados estão válidas.
 - A soma de todos os BUs publicados é igual, voto a voto, ao resultado divulgado em todos os níveis: Brasil, 28 UFs e 5.757 municípios, nos dois turnos. Os 11.572 arquivos de resultado assinados (JWS) também conferem (`docs/jws-totalizacao-2026.md`).
-- Os arquivos foram versionados durante a apuração e conferidos 8 vezes até 27/10, sem nenhuma troca. Em 03/11/2026 foram conferidos de novo e comparados com o pacote oficial publicado em 26/10 (seção 5).
+- Os arquivos foram versionados durante a apuração e conferidos 8 vezes até 27/10, sem nenhuma troca. Em 03/11/2026 foram conferidos de novo e comparados com o pacote oficial publicado em 26/10 (`docs/verificacoes-externas-2turno-2026.md`, seção 6).
+- Em 19/12/2026 a conferência foi refeita. Os 998.414 boletins dos dois turnos foram recontados com um segundo leitor, escrito do zero, sem nenhuma diferença de voto para presidente. Os 23.144 arquivos de totais, baixados de novo, são iguais byte a byte aos de outubro ([reconferência de dezembro](reconferencia-dezembro-2026.md)).
 
 **O que fica em aberto:** o TSE é ao mesmo tempo desenvolvedor do software, emissor dos certificados das urnas (AC URNA), operador da totalização e quem publica os arquivos. A assinatura protege contra alteração no caminho. **Não protege contra quem controla a emissão de chaves.** Um BU falso, assinado com um certificado emitido pela própria AC, passaria na conferência. A única defesa independente contra isso é o **BU impresso**: ele é afixado na seção e entregue aos fiscais, e o QR code permite comparar papel e arquivo publicado. Essa comparação em larga escala é a verificação mais forte ao alcance de partidos e cidadãos. Este projeto não a fez, porque não tem as fotos.
 
-Também foram encontrados 53 certificados de urna emitidos depois do vencimento publicado da AC URNA (18/07/2026). Isso é uma pendência de esclarecimento, não indício de BU falso: as urnas desses certificados têm carga, log e votos coerentes. **[verificado]**
+Também foram encontrados 54 certificados de urna emitidos depois do vencimento da AC URNA (18/07/2026), usados em 98 boletins dos dois turnos (53 certificados no 2º turno). Isso é uma pendência de esclarecimento, não indício de BU falso: as urnas desses certificados têm carga, log e votos coerentes. Ao todo, 199.942 boletins dependem dessa autoridade vencida ([certificado vencido](ac-urna-vencida-2026.md)). **[verificado]**
 
 ### 2.5 Dá para validar tudo de ponta a ponta sem o código-fonte?
 
@@ -98,20 +99,21 @@ Também foram encontrados 53 certificados de urna emitidos depois do vencimento 
 | Soma dos BUs = resultado oficial (Brasil, UF, município), nos dois turnos | igual voto a voto | `docs/auditoria-consistencia-bu-2026.md` |
 | Resultados assinados (JWS) = soma dos BUs | 11.572 válidos, 0 divergências | `docs/jws-totalizacao-2026.md` |
 | RDV = BU, em todas as seções, nos dois turnos | 0 divergências | `docs/rdv-log-2026.md` |
+| Recontagem dos BUs com um segundo leitor, escrito do zero | 998.414 BUs, 0 diferenças de voto para presidente | `docs/reconferencia-dezembro-2026.md` |
 | Arquivos trocados depois de publicados | 0 em 8 voltas, de 25/10 a 27/10 | `docs/verificacoes-externas-2turno-2026.md` |
 | Pacote oficial do 2º turno (26/10) x arquivos guardados na noite da eleição | 998.356 de 998.356 BUs e assinaturas idênticos | idem, seção 6 |
-| Totais divulgados nunca caíram | 12 mil versões | idem |
+| Totais divulgados nunca caíram | 15.682 versões | `docs/verificacoes-externas-2turno-2026.md` |
 | Votos de eleitores sem biometria favorecendo um lado | mesma proporção dos com biometria | `docs/biometria-1t-2t-2026.md` |
-| Padrões estatísticos de 2026 x 2022 | nenhum padrão maior que o de 2022 | `docs/forense-estatistica-2026.md` |
+| Padrões estatísticos de 2026 x 2022 | nenhum padrão típico de fraude; alguns indicadores são maiores que em 2022 (entre eles, seções com 95% ou mais de comparecimento e de voto no vencedor, 64 contra 31; zonas com desvio concentrado, 48 contra 27), com explicação no documento | `docs/forense-estatistica-2026.md` |
 | Programas verificados no log x lista oficial de hashes | todos na lista; divergências de nome e versão registradas | `docs/hash-software-urna-2026.md` |
 
 ### 3.2 Não verificável com dados públicos (só com acesso a dados que o TSE tem e não publica)
 
 - Qual programa rodou em cada urna: os hashes emitidos pelas urnas e os relatórios do Teste de Autenticidade não são publicados.
-- O resultado dos testes de integridade antes da data de divulgação.
+- Os arquivos das urnas do Teste de Integridade. Os relatórios foram publicados, mas a norma veda fornecer o boletim, o RDV e os logs dessas urnas (art. 66-J da Res. TSE 23.673/2021).
 - A assinatura de software (SEVIN e CEPESC).
 - O conteúdo de `-hash.dat` e `-mr.ver`.
-- Os logs e certificados da autoridade certificadora: quem emitiu cada certificado, quando, e se algum foi revogado. A lista de revogação da AC de totalização respondeu 403.
+- Os logs e certificados da autoridade certificadora: quem emitiu cada certificado, quando, e se algum foi revogado. No site do TSE, a lista de revogação da AC de totalização respondeu 403. Uma cópia da lista da AC DIVULGACAO, de 06/11/2026, foi encontrada no Internet Archive, com assinatura válida e nenhum certificado revogado. A da autoridade acima dela não foi obtida ([reconferência](reconferencia-dezembro-2026.md)).
 - Se a lista de hashes publicada hoje é a mesma do dia da lacração. Não há assinatura; dependemos de cópias de terceiros, como a do Internet Archive de 05/10/2026.
 
 ### 3.3 Impossível, mesmo com acesso, sem código-fonte aberto e compilação reproduzível
@@ -122,17 +124,21 @@ Também foram encontrados 53 certificados de urna emitidos depois do vencimento 
 
 ## 4. Alertas sobre a confiabilidade do processo
 
+A lista completa, com gravidade, prova e alcance, está em [falhas de controle](falhas-de-controle-2026.md). O que isso significa para o resultado está em [cenários de inversão](cenarios-inversao-2026.md).
+
 1. **Raiz de confiança única.** Desenvolvimento, compilação, emissão de chaves, operação da totalização, publicação dos dados e julgamento das impugnações estão na mesma instituição. A participação das entidades acontece em etapas e locais definidos por essa instituição.
 2. **Sem independência de software.** Nenhum registro do voto existe fora do software da urna. O RDV e o BU vêm do mesmo programa; a recontagem pelo RDV confirma a coerência interna, não a fidelidade ao voto digitado.
 3. **Inspeção de código pequena e sem relatório.** Em 2026, 8 entidades inspecionaram o código, em sala do TSE. Nenhum relatório técnico foi publicado. A Polícia Federal e a OAB assinaram os sistemas na lacração, mas não constam entre as que inspecionaram o código.
 4. **Amostras sem dado público por seção.** Os testes que ligam software e resultado (Autenticidade e Integridade) são amostrais e os relatórios saem semanas ou meses depois.
 5. **Hashes sem assinatura e sem compilação reproduzível.** A lista publicada só vale enquanto se confia no site e na cerimônia.
-6. **O que é forte:** a cadeia **depois da urna**. Do momento em que o BU é assinado até o resultado divulgado, qualquer alteração seria detectável, e nenhuma foi encontrada. Uma fraude teria de acontecer **dentro da urna**, antes da assinatura, de forma idêntica em todas as urnas e sem deixar padrão estatístico; ou **na raiz de chaves do TSE**, o que seria exposto pelo confronto com os BUs impressos.
+6. **Chaves e compilação fora dos testes públicos.** Os seis editais lidos, de 2016 a 2025, excluem do Teste Público de Segurança a geração de chaves criptográficas e o ambiente de compilação ([testes públicos](testes-publicos-seguranca.md)).
+7. **Validade da autoridade certificadora não funcionou como barreira.** A AC URNA venceu em 18/07/2026 e continuou em uso ([certificado vencido](ac-urna-vencida-2026.md)).
+8. **O que é forte:** a cadeia **depois da urna**. Do momento em que o BU é assinado até o resultado divulgado, qualquer alteração feita por quem não controla as chaves seria detectável, e nenhuma foi encontrada. Uma fraude teria de acontecer **dentro da urna**, antes da assinatura, de forma idêntica em todas as urnas e sem deixar padrão estatístico; ou **na raiz de chaves do TSE**, o que seria exposto pelo confronto com os BUs impressos.
 
 ## 5. O que qualquer pessoa pode fazer
 
 - **Fotografar o BU impresso da sua seção**, ou ler o QR code com o aplicativo Boletim na Mão, e comparar com o arquivo publicado da mesma seção no portal de resultados. Um conjunto grande dessas fotos, de várias regiões, é o teste independente mais forte disponível hoje contra fraude na totalização ou na raiz de chaves.
-- **Pedir ao TSE**, pelos canais de transparência, a publicação dos itens das seções 2.5 e 3.2.
+- **Pedir ao TSE**, pelos canais de transparência, a publicação dos itens das seções 2.5 e 3.2. Há [textos prontos](pedidos-lai-tse-2026.md).
 - **Guardar cópias com data** das listas de hashes e dos arquivos de urna. O versionamento deste projeto é um exemplo: `scripts/ele2026/versionar_t2.py`.
 
 ## Fontes

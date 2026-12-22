@@ -35,6 +35,14 @@ quando muitas delas votavam em outras urnas, e que **não se altera** entre 2022
 equipamento. Os efeitos estatisticamente detectáveis que restam são de dezenas a
 poucas centenas de votos.
 
+**Atualização de 19/12/2026.** As UE2013 e UE2015 são os modelos ligados à
+autoridade certificadora vencida. Um teste à parte, com as mesmas 1.281 seções
+de 113 locais, também não detectou mudança entre os turnos: -0,13 ponto (IC de
+-0,42 a +0,17). Ele cobre poucos locais, quase todos em SP
+([estudo](ac-urna-vencida-2026.md#as-urnas-da-autoridade-vencida-votam-diferente)).
+Nenhum desses testes vê uma alteração igual em todas as urnas
+([cenários](cenarios-inversao-2026.md)).
+
 ## 2. Dados e método
 
 ### Fontes
@@ -45,7 +53,7 @@ poucas centenas de votos.
 | 1º turno 2026 por seção (com modelo, local, tipo de urna, número interno, carga) | ClickHouse, `ref_secoes_2026_t1` e `ref_votos_2026_t1` |
 | Modelo da urna no 2º turno | `.vsc` de cada seção: `data/parquet/2026/t2/software/secoes_software.parquet` (`modelo_vsc`), complementado por `data/parquet/2026/t2/certificados/secoes.parquet` |
 | Data da carga e conferência do certificado | `data/parquet/2026/t2/certificados/secoes.parquet` |
-| Carga fora do GEDAI (862), carga em 25/10 (5), gerador sem log (86) | `data/parquet/2026/t2/linha_tempo/nacional/gedai_bu_*.csv` (ver `docs/gedai-2turno-2026.md`) |
+| Carga fora do GEDAI (862), carga em 25/10 (5), gerador sem log (86) | `data/parquet/2026/t2/linha_tempo/nacional/gedai_bu_*.csv` (ver [GEDAI](gedai-2turno-2026.md)) |
 | 2022, dois turnos, com modelo e reserva | ClickHouse, `ref_secoes_2022` e `ref_votos_2022` |
 
 Contagens no 2º turno: UE2020 200.504, UE2022 198.746, UE2015 87.500, UE2013
@@ -191,7 +199,9 @@ de margem.
 As três seções com certificado diferente do número interno (Santa Maria de
 Jetibá ES 0009/0085, Nova Iguaçu RJ 0027/0139, Guarulhos SP 0393/0312) têm
 swing de +1,1, +4,1 e +6,2 p.p., com z contra a zona de -0,96, +0,21 e +0,87.
-Nenhuma é atípica.
+Nenhuma é atípica. O TSE registra as três como BU gerado pelo Recuperador de
+Dados em outra urna
+([detalhes](certificados-2turno-2026.md#cn-do-certificado-diferente-do-número-interno-da-carga)).
 
 ### 4.1 Grupos concentrados (zona inteira marcada)
 

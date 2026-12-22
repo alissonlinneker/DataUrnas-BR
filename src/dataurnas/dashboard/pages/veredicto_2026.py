@@ -37,6 +37,9 @@ def render() -> None:
                     image="empty-database.svg")
         return
 
+    if alerta := veredicto.get("alerta"):
+        st.error(f"**{alerta['titulo']}**\n\n{alerta['texto']}\n\n"
+                 f"[Ler as falhas, com provas e gravidade]({REPO_URL}/blob/main/{alerta['documento']})")
     with safe_section("o resumo do veredicto"):
         _resumo(veredicto)
     with safe_section("a recontagem pelo RDV"):

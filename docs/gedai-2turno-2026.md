@@ -330,8 +330,10 @@ Primeiras leituras no GEDAI por dia, de 13/10 a 25/10:
   PB 19, PE 26, PI 20, PR 32, RJ 33, RN 22, RO 19, RR 20, RS 27, SC 30, SE 20,
   SP 72, TO 21. A quantidade próxima de 20 por UF é compatível com a troca das
   urnas sorteadas para o teste de integridade, feito com urnas retiradas das
-  seções na véspera. Isso não está nos dados e precisa ser confirmado com as atas
-  dos TREs.
+  seções na véspera. Os [relatórios do TCU](teste-integridade-tcu-2026.md),
+  lidos em 19/12/2026, contam 648 urnas no teste do 2º turno, número próximo das
+  709 cargas. A ligação continua sendo inferência: falta a lista das urnas
+  testadas, seção por seção.
 - Das 709 cargas de 24/10 dos BUs, 675 estão no GEDAI: 674 lidas em 24/10, entre
   08:06 e 18:25, e 1 lida em 25/10 às 05:39 (Chapada dos Guimarães, MT). As
   outras 34 não aparecem nos logs publicados (PA 7, PR 7, RO 4, SP 4, RS 3, MG 2,
@@ -476,7 +478,10 @@ Das 507.937 cargas de seção vistas no GEDAI:
 
 ## 11. Seções que encerraram depois das 17:30
 
-Seções com BU de urna e encerramento depois das 17:30 de Brasília: 7.611. O
+Seções com BU de urna e encerramento depois das 17:30 de Brasília: 7.611,
+contando a partir de 17:30:01. O estudo de
+[encerramento tardio](encerramento-tardio-2turno-2026.md) conta 7.581, a partir
+de 17:31:00. A diferença de 30 seções é só de critério. O
 encerramento vem da última versão do BU no banco ClickHouse (`v_bu_ultima`),
 convertido para Brasília pelo fuso do município (mesma tabela de
 `scripts/ele2026/analisar_encerramento_t2.py`; exterior fora). Por UF: RJ 3.320,
@@ -580,7 +585,7 @@ hora.
    termina em 18/09, antes das cargas.
 5. Juruá (AM 02470), zona 0050: 28 BUs fora do GEDAI, sem correspondência da
    zona nos logs.
-6. Outras 113 seções com código de carga fora do GEDAI, em 14 UFs (arquivo
+6. Outras 113 seções com código de carga fora do GEDAI, em 16 UFs (arquivo
    `gedai_bu_carga_fora_gedai.csv`).
 7. Estações geradoras sem nenhum log publicado: `ZPR018STD02` (85 BUs de
    Jaguariaíva, PR) e `ZMG112STD02` (1 BU de Toledo, MG).
@@ -609,6 +614,10 @@ página do conjunto passou a listar os 112 recursos (seção 2).
 - Os horários do log são do relógio de cada estação, sem fuso explícito. O
   horário de carga do BU é o da urna. Nos estados com fuso diferente de Brasília
   as comparações de horário foram feitas no horário local, sem conversão.
+- O relógio da urna pode estar errado, porque a hora é digitada por um operador.
+  Na zona 0053 de MT, os logs lidos em 19/12/2026 mostram hora digitada de 57 a
+  61 minutos adiantada na carga de 23/09, corrigida em 15/10
+  ([detalhes](auditoria-consistencia-bu-2026.md#8-horários)).
 - Os logs publicados não cobrem todas as estações que geraram mídias ou leram
   correspondências (casos de Parauapebas, da zona 0339 de MG, de Juruá e das
   estações sem log publicado).

@@ -879,18 +879,18 @@ VERIFICADO = [
     ("Coleta versionada, 8 voltas de reconferência", "0 arquivos alterados ou removidos"),
     ("Assinatura digital de todos os arquivos", "5.487.289 válidas, 0 inválidas"),
     ("Soma dos BUs x resultado oficial", "igual voto a voto: Brasil, UFs e 5.757 municípios"),
-    ("Totais divulgados durante a apuração", "12 mil versões; nunca diminuíram"),
+    ("Totais divulgados durante a apuração", "15.682 versões; nunca diminuíram"),
     ("Valores impossíveis no BU", "0 em 998.414 BUs dos dois turnos"),
     ("Recontagem do RDV x BU", "0 divergências: 499.206 seções (1º) e 499.205 (2º)"),
     ("Log eleitor a eleitor x BU", "votos no log = comparecimento em 2.997 seções"),
-    ("Encerramento tardio e margem", "pior cenário ainda mantém 4.398.399 de margem"),
+    ("Encerramento tardio e margem", "sem os 34.747 votos pós-17h: margem de 4.395.444"),
     ("BUs emitidos mais de 1 h após o encerramento", "368 seções; 0 votos depois do fim"),
     ("Viradas por seção do 1º para o 2º turno", "31.341 observadas x 32.604 esperadas"),
-    ("Estatística forense com 2022 como controle", "nenhum padrão maior que o de 2022"),
-    ("Modelo de urna, troca e contingência", "maior pior caso: 3.957 votos"),
+    ("Estatística forense com 2022 como controle", "nenhum padrão típico de fraude"),
+    ("Modelo de urna, troca e contingência", "maior pior caso: 477.208 votos (10,8% da margem)"),
     ("Biometria do 1º x 2º turno", "variações de décimos de ponto, sem relação com o voto"),
     ("Cargas x logs de preparação (GEDAI)", "99,83% conferem; 862 cargas sem log"),
-    ("Linha do tempo de emissão e totalização", "nenhum BU emitido depois de totalizado"),
+    ("Linha do tempo de emissão e totalização", "388.431 seções; nenhum BU posterior ao total"),
     ("Dados abertos x BU", "0 divergências de voto"),
     ("Hashes lacrados x programas nos logs", "todos os de inicialização estão na lista"),
     ("Assinatura JWS dos resultados divulgados", "11.572 válidas, 0 inválidas"),
@@ -908,7 +908,7 @@ NAO_VERIFICAVEL = [
     ("Qual software rodou em cada urna",
      "a ligação com a lista lacrada só é feita por amostragem, com relatórios não publicados"),
     ("Adulteração idêntica em todas as urnas",
-     "não deixa diferença entre grupos; depende do Teste de Integridade (relatório até 23/01/2027)"),
+     "não deixa diferença entre grupos; depende do Teste de Integridade (relatórios não analisados aqui)"),
     ("O que aconteceu na seção fora do arquivo",
      "por exemplo, a demora de uma mesa para emitir o BU: está nas atas, não nos arquivos"),
 ]
@@ -957,7 +957,7 @@ def veredicto() -> str:
                       "TSE; nenhum deles altera a contagem.", size=13, fill=INK))
     h = int(y + 40 + 76)
     titulo = "Veredicto da auditoria: eleição presidencial de 2026"
-    subt = "27 verificações sobre os arquivos públicos dos dois turnos; método e números em docs/"
+    subt = "33 verificações sobre os arquivos públicos dos dois turnos; método e números em docs/"
     desc = ("Infográfico do veredicto: nenhuma evidência de manipulação, de contagem errada ou de "
             "dado impossível nos arquivos públicos, em nenhum dos dois turnos. Verificado: "
             + "; ".join(f"{rot}: {res}" for rot, res in VERIFICADO)

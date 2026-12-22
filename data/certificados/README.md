@@ -40,6 +40,8 @@ Os certificados das raízes (**AC RAIZ UE** e **AC RAIZ UE v2**), da **AC URNA v
 - os endereços de DPC e LCR citados dentro dos certificados (`dpc.acraizue`, `lcr.acraizue`, `dpc.acurnav2`, `lcr.acurnav2` etc.) não têm nenhuma captura;
 - nenhum repositório público consultado (pacote do TSE, `doccaz/urnas-br`, `epicleet/var-ue` e cópias) traz esses certificados.
 
+**Listas de revogação (19/12/2026).** Continuamos sem nenhuma lista de certificados revogados das AC das urnas (AC URNA, AC UE2020 e AC UE2022). A única lista obtida é de outra cadeia, a da AC DIVULGACAO, que assina os arquivos de resultado: está no Internet Archive, tem assinatura válida e 0 revogados ([detalhes](../../docs/jws-totalizacao-2026.md#chave-pública-usada)). Ela não diz nada sobre os certificados das urnas.
+
 O resumo digital do HOLOCRON publica o SHA-512 deles, o que permite conferir byte a byte quando forem obtidos:
 
 | Arquivo no resumo do TSE | SHA-512 (base64) |
@@ -63,4 +65,4 @@ Em 2022 as urnas usaram duas AC emissoras, as duas com certificado nesta pasta: 
 
 ## Observação sobre a AC URNA
 
-O certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há certificado de urna UE2013 emitido em 03/08/2026 cuja assinatura confere com a chave dessa AC. A explicação mais provável é um certificado renovado da AC URNA, com a mesma chave, que não foi publicado. É um ponto a esclarecer com o TSE, não indício de adulteração: a assinatura de cada urna continua conferindo com a chave da AC.
+O certificado publicado da AC URNA venceu em 18/07/2026, antes da eleição, e há 54 certificados de urna emitidos depois disso, usados em 98 boletins dos dois turnos, cuja assinatura confere com a chave dessa AC (por exemplo, o de uma UE2013, emitido em 03/08/2026). Ao todo, 199.942 boletins de 2026 dependem dela. Segundo resposta da Ouvidoria do TSE noticiada em dezembro de 2026, o certificado não foi renovado e foi usado vencido (ver [certificado vencido da AC URNA](../../docs/ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada urna continua conferindo com a chave da AC.

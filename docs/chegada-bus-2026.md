@@ -47,6 +47,7 @@ Este estudo complementa [ordem de envio e viradas](ordem-de-envio-viradas-2022-2
 | Aptos ainda não recebidos nesse momento | 4.037.511 | 2.754.245 | 1.954.102 | 4.773.046 |
 
 - No 2º turno de 2026 a votação foi prorrogada até 19h e a totalização ficou parada de cerca de 17h06 a 19h03 ([prorrogação](prorrogacao-votacao-2turno-2026.md)). Até 17h09 só cerca de 2.160 seções (0,4%, contando o exterior) tinham recebimento publicado; o resto chegou de 19h03 em diante, quase tudo até 21h15 (a faixa cinza na figura marca a pausa). Por isso a curva do 2º turno começa tarde e sobe rápido.
+- **Pelo histórico oficial de totalização** (arquivo do TSE publicado em 03/11/2026), a última troca de líder do 2º turno foi às 20:24:04, com 234.739 seções somadas (47,0%). Pela hora de recebimento dos BUs, usada neste estudo, é às 20:28:48. O recebimento publicado pode ser posterior à soma do voto: entre os passos do histórico que somam uma única seção e puderam ser ligados ao BU dela, o recebimento aparece mais de 10 minutos depois da soma em 258 no 2º turno (de 24.081) e em 800 no 1º (de 16.617).
 - A margem que surge depois da última troca não é "nova": na seção 259.204 (51,9%) a diferença passa por zero porque as regiões que chegaram antes (Sul, Centro-Oeste, Norte) votaram mais no 22, e o Nordeste e parte do Sudeste chegaram depois (ver item 3).
 - O resultado só ficou matematicamente definido com 97,6% das seções, porque até lá o eleitorado restante ainda era maior que a vantagem. Em 2022 a régua é a mesma, mas a ordem é a da emissão.
 
@@ -155,7 +156,7 @@ Atraso = recebimento publicado (Brasília) menos emissão do BU (relógio da urn
 | 2026, 1º turno (497.897 seções) | 14,9 | 40,1 | 65,2 | 89,0 | 118,5 | 160,3 | 252,5 | 4.034,2 | 4.195,5 |
 
 - No 2º turno, quase todos os BUs foram emitidos por volta das 17h e só foram recebidos depois da pausa (19h03 em diante). Daí o atraso mediano de 3,4 h, contra 1,5 h no 1º turno. As 1.464 seções com atraso de até 1 h devem ser, em boa parte, as que encerraram depois das 19h e transmitiram logo (não conferido seção a seção). Há 17 seções com recebimento antes da emissão (2º turno), já descritas na seção 5.1 de [verificações externas](verificacoes-externas-2turno-2026.md).
-- No 1º turno a cauda longa (99,9% em 67 h) é de seções do PR recebidas em 07/10 (ver item 5).
+- No 1º turno a cauda longa (99,9% em 67 h) é de seções do PR com recebimento publicado em 07/10, que foi um reenvio, não a primeira chegada (ver item 5).
 
 Swing por faixa de atraso (2º turno de 2026, mesmo modelo e mesma permutação do teste 2):
 
@@ -198,12 +199,13 @@ Swing dessas seções contra o esperado (mesmo modelo do teste 2):
 
 - As últimas seções do 2º turno de 2026 dão muito ao 13 porque são de lugares que já davam muito ao 13 no 1º turno (capital de SP, BA, Nordeste), não porque mudaram mais. O swing delas ficou **abaixo** do esperado no modelo por município (menos favorável ao 13, 2.561 votos na margem) e igual ao esperado no modelo por zona.
 - No 2º turno de 2026 não há urna de contingência entre as últimas, e a proporção de urnas de reserva é a mesma do total. Em 2022 (ordem de emissão), as últimas tinham muito mais urnas de reserva (9,3% contra 3,8%), o que é esperado: a urna substituída emite o BU mais tarde.
-- O 1º turno de 2026 tem um caso à parte: 481 das últimas 499 seções são do PR, com recebimento publicado entre 12h19 e 15h00 de 07/10, três dias depois da eleição (em capital, 70,9%). Elas deram 33,3% ao 13 e não mudam a conclusão daquele turno, mas o motivo do horário não foi investigado aqui.
+- O 1º turno de 2026 tem um caso à parte: 481 das últimas 499 seções são do PR, com recebimento publicado entre 12h19 e 15h00 de 07/10, três dias depois da eleição (em capital, 70,9%). Elas deram 33,3% ao 13 e não mudam a conclusão daquele turno. O caso foi investigado depois, em 04/11/2026: o horário é de um reenvio do mesmo pacote, e os votos já estavam no resultado de 05/10. O motivo do reenvio não foi informado pelo TSE ([estudo](pr-secoes-tardias-1t-2026.md)).
 - Zona rural: a base do projeto não tem a classificação urbana ou rural do local de votação. A proporção de seções em capitais foi usada como aproximação do perfil urbano.
 
 ## O que este estudo não cobre
 
 - **Conteúdo dos BUs.** Se um BU fosse adulterado antes de ser assinado, a ordem de chegada não mostraria isso. A soma dos 499.207 BUs assinados bate com o total oficial, e a verificação das assinaturas está em [certificados](certificados-2turno-2026.md).
+- **Relógio da urna.** A hora de emissão vem do relógio da urna, que pode estar errado. Em 19/12/2026 foram achados 7 BUs do 2º turno e 48 do 1º (45 em MT) com emissão posterior à própria totalização, padrão de relógio adiantado. São poucos e não mudam os testes.
 - **Recebimento real.** O horário do aux.json é o registro do pacote no sistema de divulgação. Em parte das seções ele é posterior à totalização que já as incluía (seção 5.3 de [verificações externas](verificacoes-externas-2turno-2026.md)), de modo que a ordem usada aqui é a da publicação, não necessariamente a da chegada física ao TSE.
 - **2022 sem recebimento.** Em 2022 só há a hora de emissão do BU. A curva de 2022 está na escala da emissão (fechamento das seções), e o controle do teste 2 compara ordens de natureza diferente. Por isso o placebo (2022 na ordem de 2026) é o controle principal.
 - **Independência entre seções.** As permutações supõem que, no mesmo município (ou zona), qualquer seção poderia ter chegado em qualquer posição. Seções do mesmo local de votação chegam juntas e votam parecido, e o placebo mostra que isso torna os valores p otimistas. Uma permutação por local de votação seria mais adequada; o código do local está no BU de 2026, mas não na base de 2022.

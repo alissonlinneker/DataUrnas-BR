@@ -6,6 +6,8 @@ Na recontagem nacional, a contagem de votos no log de cada seção (eventos "O v
 
 **Situação depois das correções:** o leitor de log foi corrigido (item B) e as seções com BU do Sistema de Apuração saíram da comparação (item A). Restam **9 seções de urna** com log diferente do BU, soma **-59**, todas explicadas abaixo (itens C, D e E). Em todas as seções o RDV recontado é igual ao BU e o SHA-512 do pacote confere com o valor assinado: nenhuma das causas afeta o resultado, só a trilha de eventos do log.
 
+> **Atualização (19/12/2026).** A leitura do [pacote nacional](pacote-nacional-imgbu-logs-2026.md) confirmou as mesmas 9 seções no 1º turno e achou 7 no 2º, do mesmo tipo: o que falta ou sobra é registro no log, não voto no resultado. Os logs citados aqui como ausentes também não estão nesse pacote. O RDV e o BU saem do mesmo software; por isso a igualdade entre eles não é uma recontagem independente ([falha 2](falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)).
+
 ## Resumo
 
 | Causa | Seções | Diferença na primeira rodada | Classificação |

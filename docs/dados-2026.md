@@ -1,6 +1,8 @@
-# Dados de 2026: Presidente, 1º turno
+# Dados de 2026: Presidente, 1º e 2º turnos
 
-Eleição de 04/10/2026. Identificadores no TSE: ciclo `ele2026`, eleição `6257`, pleito `3220`, cargo Presidente (código 1). Os BUs de 2026 usam a especificação ASN.1 v2 (`spec/v2`), com arquivos `-bu.dat` e assinatura `-vota.vsc`.
+Este documento descreve primeiro os arquivos do 1º turno. Os do 2º turno e os dos estudos estão em [Arquivos do 2º turno](#arquivos-do-2º-turno) e [Outras pastas](#outras-pastas).
+
+1º turno: eleição de 04/10/2026. Identificadores no TSE: ciclo `ele2026`, eleição `6257`, pleito `3220`, cargo Presidente (código 1). Os BUs de 2026 usam a especificação ASN.1 v2 (`spec/v2`), com arquivos `-bu.dat` e assinatura `-vota.vsc`.
 
 Todos os arquivos ficam em `data/parquet/2026/` e são gravados em Parquet com compressão ZSTD. Os valores agregados são cópia fiel do que o TSE publica; o projeto não altera nenhum número oficial.
 
@@ -14,15 +16,54 @@ Todos os arquivos ficam em `data/parquet/2026/` e são gravados em Parquet com c
 | `resultado_municipio.parquet` | 5.757 municípios, incluindo cidades do exterior | `fetch_resultados.py` | Completo |
 | `secoes_2026.parquet` | 517.179 linhas, uma por seção: metadados do `aux.json` e campos do BU (499.207 com BU, 17.931 agregadas, 41 não instaladas) | `fetch_secoes.py` | Completo |
 | `votos_presidente_2026.parquet` | 3.800.511 linhas de votos de Presidente por seção e candidato | `fetch_secoes.py` | Completo |
+| `secoes_recebidas_2026.csv` | Seções com status "Recebida" no 1º turno ([investigação](investigacao-secoes-recebidas-2026.md)) | Investigação | Completo |
 | `secoes_parts/` | Partes intermediárias da coleta, consolidadas nos dois arquivos acima | `fetch_secoes.py` | Temporário |
 | `secoes_checkpoint.txt` | Seções já gravadas, usado para retomar a coleta | `fetch_secoes.py` | Temporário |
 | `secoes_erros.txt` | Seções com erro na última execução (refeitas na próxima) | `fetch_secoes.py` | Temporário |
+
+Os arquivos marcados como temporários só existem durante a coleta e não ficam no git.
+
+### Arquivos do 2º turno
+
+Eleição de 25/10/2026, eleição `6258`, pleito `3221`. Ficam em `data/parquet/2026/t2/`.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `resumo_br.json`, `candidatos.parquet`, `resultado_uf.parquet`, `resultado_municipio.parquet` | Resultado oficial, no mesmo formato do 1º turno (`fetch_resultados.py --turno 2`). As colunas de voto são `v_13` e `v_22` |
+| `secoes_t2.parquet` | 499.207 linhas, uma por seção com BU: tipo e número da urna, horários, aptos, comparecimento, biometria, votos (`v13`, `v22`, `brancos`, `nulos`, `total`) e o SHA-512 do BU |
+| `certificados_resumo.json` | Resumo da conferência de [assinaturas e certificados](certificados-2turno-2026.md) |
+| `rdv_nacional_resumo.json` | Resumo da [recontagem do RDV](rdv-log-2026.md) |
+| `pacote_oficial_resumo.json` | Pacote oficial x arquivos guardados na noite ([verificações externas](verificacoes-externas-2turno-2026.md)) |
+| `veredicto_2026.json` | Dados da página de veredicto do painel |
+| `cenarios_inversao.json` | Resultado dos [cenários de inversão](cenarios-inversao-2026.md) (`cenarios_inversao.py`) |
+| `simulacao_inversao.json` | Simulação de fraude do estudo de [virada e probabilidades](virada-2026-probabilidades.md) |
+| `sem_biometria_probabilidade.json` | Teste de votos inseridos sem digital |
+| `ac_urna_vencida/` | `resumo.json` do [certificado vencido](ac-urna-vencida-2026.md) (`ac_urna_vencida.py`), `alcance.json` das [falhas de controle](falhas-de-controle-2026.md) (`alcance_falhas.py`) e a lista de urnas vistas em 2022 e ausentes em 2026 |
+| `chegada/` | [Chegada dos BUs](chegada-bus-2026.md) |
+| `eleitorado_populacao/` | Eleitorado x população por município |
+| `encerramento_minuto/` | [Encerramento x voto](encerramento-minuto-t2-2026.md) |
+
+Resultado oficial do 2º turno (totalização final de 25/10/2026 às 23:26:38): 13 com 64.256.232 votos, 22 com 59.826.041, margem de 4.430.191. Brancos 1.430.496, nulos 2.723.305, comparecimento 128.236.074.
+
+### Outras pastas
+
+| Pasta em `data/parquet/2026/` | Conteúdo |
+|---|---|
+| `integridade/` | Hashes, assinaturas e certificados do 1º turno ([relatório](relatorio-integridade-2026.md)) |
+| `auditoria/` | Auditoria do BU e do log por seção, 1º turno |
+| `rdv/` | [Recontagem do RDV e linha do tempo do log](#recontagem-do-rdv-e-linha-do-tempo-do-log), 1º turno |
+| `pacote_nacional/` | [Imagem do BU e logs](pacote-nacional-imgbu-logs-2026.md), dois turnos |
+| `zeresima/` | [Zerésima](zeresima-2026.md), dois turnos |
+| `coerencia_cargos/` | [Coerência entre cargos](coerencia-cargos-2026.md) |
+| `pr_tardias/` | [Seções tardias do PR](pr-secoes-tardias-1t-2026.md) |
 
 ## Como os dados são obtidos
 
 1. `fetch_resultados.py` lê os arquivos de resultado do TSE para o Brasil, cada UF e cada município, e grava os três primeiros Parquet mais `resumo_br.json`. Ao final confere que a soma dos votos válidos por UF e por município é igual ao total nacional.
 2. `fetch_secoes.py` percorre a configuração de seções de cada UF. Para cada seção lê o `aux.json`, escolhe o hash totalizado, baixa o BU (da urna ou, na falta, do Sistema de Apuração) e, opcionalmente, o arquivo de assinatura para obter o modelo da urna. O BU é decodificado em memória por um pool de processos; nada é gravado em `data/raw`. Seções agregadas e não instaladas recebem uma linha com o `status` correspondente.
 3. `reconcile.py` compara, por UF, a soma dos BUs com `resultado_uf.parquet`: votos por candidato, brancos, nulos, comparecimento, votos nominais e número de seções. Sai com código 1 se houver divergência.
+
+Os três aceitam `--turno 2`. O padrão é o 1º turno. Durante a apuração do 2º turno, a coleta foi feita por `versionar_t2.py`, que guarda cada versão publicada.
 
 ## Totais oficiais do 1º turno
 
@@ -36,7 +77,7 @@ Todos os arquivos ficam em `data/parquet/2026/` e são gravados em Parquet com c
 | Nulos (inclui 5.246 técnicos) | 3.674.249 |
 | Seções | 499.248 totalizadas, 41 não instaladas |
 
-Fonte: TSE, totalização de 05/10/2026 às 12:51:05.
+Fonte: TSE, totalização de 05/10/2026 às 12:51:05. Comparecimento mais abstenção dá 423 a menos que o eleitorado apto: são os eleitores das 41 seções não instaladas.
 
 ## Relações entre os arquivos
 
@@ -64,7 +105,7 @@ ORDER BY s.uf;
 
 O BU registra como voto `nominal` os votos digitados para o número 28, que não figura entre os candidatos do resultado. Na totalização, o TSE contabiliza esses votos como **nulos técnicos** (`votos_nulos_tecnicos`). Por isso a soma de todos os votos `nominal` dos BUs de uma UF supera `votos_nominais` oficial exatamente pelo número de nulos técnicos (por exemplo, 23 no Acre e 123 no exterior). Para comparar com o oficial, filtre pelos números de `candidatos.parquet`, como faz `reconcile.py`.
 
-Enquanto a coleta não termina, a consulta só faz sentido para as UFs completas; use `reconcile.py` para saber quais estão fechadas.
+Nos arquivos distribuídos, todas as UFs estão completas. Se você refizer a coleta, a consulta só faz sentido para as UFs já terminadas; use `reconcile.py` para saber quais estão fechadas.
 
 ## Esquemas
 
@@ -246,7 +287,7 @@ Em 2026 há duas eleições: 6257 (Presidente) e 6259 (Governador, Senador com d
 
 Na troca de urna o `-log.jez` traz o `logd.dat` da urna que encerrou a votação e, como `.jez` aninhado (outro ZIP), o log da urna substituída. O parser de log (`parsers/log.py`, `textos_zip`) lê os dois, o da urna substituída primeiro; na linha do tempo os votos de cada urna são separados pelo identificador da urna.
 
-O mesmo download regera a auditoria por seção de BU e log em `data/parquet/2026/auditoria_v2/` (`secoes_log_2026.parquet` e `issues_2026.parquet`, mesmo esquema e mesmas regras de `auditoria/`), com `comparacao.json` listando as seções que mudaram por coluna e por código. A versão publicada lia o `.jez` aninhado no lugar do `logd.dat` e registrava 0 voto no log nessas seções. Com os dois logs, a troca de urna passa a contar como reinício (C06) e substituição (I01).
+O mesmo download regera a auditoria por seção de BU e log na pasta `auditoria_v2/` (local, fora do git), com as mesmas regras de `auditoria/`. Essa versão regerada já é a distribuída em `data/parquet/2026/auditoria/` (`secoes_log_2026.parquet` e `issues_2026.parquet`). O arquivo `comparacao_versao_anterior.json` mostra quantas seções mudaram, por coluna e por código. A versão anterior lia o `.jez` aninhado no lugar do `logd.dat` e registrava 0 voto no log nessas seções. Com os dois logs, a troca de urna passa a contar como reinício (C06) e substituição (I01).
 
 ### `rdv/recontagem_secoes.parquet`
 
@@ -284,6 +325,7 @@ Uma linha por seção. Horários em hora local da urna; abertura oficial às 8h 
 | `inversoes_relogio`, `ajustes_hora` | Hora menor que a do voto anterior e eventos de ajuste de hora |
 | `hist_intervalos` | Contagem por faixa de intervalo (faixas em `resumo.json`) |
 | `flags`, `grupo` | Categorias marcadas e o grupo de leitura mais grave (1, 2 ou 3) |
+| `origem_log` | `log` (urna) ou `logsa` (só o log do Sistema de Apuração) |
 
 Grupos de leitura (`dashboard/reference.py`, `RDV_CATEGORIAS`): divergência RDV x BU, registros diferentes do comparecimento, estrutura inválida e hash diferente são grupo 1; contagem do log diferente do BU, voto fora de sequência ou com outra data, RDV não decodificado e divergência com BU do Sistema de Apuração são grupo 2; voto antes das 8h, intervalos curtos, lacunas e relógio invertido são grupo 3.
 

@@ -12,6 +12,16 @@ Lista completa das seções: `data/parquet/2026/secoes_recebidas_2026.csv` (2.67
 > catálogo, 2.658 arquivos com `disponivel = false`. Os pedidos de esclarecimento estão em
 > [relatorio-tse-ocorrencias-2026.md](relatorio-tse-ocorrencias-2026.md).
 
+> **Atualização (19/12/2026).**
+>
+> - **As imagens do BU foram publicadas, em outro lugar.** Elas estão no
+>   [pacote nacional](pacote-nacional-imgbu-logs-2026.md) e são iguais ao BU em todas as seções do 1º turno. Não
+>   estavam na versão de 07/10 do pacote, nas UFs comparadas. O HTTP 404 relatado aqui é o do site de resultados.
+> - **O reenvio foi observado no 2º turno.** Em 1.341 seções, o mesmo pacote, com o mesmo hash e o mesmo BU, voltou
+>   como "Recebida" depois de já totalizado ([detalhes](pr-secoes-tardias-1t-2026.md)). Isso reforça a interpretação
+>   abaixo, mas para o 1º turno ela continua sendo inferência.
+> - **Continua sem resposta** por que os cartórios reenviaram os pacotes.
+
 ## Resumo
 
 - 2.677 seções têm `st = "Recebida"` no `aux.json` (hash com `st = "Recebido"`), em 8 UFs e 60 municípios.
@@ -243,7 +253,7 @@ a seção já estava totalizada.
 **Incerto:**
 
 - Se o BU deste pacote é idêntico, byte a byte, ao BU que foi totalizado (só sabemos que os números batem).
-- O motivo do reenvio e por que o `imgbu` listado não foi publicado.
+- O motivo do reenvio e por que o `imgbu` listado não foi publicado no site de resultados.
 - Por que o status ficou "Recebida" e não "Totalizada", e se ele mudará.
 
 **Perguntas ao TSE:**
