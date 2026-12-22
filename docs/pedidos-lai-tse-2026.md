@@ -105,6 +105,29 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 
 **Como ler a resposta.** Parecer ou exceção com data anterior a 04/10/2026 indica conhecimento e decisão, e a justificativa passa a ser o que importa. Alerta sem decisão indica omissão da área técnica. Primeiro registro só depois da eleição favorece a falta de percepção. Nenhum deles, sozinho, prova intenção de prejudicar.
 
+## Pedido 8: registros de manutenção, chaves e mudanças de sistema
+
+> Com base na Lei 12.527/2011, solicito cópia, com data, dos documentos abaixo:
+>
+> 1. Os chamados de manutenção das 54 urnas cujos certificados foram emitidos pela AC URNA depois de 18/07/2026, com o defeito, a ação corretiva e a troca de número interno. O registro está previsto no item 3.7.2.1 do termo de referência do Pregão TSE 90005/2026.
+> 2. A lista de certificados de urna revogados em 2026 e o fluxo de revogação previsto na cláusula 9.7.2 do Contrato TSE 17/2026.
+> 3. Os registros de falha, manutenção e acesso remoto dos equipamentos que guardam as chaves da AC-Urna, de 28/12/2024 a 25/10/2026, e a informação sobre eventual perda, cópia ou restauração de chaves.
+> 4. A ata e a comunicação às entidades fiscalizadoras sobre as "adaptações nos sistemas e nas rotinas de apuração" de 25/10/2026, com a indicação do que mudou, se programa, configuração ou procedimento.
+> 5. O diagnóstico da interrupção do módulo de divulgação em 04/10/2026, a data de implantação da "nova rotina técnica" e o resumo digital (hash) do programa usado em cada turno.
+>
+> Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
+
+## Pedido 9: conferência do caderno de votação (envie ao TRE do seu estado)
+
+> Com base na Lei 12.527/2011, solicito, sem nomes, assinaturas ou outros dados pessoais, para as seções [listar zona e seção] nos dois turnos das Eleições 2026:
+>
+> 1. Quantos eleitores foram habilitados sem reconhecimento biométrico, segundo o Boletim de Eleitores com Habilitação Biográfica.
+> 2. Quantos desses eleitores assinaram o caderno de votação, conferidos um a um, e não pelo total de assinaturas.
+> 3. O que consta da ata sobre essas habilitações.
+> 4. Se o tribunal fez ou pretende fazer essa conferência por amostragem, e o resultado.
+
+**Como escolher as seções:** sorteie. Pedir só as que parecem estranhas não permite dizer nada sobre o estado. Peça também algumas comuns, para comparar.
+
 ## Representação ao Ministério Público Eleitoral: verificação e preservação das urnas
 
 **É o texto mais urgente desta página.** O Ministério Público é uma das entidades que podem pedir a verificação das urnas depois da eleição, e o prazo dele acaba em **07/01/2027**. Envie com antecedência, porque alguém precisa ler, decidir e montar um plano de trabalho.

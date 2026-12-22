@@ -79,7 +79,10 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **Fato: a data e o plano de uso eram conhecidos.** O TSE distribuiu esse certificado em 2024, com a data dentro. No mês seguinte, um estudo técnico do tribunal previu as UE2013 e UE2015 em 2026 e não tratou do vencimento.
 - **O que não se sabe:** se alguém ligou os dois fatos antes da eleição e por que não houve renovação. Ser fácil de monitorar mostra que deveriam saber. **Que tenha sido de propósito não está provado, e não encontramos indício disso** ([o que se sabe](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito)).
 - **Consequência:** a validade da autoridade não funcionou como barreira para os 98 boletins. Quem controla a chave de uma autoridade poderia criar a identidade de uma urna que passa na conferência da cadeia (inferência técnica, não fato observado). Isso vale para qualquer autoridade, vencida ou não, e o risco já existia antes do vencimento. Não há indício de uso indevido.
-- **A manifestação pública do TSE:** uma checagem de 18/12/2026 na página [Fato ou Boato](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens) diz, no resumo, que o certificado "é uma camada adicional de segurança; vencimento não compromete resultados ou a segurança". Só o título e o resumo foram lidos.
+- **A manifestação pública do TSE:** o tribunal publicou que o certificado "é uma camada adicional de segurança; vencimento não compromete resultados ou a segurança". O post admite o vencimento e não diz quem autorizou, quando perceberam nem por que não renovaram. O manual do próprio TSE diz que é esse tipo de certificado que "permite a validação independente das assinaturas" ([resposta ponto a ponto](resposta-tse-certificado-2026.md)).
+- **Fato: o programa oficial de conferência saiu com a autoridade já vencida.** O pacote que o TSE oferece ao público, com arquivos de 11/09/2026, traz embutido o certificado vencido e não confere a data.
+- **Fato: a guarda das chaves teve risco grave.** Os 12 equipamentos que guardam as chaves da AC-Urna ficaram sem suporte de 28/12/2024 a 26/01/2026. O TSE tinha alertado por escrito para "consequências catastróficas" se elas se perdessem. Não há sinal de perda ou uso indevido ([documentos oficiais](documentos-oficiais-2026.md)).
+- **A favor do TSE:** a AC URNA emitiu volume parecido no mesmo período de 2022 e de 2024, compatível com rotina de manutenção.
 - **Limite:** os arquivos não têm carimbo de tempo de terceiro. A data de emissão é a declarada pela autoridade, e a hora da assinatura vem do relógio da urna.
 - **Prova:** [certificado vencido da AC URNA](ac-urna-vencida-2026.md).
 
@@ -94,6 +97,7 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **Fato:** os editais do Teste Público de Segurança de 2016, 2017, 2019, 2021, 2023 e 2025 excluem, por escrito, o "sistema de geração de chaves criptográficas" e o "ambiente de compilação dos sistemas".
 - **Fato:** a comissão avaliadora de 2019 recomendou incluir oito itens excluídos, entre eles a geração de chaves. O relatório de 2021 registra: "O TSE não atendeu esta recomendação". A justificativa publicada não trata das chaves.
 - **Fato:** sobre a compilação, o relatório de 2019 registra que o TSE atendeu outra recomendação, a de estudar ataques nessa etapa. Ele cita a análise dos binários produzidos e a lacração dos compiladores. O ambiente continuou fora do teste público.
+- **Fato:** no teste de 2025, parte das correções foi aceita sem repetir o ataque, segundo o compêndio oficial ([documentos oficiais](documentos-oficiais-2026.md#6-teste-público-de-2025-correções-aceitas-sem-repetir-o-ataque)).
 - **Fato:** o edital de 2025 é o da eleição de 2026. O item 1.1 fala em sistemas "para uso nas eleições de 2026". O teste foi em dezembro de 2025 e a confirmação, em maio de 2026.
 - **Fato:** os testes de 2023 e de 2025 não listaram urnas UE2013 nem UE2015, justamente as que dependem da autoridade vencida. Os modelos fora do teste desta eleição passaram por testes em anos anteriores, com software de outras eleições: a UE2013 em 2016, a UE2015 em 2017, 2019 e 2021, e a UE2020 em 2023.
 - **Alcance:** a compilação e as chaves estão por trás dos 998.414 boletins dos dois turnos. Desses, 600.909 saíram de modelos que não estavam no teste desta eleição, e 199.942 dependem da autoridade vencida.
@@ -116,6 +120,8 @@ O segundo problema está na liberação manual. Quando a digital do eleitor não
 - **Estimativa, não contagem:** cerca de 3,0 milhões de liberações no 1º turno (de 2,7 a 3,3) e 2,7 milhões no 2º (de 2,5 a 3,0). É a fração da amostra aplicada ao total de liberações manuais dos boletins do Brasil: 8.342.249 e 8.632.488.
 - **Limite:** o script e o resultado dessa amostra ainda não estão no repositório. Até lá, estes números não podem ser refeitos por terceiros.
 - **Consequência:** nesses casos, o log não permite saber qual mesário autorizou o voto. O controle não barra a liberação nem mostra no log quem a fez.
+- **Fato: o TSE confirma o limite.** "A urna verifica se o número informado é de um título eleitoral. Essa verificação não equivale a confirmar que a pessoa diante do equipamento é a titular daquela inscrição."
+- **Fato: o controle em papel também falhou onde foi examinado.** Em seções de Caruaru (PE), o cartório informou liberados sem digital que não assinaram o caderno, em uma delas "a grande maioria dos 14". Os cartórios atribuem a erro dos mesários ([documentos oficiais](documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno)). São poucas seções, escolhidas por já parecerem estranhas.
 - **O que isso não significa:** não são votos falsos. A causa comum pode ser mesário que não registrou a digital. O estudo de biometria não encontrou efeito do voto sem digital a favor de nenhum candidato.
 - **Prova:** [relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto), mensagens do log público de cada seção e [biometria](biometria-1t-2t-2026.md).
 
@@ -141,6 +147,8 @@ O segundo problema está na liberação manual. Quando a digital do eleitor não
 ## 9. Hashes oficiais sem assinatura e com lacunas (média)
 
 - **Fato:** as listas de hashes do software foram publicadas em páginas sem assinatura digital. Há arquivos verificados na carga das urnas que não estão nas listas pelo nome.
+- **Fato:** o programa que divulga os resultados na internet travou no 1º turno e teria "nova rotina técnica". Ele não aparece nas 32 listas oficiais de hashes.
+- **Fato:** o TSE declarou "adaptações nos sistemas e nas rotinas de apuração" na noite de 25/10, um dia depois da conferência pública. Não localizamos ata nem aviso do que mudou. Pode ter sido só pausa ou configuração. A soma refeita por este projeto é igual à oficial ([documentos oficiais](documentos-oficiais-2026.md)).
 - **Prova:** [hash do software](hash-software-urna-2026.md).
 
 ## 10. Pacotes de resultados trocados sem aviso (média)
@@ -201,3 +209,4 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 - A falha 1 cita a verificação dos arts. 51 e 52, e a falha 5, o que o TSE declarou sobre a compilação.
 - Falha 6: a estimativa passa de 3,2 e 2,8 milhões para 3,0 e 2,7 milhões. Os valores anteriores não correspondiam à fração publicada da amostra.
 - Falha 3 (22/12/2026): entram a data de carga das urnas, posterior ao vencimento, o estudo técnico de 2024 e a checagem publicada pela Justiça Eleitoral em 18/12, que a versão anterior não conhecia.
+- Falhas 3, 5, 6 e 9 (22/12/2026): entram documentos oficiais sobre os cofres de chaves, o teste público, a identificação do mesário, o caderno em Pernambuco e as mudanças de sistema entre os turnos.
