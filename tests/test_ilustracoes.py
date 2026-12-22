@@ -18,6 +18,11 @@ def test_verdict_illustration_lists_every_check_of_the_document():
     assert numbers == list(range(1, len(gerar.VERIFICADO) + 1))
 
 
+def test_caveat_labels_exist_in_the_check_list():
+    # A renamed check would silently get the green mark back
+    assert gerar.WITH_CAVEAT <= {label for label, _ in gerar.VERIFICADO}
+
+
 def test_published_verdict_svg_is_up_to_date():
     svg = (ROOT / "docs/assets/2026-veredicto.svg").read_text(encoding="utf-8")
     assert svg.strip() == gerar.veredicto().strip()

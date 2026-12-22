@@ -45,7 +45,8 @@ Do Mac, por túnel SSH (as portas não ficam expostas na rede):
 
 ```sh
 ssh -N -L 18123:127.0.0.1:18123 -L 19000:127.0.0.1:19000 <servidor>
-# HTTP: curl -u "dataurnas:$SENHA" 'http://127.0.0.1:18123/?query=SELECT%201'
+# HTTP (a senha vai pela entrada padrão, fora da lista de processos):
+#   printf 'user = "dataurnas:%s"\n' "$SENHA" | curl -K - 'http://127.0.0.1:18123/?query=SELECT%201'
 # Python: clickhouse_connect.get_client(host="127.0.0.1", port=18123,
 #         username="dataurnas", password=SENHA, database="dataurnas")
 # DBeaver/DataGrip: driver ClickHouse, host 127.0.0.1, porta 18123

@@ -668,6 +668,13 @@ def _check(cx: float, cy: float, r: float = 10, cor: str = GREEN) -> str:
             'fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
+def _question(cx: float, cy: float) -> str:
+    """Amber question mark for checks that leave something open."""
+    return (f'<circle cx="{cx:g}" cy="{cy:g}" r="10" fill="#FFFFFF" stroke="#B07800" '
+            'stroke-width="2"/>'
+            + text(cx, cy + 5, "?", size=13, weight=800, fill="#B07800", anchor="middle"))
+
+
 def resultado_t2() -> str:
     resumo = _json(DIR_2026_T2 / "resumo_br.json")
     t = resumo["totais"]
@@ -912,6 +919,8 @@ VERIFICADO = [
     ("Relatórios do Teste de Integridade (TCU)", "divergência em ao menos 120 urnas; 4 sem conclusão"),
     ("Cenários de inversão do resultado", "programa adulterado na origem não pode ser descartado"),
 ]
+# Checks that ended with an open question; a green mark would read as "nothing wrong".
+WITH_CAVEAT = {"Relatórios do Teste de Integridade (TCU)", "Cenários de inversão do resultado"}
 NAO_VERIFICAVEL = [
     ("Qual software rodou em cada urna",
      "a ligação com a lista lacrada só é feita por amostragem, com relatórios não publicados"),
@@ -943,7 +952,8 @@ def veredicto() -> str:
         col, lin = divmod(i, meio)
         x = 32 + col * (col_w + 24)
         yy = y0 + lin * 50
-        corpo.append(_check(x + 11, yy + 15, r=10))
+        mark = _question if rot in WITH_CAVEAT else _check
+        corpo.append(mark(x + 11, yy + 15))
         corpo.append(text(x + 30, yy + 14, f"{i + 1}. {rot}", size=13.5, weight=700))
         corpo.append(text(x + 30, yy + 33, res, size=12.5, fill=MUTED))
     y = y0 + meio * 50 + 26
@@ -953,9 +963,7 @@ def veredicto() -> str:
                       size=15, weight=700))
     y += 22
     for rot, res in NAO_VERIFICAVEL:
-        corpo.append(f'<circle cx="43" cy="{y + 15}" r="10" fill="#FFFFFF" stroke="#B07800" '
-                     'stroke-width="2"/>')
-        corpo.append(text(43, y + 20, "?", size=13, weight=800, fill="#B07800", anchor="middle"))
+        corpo.append(_question(43, y + 15))
         corpo.append(text(62, y + 14, rot, size=13.5, weight=700))
         corpo.append(text(62, y + 33, res, size=12.5, fill=MUTED))
         y += 50
