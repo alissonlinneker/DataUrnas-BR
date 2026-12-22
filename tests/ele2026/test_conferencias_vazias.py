@@ -175,8 +175,9 @@ def test_conferir_por_etag(tmp_path, etag, cont, alerta):
 
     b = M.Bus.__new__(M.Bus)
     b.f, b.alertas = F(), M.Alertas(tmp_path / "a.jsonl")
-    b.cont = {"conferidos": 0, "alterados": 0}
-    b.estado = argparse.Namespace(arqs={CHAVE: {("h", "n"): {"md5": "velho", "tipo": "bu"}}})
+    b.cont, b.pend_estado = {"conferidos": 0, "alterados": 0}, []
+    b.estado = argparse.Namespace(arqs={CHAVE: {("h", "n"): {
+        "hash": "h", "nome": "n", "md5": "velho", "tipo": "bu"}}})
     asyncio.run(b.conferir(CHAVE, SECAO))
     assert b.cont == cont
     if alerta:
