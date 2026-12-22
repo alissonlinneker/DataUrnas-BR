@@ -19,8 +19,11 @@ Esta pasta guarda os certificados **públicos** das autoridades certificadoras (
 Para conferir localmente:
 
 ```bash
-openssl x509 -in data/certificados/ac/acurna.pem -noout -fingerprint -sha256 -dates -ext subjectKeyIdentifier,authorityKeyIdentifier
+openssl x509 -in data/certificados/ac/acurna.pem -noout -fingerprint -sha256 -dates
+openssl x509 -in data/certificados/ac/acurna.pem -noout -ext subjectKeyIdentifier,authorityKeyIdentifier
 ```
+
+Não junte os dois: no OpenSSL 4.1.1, o `-ext` na mesma linha altera a impressão digital mostrada.
 
 O OpenSSL não reconhece a curva Ed521 dos certificados AC UE2020 e AC UE2022; para esses, o próprio script imprime a ficha completa (`descrever_acs`) e a grava no bloco `acs` de `certificados_resumo.json`.
 
@@ -73,5 +76,5 @@ A pasta `exemplos/` tem dois certificados de urna UE2013 ou UE2015 emitidos pela
 
 | Arquivo | Seção | Emitido em | SHA-256 do certificado |
 |---|---|---|---|
-| `urna-al-28894-0031-0139.pem` | AL 28894/0031/0139 | 29/08/2013 | `8619d6cc03e497e02a2a4978541f74087d6d8ee18d4e934eaa36981eecb7bcba` |
+| `urna-al-28894-0031-0139.pem` | AL 28894/0031/0139 | 30/08/2013 00:54 UTC (29/08 em Brasília) | `8619d6cc03e497e02a2a4978541f74087d6d8ee18d4e934eaa36981eecb7bcba` |
 | `urna-al-28894-0031-0159.pem` | AL 28894/0031/0159 | 09/09/2026, depois do vencimento | `5ed5a420246ae491a3f110bead3ee7eca6525428702d75d056592fc474663b6f` |

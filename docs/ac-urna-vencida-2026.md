@@ -4,7 +4,7 @@
 
 > **Prazo para agir: 07/01/2027.** É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01. Ver o [checklist](#checklist-o-que-precisa-ser-preservado-e-respondido).
 
-Análise de 18/12/2026, revista em 21/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros) e [Nuvo News](https://www.nuvonews.com.br/noticia/apos-investigacao-independente-tse-reconhece-que-manteve-certificado-digital-de-urnas-vencido)). Segundo elas, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado da AC URNA, vencido em 18/07/2026, não foi renovado nem substituído e foi usado em caráter excepcional.
+Análise de 18/12/2026, revista em 22/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros) e [Nuvo News](https://www.nuvonews.com.br/noticia/apos-investigacao-independente-tse-reconhece-que-manteve-certificado-digital-de-urnas-vencido)). Segundo elas, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado da AC URNA, vencido em 18/07/2026, não foi renovado nem substituído e foi usado em caráter excepcional.
 
 **A posição do TSE.** Segundo as mesmas reportagens, o tribunal afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. O Aliados Brasil registra que a resposta não trouxe documentação técnica adicional. O que este projeto conferiu é compatível com parte dessa afirmação: as assinaturas dos arquivos são válidas.
 
@@ -139,8 +139,8 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 | 25/10/2026 | 2º turno: 99.957 boletins dessa autoridade | 99 |
 
 - **2º turno:** a data de carga está no próprio boletim assinado, nas 99.957 seções.
-- **1º turno:** a carga depois do vencimento está provada em 98.025 dos 99.985 boletins. Em 1.959, o que existe é a leitura no sistema de preparação, entre 16/09 e 03/10, que pode ser posterior à carga. Uma seção ficou sem data.
-- **Nenhum registro público mostra aviso.** Lemos 18,7 milhões de linhas dos sistemas de preparação das 28 UFs e os logs de 183 urnas do 2º turno. Não há mensagem sobre certificado vencido, cadeia ou revogação, nem nas urnas das autoridades válidas. Silêncio no log não prova que a checagem não existe: emissão, recepção e totalização não têm log público.
+- **1º turno:** a correspondência efetivada, publicada pelo TSE, dá a data de carga das 99.985 seções: de 15/09 a 04/10/2026, todas depois do vencimento.
+- **Nenhum registro público mostra aviso.** Lemos 18,7 milhões de linhas dos sistemas de preparação das 28 UFs e os logs de 183 urnas do 2º turno (leitura única, sem script publicado). Não há mensagem sobre certificado vencido, cadeia ou revogação, nem nas urnas das autoridades válidas. Silêncio no log não prova que a checagem não existe: emissão, recepção e totalização não têm log público.
 - **O programa de conferência que o TSE oferece ao público também não confere a data.** O pacote de formatos com arquivos de 11/09/2026, 55 dias depois do vencimento, traz embutido o certificado vencido, e a função `valida_certificado` verifica só a assinatura ([detalhes](resposta-tse-certificado-2026.md#o-programa-de-conferência-do-tse-traz-o-certificado-já-vencido)). É indício, não prova, de como funciona o sistema interno.
 
 **O vencimento não impede compilar o código.** A AC URNA identifica as urnas UE2013 e UE2015 e entra na assinatura dos boletins. Não encontramos sinal de que ela assine o software, que usa outra chave. Em teste de 22/12/2026, um programa com o certificado vencido dentro foi compilado com todos os avisos ligados, sem nenhum aviso ([etapa por etapa](certificado-vencido-explicado.md#etapa-por-etapa-deveria-ter-parado)).
@@ -286,9 +286,11 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 
 - [ ] Enviar a [representação ao Ministério Público Eleitoral](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas) o quanto antes. O pedido de verificação só pode ser feito até 07/01/2027.
 - [ ] Comparar fotos de boletins impressos, afixados na seção, com o arquivo publicado. É o teste mais forte que não depende do TSE.
-- [ ] Pedir os itens acima pela Lei de Acesso à Informação e publicar a resposta. Os [textos prontos](pedidos-lai-tse-2026.md) estão neste repositório. Um pedido com esses pontos foi enviado em 19/12/2026.
+- [ ] Pedir os itens acima pela Lei de Acesso à Informação e publicar a resposta. Os [textos prontos](pedidos-lai-tse-2026.md) estão neste repositório. Um pedido com parte desses pontos foi enviado em 19/12/2026, antes de os itens mais recentes entrarem na lista.
 
 ## Como reproduzir
+
+Estes comandos leem arquivos derivados que ficam fora do git, por serem grandes ([certificados](certificados-2turno-2026.md) e [dados abertos](confronto-dados-abertos-2026.md) explicam como gerá-los). Num clone limpo, só o resultado está disponível.
 
 ```sh
 uv run --no-project --with duckdb --with pandas --with numpy --with pytz \

@@ -57,7 +57,7 @@ Outra urna do mesmo município (zona 31, seção 159) tem certificado emitido em
 | **Compilar o programa** (31/08 a 04/09) | Não encontramos sinal disso. O programa usa outra chave | **Sim.** Compilador não confere validade de certificado | Compilamos um programa com o certificado vencido dentro, com todos os avisos ligados: 0 avisos |
 | **Assinar e lacrar os sistemas** (04/09) | Não diretamente | Sim | 48 dias depois do vencimento. Era a hora de informar as entidades presentes. Não há registro público de que isso foi feito |
 | **Emitir o certificado de uma urna** | **Sim, é a função dele** | Depende do sistema. Um controle de validade deveria recusar | **54 certificados emitidos depois do vencimento.** É a falha mais clara |
-| **Carregar a urna** (15/09 a 25/10, 2º turno) | Não sabemos se é conferido | Sim, foi o que ocorreu | 99.957 urnas carregadas de 59 a 99 dias depois. Nenhum aviso em 18,7 milhões de linhas de log |
+| **Carregar a urna** (15/09 a 25/10, 2º turno) | Não sabemos se é conferido | Sim, foi o que ocorreu | 99.957 urnas carregadas de 59 a 99 dias depois; no 1º turno, as 99.985 também foram carregadas depois do vencimento. Nenhum aviso em 18,7 milhões de linhas de log (leitura única, sem script publicado) |
 | **Ligar a urna e votar** | Não encontramos sinal de que seja exigido | Sim, foi o que ocorreu | Nenhuma mensagem de vencimento nos logs das 183 urnas examinadas |
 | **Assinar o boletim** | **Sim** | Sim. A chave da urna continua igual | 199.942 boletins assinados, com assinatura que confere |
 | **Receber e somar no TSE** | Deveria conferir | Só se a data não for exigida, ou se bastar ela na emissão | Todos foram aceitos e somados. A regra usada não é pública |
@@ -91,7 +91,7 @@ São possibilidades, não conclusões. Os dados públicos não escolhem entre as
 |---|---|---|
 | "O TSE tinha como saber" | **Provado** | A data está no certificado de 2011, que o tribunal distribuiu de novo em 2024. O plano de usar essas urnas em 2026 é de outubro de 2024 |
 | "Sabiam e esconderam, não foi esquecimento" | **Não provado** | Nenhum documento encontrado mostra que alguém ligou o vencimento ao uso antes da eleição. [O que se sabe](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito) |
-| "A compilação nunca pôde ser testada pelo público" | **Provado** | Os seis editais de teste público, de 2016 a 2025, excluem a geração de chaves e o ambiente de compilação ([editais](testes-publicos-seguranca.md)) |
+| "A compilação nunca pôde ser testada pelo público" | **Provado de 2016 a 2025** | Os seis editais desse período excluem a geração de chaves e o ambiente de compilação. O de 2009 não traz lista de exclusões, e não localizamos o de 2012 ([editais](testes-publicos-seguranca.md)) |
 | "A compilação teria acusado o vencimento" | **Não se sustenta** | Compilador não confere certificado. Testamos. O aviso deveria surgir na emissão, na carga e na recepção |
 | "O TSE escondeu relatórios que acusavam o problema" | **Não provado** | Não achamos relatório assim. O que falta é resposta: emissão, recepção e totalização não têm log público. O [Pedido 7](pedidos-lai-tse-2026.md#pedido-7-quem-soube-do-vencimento-e-quando) cobra os alertas |
 | "Mexeram no código depois dos testes para o vencido passar" | **Não provado, e há um dado contrário** | No programa de conferência do TSE, a função que valida o certificado é idêntica, byte a byte, na versão de 2024 e na de 2026. Ela já não olhava a data dois anos antes. Limite: é o programa público, não o de dentro da urna |
@@ -112,7 +112,7 @@ Os textos prontos para cobrar essas respostas estão em [pedidos de informação
 
 ## Como repetir os testes
 
-A partir da raiz do repositório, com o OpenSSL instalado. Os certificados são públicos: os das duas urnas foram extraídos dos arquivos `o03221al2889400310139-vota.vsc` e `o03221al2889400310159-vota.vsc`, publicados pelo TSE.
+A partir da raiz do repositório, com o OpenSSL instalado. No macOS, o comando `openssl` do sistema é o LibreSSL e não aceita estas opções: instale o OpenSSL (`brew install openssl`) e use o caminho dele, por exemplo `/opt/homebrew/bin/openssl`. Os certificados são públicos: os das duas urnas foram extraídos dos arquivos `o03221al2889400310139-vota.vsc` e `o03221al2889400310159-vota.vsc`, publicados pelo TSE.
 
 ```sh
 # Validade da autoridade
@@ -129,6 +129,12 @@ openssl verify -partial_chain -trusted data/certificados/ac/acurna.pem \
 # Sem olhar a data
 openssl verify -partial_chain -no_check_time -trusted data/certificados/ac/acurna.pem \
   data/certificados/exemplos/urna-al-28894-0031-0139.pem
+
+# Urna com certificado emitido depois do vencimento: falha em 25/10 e também em 01/07/2026
+openssl verify -partial_chain -trusted data/certificados/ac/acurna.pem \
+  -attime 1792940400 data/certificados/exemplos/urna-al-28894-0031-0159.pem
+openssl verify -partial_chain -trusted data/certificados/ac/acurna.pem \
+  -attime 1782918000 data/certificados/exemplos/urna-al-28894-0031-0159.pem
 ```
 
 - **`-partial_chain`** é necessário porque a raiz da cadeia (AC RAIZ UE) não é pública. Não muda a conferência das datas.

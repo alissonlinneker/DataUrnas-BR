@@ -38,7 +38,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 > | 🟠 **Alta** | **[Certificado de autoridade vencido em 18/07/2026 e usado nos dois turnos](docs/ac-urna-vencida-2026.md)**. No 2º turno, todas as urnas dessa autoridade foram [preparadas ao menos 59 dias depois do vencimento](docs/ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado). O TSE tinha a data e o plano de uso [quase dois anos antes](docs/ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito). A Justiça Eleitoral afirma que o vencimento não compromete os resultados nem a segurança. **[Explicação para leigos](docs/certificado-vencido-explicado.md)** · **[Resposta ponto a ponto](docs/resposta-tse-certificado-2026.md)** | 199.942 boletins (20%); 98 pela regra mais branda de validação |
 > | 🟠 **Alta** | **[Sem registro público do que essa autoridade emitiu](docs/falhas-de-controle-2026.md#4-sem-registro-público-do-que-a-autoridade-emitiu-alta)** | 54 certificados com data posterior ao vencimento; 892 números de série sem registro, o que pode ser rotina |
 > | 🟠 **Alta** | **[Voto liberado sem que o log identifique o mesário](docs/falhas-de-controle-2026.md#6-voto-liberado-sem-mesário-identificado-no-log-alta)**. Isso não prova voto falso: pode ser outro dedo do mesário, leitura ruim ou digital de outra pessoa, e o log não diz | Cerca de 3,3 milhões de liberações no 1º turno e 2,8 milhões no 2º, [estimadas por amostra de 5.000 seções por turno](docs/liberacao-manual-nacional-2026.md) |
-> | 🟠 **Alta** | **[Liberados sem digital que não assinaram o caderno](docs/documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno)**, segundo cartórios de Pernambuco, que atribuem a erro dos mesários | Poucas seções examinadas, 1º turno; dimensão no país desconhecida |
+> | 🟠 **Alta** | **[Liberados sem digital que não assinaram o caderno](docs/documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno)**, segundo cartórios de Pernambuco, que atribuem a erro dos mesários | Poucas seções examinadas, com ressalva sobre o turno em duas delas; dimensão no país desconhecida |
 > | 🟠 **Alta** | **[Biometria aceitou a digital errada no teste oficial](docs/teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto)**: a digital do operador valeu como a do eleitor | Casos em SC, MA, DF e CE; frequência na eleição desconhecida |
 > | 🟠 **Alta** | **[Teste de integridade com divergências sem explicação](docs/teste-integridade-tcu-2026.md)** e arquivos vedados ao público | Ao menos 120 urnas com divergência, quase todas por erro de digitação; 4 sem conclusão |
 > | 🟠 **Alta** | **[Urnas antigas trituradas sem lista pública de números de série](docs/ac-urna-vencida-2026.md#as-urnas-destruídas)** | Modelos 2010 e 2011, segundo a Justiça Eleitoral; as de 2026 seguem lacradas |
@@ -69,7 +69,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 | Pergunta | Resposta |
 |---|---|
 | Para que ele serve? | Para mostrar que a assinatura do boletim é mesmo de uma urna da Justiça Eleitoral. É a autoridade que "reconhece a firma" das urnas |
-| O programa compilaria com ele vencido? | Sim. Compilador não confere certificado; testamos, com 0 avisos. Mas a compilação e a geração de chaves ficaram [fora de todos os testes públicos](docs/testes-publicos-seguranca.md) |
+| O programa compilaria com ele vencido? | Sim. Compilador não confere certificado; testamos, com 0 avisos. Mas a compilação e a geração de chaves ficaram [fora dos testes públicos de 2016 a 2025](docs/testes-publicos-seguranca.md) |
 | A urna funcionaria? A contagem poderia acontecer? | Sim, e aconteceu. Contar votos não depende do certificado. A soma refeita por este projeto é igual à oficial |
 | Alguma coisa deveria ter acusado? | **Sim.** Com a data do 2º turno, um programa livre responde `certificate has expired`. A emissão, a carga e a recepção eram os pontos para barrar, e 54 certificados foram emitidos já com a autoridade vencida |
 | O que se perde? | A garantia do prazo: ou ele vale e deveria ter barrado o uso, ou não é conferido e não protege nada. O TSE não disse qual é o caso |
@@ -108,7 +108,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 
 ## Destaques
 
-- **2022 completo:** 941.987 seções dos dois turnos da eleição presidencial, em todas as 27 UFs, decodificadas e auditadas.
+- **2022 completo:** 941.987 seções dos dois turnos da eleição presidencial, em todas as 27 UFs, decodificadas e auditadas. Ficam fora 2.031 seções do exterior e 33 do Brasil, conferidas à parte na [integridade](docs/integridade-2022.md).
 - **2026 completo, nos dois turnos:** resultado oficial agregado (Brasil, 27 UFs, exterior e 5.757 municípios) e os Boletins de Urna de todas as 499.207 seções instaladas em cada turno. A soma dos BUs reproduz exatamente o resultado oficial: no 1º turno em todas as 28 UFs (27 mais o exterior) e nos 5.757 municípios; no 2º turno, voto a voto no total do Brasil (13: 64.256.232; 22: 59.826.041).
 - **[Veredicto da auditoria 2026](#veredicto-da-auditoria-2026):** 33 verificações nos dois turnos, sem nenhuma evidência de manipulação, de contagem errada ou de dado impossível nos arquivos públicos. O limite real também está descrito: o software que rodou em cada urna não é verificável com dados públicos.
 - **[Falhas de controle](docs/falhas-de-controle-2026.md):** 13 falhas, 3 delas críticas na avaliação deste projeto, com a evidência, os limites e o que cada uma não prova.
@@ -135,7 +135,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 
 O resultado divulgado é exatamente a soma dos boletins assinados pelas urnas. O Registro Digital do Voto (RDV), recontado em todas as seções dos dois turnos, dá exatamente os mesmos números. Os boletins são coerentes por dentro e com o log de cada eleitor, e nenhum padrão estatístico indicou fraude; os poucos indicadores maiores que os de 2022 estão explicados no estudo forense.
 
-Isso não prova que o software da urna é honesto. Os arquivos públicos não permitem ligar o programa que rodou em cada urna à lista de hashes lacrada: o `.vsc` assina só os arquivos de resultado, e o log registra o nome de cada pacote verificado e "SUCESSO", nunca o hash. Essa ligação só é feita por amostragem, em cerimônias cujos relatórios não são publicados. Uma alteração aplicada igualmente a todas as urnas também não aparece em testes que comparam grupos de urnas; a proteção contra ela é o Teste de Integridade: o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](docs/teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída. A próxima verificação independente ao alcance de qualquer pessoa é o **confronto dos BUs do TSE com os boletins impressos** afixados nas seções, lidos pelo QR Code: no 1º turno, 38 de 38 conferiram ([confronto com fontes externas](docs/confronto-fontes-externas.md)); no 2º turno, a Totalização Paralela do CMInd tinha 59 BUs às 22h30 de 25/10 ([verificações externas](docs/verificacoes-externas-2turno-2026.md), seção 3).
+Isso não prova que o software da urna é honesto. Os arquivos públicos não permitem ligar o programa que rodou em cada urna à lista de hashes lacrada: o `.vsc` assina só os arquivos de resultado, e o log registra o nome de cada pacote verificado e "SUCESSO", nunca o hash. Essa ligação só é feita por amostragem, em cerimônias cujos relatórios não localizamos publicados. Uma alteração aplicada igualmente a todas as urnas também não aparece em testes que comparam grupos de urnas; a proteção contra ela é o Teste de Integridade: o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](docs/teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída. A próxima verificação independente ao alcance de qualquer pessoa é o **confronto dos BUs do TSE com os boletins impressos** afixados nas seções, lidos pelo QR Code: no 1º turno, 38 de 38 conferiram ([confronto com fontes externas](docs/confronto-fontes-externas.md)); no 2º turno, a Totalização Paralela do CMInd tinha 59 BUs às 22h30 de 25/10 ([verificações externas](docs/verificacoes-externas-2turno-2026.md), seção 3).
 
 Foram encontrados pontos de transparência e de registro que pedem esclarecimento do TSE (13 pendências, listadas no veredicto). Em nenhum deles encontramos efeito sobre a contagem. Já as [falhas de controle](docs/falhas-de-controle-2026.md) tratam de outra questão: o que aconteceria sem ser percebido.
 
@@ -154,7 +154,7 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 | 11 | Estatística forense com 2022 de controle | todas as seções, 2022 e 2026 | Nenhum padrão típico de fraude; alguns indicadores são maiores que em 2022 (entre eles, seções com 95% ou mais de comparecimento e de voto no vencedor, 64 contra 31; zonas com desvio concentrado, 48 contra 31), com explicação no documento | [Forense estatística](docs/forense-estatistica-2026.md) |
 | 12 | Efeito do modelo de urna, troca, recarga, reserva e contingência | 499 mil seções | Nenhum efeito capaz de inverter o resultado | [Efeito da urna](docs/efeito-urna-2026.md) |
 | 13 | Biometria 1º x 2º turno e votos sem digital | 497.895 seções; logs de 2.997 | Variações de décimos de ponto; voto sem digital não favorece nenhum candidato | [Biometria](docs/biometria-1t-2t-2026.md) |
-| 14 | Cargas das urnas x logs de preparação GEDAI | 499.207 BUs | 99,83% conferem em todos os campos; 862 sem log | [GEDAI](docs/gedai-2turno-2026.md) |
+| 14 | Cargas das urnas x logs de preparação GEDAI | 499.178 BUs de urna | 99,83% conferem em todos os campos; 862 sem log | [GEDAI](docs/gedai-2turno-2026.md) |
 | 15 | Linha do tempo: emissão, recebimento e totalização | 388.431 seções de 3.999 municípios, uma a uma; 11.932 versões de totais, por contagem | Nenhum BU emitido depois de o município ter sido todo totalizado. Seção a seção, 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à própria totalização, por relógio adiantado da urna na maioria dos casos (45 são de MT) | [Verificações externas](docs/verificacoes-externas-2turno-2026.md) |
 | 16 | Dados abertos do TSE x BU | dois turnos, todas as seções | 0 divergências de voto | [Dados abertos](docs/confronto-dados-abertos-2026.md) |
 | 17 | Lista oficial de hashes x programas verificados nos logs | 32 listas; 6.732 logs | Todos os programas de inicialização estão na lista | [Hash do software](docs/hash-software-urna-2026.md) |
@@ -170,13 +170,10 @@ Foram encontrados pontos de transparência e de registro que pedem esclareciment
 | 27 | Horário de encerramento da urna x voto | 497.897 seções | Degrau já existia no 1º turno e em 2022; nenhum efeito dentro do mesmo local de votação | [Encerramento x voto](docs/encerramento-minuto-t2-2026.md) |
 | 28 | Recontagem dos BUs com um segundo leitor, escrito do zero | 998.414 BUs, dois turnos | 0 erro de estrutura; 0 diferença de voto para presidente por seção, município, UF e Brasil | [Reconferência de dezembro](docs/reconferencia-dezembro-2026.md) |
 | 29 | Totais oficiais baixados de novo em 19/12 | 23.144 arquivos, Brasil, 28 UFs e 5.757 municípios, dois turnos | Todos iguais byte a byte aos de outubro; 11.572 assinaturas válidas; nenhuma contagem diminuiu em 12.775 versões do 2º turno | [Reconferência de dezembro](docs/reconferencia-dezembro-2026.md) |
-| 30 | Pacotes do 1º turno: versão de 07/10 (Internet Archive) x versão atual | 22 das 23 UFs arquivadas (246.537 BUs), por nome, tamanho e CRC-32 | BUs, logs e assinaturas iguais em todas; a troca de 22/10 acrescentou as imagens do BU e, no MA, um RDV que faltava | [Reconferência de dezembro](docs/reconferencia-dezembro-2026.md) |
+| 30 | Pacotes do 1º turno: versão de 07/10 (Internet Archive) x versão atual | 22 das 23 UFs arquivadas (246.537 BUs), por nome, tamanho e CRC-32 | BUs, logs e assinaturas iguais em todas; a versão atual tem a mais as imagens do BU e, no MA, um RDV que faltava (entrou em 22/10 ou em 03/11) | [Reconferência de dezembro](docs/reconferencia-dezembro-2026.md) |
 | 31 | Logs das seções assinadas mais de 1 h depois da emissão | 184 seções do 2º turno e 184 controles | Causa mecânica no log em todas; 0 voto ou habilitação depois da emissão | [Reconferência de dezembro](docs/reconferencia-dezembro-2026.md) |
 | 32 | Relatórios do TCU sobre o Teste de Integridade | 54 relatórios, 648 urnas por turno | Divergência em ao menos 82 urnas no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação; 4 sem explicação concluída; urna aceitou a digital do operador em 4 UFs | [Teste de Integridade](docs/teste-integridade-tcu-2026.md) |
 | 33 | Cenários de inversão do resultado, nos dois sentidos | 499.207 seções do 2º turno, com 2022 de controle | Os cenários que deixariam rastro não têm rastro; um programa adulterado na origem que reconhecesse o teste não pode ser descartado com dados públicos | [Cenários de inversão](docs/cenarios-inversao-2026.md) |
-| [Documentos oficiais](docs/documentos-oficiais-2026.md) | O que contratos, relatórios e respostas de órgãos públicos mostram sobre os controles, com o que provam e o que não provam |
-| [Resposta ao TSE sobre o certificado](docs/resposta-tse-certificado-2026.md) | O que o TSE publicou, ponto a ponto, e o que ainda não respondeu |
-| [Limites de detecção](docs/limites-deteccao-2026.md) | Quais formatos de alteração os testes estatísticos enxergam, a partir de quantos votos, e quais nenhum enxerga |
 
 O texto completo, com o que não pode ser verificado e as 13 pendências para o TSE, está em [docs/veredicto-auditoria-2026.md](docs/veredicto-auditoria-2026.md).
 
@@ -227,7 +224,7 @@ Em relação ao 1º turno, Minas Gerais passou a ter o 13 à frente (50,43% dos 
 Comparecimento mais abstenção dá 423 a menos que o eleitorado apto: são os eleitores das 41 seções não instaladas, todas no exterior.
 
 <p align="center">
-  <img src="docs/assets/2026-t2-comparecimento.svg" alt="Comparecimento por UF no 1º e no 2º turno de 2026: no Brasil (sem o exterior) passou de 79,2% para 81,0%; as maiores altas foram na Bahia (+3,3 pontos), em Pernambuco (+3,0) e em São Paulo (+2,7) e as maiores quedas no Amapá (-8,1), em Roraima (-6,0) e no Acre (-5,7)" width="100%">
+  <img src="docs/assets/2026-t2-comparecimento.svg" alt="Comparecimento por UF no 1º e no 2º turno de 2026: no Brasil (sem o exterior) passou de 79,2% para 81,0%; as maiores altas foram na Bahia (+3,3 pontos), em Pernambuco (+3,0) e em São Paulo (+2,7) e as maiores quedas no Amapá (-8,1), em Roraima (-6,0) e no Acre (-5,6)" width="100%">
 </p>
 
 O comparecimento subiu 2.960.239 eleitores em relação ao 1º turno. A [análise de biometria](docs/biometria-1t-2t-2026.md) (seção 9) mostra que o aumento se divide entre os candidatos na mesma proporção, com ou sem digital.
@@ -352,8 +349,8 @@ Cada urna grava, ao encerrar a votação, o BU, o RDV e o log, e assina com a pr
 
 **Dois pontos de publicação a informar ao TSE**, nenhum deles com divergência de conteúdo:
 
-- **Um RDV não publicado.** Na seção 0228 da zona 0074 de Lagoa Grande do Maranhão (MA, município 07846), o `.vsc` traz o SHA-512 do `rdv.dat`, mas o `aux.json` lista só o log, o `.vsc` e o BU, e o endereço do RDV responde HTTP 404. O BU e o log dessa seção conferem com o que a urna assinou, a assinatura é válida e os votos do BU são os mesmos da coleta. É o único registro de `arquivo_ausente_tse` no país. Atualização: o RDV foi incluído no pacote republicado em 03/11 e confere ([detalhes](docs/ma-republicacao-2026.md)).
-- **2.658 imagens do BU indisponíveis.** Em 2.658 seções (PA 1.613, PR 500, MA 403, BA 135, SP 4, RS 2, SC 1), o `aux.json` lista a imagem do BU (`imgbu.dat`) e o servidor responde HTTP 404. Todas estão com status "Recebida" e foram republicadas entre 05 e 07/10/2026; o BU, o RDV e o log delas foram conferidos normalmente. O registro `ocorrencias_publicacao.jsonl` tem 2.677 entradas porque, em 19 seções do PI, a imagem deixou de constar no `aux.json` quando a seção foi verificada de novo (não passou a ser servida). Detalhes na [investigação das seções "Recebida"](docs/investigacao-secoes-recebidas-2026.md). Atualização: o pacote nacional de novembro trouxe as imagens, e os votos conferem com o BU ([detalhes](docs/pacote-nacional-imgbu-logs-2026.md)).
+- **Um RDV não publicado.** Na seção 0228 da zona 0074 de Lagoa Grande do Maranhão (MA, município 07846), o `.vsc` traz o SHA-512 do `rdv.dat`, mas o `aux.json` lista só o log, o `.vsc` e o BU, e o endereço do RDV responde HTTP 404. O BU e o log dessa seção conferem com o que a urna assinou, a assinatura é válida e os votos do BU são os mesmos da coleta. É o único registro de `arquivo_ausente_tse` no país. Atualização: o RDV está no pacote atual do MA, republicado em 03/11, e confere ([detalhes](docs/ma-republicacao-2026.md)).
+- **2.658 imagens do BU indisponíveis.** Em 2.658 seções (PA 1.613, PR 500, MA 403, BA 135, SP 4, RS 2, SC 1), o `aux.json` lista a imagem do BU (`imgbu.dat`) e o servidor responde HTTP 404. Todas estão com status "Recebida" e foram republicadas entre 05 e 07/10/2026; o BU, o RDV e o log delas foram conferidos normalmente. O registro `ocorrencias_publicacao.jsonl` tem 2.677 entradas porque, em 19 seções do PI, a imagem deixou de constar no `aux.json` quando a seção foi verificada de novo (não passou a ser servida). Detalhes na [investigação das seções "Recebida"](docs/investigacao-secoes-recebidas-2026.md). Atualização: os pacotes nacionais, republicados em 22/10 e lidos por este projeto em novembro, trazem as imagens, e os votos conferem com o BU ([detalhes](docs/pacote-nacional-imgbu-logs-2026.md)).
 
 São lacunas de publicação, não evidência de adulteração. Os pedidos de esclarecimento estão reunidos em [docs/relatorio-tse-ocorrencias-2026.md](docs/relatorio-tse-ocorrencias-2026.md).
 
@@ -695,9 +692,9 @@ O `Makefile` reúne as tarefas mais comuns e usa o Python do `.venv`. `make help
 | `make test` / `make test-cov` | Roda a suíte de testes, sem ou com relatório de cobertura |
 | `make build-db` | Reconstrói o DuckDB a partir dos Parquet de `data/parquet` |
 | `make dashboard` | Inicia o painel em `http://localhost:8501` (outra porta com `PORT=8502`) |
-| `make fetch-2026` | Baixa o resultado oficial agregado e os BUs de 2026 por seção (`fetch-2026-resultados` + `fetch-2026-secoes`) |
-| `make consolidate-2026` | Só consolida em Parquet as partes de 2026 já coletadas |
-| `make reconcile-2026` | Compara a soma dos BUs de 2026 com o resultado oficial de cada UF |
+| `make fetch-2026` | 1º turno (para o 2º, use `--turno 2` nos scripts): baixa o resultado oficial agregado e os BUs de 2026 por seção (`fetch-2026-resultados` + `fetch-2026-secoes`) |
+| `make consolidate-2026` | Só consolida em Parquet as partes já coletadas do 1º turno de 2026 |
+| `make reconcile-2026` | Compara a soma dos BUs do 1º turno de 2026 com o resultado oficial de cada UF |
 | `make docker-build` / `make docker-run` | Constrói e roda a imagem Docker do painel em `http://localhost:7860` |
 | `make clean` | Remove caches de build, testes e lint |
 
@@ -791,6 +788,8 @@ DataUrnas-BR/
 ├── Makefile                   # Atalhos: install, lint, test, build-db, dashboard, 2026, Docker
 ├── Dockerfile                 # Imagem do painel (Hugging Face Spaces)
 ├── data/parquet/              # Dados distribuídos (2022 na raiz, 2026 em 2026/)
+├── data/certificados/         # Certificados públicos das autoridades e exemplos de urna
+├── data/hashes-tse-2026/      # As 32 listas oficiais de hashes do software
 ├── docs/
 │   ├── README.md              # Índice da documentação
 │   ├── metodologia.md         # Verificações, códigos, limiares e índice de confiança
@@ -805,7 +804,10 @@ DataUrnas-BR/
 │   ├── build_db.py            # Constrói o DuckDB a partir dos Parquet
 │   ├── download_*.py          # Downloads completos de 2022
 │   ├── rebuild_*.py           # Recompilação a partir dos dados brutos
+│   ├── ele2022/               # Integridade e certificados de 2022
 │   ├── ele2026/               # Coleta, reconciliação e auditoria de 2026 (dois turnos)
+│   ├── externo/               # Confronto com boletins impressos lidos por QR Code
+│   ├── historico/             # Viradas em eleições anteriores
 │   ├── ch/                    # Banco ClickHouse das versões de 2026
 │   └── docs/                  # Geração das ilustrações e capturas de tela do README
 ├── src/dataurnas/
@@ -841,6 +843,11 @@ DataUrnas-BR/
 | [RDV x BU x log (2026)](docs/rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](docs/certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
 | [Alerta: falhas de controle](docs/falhas-de-controle-2026.md) | Treze falhas com evidência, gravidade e limite, o prazo para agir e o que o TSE diz sobre criptografia pós-quântica |
+| [O certificado vencido, explicado](docs/certificado-vencido-explicado.md) | Para leigos: para que serve, o que funciona com ele vencido, o que se perde, possibilidades e teste para repetir |
+| [Documentos oficiais](docs/documentos-oficiais-2026.md) | O que contratos, relatórios e respostas de órgãos públicos mostram sobre os controles, com o que provam e o que não provam |
+| [Resposta ao TSE sobre o certificado](docs/resposta-tse-certificado-2026.md) | O que o TSE publicou, ponto a ponto, e o que ainda não respondeu |
+| [Limites de detecção](docs/limites-deteccao-2026.md) | Quais formatos de alteração os testes estatísticos enxergam, a partir de quantos votos, e quais nenhum enxerga |
+| [Roteiro do 2º turno](docs/roteiro-2turno-2026.md) | Como a coleta do 2º turno foi feita e como repetir |
 | [Certificado vencido da AC URNA](docs/ac-urna-vencida-2026.md) | Alcance do certificado vencido, emissões após o vencimento, efeito no voto e urnas trituradas |
 | [Testes públicos de segurança](docs/testes-publicos-seguranca.md) | O que os editais de 2016 a 2025 excluem, a recomendação não atendida e os modelos de urna que ficaram de fora |
 | [Teste de Integridade: relatórios do TCU](docs/teste-integridade-tcu-2026.md) | Leitura dos 54 relatórios: divergências, casos sem explicação, digital errada aceita e horários |
@@ -904,10 +911,10 @@ DataUrnas-BR/
 
 ## Limitações
 
-- O projeto trabalha **somente com os arquivos públicos**. Ele não tem acesso às urnas, ao código-fonte compilado nem às chaves privadas. Por isso não verifica qual software rodou em cada urna: nenhum arquivo público por seção traz o hash dos programas, e a ligação com a lista lacrada só existe nas verificações por amostragem do TSE, cujos relatórios não são publicados. Em 2026 a cadeia de certificados das urnas é conferida até a AC intermediária (AC URNA, AC UE2020 e AC UE2022), não até a raiz, cujos certificados não estão publicados; a assinatura de software (CEPESC) usa algoritmo não publicado e não é verificada.
+- O projeto trabalha **somente com os arquivos públicos**. Ele não tem acesso às urnas, ao código-fonte compilado nem às chaves privadas. Por isso não verifica qual software rodou em cada urna: nenhum arquivo público por seção traz o hash dos programas, e a ligação com a lista lacrada só existe nas verificações por amostragem do TSE, cujos relatórios não localizamos publicados. Em 2026 a cadeia de certificados das urnas é conferida até a AC intermediária (AC URNA, AC UE2020 e AC UE2022), não até a raiz, cujos certificados não estão publicados; a assinatura de software (CEPESC) usa algoritmo não publicado e não é verificada.
 - Uma ocorrência é um **indicador para investigação**, não uma conclusão. Reinícios, horários e proporções atípicas costumam ter explicação operacional.
 - Testes estatísticos como Benford têm alcance limitado em dados eleitorais, cuja distribuição depende do tamanho das seções. Por isso o projeto usa medidas de efeito (V de Cramér) além do p-valor.
-- No 1º turno de 2026, a validação da cadeia de certificados foi feita numa amostra determinística de 5% das seções; no 2º, em todas as 499.207. A coerência dos certificados (unicidade, CN e emissor por modelo) cobre todas. Um RDV e 2.658 imagens do BU não estavam no site de resultados em outubro; o pacote nacional de novembro trouxe todos, e eles conferem com o BU.
+- No 1º turno de 2026, a validação da cadeia de certificados foi feita numa amostra determinística de 5% das seções; no 2º, em todas as 499.207. A coerência dos certificados (unicidade, CN e emissor por modelo) cobre todas. Um RDV e 2.658 imagens do BU não estavam no site de resultados em outubro; os pacotes nacionais, republicados em 22/10 e 03/11, trazem todos, e eles conferem com o BU.
 - Seções cujo BU não pôde ser decodificado (E02) ficam fora dos totais e são listadas para conferência.
 - A base de 2022 foi compilada sem conferência de hashes, feita depois à parte (nenhum divergente); o componente de integridade do índice de confiança só passa a refleti-la depois de recompilar o banco. Em 2022 a cadeia de certificados foi validada numa amostra de 5% e o RDV não é recontado.
 - Testes que comparam grupos de urnas (modelo, troca, região, 2022) não detectam uma alteração aplicada igualmente a todas as urnas; a proteção contra ela é o Teste de Integridade: o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](docs/teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída.

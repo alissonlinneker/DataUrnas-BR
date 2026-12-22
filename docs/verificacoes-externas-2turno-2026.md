@@ -97,7 +97,7 @@ Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 
 ### 2.4 Verificação de autenticidade no TSE e teste de autenticidade nas seções
 
 - **Véspera do 1º turno (03/10/2026):** cerimônia no TSE de verificação da integridade e autenticidade dos sistemas de transmissão, recebimento e totalização, com conferência de assinaturas e resumos digitais dos quatro sistemas e emissão da zerésima do sistema de totalização para Presidente [35] [oficial, não lido; resumo do buscador]. O MPF acompanhou e informou que os softwares "são os mesmos lacrados em setembro" [36] [oficial, não lido; trecho indexado]. O O Liberal registra a mesma informação [22] [terceiro, lido].
-- **Véspera do 2º turno (24/10/2026):** não foi encontrada notícia de cerimônia equivalente no TSE.
+- **Véspera do 2º turno (24/10/2026):** o TSE noticiou a verificação dos sistemas na véspera ([documentos oficiais](documentos-oficiais-2026.md#2-sistemas-adaptados-na-noite-do-2º-turno-sem-registro-público-do-que-mudou)).
 - **Teste de Autenticidade dos Sistemas Eleitorais (dia da eleição):** feito na própria seção, antes do início da votação, para mostrar que a urna tem os mesmos sistemas compilados, assinados e lacrados [37] [oficial, não lido; resumo do buscador]. No 2º turno, segundo o TRE-SP, ocorre em 10 zonas não selecionadas para o teste de integridade, com urnas escolhidas na véspera [10] [oficial, não lido].
   - 1º turno de 2026: SP, 10 urnas [37]; AL, 3 urnas (e 20 no teste de integridade) [38] [oficial, não lido].
   - 2º turno de 2026: 10 urnas em BA, SP, MG e RJ; 8 em PR, RS, PE e CE; 3 em RR [11] [terceiro, lido]. **Resultado do teste de autenticidade do 2º turno: não encontrado em nenhuma UF.**

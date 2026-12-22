@@ -30,7 +30,7 @@ Se o leitor de boletins do projeto tivesse um erro, todas as contas teriam o mes
 
 **Detalhe a esclarecer:** dois boletins do 2º turno, ES 57932/0009/0112 e SP 61654/0014/0250, têm código de carga que não aparece no próprio histórico de cargas. São os únicos com urna do tipo "reserva encerrando seção".
 
-Os outros cargos passaram nas conferências internas, mas não foram comparados com os totais oficiais.
+Nos outros cargos, aptos, comparecimento e brancos são iguais ao arquivo oficial por município e zona ([coerência entre cargos](coerencia-cargos-2026.md)); o voto por candidato não foi comparado.
 
 Código: `scripts/ele2026/recontagem_independente/`.
 
