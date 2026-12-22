@@ -120,7 +120,7 @@ O log é extraído em memória, com limite de tamanho descompactado, e as linhas
 
 - **Abertura:** primeira ocorrência de "Urna pronta para receber votos" na data do turno.
 - **Encerramento:** "Início do Encerramento".
-- **Reinícios:** cada abertura adicional no mesmo dia conta como um reinício (C06: severidade média com 1, alta com 2 ou mais).
+- **Reinícios:** cada abertura adicional da mesma urna no mesmo dia conta como um reinício (C06: severidade média com 1, alta com 2 ou mais). Desde 22/12/2026, a troca de urna não conta. As bases distribuídas são anteriores a isso: no 1º turno de 2026, de 706 a 840 das 28.255 ocorrências C06 são troca de urna, e não reinício. O número exato exige ler os logs de novo.
 - **Filtro por turno:** no 2º turno de 2022 o log acumula os eventos do 1º. Só são considerados eventos da data do turno (02/10/2022 ou 30/10/2022).
 - **Troca de urna:** o pacote traz também o log da urna substituída, como `.jez` aninhado. Os dois são lidos, o da urna substituída primeiro, em 2022 (7z) e em 2026 (zip).
 - **Log não lido:** quando o arquivo existe e nenhuma linha do dia do turno pode ser lida, a seção recebe E01 e os campos do log ficam nulos, não zero.

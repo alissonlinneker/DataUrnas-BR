@@ -570,7 +570,7 @@ Nas duas eleições entra aqui `arquivo_ausente_tse`: arquivo que a urna assinou
 
 | Código | Severidade | Regra | Referência registrada |
 |---|---|---|---|
-| C06 | Média (1 reinício) ou alta (2 ou mais) | Reinício da urna durante a votação | Procedimento de contingência |
+| C06 | Média (1 reinício) ou alta (2 ou mais) | Reinício da urna durante a votação ([as bases distribuídas ainda contam troca de urna](docs/metodologia.md#log-da-urna)) | Procedimento de contingência |
 | A04 | Alta | Abertura depois das 8h30 (tolerância de 30 min) | Art. 144 do Código Eleitoral (na base de 2022 consta "Art. 59, Lei 9.504/97") |
 | A05 | Alta | Encerramento antes das 17h | Art. 153, Código Eleitoral |
 | M01 | Média | Abertura antes das 7h, mais de 1 h antes do horário oficial | Art. 144 do Código Eleitoral |
