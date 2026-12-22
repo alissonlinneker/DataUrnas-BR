@@ -3,6 +3,7 @@ copies of the database and no failure of the compile thread hidden."""
 
 from __future__ import annotations
 
+import asyncio
 import importlib.util
 import shutil
 import threading
@@ -131,3 +132,40 @@ def test_dead_compile_thread_is_reported_at_the_end(builder, monkeypatch):
     with pytest.raises(RuntimeError, match="compilação"):
         builder.finish()
     assert builder._store.closed
+
+
+def test_run_without_new_sections_keeps_the_recorded_hash_check(builder):
+    calls = []
+    builder._store = _Store(failures=0)
+    builder._store.registrar_verificacao_hashes = lambda *a, **k: calls.append(a)
+    builder._queue = Queue()
+    builder._thread.start()
+    builder.finish()
+    assert calls == []
+
+
+@pytest.mark.parametrize("download, compile_errors, expected", [(0, 0, 0), (2, 0, 4), (0, 3, 3)])
+def test_main_counts_the_download_and_compile_errors(monkeypatch, download, compile_errors, expected):
+    mod = _load("download_and_build")
+
+    async def turno(builder, pleito, label):
+        return download
+
+    monkeypatch.setattr(mod, "download_turno", turno)
+    monkeypatch.setattr(mod, "RealtimeBuilder", lambda: SimpleNamespace(
+        compile_remaining_from_disk=lambda: None, finish=lambda: None, stats={"errors": compile_errors}))
+    assert asyncio.run(mod.main()) == expected
+
+
+@pytest.mark.parametrize("script", ["download_full", "download_full_2t"])
+def test_full_download_counts_a_state_that_failed_entirely(monkeypatch, script):
+    mod = _load(script)
+
+    class Manager:
+        async def download_state(self, client, api, ciclo, pleito, uf, **kwargs):
+            if uf == "ac":
+                raise OSError("network")
+            return {"downloaded": 1, "errors": 0}
+
+    monkeypatch.setattr(mod, "DownloadManager", Manager)
+    assert asyncio.run(mod.download_all()) == 1
