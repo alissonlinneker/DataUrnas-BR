@@ -93,7 +93,8 @@ def extract_rows(result: dict) -> SectionRows:
         log_events.get("reboots"), log_events.get("erros"),
         log_events.get("alertas_mesario"), log_events.get("votos_computados"),
         log_events.get("substituicoes"),
-        result.get("tipo_urna") == "reservaSecao", len(issues) > 0, len(issues),
+        result.get("tipo_urna") in ("reservaSecao", "reservaEncerrandoSecao"),
+        len(issues) > 0, len(issues),
     ]
 
     rows = SectionRows(secao_id=secao_id, secao=secao_row)

@@ -117,6 +117,15 @@ def test_biometria_de_2026_soma_os_dois_campos():
     assert linha["pct_biometria"] == 94.22  # 212 / (212 + 13)
 
 
+@pytest.mark.parametrize(("tipo", "reserva"), [
+    ("secao", False), ("reservaSecao", True), ("reservaEncerrandoSecao", True)])
+def test_is_reserva_cobre_os_dois_tipos_de_urna_de_reserva(tipo, reserva):
+    loc = {"uf": "sp", "municipio": "71072", "zona": "0001", "secao": "0001"}
+    res = BatchAnalyzer().analyze_section_bytes(loc, make_bu_bytes(tipo_urna=tipo))
+    linha = dict(zip(SECOES_COLUMNS, extract_rows(res).secao, strict=True))
+    assert linha["is_reserva"] is reserva
+
+
 def test_aptos_sem_presidente_usa_o_maior():
     eleicoes = [{"aptos": 200, "cargos": [{"codigo": 3}]},
                 {"aptos": 210, "cargos": [{"codigo": 11}]}]
