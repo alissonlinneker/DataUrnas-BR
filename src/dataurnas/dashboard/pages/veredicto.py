@@ -4,10 +4,19 @@ import streamlit as st
 import pandas as pd
 
 from dataurnas.dashboard import integridade2026 as ig
+from dataurnas.dashboard.analysis import media_com_log_lido
 from dataurnas.dashboard.components.errors import show_error
 from dataurnas.dashboard.components.ui import grupos_resumo, severity_line
 from dataurnas.dashboard.filters import TURNO_LABELS
-from dataurnas.dashboard.reference import NOTA_AUSENTES_2022, NOTA_LOG_2022, TSE_2022, contar_por_grupo
+from dataurnas.dashboard.reference import (
+    GRUPO_ADULTERACAO,
+    GRUPO_INVESTIGAR,
+    NOTA_AUSENTES_2022,
+    NOTA_LOG_2022,
+    TSE_2022,
+    codigos_do_grupo,
+    contar_por_grupo,
+)
 from dataurnas.dashboard.state import analysis
 from dataurnas.dashboard.components.formatting import fmt_int, fmt_num, fmt_pct
 from dataurnas.dashboard.components.tables import show_df
@@ -204,23 +213,16 @@ def tab_veredicto(store, f):
         END
     """, f["issue_params"])
 
-    # Issues que afetam diretamente a contagem de votos
+    # Issues que afetam diretamente a contagem de votos. Only the section filter applies:
+    # a code hidden by the issue filters must not read as "none found" below.
     issues_voto = store.query_df(f"""
         SELECT i.codigo, COUNT(*) as total, COUNT(DISTINCT i.secao_id) as secoes
         FROM issues i JOIN secoes s ON i.secao_id = s.id
-        WHERE {f['issue_where']} AND i.codigo IN ('C01','C05','A02','A06','A03')
+        WHERE {f['where']} AND i.codigo IN ('C01','C05','A02','A06','A03')
         GROUP BY i.codigo ORDER BY total DESC
-    """, f["issue_params"])
-
-    # Votos em seções com issues graves
-    votos_afetados = store.query_df(f"""
-        SELECT COALESCE(SUM(s.comparecimento), 0) as comp
-        FROM secoes s
-        WHERE {f['where']} AND s.id IN (
-            SELECT DISTINCT i.secao_id FROM issues i
-            WHERE i.codigo IN ('C01','C05','A02','A06','A03')
-        )
     """, f["params"])
+
+    impacto = analysis.diferenca_sem_secoes_com(store, f, codigos_do_grupo((GRUPO_ADULTERACAO, GRUPO_INVESTIGAR)))
 
     hashes_verificados = bool(analysis.hash_verification_status(store)["verificado"])
 
@@ -233,7 +235,7 @@ def tab_veredicto(store, f):
         # Risco 1: Integridade de hash
         hash_issues = issues_voto[issues_voto["codigo"] == "C01"]["total"].sum() if not issues_voto.empty else 0
         if hash_issues > 0:
-            riscos.append(("CRÍTICO", f"{int(hash_issues)} arquivo(s) com hash SHA-512 inválido (possível adulteração)"))
+            riscos.append(("CRÍTICO", f"{fmt_int(hash_issues)} arquivo(s) com hash SHA-512 inválido (possível adulteração)"))
         elif not hashes_verificados:
             riscos.append(("NÃO VERIFICADO", "Hashes SHA-512 não verificados nesta base: "
                            "a integridade dos arquivos não foi avaliada"))
@@ -243,14 +245,14 @@ def tab_veredicto(store, f):
         # Risco 2: Overflow de votos
         overflow = issues_voto[issues_voto["codigo"] == "C05"]["total"].sum() if not issues_voto.empty else 0
         if overflow > 0:
-            riscos.append(("CRÍTICO", f"{int(overflow)} seção(ões) com mais votos que eleitores aptos"))
+            riscos.append(("CRÍTICO", f"{fmt_int(overflow)} seção(ões) com mais votos que eleitores aptos"))
         else:
             riscos.append(("OK", "Nenhuma seção com votos excedendo eleitores aptos"))
 
         # Risco 3: Divergência log vs BU
         div_log = issues_voto[issues_voto["codigo"] == "A03"]["total"].sum() if not issues_voto.empty else 0
         if div_log > 0:
-            riscos.append(("ATENÇÃO", f"{int(div_log)} seção(ões) com divergência entre log e BU (quase todas em urnas reserva)"))
+            riscos.append(("ATENÇÃO", f"{fmt_int(div_log)} seção(ões) com divergência entre log e BU (quase todas em urnas reserva)"))
         else:
             riscos.append(("OK", "Sem divergências entre log e boletim de urna"))
 
@@ -261,10 +263,11 @@ def tab_veredicto(store, f):
         texto_reboot = (f"{fmt_int(total_reboots)} reboots em {fmt_int(secoes_reboot)} seções "
                         f"({fmt_pct(pct_reboot, 1)} das seções)")
         if total_reboots > 0:
-            if pct_reboot > 20:
-                riscos.append(("ALTO", f"{texto_reboot}: taxa muito elevada"))
-            elif pct_reboot > 10:
-                riscos.append(("MÉDIO", f"{texto_reboot}: taxa elevada"))
+            # Same bands and words as analysis.compute_confidence_score
+            if pct_reboot >= 20:
+                riscos.append(("ALTO", f"{texto_reboot}: taxa elevada"))
+            elif pct_reboot >= 10:
+                riscos.append(("MÉDIO", f"{texto_reboot}: taxa moderada"))
             else:
                 riscos.append(("BAIXO", texto_reboot))
         else:
@@ -287,35 +290,35 @@ def tab_veredicto(store, f):
     st.markdown("---")
     st.markdown("### 4. Análise de Impacto no Resultado")
 
-    comp_afetado = int(votos_afetados.iloc[0]["comp"]) if not votos_afetados.empty else 0
+    comp_afetado = impacto["comparecimento"]
     pct_afetado = comp_afetado / total_comp * 100 if total_comp > 0 else 0
+    onde = "neste recorte" if recorte else "na base"
 
     col1, col2, col3 = st.columns(3)
-    col1.metric("Votos em Seções Críticas", f"{fmt_int(comp_afetado)}")
+    col1.metric("Votos em seções dos grupos 1 e 2", f"{fmt_int(comp_afetado)}")
     col2.metric("% dos Votos da Base", f"{fmt_pct(pct_afetado, 2)}")
-    col3.metric("Diferença oficial entre 1º e 2º colocados", f"{fmt_int(OFICIAL['diferenca_1_2'])}")
+    col3.metric(f"Diferença entre 13 e 22 {onde}", f"{fmt_int(abs(impacto['diferenca']))}")
 
-    # Análise: mesmo invalidando TODOS os votos das seções com problemas críticos
-    st.markdown("**Cenário hipotético extremo:**")
-    st.markdown(
-        f"Se **todos os {fmt_int(comp_afetado)} votos** das seções com issues críticas "
-        f"(C01, C05, A02 e A06, do grupo 1, mais A03, do grupo 2) fossem completamente invalidados, isso representaria "
-        f"apenas **{fmt_pct(pct_afetado, 2)}** dos votos da base analisada."
-    )
-
-    if comp_afetado < OFICIAL["diferenca_1_2"]:
-        st.success(
-            f"Mesmo no cenário mais extremo (invalidação total), o volume de votos "
-            f"potencialmente afetados ({fmt_int(comp_afetado)}) é muito inferior à diferença "
-            f"entre o 1º e o 2º colocados ({fmt_int(OFICIAL['diferenca_1_2'])} votos). "
-            f"**As inconsistências encontradas NÃO teriam capacidade de alterar o resultado.**"
-        )
+    # What changes if every section of groups 1 and 2 leaves the count, not only some of the codes
+    st.markdown("**Cenário hipotético: sem as seções dos grupos 1 e 2**")
+    na_frente, na_frente_sem = (13 if impacto[k] > 0 else 22 for k in ("diferenca", "diferenca_sem"))
+    if impacto["secoes"] == 0:
+        st.markdown(f"Nenhuma seção {onde} tem ocorrência do grupo 1 ou do grupo 2.")
     else:
-        st.warning(
-            f"O volume de votos potencialmente afetados ({fmt_int(comp_afetado)}) merece "
-            f"atenção detalhada em relação à diferença entre candidatos "
-            f"({fmt_int(OFICIAL['diferenca_1_2'])} votos)."
+        texto = (
+            f"Se todas as {fmt_int(impacto['secoes'])} seções {onde} com alguma ocorrência do grupo 1 "
+            f"(indício direto de adulteração) ou do grupo 2 (inconsistência a investigar) fossem retiradas, "
         )
+        if na_frente == na_frente_sem:
+            st.info(f"{texto}o {na_frente} continuaria à frente, por "
+                    f"**{fmt_int(abs(impacto['diferenca_sem']))}** votos.")
+        else:
+            st.warning(f"{texto}o {na_frente_sem} passaria à frente, por "
+                       f"**{fmt_int(abs(impacto['diferenca_sem']))}** votos.")
+    st.caption(
+        "A conta mede só essas seções. Ela não alcança uma alteração feita dentro da urna antes da "
+        "assinatura, que os dados públicos não permitem descartar."
+    )
 
     # Comparação de distribuição em seções problemáticas vs normais
     st.markdown("**Distribuição de votos: seções com issues vs sem issues**")
@@ -409,7 +412,7 @@ def tab_veredicto(store, f):
                 col_idx = idx % min(len(categorias), 4)
                 if cat_score_val is None:  # componente não avaliado: sem score
                     with cat_cols[col_idx]:
-                        st.metric(cat_name, "Não verificado")
+                        st.metric(cat_name, "Informativo" if cat.get("status") == "INFORMATIVO" else "Não verificado")
                         if cat.get("detalhe"):
                             st.caption(cat["detalhe"])
                     continue
@@ -478,10 +481,10 @@ def tab_veredicto(store, f):
             motivos_risco.append(f"{int(overflow)} seção(ões) com overflow de votos")
 
         # Fator 4: Reboots
-        if pct_reboot > 20:
+        if pct_reboot >= 20:
             score -= 15
             motivos_risco.append(f"Taxa elevada de reboots: {fmt_pct(pct_reboot, 1)}")
-        elif pct_reboot > 10:
+        elif pct_reboot >= 10:
             score -= 8
             motivos_risco.append(f"Taxa moderada de reboots: {fmt_pct(pct_reboot, 1)}")
         else:
@@ -505,12 +508,6 @@ def tab_veredicto(store, f):
                 f"Volume de votos em seções críticas ({fmt_int(comp_afetado)}) próximo "
                 f"ou superior à diferença entre candidatos"
             )
-
-        # Fator 6: Distribuição uniforme de issues
-        motivos_ok.append(
-            "Issues distribuídas uniformemente entre estados e modelos, "
-            "sem concentração suspeita"
-        )
 
         score = max(0, min(100, score))
 
@@ -614,6 +611,15 @@ def tab_veredicto(store, f):
     st.markdown("---")
     st.markdown("### 6. Vulnerabilidades Sistêmicas Identificadas")
 
+    por_modelo = store.query_df(f"""
+        SELECT 'UE' || s.modelo_urna AS modelo, {media_com_log_lido('reboots')} AS media
+        FROM secoes s
+        WHERE {f['where']} AND s.modelo_urna IS NOT NULL
+        GROUP BY s.modelo_urna
+        ORDER BY media DESC NULLS LAST, modelo
+    """, f["params"])
+    mais_reboots = ", ".join(f"{m.modelo} ({fmt_num(m.media, 2)})" for m in por_modelo.head(2).itertuples())
+
     vulns = [
         {
             "titulo": "Reinicialização durante a votação (C06)",
@@ -625,8 +631,8 @@ def tab_veredicto(store, f):
                 f"filas, inibir eleitores e potencialmente expor a urna a vetores de ataque."
             ),
             "risco": "MÉDIO" if pct_reboot < 20 else "ALTO",
-            "recomendacao": "Investigar causa-raiz dos reboots por modelo de urna. "
-                           "Modelos mais antigos podem necessitar substituição.",
+            "recomendacao": "Investigar a causa dos reinícios por modelo de urna. "
+                           f"Maiores médias por seção: {mais_reboots or '-'}.",
         },
         {
             "titulo": "Software único em todas as urnas",
@@ -652,7 +658,7 @@ def tab_veredicto(store, f):
         {
             "titulo": "Divergências em urnas reserva (A03)",
             "descricao": (
-                f"{int(div_log)} seção(ões) apresentaram divergência entre o número "
+                f"{fmt_int(div_log)} seção(ões) apresentaram divergência entre o número "
                 f"de votos registrados no log e o total do boletim de urna. "
                 f"Quase todas ocorreram em urnas do tipo 'reservaSecao' (5.040 de 5.047 "
                 f"na base completa), porque a compilação da base de 2022 leu só o log da segunda urna: em 13 de "

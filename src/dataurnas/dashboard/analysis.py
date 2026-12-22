@@ -21,13 +21,16 @@ import pandas as pd
 from scipy import stats
 
 from dataurnas.dashboard import aggregates as _agg
+from dataurnas.dashboard.components.formatting import fmt_int, fmt_num, fmt_pct, severidade_label
 from dataurnas.dashboard.reference import ISSUE_DESCRICOES, oficial_resumo
 
 # Incrementar quando o resultado de alguma análise mudar de semântica: o valor
 # entra na chave do cache em disco do dashboard (state._run_analysis).
 # 2: score de confiança passa a tratar hashes não verificados.
 # 3: the confidence score no longer compares a filtered slice with the national result.
-ANALYSIS_CACHE_VERSION = "3"
+# 4: shares over all valid votes, totals counted before the display cut, sections whose
+#    log was not read out of the rates, and a score that ignores the issue filters.
+ANALYSIS_CACHE_VERSION = "4"
 
 # ============================================================
 # Constantes
@@ -138,40 +141,54 @@ def presidente_votos_por_candidato(store, f) -> pd.DataFrame:
 def presidente_13_22_por_turno(store, f) -> pd.DataFrame:
     """Votos de 13 e 22 para Presidente por turno, ignorando o filtro de turno.
 
+    ``votos_validos`` is the total of the round with every candidate, the base
+    of the percentages: in the 1st round 13 and 22 are not the whole result.
+
     Returns:
-        DataFrame com: turno, candidato, votos
+        DataFrame com: turno, candidato, votos, votos_validos
     """
     base_where, base_params = _where_alias(f, "s", include_turno=False)
     src = _agg.cube_source(store, base_where, "agg_votos_nominais")
     return store.query_df(f"""
-        SELECT s.turno, s.codigo_candidato AS candidato, SUM(s.votos) AS votos
-        FROM {src.sql} s
-        WHERE {base_where}
-            AND s.cargo = 'Presidente'
-            AND s.codigo_candidato IN (13, 22)
-        GROUP BY s.turno, s.codigo_candidato
-        ORDER BY s.turno, votos DESC
+        SELECT * FROM (
+            SELECT s.turno, s.codigo_candidato AS candidato, SUM(s.votos) AS votos,
+                   SUM(SUM(s.votos)) OVER (PARTITION BY s.turno) AS votos_validos
+            FROM {src.sql} s
+            WHERE {base_where}
+                AND s.cargo = 'Presidente'
+            GROUP BY s.turno, s.codigo_candidato
+        )
+        WHERE candidato IN (13, 22)
+        ORDER BY turno, votos DESC
     """, base_params)
 
 
 def votos_por_candidato(store, f, cargo: str, limite: int = 20) -> pd.DataFrame:
     """Os ``limite`` candidatos mais votados (votos nominais) de um cargo.
 
+    One row per contest and candidate, the same key as ``statistical.VoteAggregator``:
+    votes of the two rounds are never added up, and outside the presidential
+    race the number is only unique inside the state. ``pct`` is over every
+    candidate of the contest, not only the ones returned.
+
     Returns:
-        DataFrame com: candidato, partido, votos, secoes
+        DataFrame com: turno, uf (exceto Presidente), candidato, partido, votos, secoes, pct
     """
     src = _agg.cube_source(store, f["where"], "agg_votos_nominais")
+    disputa = "s.turno" if cargo == "Presidente" else "s.turno, s.uf"
     return store.query_df(f"""
         SELECT
+            {disputa},
             s.codigo_candidato AS candidato,
             s.partido,
             SUM(s.votos) AS votos,
-            {src.secoes_expr} AS secoes
+            {src.secoes_expr} AS secoes,
+            SUM(s.votos) * 100.0 / NULLIF(SUM(SUM(s.votos)) OVER (PARTITION BY {disputa}), 0) AS pct
         FROM {src.sql} s
         WHERE {f['where']}
             AND s.cargo = ?
             AND s.codigo_candidato IS NOT NULL
-        GROUP BY s.codigo_candidato, s.partido
+        GROUP BY {disputa}, s.codigo_candidato, s.partido
         ORDER BY votos DESC
         LIMIT {int(limite)}
     """, list(f["params"]) + [cargo])
@@ -198,6 +215,28 @@ def presidente_13_22_por_modelo(store, f) -> pd.DataFrame:
     """, f["params"])
 
 
+def diferenca_sem_secoes_com(store, f, codigos) -> dict:
+    """13 minus 22 for President, with every section and without those that have any of the codes.
+
+    Returns:
+        dict com: secoes e comparecimento das seções com algum dos códigos,
+                  diferenca (todas as seções) e diferenca_sem (sem elas)
+    """
+    placeholders = ",".join("?" for _ in codigos)
+    row = store.query_df(f"""
+        SELECT
+            COUNT(*) FILTER (WHERE m.secao_id IS NOT NULL) AS secoes,
+            COALESCE(SUM(s.comparecimento) FILTER (WHERE m.secao_id IS NOT NULL), 0) AS comparecimento,
+            COALESCE(SUM({_P13} - {_P22}), 0) AS diferenca,
+            COALESCE(SUM({_P13} - {_P22}) FILTER (WHERE m.secao_id IS NULL), 0) AS diferenca_sem
+        FROM secoes s
+        LEFT JOIN (SELECT DISTINCT secao_id FROM issues WHERE codigo IN ({placeholders})) m ON m.secao_id = s.id
+        LEFT JOIN {_agg.presidente_secao_source(store)} p ON p.secao_id = s.id
+        WHERE {f['where']}
+    """, list(codigos) + list(f["params"])).iloc[0]
+    return {k: int(v) for k, v in row.items()}
+
+
 def presidente_13_22_por_secao(store, f) -> pd.DataFrame:
     """Votos de 13 e 22 por seção (seções com algum voto nesses candidatos).
 
@@ -215,6 +254,11 @@ def presidente_13_22_por_secao(store, f) -> pd.DataFrame:
     """, f["params"])
 
 
+def _p_texto(p_valor: float) -> str:
+    """p-value for the reader: the 6 decimals kept turn a tiny one into 0."""
+    return "p < 0,000001" if p_valor < 1e-6 else f"p = {fmt_num(p_valor, 6)}"
+
+
 def _cramers_v(chi2, n, k):
     """Calcula Cramer's V a partir de chi2, n (total de observações), k (categorias).
 
@@ -223,24 +267,6 @@ def _cramers_v(chi2, n, k):
     if n == 0 or k <= 1:
         return 0.0
     return math.sqrt(chi2 / (n * (k - 1)))
-
-
-def _benford_cramers_v_score(cramers_v_value):
-    """Converte Cramer's V em score (0-100) para o confidence score.
-
-    V < 0.05:  conforme     -> score 100
-    V < 0.10:  aceitável    -> score 75
-    V < 0.20:  atenção      -> score 50
-    V >= 0.20: não conforme -> score 0
-    """
-    if cramers_v_value < 0.05:
-        return 100.0
-    elif cramers_v_value < 0.10:
-        return 75.0
-    elif cramers_v_value < 0.20:
-        return 50.0
-    else:
-        return 0.0
 
 
 # ============================================================
@@ -625,6 +651,21 @@ def outlier_summary(store, f) -> pd.DataFrame:
 _LOG_LIDO = "(s.reboots IS NOT NULL AND (s.votos_log > 0 OR s.comparecimento = 0))"
 
 
+def pct_secoes_com_evento(coluna: str) -> str:
+    """SQL: % of sections with at least one event of the log column, over those whose count is known.
+
+    A section whose log was not read has 0 (or NULL) in the column, which means
+    "unknown": it leaves the denominator unless an event was recorded anyway.
+    """
+    return (f"ROUND(COUNT(*) FILTER (WHERE s.{coluna} > 0) * 100.0 "
+            f"/ NULLIF(COUNT(*) FILTER (WHERE s.{coluna} > 0 OR {_LOG_LIDO}), 0), 2)")
+
+
+def media_com_log_lido(coluna: str) -> str:
+    """SQL: average of a log column over the sections whose count is known."""
+    return f"AVG(s.{coluna}) FILTER (WHERE s.{coluna} > 0 OR {_LOG_LIDO})"
+
+
 def reboot_vote_distribution(store, f) -> pd.DataFrame:
     """Distribuição de votos para Presidente em seções com/sem reboot.
 
@@ -670,8 +711,7 @@ def reboot_by_state(store, f) -> pd.DataFrame:
             s.uf,
             COUNT(*) AS secoes,
             SUM(CASE WHEN s.reboots > 0 THEN 1 ELSE 0 END) AS secoes_reboot,
-            ROUND(SUM(CASE WHEN s.reboots > 0 THEN 1.0 ELSE 0 END)
-                  / NULLIF(COUNT(*), 0) * 100, 2) AS pct_reboot
+            {pct_secoes_com_evento("reboots")} AS pct_reboot
         FROM secoes s
         WHERE {f['where']}
         GROUP BY s.uf
@@ -756,13 +796,13 @@ def reboot_candidate_correlation(store, f) -> dict:
         if p_val > 0.05:
             conclusion = (
                 f"NÃO há evidência estatística de que reboots favorecem um candidato "
-                f"(chi2={chi2_stat}, p={p_val}, p > 0.05). "
+                f"(chi2 = {fmt_num(chi2_stat, 2)}, {_p_texto(p_val)}). "
                 f"A distribuição de votos em seções com e sem reboot é estatisticamente similar."
             )
         else:
             conclusion = (
                 f"Há diferença estatisticamente significativa na distribuição de votos "
-                f"entre seções com e sem reboot (chi2={chi2_stat}, p={p_val}, p <= 0.05). "
+                f"entre seções com e sem reboot (chi2 = {fmt_num(chi2_stat, 2)}, {_p_texto(p_val)}). "
                 f"Isso pode refletir distribuição geográfica e não necessariamente causalidade."
             )
 
@@ -949,7 +989,6 @@ def cross_turno_vote_migration(store, f) -> pd.DataFrame:
             FROM {src.sql} s
             WHERE {base_where}
                 AND s.cargo = 'Presidente'
-                AND s.codigo_candidato IN (13, 22)
             GROUP BY s.uf, s.turno
         )
         SELECT
@@ -1039,7 +1078,6 @@ def geographic_issue_vs_result(store, f) -> pd.DataFrame:
         FROM {src.sql} s
         WHERE {f['where']}
             AND s.cargo = 'Presidente'
-            AND s.codigo_candidato IN (13, 22)
         GROUP BY s.uf
     """, f["params"])
 
@@ -1542,7 +1580,7 @@ def null_blank_by_section(store, f) -> pd.DataFrame:
 
     result = pd.concat(all_outliers, ignore_index=True)
     result["_max_zscore"] = result[["zscore_nulos", "zscore_brancos"]].abs().max(axis=1)
-    result = result.sort_values("_max_zscore", ascending=False).head(1000)
+    result = result.sort_values("_max_zscore", ascending=False)
     result = result.drop(columns=["_max_zscore"])
 
     return result[cols].reset_index(drop=True)
@@ -1723,7 +1761,7 @@ def candidate_section_distribution(store, f) -> pd.DataFrame:
         return _empty_df(cols)
 
     result = pd.concat(all_outliers, ignore_index=True)
-    result = result.sort_values("zscore", ascending=False, key=abs).head(500)
+    result = result.sort_values("zscore", ascending=False, key=abs)
 
     return result[cols].reset_index(drop=True)
 
@@ -1774,7 +1812,8 @@ def candidate_extreme_sections(store, f) -> pd.DataFrame:
         "dominancia_22",
     )
 
-    extremos = extremos.sort_values("pct_lula", ascending=False).head(500)
+    # Farthest from 50% first, for both candidates; the page cuts what it displays
+    extremos = extremos.sort_values("pct_lula", ascending=False, key=lambda p: (p - 50).abs())
 
     return extremos[cols].reset_index(drop=True)
 
@@ -1846,10 +1885,7 @@ def map_state_metrics(store, f) -> pd.DataFrame:
         SELECT
             s.uf,
             COUNT(*) AS secoes,
-            ROUND(
-                SUM(CASE WHEN s.reboots > 0 THEN 1.0 ELSE 0 END)
-                / NULLIF(COUNT(*), 0) * 100, 2
-            ) AS pct_reboots,
+            {pct_secoes_com_evento("reboots")} AS pct_reboots,
             ROUND(
                 SUM(CASE WHEN s.has_issues THEN 1.0 ELSE 0 END)
                 / NULLIF(COUNT(*), 0) * 100, 2
@@ -1920,7 +1956,6 @@ def map_state_votes(store, f) -> pd.DataFrame:
         FROM {src.sql} s
         WHERE {f['where']}
             AND s.cargo = 'Presidente'
-            AND s.codigo_candidato IN (13, 22)
         GROUP BY s.uf
         ORDER BY s.uf
     """, f["params"])
@@ -1962,8 +1997,8 @@ def reserve_vs_normal(store, f) -> pd.DataFrame:
         SELECT
             s.tipo_urna AS tipo,
             COUNT(*) AS secoes,
-            ROUND(AVG(s.reboots), 4) AS media_reboots,
-            ROUND(AVG(s.erros_log), 4) AS media_erros,
+            ROUND({media_com_log_lido("reboots")}, 4) AS media_reboots,
+            ROUND({media_com_log_lido("erros_log")}, 4) AS media_erros,
             ROUND(AVG(s.duracao_min), 2) AS media_duracao,
             ROUND(
                 SUM(CASE WHEN s.has_issues THEN 1.0 ELSE 0 END)
@@ -2086,10 +2121,7 @@ def substitution_by_state(store, f) -> pd.DataFrame:
             SUM(CASE WHEN s.substituicoes > 0 THEN 1 ELSE 0 END)
                 AS secoes_com_substituicao,
             SUM(s.substituicoes) AS total_substituicoes,
-            ROUND(
-                SUM(CASE WHEN s.substituicoes > 0 THEN 1.0 ELSE 0 END)
-                / NULLIF(COUNT(*), 0) * 100, 2
-            ) AS pct_secoes,
+            {pct_secoes_com_evento("substituicoes")} AS pct_secoes,
             ROUND(
                 AVG(CASE WHEN s.substituicoes > 0
                     THEN s.substituicoes ELSE NULL END), 2
@@ -2110,6 +2142,8 @@ def substitution_by_state(store, f) -> pd.DataFrame:
 def substitution_vs_result(store, f) -> pd.DataFrame:
     """Comparar votação em seções com substituição vs sem.
 
+    Sections whose log was not read belong to neither group.
+
     Returns:
         DataFrame com: grupo, secoes, pct_lula, pct_bolso
     """
@@ -2126,7 +2160,7 @@ def substitution_vs_result(store, f) -> pd.DataFrame:
             SUM({_P22}) AS bolso,
             SUM({_P13} + {_P22}) AS total
         FROM {_pres_join(store)}
-        WHERE {f['where']} AND {_P_TEM_13_22}
+        WHERE {f['where']} AND {_P_TEM_13_22} AND (s.substituicoes > 0 OR {_LOG_LIDO})
         GROUP BY grupo
         ORDER BY grupo
     """, f["params"])
@@ -2164,14 +2198,11 @@ def error_log_by_model(store, f) -> pd.DataFrame:
         SELECT
             s.modelo_urna,
             COUNT(*) AS secoes,
-            ROUND(AVG(s.erros_log), 2) AS media_erros,
+            ROUND({media_com_log_lido("erros_log")}, 2) AS media_erros,
             MAX(s.erros_log) AS max_erros,
             SUM(CASE WHEN s.erros_log > 0 THEN 1 ELSE 0 END)
                 AS secoes_com_erros,
-            ROUND(
-                SUM(CASE WHEN s.erros_log > 0 THEN 1.0 ELSE 0 END)
-                / NULLIF(COUNT(*), 0) * 100, 2
-            ) AS pct_com_erros
+            {pct_secoes_com_evento("erros_log")} AS pct_com_erros
         FROM secoes s
         WHERE {f['where']}
             AND s.modelo_urna IS NOT NULL
@@ -2192,8 +2223,13 @@ def error_log_by_model(store, f) -> pd.DataFrame:
 def signature_integrity_summary(store, f) -> dict:
     """Resumo de verificação de integridade de hash SHA-512.
 
+    A section only counts as valid if it was checked: the whole database may
+    have been compiled without the check, and E01 marks the sections where it
+    was not possible.
+
     Returns:
-        dict com: total_secoes, secoes_hash_ok, secoes_hash_falha, pct_ok
+        dict com: total_secoes, secoes_hash_ok, secoes_hash_falha,
+                  secoes_nao_verificadas, pct_ok (None sem verificação)
     """
     total_df = store.query_df(f"""
         SELECT COUNT(*) AS total
@@ -2208,26 +2244,32 @@ def signature_integrity_summary(store, f) -> dict:
             "total_secoes": 0,
             "secoes_hash_ok": 0,
             "secoes_hash_falha": 0,
+            "secoes_nao_verificadas": 0,
             "pct_ok": 0.0,
         }
 
-    falha_df = store.query_df(f"""
-        SELECT COUNT(DISTINCT i.secao_id) AS falhas
-        FROM issues i
-        JOIN secoes s ON i.secao_id = s.id
-        WHERE {f['where']} AND i.codigo = 'C01'
-    """, f["params"])
+    row = store.query_df(f"""
+        SELECT COUNT(*) FILTER (WHERE c01) AS falhas, COUNT(*) FILTER (WHERE NOT c01) AS sem_verificacao
+        FROM (
+            SELECT i.secao_id, BOOL_OR(i.codigo = 'C01') AS c01
+            FROM issues i
+            JOIN secoes s ON i.secao_id = s.id
+            WHERE {f['where']} AND i.codigo IN ('C01', 'E01')
+            GROUP BY i.secao_id
+        )
+    """, f["params"]).iloc[0]
 
-    secoes_hash_falha = int(falha_df.iloc[0]["falhas"]) if not falha_df.empty else 0
-    secoes_hash_ok = total_secoes - secoes_hash_falha
-
-    pct_ok = round(secoes_hash_ok / total_secoes * 100, 2) if total_secoes > 0 else 0.0
+    verificado = hash_verification_status(store)["verificado"]
+    secoes_hash_falha = int(row["falhas"])
+    nao_verificadas = int(row["sem_verificacao"]) if verificado else total_secoes - secoes_hash_falha
+    secoes_hash_ok = total_secoes - secoes_hash_falha - nao_verificadas
 
     return {
         "total_secoes": total_secoes,
         "secoes_hash_ok": secoes_hash_ok,
         "secoes_hash_falha": secoes_hash_falha,
-        "pct_ok": pct_ok,
+        "secoes_nao_verificadas": nao_verificadas,
+        "pct_ok": round(secoes_hash_ok / total_secoes * 100, 2) if verificado else None,
     }
 
 
@@ -2389,7 +2431,7 @@ def section_risk_score(store, secao_id) -> dict:
     pct_bio = float(row["pct_biometria"]) if pd.notna(row["pct_biometria"]) else np.nan
     if pd.notna(pct_bio) and pct_bio < 50:
         score += 20
-        detalhes.append(f"Biometria baixa: {pct_bio:.1f}% (+20 pts)")
+        detalhes.append(f"Biometria baixa: {fmt_pct(pct_bio, 1)} (+20 pts)")
 
     duracao = int(row["duracao_min"]) if pd.notna(row["duracao_min"]) else np.nan
     if pd.notna(duracao) and duracao < 360:
@@ -2437,7 +2479,7 @@ def state_risk_ranking(store, f) -> pd.DataFrame:
         SELECT
             s.uf,
             COUNT(*) AS secoes,
-            SUM(CASE WHEN s.reboots > 0 THEN 1 ELSE 0 END) AS secoes_reboot,
+            {pct_secoes_com_evento("reboots")} AS pct_reboots,
             SUM(CASE WHEN s.has_issues THEN 1 ELSE 0 END) AS secoes_issues,
             SUM(CASE WHEN (s.pct_biometria IS NULL OR s.pct_biometria = 0)
                 AND s.comparecimento > 0 THEN 1 ELSE 0 END) AS secoes_zero_bio
@@ -2451,11 +2493,7 @@ def state_risk_ranking(store, f) -> pd.DataFrame:
     if df.empty:
         return _empty_df(cols)
 
-    df["pct_reboots"] = np.where(
-        df["secoes"] > 0,
-        (df["secoes_reboot"] / df["secoes"] * 100).round(2),
-        0.0,
-    )
+    df["pct_reboots"] = df["pct_reboots"].fillna(0.0)  # no log read in the state: no rate
     df["pct_issues"] = np.where(
         df["secoes"] > 0,
         (df["secoes_issues"] / df["secoes"] * 100).round(2),
@@ -2630,7 +2668,7 @@ def biometry_histogram_data(store, f) -> pd.DataFrame:
 
     bio_cut = pd.cut(
         bio,
-        bins=bins,
+        bins=[*bins[:-1], np.inf],  # right=False: a last edge of 100 would drop the sections at 100%
         labels=labels,
         right=False,
         include_lowest=True,
@@ -2691,7 +2729,7 @@ def generate_excel_report(store, f) -> BytesIO:
                 COALESCE(SUM(reboots), 0) AS total_reboots,
                 SUM(CASE WHEN reboots > 0 THEN 1 ELSE 0 END) AS secoes_com_reboot,
                 SUM(CASE WHEN has_issues THEN 1 ELSE 0 END) AS secoes_com_issues,
-                COALESCE(SUM(votos_computados), 0) AS total_votos,
+                COALESCE(SUM(votos_log), 0) AS votos_log,
                 COUNT(DISTINCT uf) AS ufs_cobertas
             FROM secoes s
             WHERE {f['where']}
@@ -2702,7 +2740,7 @@ def generate_excel_report(store, f) -> BytesIO:
                 "total_secoes": 0, "eleitores_aptos": 0,
                 "comparecimento": 0, "pct_comparecimento": 0.0,
                 "total_reboots": 0, "secoes_com_reboot": 0,
-                "secoes_com_issues": 0, "total_votos": 0,
+                "secoes_com_issues": 0, "votos_log": 0,
                 "ufs_cobertas": 0,
             }])
 
@@ -2715,7 +2753,7 @@ def generate_excel_report(store, f) -> BytesIO:
                 "Eleitores Aptos",
                 "Comparecimento",
                 "% Comparecimento",
-                "Total de Votos",
+                "Votos registrados no log",
                 "Total de Reboots",
                 "Seções com Reboot",
                 "Seções com Issues",
@@ -2726,7 +2764,7 @@ def generate_excel_report(store, f) -> BytesIO:
                 int(row["eleitores_aptos"]),
                 int(row["comparecimento"]),
                 float(row["pct_comparecimento"]) if row["pct_comparecimento"] is not None else 0.0,
-                int(row["total_votos"]),
+                int(row["votos_log"]),
                 int(row["total_reboots"]),
                 int(row["secoes_com_reboot"]),
                 int(row["secoes_com_issues"]),
@@ -2892,7 +2930,7 @@ def generate_text_report(store, f) -> str:
 
         lines.append("1. SCORE DE CONFIANÇA")
         lines.append("-" * 40)
-        lines.append(f"   Score: {score:.1f}/100")
+        lines.append(f"   Score: {fmt_num(score, 1)}/100")
         lines.append(f"   Nível: {nivel}")
         lines.append("")
         if nota_integridade:
@@ -2930,8 +2968,13 @@ def generate_text_report(store, f) -> str:
                 peso = cat.get("peso", 0)
                 status = cat.get("status", "?")
                 detalhe = cat.get("detalhe", "")
-                valor = "Não verificado" if cat_score is None else f"{cat_score:.0f}/100"
-                lines.append(f"   [{status:>12s}] {nome}: {valor} (peso {peso}%)")
+                if status == "INFORMATIVO":
+                    valor = "fora da nota"
+                elif cat_score is None:
+                    valor = "Não verificado"
+                else:
+                    valor = f"{cat_score:.0f}/100"
+                lines.append(f"   [{status:>12s}] {nome}: {valor} (peso {peso})")
                 if detalhe:
                     for line in textwrap.wrap(detalhe, width=60):
                         lines.append(f"               {line}")
@@ -2976,15 +3019,15 @@ def generate_text_report(store, f) -> str:
         secoes_issues = int(r["secoes_issues"])
         pct_comp = total_comp / int(r["eleitores"]) * 100 if int(r["eleitores"]) > 0 else 0
 
-        lines.append(f"   Seções analisadas:     {total_secoes:>12,}")
+        lines.append(f"   Seções analisadas:     {fmt_int(total_secoes):>12}")
         lines.append(f"   UFs cobertas:          {int(r['ufs']):>12}")
-        lines.append(f"   Eleitores aptos:       {int(r['eleitores']):>12,}")
-        lines.append(f"   Comparecimento:        {total_comp:>12,} ({pct_comp:.1f}%)")
-        lines.append(f"   Total de reboots:      {total_reboots:>12,}")
-        lines.append(f"   Seções com reboot:     {secoes_reboot:>12,} "
-                     f"({secoes_reboot / total_secoes * 100:.1f}%)")
-        lines.append(f"   Seções com issues:     {secoes_issues:>12,} "
-                     f"({secoes_issues / total_secoes * 100:.1f}%)")
+        lines.append(f"   Eleitores aptos:       {fmt_int(r['eleitores']):>12}")
+        lines.append(f"   Comparecimento:        {fmt_int(total_comp):>12} ({fmt_pct(pct_comp, 1)})")
+        lines.append(f"   Total de reboots:      {fmt_int(total_reboots):>12}")
+        lines.append(f"   Seções com reboot:     {fmt_int(secoes_reboot):>12} "
+                     f"({fmt_pct(secoes_reboot / total_secoes * 100, 1)})")
+        lines.append(f"   Seções com issues:     {fmt_int(secoes_issues):>12} "
+                     f"({fmt_pct(secoes_issues / total_secoes * 100, 1)})")
     else:
         lines.append("   Sem dados para os filtros selecionados.")
 
@@ -3018,7 +3061,7 @@ def generate_text_report(store, f) -> str:
             total = int(row["total"])
             secoes = int(row["secoes_afetadas"])
             desc = ISSUE_DESCRICOES.get(codigo, "")
-            lines.append(f"   {codigo:<8} {sev:<12} {total:>8,} {secoes:>8,}  {desc}")
+            lines.append(f"   {codigo:<8} {severidade_label(sev):<12} {fmt_int(total):>8} {fmt_int(secoes):>8}  {desc}")
     else:
         lines.append("   Nenhuma issue encontrada.")
 
@@ -3030,10 +3073,11 @@ def generate_text_report(store, f) -> str:
     lines.append("-" * 40)
 
     sig = signature_integrity_summary(store, f)
-    lines.append(f"   Total de seções:       {sig['total_secoes']:>12,}")
-    lines.append(f"   Hash OK:               {sig['secoes_hash_ok']:>12,}")
-    lines.append(f"   Hash com falha:        {sig['secoes_hash_falha']:>12,}")
-    lines.append(f"   % de seções íntegras:  {sig['pct_ok']:>11.2f}%")
+    lines.append(f"   Total de seções:       {fmt_int(sig['total_secoes']):>12}")
+    lines.append(f"   Hash OK:               {fmt_int(sig['secoes_hash_ok']):>12}")
+    lines.append(f"   Hash com falha:        {fmt_int(sig['secoes_hash_falha']):>12}")
+    lines.append(f"   Não verificadas:       {fmt_int(sig['secoes_nao_verificadas']):>12}")
+    lines.append(f"   % de seções íntegras:  {fmt_pct(sig['pct_ok'], 2, default='não verificado'):>12}")
 
     lines.append("")
     lines.append(sep)
@@ -3184,13 +3228,14 @@ def compute_confidence_score(store, f) -> dict:
                 abs(por_cand.get(22, 0) / total_t * 100 - ref["bolso_pct"]),
             )
 
-    # Issues por código
+    # Issues por código. Only the section filter applies: with the issue filters
+    # (severity, code, group) a hidden C01 would read as "none found"
     issues_by_code = store.query_df(f"""
         SELECT i.codigo, COUNT(*) AS total
         FROM issues i JOIN secoes s ON i.secao_id = s.id
-        WHERE {f['issue_where']}
+        WHERE {f['where']}
         GROUP BY i.codigo
-    """, f["issue_params"])
+    """, f["params"])
 
     issue_counts = {}
     if not issues_by_code.empty:
@@ -3219,8 +3264,8 @@ def compute_confidence_score(store, f) -> dict:
     else:
         cat1_score = max(0.0, 100.0 - c01_count * 30.0)
         cat1_status = "CRITICO"
-        cat1_detalhe = f"{c01_count} arquivo(s) com hash SHA-512 inválido."
-        vulnerabilidades.append(f"Hash inválido em {c01_count} arquivo(s) (C01)")
+        cat1_detalhe = f"{fmt_int(c01_count)} arquivo(s) com hash SHA-512 inválido."
+        vulnerabilidades.append(f"Hash inválido em {fmt_int(c01_count)} arquivo(s) (C01)")
 
     categorias.append({
         "nome": "Integridade hash (C01)",
@@ -3241,8 +3286,8 @@ def compute_confidence_score(store, f) -> dict:
     else:
         cat2_score = max(0.0, 100.0 - c05_count * 25.0)
         cat2_status = "CRITICO"
-        cat2_detalhe = f"{c05_count} seção(ões) com votos > eleitores aptos."
-        vulnerabilidades.append(f"Overflow de votos em {c05_count} seção(ões) (C05)")
+        cat2_detalhe = f"{fmt_int(c05_count)} seção(ões) com votos > eleitores aptos."
+        vulnerabilidades.append(f"Overflow de votos em {fmt_int(c05_count)} seção(ões) (C05)")
 
     categorias.append({
         "nome": "Overflow votos (C05)",
@@ -3253,16 +3298,15 @@ def compute_confidence_score(store, f) -> dict:
     })
 
     # ----------------------------------------------------------
-    # Categoria 3: Conformidade Benford (Cramér's V)
+    # Categoria 3: Conformidade Benford (Cramér's V), only informative
     # ----------------------------------------------------------
+    # Votes per section do not follow Benford by nature (reference.ANALISES_ESTATISTICAS),
+    # so a deviation says nothing about the integrity of the election: no score, no weight.
+    cat3_detalhe = "Fora da nota: votos por seção não seguem Benford por natureza."
     try:
         benford_digit_df = benford_first_digit(store, f)
 
-        if benford_digit_df.empty:
-            cat3_score = 50.0
-            cat3_status = "INDETERMINADO"
-            cat3_detalhe = "Dados insuficientes para teste de Benford."
-        else:
+        if not benford_digit_df.empty:
             # Calcular Cramér's V por candidato
             cramers_values = []
             for _candidato, grp in benford_digit_df.groupby("candidato"):
@@ -3288,59 +3332,23 @@ def compute_confidence_score(store, f) -> dict:
                 v = _cramers_v(float(chi2_stat), total, k)
                 cramers_values.append(v)
 
-            if not cramers_values:
-                cat3_score = 50.0
-                cat3_status = "INDETERMINADO"
-                cat3_detalhe = "Dados insuficientes para calcular Cramér's V."
-            else:
-                # Usar o MAIOR Cramér's V (pior caso) para definir o score
+            if cramers_values:
+                # Largest Cramér's V (worst case)
                 max_v = max(cramers_values)
-                avg_v = sum(cramers_values) / len(cramers_values)
-
-                cat3_score = _benford_cramers_v_score(max_v)
-
-                if max_v < 0.05:
-                    cat3_status = "OK"
-                    cat3_detalhe = (
-                        f"Distribuição conforme Benford para todos os candidatos "
-                        f"(Cramér's V máximo: {max_v:.4f}, média: {avg_v:.4f}). "
-                        f"Efeito desprezível."
-                    )
-                elif max_v < 0.10:
-                    cat3_status = "OK"
-                    cat3_detalhe = (
-                        f"Distribuição aceitável segundo Benford "
-                        f"(Cramér's V máximo: {max_v:.4f}, média: {avg_v:.4f}). "
-                        f"Desvio sem relevância prática."
-                    )
-                elif max_v < 0.20:
-                    cat3_status = "ATENCAO"
-                    cat3_detalhe = (
-                        f"Desvio moderado da Lei de Benford "
-                        f"(Cramér's V máximo: {max_v:.4f}, média: {avg_v:.4f}). "
-                        f"Pode refletir distribuição natural das seções."
-                    )
+                if max_v < 0.10:
+                    leitura = "distribuição próxima da Lei de Benford"
                 else:
-                    cat3_status = "ALTO"
-                    cat3_detalhe = (
-                        f"Desvio relevante da Lei de Benford "
-                        f"(Cramér's V máximo: {max_v:.4f}, média: {avg_v:.4f}). "
-                        f"Investigação recomendada."
-                    )
-                    vulnerabilidades.append(
-                        f"Cramér's V elevado na análise de Benford: {max_v:.4f}"
-                    )
+                    leitura = "desvio esperado em votos por seção, que não indica fraude"
+                cat3_detalhe = f"Fora da nota: {leitura} (Cramér's V máximo: {fmt_num(max_v, 4)})."
 
     except Exception:
-        cat3_score = 50.0
-        cat3_status = "ERRO"
-        cat3_detalhe = "Erro ao calcular teste de Benford."
+        cat3_detalhe = "Erro ao calcular teste de Benford. Não afeta a nota."
 
     categorias.append({
-        "nome": "Conformidade Benford",
-        "score": round(cat3_score, 1),
-        "peso": 15,
-        "status": cat3_status,
+        "nome": "Lei de Benford",
+        "score": None,
+        "peso": 0,
+        "status": "INFORMATIVO",
         "detalhe": cat3_detalhe,
     })
 
@@ -3356,17 +3364,17 @@ def compute_confidence_score(store, f) -> dict:
     elif pct_reboot < 10:
         cat4_score = 85.0
         cat4_status = "BAIXO"
-        cat4_detalhe = f"Taxa de reboots aceitável: {pct_reboot:.1f}%."
+        cat4_detalhe = f"Taxa de reboots aceitável: {fmt_pct(pct_reboot, 1)} das seções."
     elif pct_reboot < 20:
         cat4_score = 60.0
         cat4_status = "MEDIO"
-        cat4_detalhe = f"Taxa moderada de reboots: {pct_reboot:.1f}%."
-        vulnerabilidades.append(f"Taxa moderada de reboots: {pct_reboot:.1f}%")
+        cat4_detalhe = f"Taxa moderada de reboots: {fmt_pct(pct_reboot, 1)} das seções."
+        vulnerabilidades.append(f"Taxa moderada de reboots: {fmt_pct(pct_reboot, 1)} das seções")
     else:
         cat4_score = 30.0
         cat4_status = "ALTO"
-        cat4_detalhe = f"Taxa elevada de reboots: {pct_reboot:.1f}%."
-        vulnerabilidades.append(f"Taxa elevada de reboots: {pct_reboot:.1f}%")
+        cat4_detalhe = f"Taxa elevada de reboots: {fmt_pct(pct_reboot, 1)} das seções."
+        vulnerabilidades.append(f"Taxa elevada de reboots: {fmt_pct(pct_reboot, 1)} das seções")
 
     # Verificar se reboots favorecem candidato
     try:
@@ -3375,7 +3383,7 @@ def compute_confidence_score(store, f) -> dict:
             cat4_score = max(cat4_score - 20, 0)
             cat4_detalhe += (
                 f" Distribuição de votos difere significativamente em seções com reboot "
-                f"(p={reboot_corr['p_value']})."
+                f"({_p_texto(reboot_corr['p_value'])})."
             )
     except Exception:
         pass
@@ -3412,11 +3420,11 @@ def compute_confidence_score(store, f) -> dict:
                 cat5_score = 25.0
                 cat5_status = "ALTO"
                 vulnerabilidades.append(
-                    f"Variação média de comparecimento entre turnos: {variacao_media:.1f}%"
+                    f"Variação média de comparecimento entre turnos: {fmt_pct(variacao_media, 1)}"
                 )
 
             cat5_detalhe = (
-                f"Variação média de comparecimento entre T1/T2: {variacao_media:.2f}%. "
+                f"Variação média de comparecimento entre T1/T2: {fmt_pct(variacao_media, 2)}. "
                 f"{len(attendance)} UFs pareadas."
             )
     except Exception:
@@ -3436,13 +3444,14 @@ def compute_confidence_score(store, f) -> dict:
     # Categoria 6: Concentração de outliers
     # ----------------------------------------------------------
     try:
-        outliers = outlier_summary(store, f)
+        outliers = zscore_outliers(store, f, threshold=3.0)
         if outliers.empty:
             cat6_score = 100.0
             cat6_status = "OK"
             cat6_detalhe = "Nenhum outlier estatístico detectado (z > 3)."
         else:
-            total_outliers = int(outliers["total"].sum())
+            # A section can be atypical in more than one metric: count it once
+            total_outliers = outliers["id"].nunique()
             pct_outliers = total_outliers / total_secoes * 100 if total_secoes > 0 else 0
             if pct_outliers < 2:
                 cat6_score = 95.0
@@ -3457,11 +3466,11 @@ def compute_confidence_score(store, f) -> dict:
                 cat6_score = 25.0
                 cat6_status = "ALTO"
                 vulnerabilidades.append(
-                    f"Alta concentração de outliers: {pct_outliers:.1f}% das seções"
+                    f"Alta concentração de outliers: {fmt_pct(pct_outliers, 1)} das seções"
                 )
             cat6_detalhe = (
-                f"{total_outliers} outliers em {len(outliers)} UFs "
-                f"({pct_outliers:.2f}% das seções)."
+                f"{fmt_int(total_outliers)} seções com valor atípico em {outliers['uf'].nunique()} UFs "
+                f"({fmt_pct(pct_outliers, 2)} das seções)."
             )
     except Exception:
         cat6_score = 50.0
@@ -3484,6 +3493,8 @@ def compute_confidence_score(store, f) -> dict:
         n_zero_bio = len(zero_bio)
         pct_zero_bio = n_zero_bio / total_secoes * 100 if total_secoes > 0 else 0
 
+        cat7_detalhe = f"{fmt_int(n_zero_bio)} seções ({fmt_pct(pct_zero_bio, 1)}) sem biometria."
+
         if pct_zero_bio == 0:
             cat7_score = 100.0
             cat7_status = "OK"
@@ -3491,17 +3502,14 @@ def compute_confidence_score(store, f) -> dict:
         elif pct_zero_bio < 5:
             cat7_score = 80.0
             cat7_status = "ATENCAO"
-            cat7_detalhe = f"{n_zero_bio} seções ({pct_zero_bio:.1f}%) sem biometria."
         elif pct_zero_bio < 15:
             cat7_score = 55.0
             cat7_status = "MEDIO"
-            cat7_detalhe = f"{n_zero_bio} seções ({pct_zero_bio:.1f}%) sem biometria."
-            vulnerabilidades.append(f"{pct_zero_bio:.1f}% das seções sem biometria")
+            vulnerabilidades.append(f"{fmt_pct(pct_zero_bio, 1)} das seções sem biometria")
         else:
             cat7_score = 30.0
             cat7_status = "ALTO"
-            cat7_detalhe = f"{n_zero_bio} seções ({pct_zero_bio:.1f}%) sem biometria."
-            vulnerabilidades.append(f"{pct_zero_bio:.1f}% das seções sem biometria")
+            vulnerabilidades.append(f"{fmt_pct(pct_zero_bio, 1)} das seções sem biometria")
     except Exception:
         cat7_score = 50.0
         cat7_status = "ERRO"
@@ -3557,25 +3565,25 @@ def compute_confidence_score(store, f) -> dict:
     elif desvio_max < 1.0:
         veredicto_votos = (
             f"Resultados dos boletins de urna consistentes com o oficial TSE "
-            f"(desvio máximo: {desvio_max:.2f} p.p.)."
+            f"(desvio máximo: {fmt_num(desvio_max, 2)} p.p.)."
         )
     elif desvio_max < 3.0:
         veredicto_votos = (
             f"Desvio moderado entre os dados das urnas e o oficial "
-            f"(Lula: {desvio_lula:.2f} p.p., Bolsonaro: {desvio_bolso:.2f} p.p.). "
+            f"(Lula: {fmt_num(desvio_lula, 2)} p.p., Bolsonaro: {fmt_num(desvio_bolso, 2)} p.p.). "
             f"Com filtros, pode refletir o recorte selecionado."
         )
     else:
         veredicto_votos = (
             f"Desvio significativo entre os dados das urnas e o oficial "
-            f"(Lula: {desvio_lula:.2f} p.p., Bolsonaro: {desvio_bolso:.2f} p.p.). "
+            f"(Lula: {fmt_num(desvio_lula, 2)} p.p., Bolsonaro: {fmt_num(desvio_bolso, 2)} p.p.). "
             f"Verificar os filtros aplicados e a integridade da base."
         )
 
     # Com os dois turnos, o desvio informado é o maior entre eles
     if len(desvios_turno) > 1 and not recorte:
         detalhes = "; ".join(
-            f"{t}º turno: Lula {d[0]:.2f} p.p., Bolsonaro {d[1]:.2f} p.p."
+            f"{t}º turno: Lula {fmt_num(d[0], 2)} p.p., Bolsonaro {fmt_num(d[1], 2)} p.p."
             for t, d in sorted(desvios_turno.items())
         )
         veredicto_votos += f" Comparação feita turno a turno com o oficial ({detalhes})."
@@ -3601,30 +3609,30 @@ def compute_confidence_score(store, f) -> dict:
     n_criticos = sum(1 for c in categorias if c["status"] == "CRITICO")
     n_altos = sum(1 for c in categorias if c["status"] == "ALTO")
     n_ok = sum(1 for c in categorias if c["status"] == "OK")
-    n_nao_verif = len(categorias) - len(avaliadas)
+    n_nao_verif = sum(1 for c in categorias if c["status"] == "NAO_VERIFICADO")
 
     justificativa_parts = []
     if n_nao_verif:
         justificativa_parts.append(
-            f"Score baseado em {len(avaliadas)} de {len(categorias)} categorias de análise "
+            f"Score baseado em {len(avaliadas)} de {len(avaliadas) + n_nao_verif} categorias de análise "
             f"({n_ok} OK, {n_criticos} críticas, {n_altos} altas; "
             f"{n_nao_verif} não verificada, com pesos renormalizados)."
         )
     else:
         justificativa_parts.append(
-            f"Score baseado em {len(categorias)} categorias de análise "
+            f"Score baseado em {len(avaliadas)} categorias de análise "
             f"({n_ok} OK, {n_criticos} críticas, {n_altos} altas)."
         )
     justificativa_parts.append(
-        f"Base de {total_secoes:,} seções "
-        f"({total_comp:,} votos, {int(s['ufs'])} UFs)."
+        f"Base de {fmt_int(total_secoes)} seções "
+        f"({fmt_int(total_comp)} votos, {int(s['ufs'])} UFs)."
     )
     if total_nominais > 0 and not recorte:
         justificativa_parts.append(
-            f"Desvio máximo vs resultado oficial: {desvio_max:.2f} p.p."
+            f"Desvio máximo vs resultado oficial: {fmt_num(desvio_max, 2)} p.p."
         )
     justificativa_parts.append(
-        "Benford avaliado via Cramér's V (robusto a amostras grandes)."
+        "A Lei de Benford é só informativa e não entra na nota."
     )
 
     justificativa = " ".join(justificativa_parts)
