@@ -131,7 +131,10 @@ A base de 2022 em `data/parquet` foi compilada antes de o leitor abrir o log ani
 
 - **Conferência com arquivos reais:** numa amostra de 31 seções com 0 voto no log, de 8 UFs e dos dois turnos, as 31 tinham log aninhado. Com o leitor corrigido, 30 passam a ter no log exatamente o comparecimento do BU, e a outra tem 132 de 138. Em 14 seções com A03 (votos no log diferentes do BU), 13 eram de urna de reserva com log aninhado, e as 13 passam a coincidir com o BU.
 - **Sentido do efeito:** os reinícios (C06) de 2022 estão subestimados. Nas 31 seções da amostra, 9 passam a ter reinício. A abertura da urna que entrou no lugar também conta como reinício. A04, A05 e os demais códigos do log também deixaram de ser avaliados nessas seções. A contagem de A03 (5.047) está superestimada: na amostra, quase toda ela vem da leitura parcial do log.
-- **A01 e M06:** as 30.572 ocorrências A01 de 2022 são anteriores ao desconto do voto em trânsito e são todas explicadas por ele. Já M06 e a coluna `pct_biometria` de 2022 contam os liberados à mão duas vezes no denominador (ver M06 [abaixo](#indicadores-estatísticos-por-seção)). As duas coisas só mudam na próxima compilação da base.
+- **Corrigido em 22/12/2026, sem refazer a leitura dos logs.** O total passou de 511.121 para 499.294 ocorrências, e as seções com alguma, de 310.993 para 305.580:
+  - **A01, de 30.572 para 0:** todas eram explicadas pelo voto em trânsito.
+  - **A05, de 691 para 0:** todas eram erro de fuso do projeto em 11 municípios do oeste do Amazonas (UTC-5). Com o fuso certo, A04 passou de 8.204 para 8.220 e M02, de 141 para 144.
+  - **M06, de 3.221 para 22.638:** no BU de 2022, `CompBiometrico` já inclui os liberados à mão, que estavam sendo contados duas vezes no denominador. A coluna `pct_biometria` tinha o mesmo erro (a média por seção cai de 90,8% para 89,4%).
 - **O que não muda:** votos, comparecimento e totais, que vêm do BU. A base de 2026 já foi feita com o leitor que abre o log aninhado.
 
 A amostra mostra a causa, mas não dá uma estimativa nacional: foi escolhida por UF e tipo de urna, não por sorteio proporcional.
@@ -168,7 +171,7 @@ O fuso é resolvido por município quando há exceção conhecida (`analyzer/tim
 | I03 | informativa | Nulos acima de 15% dos votos de um cargo | 3 |
 | I04 | informativa | Brancos acima de 10% dos votos de um cargo | 3 |
 | I05 | informativa | Abstenção acima de 40% | 3 |
-| M06 | média | Liberados à mão acima de 30% da soma de `LibCodigo` e `CompBiometrico`. Em 2022 o segundo campo já inclui os liberados à mão, então o limite real é de 43% dos eleitores com biometria | 3 |
+| M06 | média | Liberados à mão acima de 30% dos eleitores com biometria. Em 2022, `CompBiometrico` já inclui os liberados à mão; em 2026, os dois campos são separados e somados | 3 |
 
 ## Análises agregadas
 

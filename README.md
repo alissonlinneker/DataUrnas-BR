@@ -401,7 +401,7 @@ A única fonte pública e independente de boletins de 2026 encontrada é a Total
 ## Eleições 2022: cobertura completa
 
 <p align="center">
-  <img src="docs/assets/2022-cobertura.svg" alt="Infográfico da cobertura de 2022: 941.987 seções auditadas nos dois turnos, 27 UFs, 72.943.229 registros de votos e 511.121 ocorrências (70.231 de severidade alta, 115.059 média e 325.831 informativa); urnas dos modelos UE2009 a UE2020, com o UE2020 em 40,9% das seções" width="100%">
+  <img src="docs/assets/2022-cobertura.svg" alt="Infográfico da cobertura de 2022: 941.987 seções auditadas nos dois turnos, 27 UFs, 72.943.229 registros de votos e 499.294 ocorrências (38.984 de severidade alta, 134.479 média e 325.831 informativa); urnas dos modelos UE2009 a UE2020, com o UE2020 em 40,9% das seções" width="100%">
 </p>
 
 | Métrica | Valor |
@@ -411,7 +411,7 @@ A única fonte pública e independente de boletins de 2026 encontrada é a Total
 | 2º turno (30/10/2022) | 471.001 seções |
 | Linhas de votos por seção, cargo e candidato | 72.943.229 |
 | Totais por cargo e seção | 3.074.096 |
-| Ocorrências registradas | 511.121 |
+| Ocorrências registradas | 499.294 ([corrigido em 22/12/2026](docs/metodologia.md#limitação-da-base-de-2022-distribuída)) |
 | UFs | 27 |
 | Modelos de urna | UE2009, UE2010, UE2011, UE2013, UE2015, UE2020 |
 | Versão do software de votação | 8.26.0.0 (Onça-pintada) em 941.986 seções; uma seção sem versão registrada |
@@ -556,7 +556,7 @@ Na auditoria de integridade de 2026 (arquivos publicados conferidos com o `.vsc`
 
 | Código | Severidade | Regra | Referência registrada | Explicação legítima conhecida |
 |---|---|---|---|---|
-| A01 | Alta | Eleitores aptos diferentes entre as eleições registradas no mesmo BU, já descontado o voto em trânsito | Caderno de eleitores único por seção | Sem o desconto do trânsito, explicava as 30.572 ocorrências de 2022 |
+| A01 | Alta | Eleitores aptos diferentes entre as eleições registradas no mesmo BU, já descontado o voto em trânsito | Caderno de eleitores único por seção | Voto em trânsito: explicava as 30.572 ocorrências de 2022, que saíram da base em 22/12/2026 |
 | A03 | Alta | Votos registrados no log divergem do comparecimento do BU em mais de 2 | Consistência interna | Troca de urna divide o log entre equipamentos |
 | E02 | Média | BU não decodificável (por exemplo, tipo de voto ausente ou desconhecido); a seção é excluída dos totais | | Arquivo corrompido, formato novo ou limitação do decodificador |
 | E03 | Informativa | Duração negativa no log: encerramento registrado antes da abertura | | Ajuste de relógio ou log de outra urna da seção |
@@ -577,7 +577,7 @@ Nas duas eleições entra aqui `arquivo_ausente_tse`: arquivo que a urna assinou
 | M02 | Média | Encerramento depois das 22h | |
 | M04 | Média | Mais de 10 erros no log | |
 | M05 | Média | Ajustes de hora registrados no log | Integridade da linha do tempo de eventos |
-| M06 | Média | Liberados à mão acima de 30% ([em 2022 o limite real é 43%](docs/metodologia.md#indicadores-estatísticos-por-seção)) | Resolução TSE 23.669/2021 |
+| M06 | Média | Liberados à mão acima de 30% dos eleitores com biometria | Resolução TSE 23.669/2021 |
 | I01 | Informativa | Eventos de substituição ou contingência no log | |
 | I02 | Informativa | Mais de 20 alertas de mesário | |
 | I03 | Informativa | Nulos acima de 15% dos votos de um cargo | |
@@ -643,7 +643,7 @@ As demais páginas cobrem a auditoria de 2022:
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/assets/telas/2022-veredicto.png" alt="Página Veredicto final da auditoria de 2022, com indicadores gerais (941.987 seções, 310.993 com alguma ocorrência) e a cobertura dos dados do 1º turno" width="100%"></td>
+    <td width="50%" valign="top"><img src="docs/assets/telas/2022-veredicto.png" alt="Página Veredicto final da auditoria de 2022, com indicadores gerais (941.987 seções; a captura é anterior à correção de 22/12/2026) e a cobertura dos dados do 1º turno" width="100%"></td>
     <td width="50%" valign="top"><img src="docs/assets/telas/2022-benford.png" alt="Página Lei de Benford da auditoria de 2022, com a distribuição observada e a esperada do primeiro dígito dos votos por candidato" width="100%"></td>
   </tr>
   <tr>

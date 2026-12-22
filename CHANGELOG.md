@@ -8,6 +8,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Base de 2022: saem 30.572 ocorrências A01 (voto em trânsito) e 691 A05 (erro de fuso do projeto no oeste do Amazonas), e M06 passa de 3.221 para 22.638 com o denominador certo. O total vai de 511.121 para 499.294 ocorrências. Votos e comparecimento não mudam.
+- 1º turno de 2026: saem 88 ocorrências falsas de encerramento antes do horário (A05), por erro de fuso em quatro municípios do Amazonas. As 153 seções foram refeitas; votos não mudam.
+- Certificados do 2º turno: 85 certificados do 1º turno foram usados em outra seção, e não 104.
+- Forense: a inclinação do voto no 13 sobre o comparecimento no 1º turno de 2026 é -0,204, e não -0,178, que era a do 22 com o sinal trocado.
+- Chegada dos BUs: entra a variante com controle por UF, que tinha sido calculada e não estava no texto.
+- Falha 12: em duas seções de Caruaru, o número citado pelo cartório é o do 2º turno, o que enfraquece essa parte da prova.
+- Certificado vencido: a carga das 99.985 urnas do 1º turno também foi toda depois do vencimento.
 - Falhas de controle: a lista passa de 10 para 13 (3 críticas, 7 altas e 3 médias), sem achado novo. Digital errada aceita no teste, caderno sem assinatura e sistemas adaptados estavam reunidos nas falhas 6 e 9 e passam a ser as falhas 11, 12 e 13.
 - Ilustração do veredicto: as verificações 32 e 33, que terminam com pergunta aberta, deixam de ter selo verde.
 - Ordem de chegada: a tabela de trocas de liderança passa a informar que o número depende do desempate entre seções do mesmo segundo.
