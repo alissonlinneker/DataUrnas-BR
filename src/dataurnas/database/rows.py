@@ -6,6 +6,7 @@ rebuild (inclusive o paralelo), para que as regras não divirjam.
 
 from dataclasses import dataclass, field
 
+from ..analyzer.statistical import contar_biometria
 from ..analyzer.timezones import get_tz_offset
 from ..config import REGIOES
 from ..models import TipoVoto
@@ -73,8 +74,9 @@ def extract_rows(result: dict) -> SectionRows:
 
     lib_codigo = bu_info.get("lib_codigo", 0) if bu_info else 0
     comp_bio = bu_info.get("comp_biometrico", 0) if bu_info else 0
-    total_bio = lib_codigo + comp_bio
-    pct_bio = round(comp_bio / total_bio * 100, 2) if total_bio > 0 else None
+    digital, total_bio = (
+        contar_biometria(lib_codigo, comp_bio, bu_info["spec_version"]) if bu_info else (0, 0))
+    pct_bio = round(digital / total_bio * 100, 2) if total_bio > 0 else None
     pct_abs = taxa_abstencao(eleitores_aptos, comparecimento)
 
     issues = result.get("issues", [])
