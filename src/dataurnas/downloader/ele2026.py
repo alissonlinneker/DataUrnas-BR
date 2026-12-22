@@ -553,7 +553,7 @@ class HttpFetcher:
     async def _request(self, method: str, url: str):
         last: Optional[BaseException] = None
         for attempt in range(self.retries):
-            pause = 0.0
+            pause, blocked = 0.0, False
             try:
                 if self.limiter:
                     await self.limiter.acquire()
@@ -568,6 +568,7 @@ class HttpFetcher:
                     pause = min(60.0, max(ra, 2.0))
                     if self.limiter:
                         self.limiter.throttled(pause)
+                blocked = r.status_code in (403, 429)
                 if r.status_code in (429, 500, 502, 503, 504, 403):
                     raise self._httpx.HTTPStatusError(
                         f"HTTP {r.status_code}", request=r.request, response=r)
@@ -582,9 +583,11 @@ class HttpFetcher:
             except (self._httpx.HTTPError, OSError) as e:
                 last = e
                 self.stats["retry"] += 1
-                # also after the last attempt: under a lasting 403 it slows the next URL down
-                await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
-                                    + random.random())
+                # no wait after the last attempt, except when the server refuses us: there
+                # it is what slows the next URL down
+                if blocked or attempt < self.retries - 1:
+                    await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
+                                        + random.random())
         self.stats["fail"] += 1
         raise RuntimeError(f"falha após {self.retries} tentativas: {url}: {last!r}")
 

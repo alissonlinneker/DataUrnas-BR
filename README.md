@@ -609,8 +609,8 @@ O painel é uma aplicação Streamlit com várias páginas. A página inicial, *
 
 <table>
   <tr>
-    <td width="76%" valign="top"><img src="docs/assets/telas/2026-t2-desktop.png" alt="Página Presidente 2º turno do painel no computador: resultado oficial do 2º turno de 2026, com Lula (PT) 64.256.232 votos (51,79% dos válidos) e Flávio Bolsonaro (PL) 59.826.041 (48,21%), margem de 4.430.191 votos e comparecimento de 80,78%" width="100%"></td>
-    <td width="24%" valign="top"><img src="docs/assets/telas/2026-t2-mobile.png" alt="A mesma página do 2º turno de 2026 em tela de celular, com os cartões de indicadores empilhados" width="100%"></td>
+    <td width="76%" valign="top"><img src="docs/assets/telas/2026-t2-desktop.png" alt="Página Presidente 2º turno do painel no computador, com o alerta das 13 falhas de controle, o prazo de 07/01/2027 e o resultado oficial do 2º turno de 2026, com Lula (PT) 64.256.232 votos (51,79% dos válidos) e Flávio Bolsonaro (PL) 59.826.041 (48,21%), margem de 4.430.191 votos e comparecimento de 80,78%" width="100%"></td>
+    <td width="24%" valign="top"><img src="docs/assets/telas/2026-t2-mobile.png" alt="A mesma página do 2º turno de 2026 em tela de celular, com o alerta das 13 falhas de controle e o prazo de 07/01/2027" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>Computador (1440 x 900)</sub></td>
@@ -621,7 +621,7 @@ O painel é uma aplicação Streamlit com várias páginas. A página inicial, *
 A página **Veredicto da auditoria 2026** resume as verificações, o que não pode ser verificado com dados públicos e as pendências para o TSE:
 
 <p align="center">
-  <img src="docs/assets/telas/2026-veredicto.png" alt="Página Veredicto da auditoria 2026 do painel: nenhuma evidência de manipulação, de contagem errada ou de dado impossível nos dois turnos, com a tabela das 33 verificações e o RDV recontado em todas as seções" width="100%">
+  <img src="docs/assets/telas/2026-veredicto.png" alt="Página Veredicto da auditoria 2026 do painel: alerta das 13 falhas de controle, prazo de 07/01/2027 e a conclusão de que não foi encontrada evidência de manipulação, de contagem errada ou de dado impossível nos dois turnos" width="100%">
 </p>
 
 A página **Presidente 1º turno** apresenta o resultado do 1º turno de 2026:
@@ -643,7 +643,7 @@ As demais páginas cobrem a auditoria de 2022:
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/assets/telas/2022-veredicto.png" alt="Página Veredicto final da auditoria de 2022, com indicadores gerais (941.987 seções; a captura é anterior à correção de 22/12/2026) e a cobertura dos dados do 1º turno" width="100%"></td>
+    <td width="50%" valign="top"><img src="docs/assets/telas/2022-veredicto.png" alt="Página Veredicto final da auditoria de 2022, com indicadores gerais (941.987 seções, 305.580 com ocorrências) e a cobertura dos dados do 1º turno" width="100%"></td>
     <td width="50%" valign="top"><img src="docs/assets/telas/2022-benford.png" alt="Página Lei de Benford da auditoria de 2022, com a distribuição observada e a esperada do primeiro dígito dos votos por candidato" width="100%"></td>
   </tr>
   <tr>

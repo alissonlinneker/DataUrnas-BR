@@ -142,15 +142,16 @@ async def test_fetch_json_4xx_nao_transitorio_nao_repete():
     assert len(handler.calls) == 1
 
 
-async def test_coletor_de_2026_nao_espera_depois_da_ultima_tentativa(monkeypatch):
+@pytest.mark.parametrize(("status", "esperas"), [(503, 2), (403, 3)])   # 403: slows the next URL down
+async def test_coletor_de_2026_nao_espera_depois_da_ultima_tentativa(monkeypatch, status, esperas):
     sleeps = Sleeps()
     monkeypatch.setattr(ele2026.asyncio, "sleep", sleeps)
     f = ele2026.HttpFetcher(retries=3, http2=False)
-    f.clients = [httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(503)))]
+    f.clients = [httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(status)))]
     with pytest.raises(RuntimeError, match="após 3 tentativas"):
         await f.get("https://tse.test/x.json")
     await f.close()
-    assert len(sleeps.calls) == 2
+    assert len(sleeps.calls) == esperas
 
 
 # ------------------------------------------------------------- download_file
