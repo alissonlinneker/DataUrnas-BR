@@ -355,6 +355,31 @@ async def test_manager_so_avisa_secao_completa(tmp_path):
     assert prontas == ["406"]
 
 
+@pytest.mark.parametrize(("tipos", "esperado"), [
+    (["bu"], ["a.bu", "o-bu.dat"]),
+    ([".bu"], ["a.bu", "o-bu.dat"]),
+    (["bu", "logjez"], ["a.bu", "a.logjez", "o-bu.dat"]),
+    (["log"], ["a.logjez", "o-log.jez"]),
+    (["imgbu"], ["a.imgbu", "o-imgbu.dat"]),
+])
+async def test_manager_filtra_pelo_tipo_exato(tmp_path, tipos, esperado):
+    """--tipo bu must not bring the image of the report (.imgbu) along."""
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path)
+    nomes = ("a.bu", "a.imgbu", "a.logjez", "o-bu.dat", "o-imgbu.dat", "o-log.jez")
+    await _processar(manager, ApiComConjuntos(_urna("AAA", "Totalizado", *nomes)), file_types=tipos)
+    pasta = manager._section_dir(SECAO)
+    assert sorted(p.name for p in pasta.iterdir() if p.name in nomes) == esperado
+
+
+async def test_manager_conta_erro_quando_a_uf_nao_tem_configuracao(tmp_path):
+    manager = DownloadManager(raw_dir=tmp_path, json_dir=tmp_path)
+    async with make_client(lambda request: httpx.Response(404)) as c:
+        stats = await manager.download_state(c, TSEApi(c), "ele2022", "406", "df")
+        assert stats["errors"] == 1 and stats["downloaded"] == 0
+        stats = await manager.download_sample(c, TSEApi(c), "ele2022", "406", ["df", "ac"])
+    assert stats["errors"] == 2
+
+
 @pytest.mark.parametrize("nome", ["../../fora.txt", "/tmp/fora.txt", "..", "", "a\\b", None])
 async def test_manager_recusa_nome_de_arquivo_com_caminho(tmp_path, nome):
     raw = tmp_path / "a" / "b" / "raw"

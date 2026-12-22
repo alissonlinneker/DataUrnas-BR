@@ -6,7 +6,7 @@ import random
 from pathlib import Path
 from typing import Callable, Optional
 
-from ..config import JSON_DIR, RAW_DIR
+from ..config import FILE_TYPES_V1, FILE_TYPES_V2, JSON_DIR, RAW_DIR
 from ..models import Section, UrnaMeta
 from .client import DownloadResult, TSEClient, env_int
 from .tse_api import TSEApi
@@ -27,6 +27,12 @@ def _nome_simples(nome) -> bool:
     """True if the name, which comes from a remote JSON, is a plain file name."""
     return (isinstance(nome, str) and nome not in ("", ".", "..")
             and not any(c in nome for c in "/\\\x00"))
+
+
+def _sufixos_do_tipo(tipo: str) -> tuple[str, ...]:
+    """File name endings of a file type: "bu" is .bu (2022) or -bu.dat (2024), not .imgbu."""
+    nome = tipo.lstrip(".")
+    return (f".{nome}", *(tipos[nome] for tipos in (FILE_TYPES_V1, FILE_TYPES_V2) if nome in tipos))
 
 
 def escolher_conjunto(urnas: list[UrnaMeta]) -> UrnaMeta:
@@ -91,13 +97,9 @@ class DownloadManager:
                 continue
 
             # Filtrar por tipo de arquivo se especificado
-            if file_types:
-                matches = any(filename.endswith(ft) for ft in file_types)
-                if not matches:
-                    # Verificar também por sufixo parcial
-                    matches = any(ft in filename for ft in file_types)
-                    if not matches:
-                        continue
+            if file_types and not any(
+                    filename.endswith(_sufixos_do_tipo(ft)) for ft in file_types):
+                continue
 
             url = api.build_file_url(ciclo, pleito, section, urna.hash, filename)
             dest = dest_dir / filename
