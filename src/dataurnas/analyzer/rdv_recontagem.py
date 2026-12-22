@@ -131,7 +131,8 @@ def comparar_rdv_bu(rdv, bu_cont: dict, ident: dict, origem_bu: str = "bu",
     presidente: Counter = Counter()
     vistos = set()
     # Blocos repetidos do SA (um por urna ou mídia) são somados antes de
-    # comparar; a repetição só vira rdv_estrutura se a soma não fechar.
+    # comparar; a repetição só vira rdv_estrutura se a soma não fechar com um
+    # BU de urna (com o BU do SA, a diferença já sai como rdv_bu_diverge_sa).
     for id_el, cargo, n_blocos in rdv.cargos_agregados():
         chave = (id_el, cargo.codigo_cargo)
         if chave in vistos:
@@ -168,7 +169,7 @@ def comparar_rdv_bu(rdv, bu_cont: dict, ident: dict, origem_bu: str = "bu",
             det["nota"] = nota
         if n_blocos > 1:
             det["blocos_sa"] = n_blocos
-            if dif or not reg_ok:
+            if (dif or not reg_ok) and origem_bu == "bu":
                 estrutura.append(f"cargo {id_el}/{cargo.nome_cargo} em {n_blocos} blocos do "
                                  "SA cuja soma não fecha com o BU")
         rs, bs = _resumo_cargo(cont_rdv), _resumo_cargo(cont_bu)
@@ -191,7 +192,10 @@ def comparar_rdv_bu(rdv, bu_cont: dict, ident: dict, origem_bu: str = "bu",
                             "id_eleicao": id_el, "cargo": cargo.nome_cargo,
                             "origem_bu": origem_bu, "detalhes": dif})
         if not reg_ok:
-            achados.append({**ident, "categoria": "rdv_registros_diverge", "grupo": GRUPO_1,
+            # The BU of the SA adds paper ballots that are not in the RDV, so the
+            # number of records differs for the same reason as the votes do
+            cat = "rdv_registros_diverge" if origem_bu == "bu" else "rdv_bu_diverge_sa"
+            achados.append({**ident, "categoria": cat, "grupo": CATEGORIAS[cat],
                             "id_eleicao": id_el, "cargo": cargo.nome_cargo,
                             "registros_rdv": cargo.n_registros,
                             "comparecimento_bu": comp_bu, "qtd_escolhas": cargo.qtd_escolhas})

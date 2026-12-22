@@ -4,7 +4,7 @@ import logging
 import math
 from collections import defaultdict
 
-from ..models import BoletimUrna, Issue, IssueSeverity
+from ..models import BoletimUrna, Issue, IssueSeverity, SpecVersion
 
 logger = logging.getLogger(__name__)
 
@@ -13,6 +13,28 @@ LIMIAR_NULOS_PCT = 15.0  # % de nulos acima disso e anômalo
 LIMIAR_BRANCOS_PCT = 10.0  # % de brancos acima disso e anômalo
 LIMIAR_ABSTENCAO_PCT = 40.0  # % de abstenção acima disso para alertar
 LIMIAR_BIOMETRIA_PCT = 30.0  # % de liberação por código (sem biometria) acima disso
+
+
+def contar_biometria(
+    lib_codigo: int, comp_biometrico: int, spec_version: SpecVersion
+) -> tuple[int, int]:
+    """Voters identified by fingerprint, and voters with a fingerprint on file.
+
+    The second number is the denominator of both rates: fingerprint is
+    first / second and released by code is lib_codigo / second. In the 2022 BU
+    (v1) comp_biometrico already includes the voters released by code; from v2
+    on the two counts are separate and the denominator is their sum.
+
+    Both numbers are 0 when the section has no such voter, and the rates are
+    then undefined. A v1 BU with lib_codigo above comp_biometrico contradicts
+    the rule (none of the 941,986 BUs of 2022 has it) and counts as every voter
+    released by code, so that it is flagged instead of hidden.
+    """
+    if spec_version is SpecVersion.V1:
+        total = max(comp_biometrico, lib_codigo)
+    else:
+        total = comp_biometrico + lib_codigo
+    return total - lib_codigo, total
 
 
 class StatisticalAnalyzer:
@@ -103,7 +125,7 @@ class StatisticalAnalyzer:
         lib_codigo = bu.qtd_eleitores_lib_codigo
         comp_bio = bu.qtd_eleitores_comp_biometrico
 
-        total = lib_codigo + comp_bio
+        _, total = contar_biometria(lib_codigo, comp_bio, bu.spec_version)
         if total == 0:
             return issues
 

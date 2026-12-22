@@ -9,7 +9,7 @@ from ..models import (
     Issue,
     IssueSeverity,
 )
-from ..parsers.signature import SignatureParser
+from ..parsers.signature import FORA_DA_LISTA, SignatureParser
 
 logger = logging.getLogger(__name__)
 
@@ -95,6 +95,10 @@ class IntegrityAnalyzer:
 
         for result in results:
             if not result.encontrado:
+                # The urn also signs files that the TSE never publishes: they
+                # are not in any folder, and their absence says nothing
+                if not result.arquivo.endswith(SUFIXOS_PUBLICADOS + SUFIXOS_PUBLICADOS_V1):
+                    continue
                 issues.append(
                     Issue(
                         codigo=CODIGO_NAO_VERIFICAVEL,
@@ -202,9 +206,9 @@ class ConsistencyAnalyzer:
                         )
                     )
 
-                # Verificar comparecimento vs votos
-                if (resultado.comparecimento > 0
-                        and total_votos > resultado.comparecimento * vagas):
+                # Verificar comparecimento vs votos (the turnout is mandatory in the
+                # BU, so zero is a real value and votes without turnout are a finding)
+                if total_votos > resultado.comparecimento * vagas:
                     issues.append(
                         Issue(
                             codigo="A02",
@@ -285,10 +289,7 @@ class ConsistencyAnalyzer:
         issues = []
 
         for eleicao in bu.resultados_por_eleicao:
-            comps = {}
-            for resultado in eleicao.resultados:
-                if resultado.comparecimento > 0:
-                    comps[resultado.nome_cargo] = resultado.comparecimento
+            comps = {r.nome_cargo: r.comparecimento for r in eleicao.resultados}
 
             valores = list(comps.values())
             if len(valores) >= 2 and len(set(valores)) > 1:
@@ -409,6 +410,31 @@ def _votos_bu(raw: bytes, eleicao: int | str | None = None) -> tuple:
     return tuple(sorted((v["tipo_voto"], v["numero"] or 0, v["votos"] or 0) for v in votos))
 
 
+def _juntar_verificacoes(verifs: list[dict]) -> dict | None:
+    """One verificar_vsc result for all the signature files of a set.
+
+    A set may hold the signature of the voting machine (-vota.vsc) and that of
+    the Sistema de Apuração (-sa.vsc), each with its own list of files. The
+    certificate and the model are those of the first one.
+    """
+    if len(verifs) < 2:
+        return verifs[0] if verifs else None
+    hashes = {nm: h for v in reversed(verifs) for nm, h in v["hashes"].items()}
+    # Each file has to be in one of the lists, not in all of them
+    cobertos = {f"{nm}: {FORA_DA_LISTA}" for nm in hashes}
+    validas = [v["assinatura_valida"] for v in verifs]
+    return {
+        **verifs[0],
+        "assinatura_valida": False if False in validas else None if None in validas else True,
+        "hashes": hashes,
+        "assinaturas_arquivos": {nm: ok for v in reversed(verifs)
+                                 for nm, ok in v["assinaturas_arquivos"].items()},
+        "motivos": list(dict.fromkeys(m for v in verifs for m in v["motivos"]
+                                      if m not in cobertos)),
+        "falhas": [f for v in verifs for f in v["falhas"]],
+    }
+
+
 def auditar_conjunto(ident: dict, conjunto: dict,
                      sufixos_publicados: tuple[str, ...] = SUFIXOS_PUBLICADOS,
                      fonte: str = "aux.json") -> dict:
@@ -428,9 +454,9 @@ def auditar_conjunto(ident: dict, conjunto: dict,
     arqs = [(tp, nm, raw) for tp, nm, raw in todos if raw is not None]
     vscs = [(tp, nm, raw) for tp, nm, raw in arqs if eh_assinatura(tp, nm)]
     dados = [(tp, nm, raw) for tp, nm, raw in arqs if not eh_assinatura(tp, nm)]
-    verif = None
-    if vscs:
-        verif = verificar_vsc(vscs[0][2], {nm for _, nm, _ in dados})
+    nomes = {nm for _, nm, _ in dados}
+    verifs = [verificar_vsc(raw, nomes) for _, _, raw in vscs]
+    verif = _juntar_verificacoes(verifs)
     assinados = (verif or {}).get("hashes", {})
     divs: list[dict] = []
 
@@ -445,9 +471,11 @@ def auditar_conjunto(ident: dict, conjunto: dict,
         assin = None
         confere = None
         if not eh_assinatura(tp, nm):
-            h = assinados.get(nm)
-            if h is not None:
-                assin = h.hex()
+            hs = [v["hashes"][nm].hex() for v in verifs if nm in v["hashes"]]
+            if hs:
+                # Both signatures may list the same name (the RDV of the urn and
+                # that of the SA): the published file has to match one of them
+                assin = d["sha512"] if d["sha512"] in hs else hs[0]
                 confere = assin == d["sha512"]
                 if not confere:
                     div("hash_diverge", nm, d["sha512"], assin,
@@ -474,10 +502,11 @@ def auditar_conjunto(ident: dict, conjunto: dict,
                        "hash_confere": None, "token_tse": conjunto["token"],
                        "data_hora_tse": conjunto["data_hora"],
                        "disponivel": False, "http_status": 404})
+    for (_tp, nm, _raw), v in zip(vscs, verifs, strict=True):
+        if v["assinatura_valida"] is False:
+            div("assinatura_invalida", nm, None, None,
+                "; ".join(v["falhas"]) or "assinatura inválida")
     if verif is not None:
-        if verif["assinatura_valida"] is False:
-            div("assinatura_invalida", vscs[0][1], None, None,
-                "; ".join(verif["falhas"]) or "assinatura inválida")
         publicados = {nm for _, nm, _ in arqs}
         for nm, h in assinados.items():
             if nm.endswith(sufixos_publicados) and nm not in publicados:

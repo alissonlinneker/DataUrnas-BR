@@ -1,13 +1,17 @@
+import pytest
+
 from dataurnas.analyzer.statistical import (
     StatisticalAnalyzer,
     VoteAggregator,
     compute_outlier_scores,
+    contar_biometria,
     escopo_candidatura,
 )
 from dataurnas.models import (
     BoletimUrna,
     ResultadoCargo,
     ResultadoEleicao,
+    SpecVersion,
     TipoVoto,
     VotoTupla,
 )
@@ -56,8 +60,31 @@ def test_agregador_nao_mistura_ufs_nem_turnos():
 
 def test_analise_estatistica_limiares():
     codigos = {i.codigo for i in StatisticalAnalyzer().analyze_bu(_bu(aptos=200, lib=40, bio=40))}
-    # nulos 25% (>15), brancos 12.5% (>10), abstenção 60% (>40), sem biometria 50% (>30)
+    # nulos 25% (>15), brancos 12.5% (>10), abstenção 60% (>40), sem biometria 100% (>30)
     assert codigos == {"I03", "I04", "I05", "M06"}
+
+
+@pytest.mark.parametrize(("lib", "bio", "v1", "v2"), [
+    (101, 108, (7, 108), (108, 209)),
+    (0, 80, (80, 80), (80, 80)),
+    (0, 0, (0, 0), (0, 0)),
+    (40, 0, (0, 40), (0, 40)),
+    (40, 30, (0, 40), (30, 70)),  # impossible in v1: all released by code, never negative
+])
+def test_contar_biometria(lib, bio, v1, v2):
+    """In the 2022 BU (v1) the fingerprint count includes the voters released by code."""
+    assert contar_biometria(lib, bio, SpecVersion.V1) == v1
+    assert contar_biometria(lib, bio, SpecVersion.V2) == v2
+
+
+@pytest.mark.parametrize(("spec", "esperado"), [(SpecVersion.V1, ["M06"]), (SpecVersion.V2, [])])
+def test_m06_usa_o_denominador_da_spec(spec, esperado):
+    bu = _bu(lib=35, bio=100)  # 35% in v1, 25.9% in v2
+    bu.spec_version = spec
+    issues = StatisticalAnalyzer()._check_biometria(bu)
+    assert [i.codigo for i in issues] == esperado
+    if issues:
+        assert issues[0].detalhes["total"] == 100 and issues[0].detalhes["percentual"] == 35.0
 
 
 def test_outlier_scores():

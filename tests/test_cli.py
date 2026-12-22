@@ -35,6 +35,7 @@ def test_analyze_bu(runner, tmp_path, bu_bytes):
     assert res.exit_code == 0, res.output
     assert "Presidente" in res.output
     assert "Nenhuma inconsistência detectada." in res.output
+    assert "None" not in res.output
 
 
 @pytest.mark.parametrize("args", [
@@ -45,6 +46,21 @@ def test_download_recusa_2026(runner, args):
     res = runner.invoke(cli.main, ["download", *args])
     assert res.exit_code == 1
     assert "scripts/ele2026" in res.output
+
+
+@pytest.mark.parametrize("args", [["state", "df"], ["sample", "--estados", "df"]])
+@pytest.mark.parametrize(("erros", "saida"), [(0, 0), (1, 1)])
+def test_download_com_erro_termina_com_codigo_diferente_de_zero(
+        runner, monkeypatch, args, erros, saida):
+    async def falso(self, *a, **kw):
+        return {"downloaded": 0, "errors": erros}
+
+    monkeypatch.setattr(cli.DownloadManager, "download_state", falso)
+    monkeypatch.setattr(cli.DownloadManager, "download_sample", falso)
+    res = runner.invoke(cli.main, ["download", *args])
+    assert res.exit_code == saida, res.output
+    assert '"downloaded": 0' in res.output
+    assert ("download incompleto" in res.output) is bool(erros)
 
 
 def test_analyze_hashes_nao_aprova_o_que_nao_conferiu(runner, tmp_path):
@@ -87,7 +103,13 @@ def test_analyze_batch_grava_json(runner, raw_tree, tmp_path, monkeypatch):
     out = tmp_path / "rel.json"
     res = runner.invoke(cli.main, ["analyze", "batch", "-o", str(out)])
     assert res.exit_code == 0, res.output
-    assert out.read_text(encoding="utf-8").startswith("{")
+    relatorio = out.read_text(encoding="utf-8")
+    assert relatorio.startswith("{")
+    # A wrong or empty state must not replace the report with an empty one
+    for uf in ("sao", "rj"):
+        res = runner.invoke(cli.main, ["analyze", "batch", "--uf", uf, "-o", str(out)])
+        assert res.exit_code != 0
+        assert out.read_text(encoding="utf-8") == relatorio
 
 
 def test_db_stats_sem_banco(runner, tmp_path, monkeypatch):

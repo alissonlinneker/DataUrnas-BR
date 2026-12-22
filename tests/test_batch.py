@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from conftest import default_log_lines, make_bu_bytes, make_log_7z
 
@@ -92,6 +94,36 @@ def test_aptos_vem_da_eleicao_de_presidente():
     linha = dict(zip(SECOES_COLUMNS, extract_rows(res).secao, strict=True))
     assert (linha["eleitores_aptos"], linha["comparecimento"]) == (300, 235)
     assert linha["pct_abstencao"] == 21.67
+
+
+def test_biometria_de_2022_desconta_os_liberados_por_codigo(raw_tree):
+    """2022 BU: the fingerprint count (230) includes the voters released by code (5)."""
+    an = BatchAnalyzer(raw_dir=raw_tree)
+    bu = next(iter(an.find_bu_files("sp")))
+    linha = dict(zip(SECOES_COLUMNS, extract_rows(an.analyze_section(bu.parent)).secao, strict=True))
+    assert (linha["lib_codigo"], linha["comp_biometrico"]) == (5, 230)
+    assert linha["pct_biometria"] == 97.83  # (230 - 5) / 230
+    res = an.analyze_all()
+    assert res["biometria_por_uf"]["am"]["com_biometria"] == 460
+    assert res["biometria_por_uf_pct"]["am"] == {"pct_biometria": 97.83, "pct_codigo": 2.17}
+
+
+def test_biometria_de_2026_soma_os_dois_campos():
+    """2026 BU (v2): the two counts are separate."""
+    bu = Path(__file__).parent / "ele2026" / "fixtures" / "bu_ac_m01066_z0004_s0077.bin"
+    loc = {"uf": "ac", "municipio": "01066", "zona": "0004", "secao": "0077"}
+    res = BatchAnalyzer().analyze_section_bytes(loc, bu.read_bytes())
+    linha = dict(zip(SECOES_COLUMNS, extract_rows(res).secao, strict=True))
+    assert linha["pct_biometria"] == 94.22  # 212 / (212 + 13)
+
+
+@pytest.mark.parametrize(("tipo", "reserva"), [
+    ("secao", False), ("reservaSecao", True), ("reservaEncerrandoSecao", True)])
+def test_is_reserva_cobre_os_dois_tipos_de_urna_de_reserva(tipo, reserva):
+    loc = {"uf": "sp", "municipio": "71072", "zona": "0001", "secao": "0001"}
+    res = BatchAnalyzer().analyze_section_bytes(loc, make_bu_bytes(tipo_urna=tipo))
+    linha = dict(zip(SECOES_COLUMNS, extract_rows(res).secao, strict=True))
+    assert linha["is_reserva"] is reserva
 
 
 def test_aptos_sem_presidente_usa_o_maior():

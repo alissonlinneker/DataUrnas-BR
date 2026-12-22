@@ -1,6 +1,8 @@
+import pytest
 from conftest import log_line, make_log_7z
 
 from dataurnas.analyzer.log_analyzer import LogAnalyzer, _parse_time
+from dataurnas.parsers.bu import BUParser
 
 
 def _analisar(tmp_path, lines, **kw):
@@ -80,8 +82,6 @@ def test_hora_malformada_registra_aviso(tmp_path, caplog):
 
 
 def test_votos_log_vs_bu(tmp_path, bu_bytes):
-    from dataurnas.parsers.bu import BUParser
-
     bu_path = tmp_path / "o00406-1.bu"
     bu_path.write_bytes(bu_bytes)
     bu = BUParser().parse(bu_path)  # comparecimento 235
@@ -89,3 +89,23 @@ def test_votos_log_vs_bu(tmp_path, bu_bytes):
     lines += [log_line("02/10/2022", "10:00:00", "O voto do eleitor foi computado")] * 200
     res = _analisar(tmp_path, lines, uf="sp", bu=bu)
     assert "A03" in _codigos(res)
+
+
+@pytest.mark.parametrize(("tipo_arquivo", "tem_a03"), [
+    ("votacaoUE", True), ("votacaoRED", True), ("saManual", False), ("saMistaBUImpressoCedula", False),
+])
+def test_log_lido_sem_nenhum_voto(tmp_path, bu_bytes, tipo_arquivo, tem_a03):
+    """No vote in a log that was read, against a turnout of 235. The BU of the
+    Sistema de Apuração is left out: it is typed from paper ballots."""
+    bu = BUParser().parse_bytes(bu_bytes)
+    bu.tipo_arquivo = tipo_arquivo
+    res = _analisar(tmp_path, _log_votacao("07:00:00", "17:00:00"), uf="sp", bu=bu)
+    a03 = [i for i in res["issues"] if i.codigo == "A03"]
+    assert bool(a03) is tem_a03
+    if a03:
+        assert a03[0].detalhes == {"votos_log": 0, "comparecimento_bu": 235, "diferenca": 235}
+
+
+def test_log_nao_lido_nao_gera_a03(bu_bytes):
+    res = LogAnalyzer().analyze_entries([], BUParser().parse_bytes(bu_bytes), uf="sp")
+    assert res["lido"] is False and res["issues"] == []

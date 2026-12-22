@@ -511,7 +511,7 @@ Resumo abaixo; a descrição completa, com fórmulas e critérios de cada verifi
 | Estatística | Lei de Benford (1º e 2º dígito, qui-quadrado e V de Cramér), outliers por z-score nacional e por UF, nulos e brancos, biometria, duração da votação, comparação entre turnos. |
 | Reconciliação | Soma dos BUs por UF comparada com o total oficial do TSE (candidatos, brancos, nulos, comparecimento e número de seções). |
 
-O painel também calcula um **índice de confiança de 0 a 100**, média ponderada de sete componentes (integridade de hash, votos acima do eleitorado, Benford, impacto de reinícios, consistência entre turnos, concentração de outliers e biometria). A base de 2022 distribuída traz o registro da conferência feita à parte (944.051 seções, nenhum hash divergente). O índice resume os indicadores do projeto; ele não substitui nem contesta a totalização oficial.
+O painel também calcula um **índice de confiança de 0 a 100**, média ponderada de seis componentes (integridade de hash, votos acima do eleitorado, impacto de reinícios, consistência entre turnos, concentração de outliers e biometria). A Lei de Benford aparece ao lado só como informação, sem peso na nota. A base de 2022 distribuída traz o registro da conferência feita à parte (944.051 seções, nenhum hash divergente). O índice resume os indicadores do projeto; ele não substitui nem contesta a totalização oficial.
 
 ### Fusos horários
 
@@ -570,7 +570,7 @@ Nas duas eleições entra aqui `arquivo_ausente_tse`: arquivo que a urna assinou
 
 | Código | Severidade | Regra | Referência registrada |
 |---|---|---|---|
-| C06 | Média (1 reinício) ou alta (2 ou mais) | Reinício da urna durante a votação | Procedimento de contingência |
+| C06 | Média (1 reinício) ou alta (2 ou mais) | Reinício da urna durante a votação ([as bases distribuídas ainda contam troca de urna](docs/metodologia.md#log-da-urna)) | Procedimento de contingência |
 | A04 | Alta | Abertura depois das 8h30 (tolerância de 30 min) | Art. 144 do Código Eleitoral (na base de 2022 consta "Art. 59, Lei 9.504/97") |
 | A05 | Alta | Encerramento antes das 17h | Art. 153, Código Eleitoral |
 | M01 | Média | Abertura antes das 7h, mais de 1 h antes do horário oficial | Art. 144 do Código Eleitoral |

@@ -98,6 +98,15 @@ def test_comparecimento_divergente_entre_cargos():
     assert "A06" in codigos
 
 
+def test_comparecimento_zero_nao_desliga_as_verificacoes():
+    """Zero turnout with votes (A02), or in one of the offices only (A06), is a finding."""
+    codigos = [i.codigo for i in ConsistencyAnalyzer().full_analysis(_bu(comps=(0, 0)))]
+    assert codigos == ["A02", "A02"]
+    codigos = [i.codigo for i in ConsistencyAnalyzer().full_analysis(_bu(comps=(0, 80)))]
+    assert codigos == ["A02", "A06"]
+    assert ConsistencyAnalyzer().full_analysis(_bu(comps=(0, 0), votos=0)) == []
+
+
 def test_urna_reserva_informativa():
     bu = _bu()
     bu.tipo_urna = "reservaSecao"

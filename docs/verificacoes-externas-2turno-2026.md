@@ -35,7 +35,7 @@ Contexto do dia (prorrogação da votação até 19h por decisão do STF na Rcl 
 | RR | 20 | 3 | 23 |
 | Demais UFs | não informado | não informado | não informado |
 
-  O total nacional não foi informado. Parte das urnas é auditada com biometria; a quantidade não foi informada [11]. Os [relatórios do TCU](teste-integridade-tcu-2026.md), lidos em 19/12/2026, somam 648 urnas no teste de integridade, 51 delas com biometria.
+  O total nacional não foi informado. Parte das urnas é auditada com biometria; a quantidade não foi informada [11]. Os [relatórios do TCU](teste-integridade-tcu-2026.md), lidos em 19/12/2026, somam 648 urnas por turno no teste de integridade, 51 delas com biometria ([como a soma foi feita](teste-integridade-tcu-2026.md#quantas-urnas-foram-testadas)).
 - **Bahia:** 43 urnas, 33 no teste de integridade e 10 no teste de autenticidade; escolha na Sala de Sessões do TRE-BA, em Salvador, no sábado 24/10; a auditoria de integridade ocorre na sede do TRE-BA, em Salvador, no domingo 25/10; as urnas retiradas das seções são substituídas por urnas de contingência preparadas pelos cartórios; transmissão anunciada no canal do TRE-BA no YouTube [12] [16] [terceiro, lido; o próprio texto traz data divergente na seção "Serviço"]. Não foi informado quais seções nem quais municípios foram sorteados, e não há menção a Lauro de Freitas [12].
 - **Santa Catarina:** 27 urnas sorteadas, auditoria na Alesc, Florianópolis [19] [terceiro, lido].
 - **Distrito Federal:** 20 urnas (16 na Câmara Legislativa, 2 no Museu do Voto do TSE e 2 na Escola Canadense de Brasília, estas no teste com biometria) [18] [17] [terceiro, lidos].

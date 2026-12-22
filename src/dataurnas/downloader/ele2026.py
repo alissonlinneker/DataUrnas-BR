@@ -579,8 +579,9 @@ class HttpFetcher:
             except (self._httpx.HTTPError, OSError) as e:
                 last = e
                 self.stats["retry"] += 1
-                await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
-                                    + random.random())
+                if attempt < self.retries - 1:  # no wait after the last attempt
+                    await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
+                                        + random.random())
         self.stats["fail"] += 1
         raise RuntimeError(f"falha após {self.retries} tentativas: {url}: {last!r}")
 

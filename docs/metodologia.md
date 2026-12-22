@@ -120,7 +120,7 @@ O log é extraído em memória, com limite de tamanho descompactado, e as linhas
 
 - **Abertura:** primeira ocorrência de "Urna pronta para receber votos" na data do turno.
 - **Encerramento:** "Início do Encerramento".
-- **Reinícios:** cada abertura adicional no mesmo dia conta como um reinício (C06: severidade média com 1, alta com 2 ou mais).
+- **Reinícios:** cada abertura adicional da mesma urna no mesmo dia conta como um reinício (C06: severidade média com 1, alta com 2 ou mais). Desde 22/12/2026, a troca de urna não conta. As bases distribuídas são anteriores a isso: no 1º turno de 2026, de 706 a 840 das 28.255 ocorrências C06 são troca de urna, e não reinício. O número exato exige ler os logs de novo.
 - **Filtro por turno:** no 2º turno de 2022 o log acumula os eventos do 1º. Só são considerados eventos da data do turno (02/10/2022 ou 30/10/2022).
 - **Troca de urna:** o pacote traz também o log da urna substituída, como `.jez` aninhado. Os dois são lidos, o da urna substituída primeiro, em 2022 (7z) e em 2026 (zip).
 - **Log não lido:** quando o arquivo existe e nenhuma linha do dia do turno pode ser lida, a seção recebe E01 e os campos do log ficam nulos, não zero.
@@ -201,21 +201,22 @@ O número de um candidato só é único dentro da circunscrição do cargo: naci
 
 ## Índice de confiança
 
-Média ponderada de sete componentes, de 0 (risco máximo) a 100:
+Média ponderada de seis componentes, de 0 (risco máximo) a 100:
 
 | Componente | Peso |
 |---|---:|
 | Integridade de hash (C01) | 25 |
 | Votos acima do eleitorado (C05) | 20 |
-| Aderência a Benford | 15 |
 | Impacto de reinícios | 15 |
 | Consistência entre turnos | 10 |
 | Biometria | 10 |
 | Concentração de outliers | 5 |
 
-A implementação está em `compute_confidence_score` (`dashboard/analysis.py`). Cada componente recebe uma nota de 0 a 100 por faixas fixas; o índice é a média dessas notas ponderada pelos pesos acima.
+A implementação está em `compute_confidence_score` (`dashboard/analysis.py`). Cada componente recebe uma nota de 0 a 100 por faixas fixas; o índice é a média dessas notas ponderada pelos pesos acima, que somam 85.
 
-O componente de integridade de hash só recebe nota quando a base passou pela conferência de SHA-512 (ver [Integridade](#integridade)). Se não passou e não há ocorrências C01, ele aparece como "Não verificado", sem nota, e fica fora da média: o índice passa a ser a média ponderada dos seis componentes restantes, dividida pela soma dos pesos deles (75), o que mantém a escala de 0 a 100; a página de veredicto mostra uma nota explicando a exclusão. A base de 2022 distribuída já traz o registro da conferência feita à parte, e por isso usa os sete componentes depois de `make build-db`. Um banco gerado antes desse registro precisa ser refeito. Ocorrências C01 existentes sempre contam, com ou sem conferência completa, porque são evidência concreta. Quando a base foi verificada, o cálculo é o original, com os sete componentes e pesos somando 100.
+A Lei de Benford aparece na mesma lista, mas só como informação, sem nota e sem peso. Votos por seção [não seguem Benford por natureza](#lei-de-benford), e um desvio não diz nada sobre a integridade da eleição. Até 22/12/2026 ela pesava 15 pontos.
+
+O componente de integridade de hash só recebe nota quando a base passou pela conferência de SHA-512 (ver [Integridade](#integridade)). Se não passou e não há ocorrências C01, ele aparece como "Não verificado", sem nota, e fica fora da média: o índice passa a ser a média ponderada dos cinco componentes restantes, dividida pela soma dos pesos deles (60), o que mantém a escala de 0 a 100; a página de veredicto mostra uma nota explicando a exclusão. A base de 2022 distribuída já traz o registro da conferência feita à parte, e por isso usa os seis componentes depois de `make build-db`. Um banco gerado antes desse registro precisa ser refeito. Ocorrências C01 existentes sempre contam, com ou sem conferência completa, porque são evidência concreta. Quando a base foi verificada, o cálculo usa os seis componentes.
 
 O índice resume os indicadores do projeto e depende dos pesos escolhidos. Ele não substitui nem contesta a totalização oficial.
 
