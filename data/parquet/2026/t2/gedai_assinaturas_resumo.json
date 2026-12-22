@@ -89,6 +89,20 @@
  },
  "estacoes": 4907,
  "estacoes_com_mais_de_uma_chave": 697,
+ "troca_de_chave_entre_pacotes": {
+  "1t 031020261345 -> 1t 041020261441": {
+   "estacoes_em_ambos": 4748,
+   "mudaram": 86
+  },
+  "1t 041020261441 -> 2t 241020261329": {
+   "estacoes_em_ambos": 4190,
+   "mudaram": 606
+  },
+  "2t 241020261329 -> 2t 251020261327": {
+   "estacoes_em_ambos": 4333,
+   "mudaram": 9
+  }
+ },
  "chaves_em_mais_de_uma_estacao": [
   [
    "gedai-ue-ba-oficial-ZBA038WKS01-37A498E6-3E311EE2-log.jez",

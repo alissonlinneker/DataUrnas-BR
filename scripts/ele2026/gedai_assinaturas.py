@@ -206,6 +206,14 @@ def resumir(regs: list[dict]) -> dict:
         certs[r["chave"]].add(_estacao(r["entrada"]))
     out["estacoes"] = len(estacoes)
     out["estacoes_com_mais_de_uma_chave"] = sum(len(c) > 1 for c in estacoes.values())
+    chaves = {p: {_estacao(r["entrada"]): r["chave"] for r in rs if "erro" not in r}
+              for p, rs in por_pacote.items()}
+    # Package names sort by round, then day: all four are from October 2026.
+    ordem = sorted(chaves)
+    out["troca_de_chave_entre_pacotes"] = {
+        f"{a} -> {b}": {"estacoes_em_ambos": len(chaves[a].keys() & chaves[b].keys()),
+                        "mudaram": sum(chaves[a][e] != chaves[b][e] for e in chaves[a].keys() & chaves[b].keys())}
+        for a, b in zip(ordem, ordem[1:], strict=False)}
     out["chaves_em_mais_de_uma_estacao"] = sorted(sorted(e) for e in certs.values() if len(e) > 1)
     testes = ("hash_do_log_confere", "hash_do_conteudo_confere", "assinaturas_validas", "valido_ao_assinar")
     out["falhas"] = [{k: r.get(k) for k in ("pacote", "entrada", "erro", *testes, "assinado_em", "nao_antes")}
