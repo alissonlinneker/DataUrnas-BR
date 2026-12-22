@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -69,7 +70,14 @@ def uf_rotulo(uf: str) -> str:
 def ler_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    return [json.loads(linha) for linha in path.read_text(encoding="utf-8").splitlines() if linha.strip()]
+    out = []
+    for n, linha in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+        try:
+            if linha.strip():
+                out.append(json.loads(linha))
+        except ValueError:  # cut by an interruption; the collector redoes that section
+            print(f"{path.name}: linha {n} ilegível, ignorada", file=sys.stderr)
+    return out
 
 
 def tabela(cab: list[str], linhas: list[list], alinhar: str | None = None) -> list[str]:

@@ -96,6 +96,7 @@ def agora() -> str:
 class Alertas:
     def __init__(self, path: Path):
         self.path = path
+        fechar_linha_cortada(path)
 
     def registrar(self, tipo: str, **dados) -> None:
         reg = {"em": agora(), "tipo": tipo, **dados}

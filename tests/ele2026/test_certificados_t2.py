@@ -183,6 +183,9 @@ def test_verificar_refaz_quando_os_parametros_mudam(ct, versoes, tmp_path):
     assert refeitas(AC_DIR, 1.0) == 1 and fracao_no_resumo() == 1.0
     df = pd.read_parquet(saida / "secoes.parquet")
     assert df["todas_verificadas"].fillna(False).sum() == 2
+    assert refeitas(AC_DIR, 0.0) == 0 and fracao_no_resumo() == 1.0   # the fuller check stays
+    with pytest.raises(FileNotFoundError):
+        refeitas(tmp_path / "sem_ac", 1.0)
     ac = tmp_path / "ac"
     ac.mkdir()
     (ac / "acue2022.pem").write_bytes((AC_DIR / "acue2022.pem").read_bytes())

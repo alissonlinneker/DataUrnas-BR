@@ -156,13 +156,15 @@ def cmd_baixar(a) -> None:
     print(f"{len(urls)} arquivos a baixar", flush=True)
     man = brutos / "manifesto.jsonl"
     feitos = _ler_manifesto(man)
+    falhas = 0
     with open(man, "a") as fm:
         if fm.tell() and not man.read_bytes().endswith(b"\n"):
             fm.write("\n")   # the next record must not join a line cut by an interruption
         for i, u in enumerate(urls, 1):
             nome = os.path.basename(u)
             dest = brutos / nome
-            if u in feitos and feitos[u].get("ok") and dest.exists():
+            if (u in feitos and feitos[u].get("ok") and dest.exists()
+                    and feitos[u].get("sha512_confere") is not False):
                 continue
             st, txt = _get(u + ".sha512", ritmo)
             publicado = None
@@ -177,6 +179,7 @@ def cmd_baixar(a) -> None:
                     print(f"[{i}/{len(urls)}] FALHOU {st2} {nome}", flush=True)
                     fm.write(json.dumps({"url": u, "ok": False, "status": st2}) + "\n")
                     fm.flush()
+                    falhas += 1
                     continue
                 print(f"[{i}/{len(urls)}] {nome} {dest.stat().st_size:,} B "
                       f"{time.time() - t0:.0f}s", flush=True)
@@ -191,9 +194,12 @@ def cmd_baixar(a) -> None:
                 print(f"  SHA-512 NÃO CONFERE: {nome}", flush=True)
                 # kept for inspection, out of reach of "extrair" (*.zip)
                 dest.replace(dest.with_name(f"{nome}.nao_confere"))
+            falhas += not reg["ok"]
             fm.write(json.dumps(reg) + "\n")
             fm.flush()
-    print("fim", flush=True)
+    print(f"fim: {falhas} arquivos pendentes", flush=True)
+    if falhas:
+        raise SystemExit(2)
 
 
 # ---------------------------------------------------------------------------

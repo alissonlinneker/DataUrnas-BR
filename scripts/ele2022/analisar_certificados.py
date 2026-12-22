@@ -397,6 +397,10 @@ async def coletar(amostra: pd.DataFrame, fetcher, acs: list, pasta: Path,
 # Consolidação e resumo
 # ---------------------------------------------------------------------------
 
+class AmostraIncompleta(RuntimeError):
+    """The parts cover less than the published result, which was kept."""
+
+
 def consolidar(pasta: Path, amostra: Optional[pd.DataFrame] = None) -> pd.DataFrame:
     """Une as partes. With the sample, sections of an earlier draw (strata not
     redone yet) are left out."""
@@ -409,9 +413,15 @@ def consolidar(pasta: Path, amostra: Optional[pd.DataFrame] = None) -> pd.DataFr
     if amostra is not None:
         df = df.merge(amostra[CHAVE], on=CHAVE)
     df = df.drop_duplicates(CHAVE, keep="last").sort_values(CHAVE).reset_index(drop=True)
+    final = pasta / "certificados_amostra.parquet"
+    if amostra is not None and len(df) < len(amostra) and final.exists():
+        gravadas = pq.read_metadata(final).num_rows
+        if len(df) < gravadas:
+            raise AmostraIncompleta(f"{len(df)} de {len(amostra)} seções da amostra; "
+                                    f"{final.name} tem {gravadas} e foi mantido")
     tmp = pasta / "certificados_amostra.parquet.tmp"
     df.to_parquet(tmp, index=False)
-    tmp.replace(pasta / "certificados_amostra.parquet")
+    tmp.replace(final)
     return df
 
 
@@ -595,7 +605,11 @@ def main(argv: Optional[list[str]] = None) -> int:
         except FalhaCritica as e:
             log.error("PARADA por falha crítica: %s (ver certificados_amostra_falhas.jsonl)", e)
             codigo = 3
-    df = consolidar(pasta, amostra)
+    try:
+        df = consolidar(pasta, amostra)
+    except AmostraIncompleta as e:
+        log.error("nada foi gravado: %s", e)
+        return codigo or 2
     if not codigo and df["motivo"].eq(PACOTE_INDISPONIVEL).any():
         log.warning("pacote indisponível em parte dos estratos; rode de novo para refazer")
         codigo = 2

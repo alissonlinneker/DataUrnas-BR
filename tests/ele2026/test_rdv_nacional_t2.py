@@ -142,3 +142,60 @@ def test_ok_json_cortado_conta_como_nao_baixado(M, tmp_path):
                             ('{"ausentes": []}', True)):
         (tmp_path / "ok.json").write_text(texto)
         assert M.A.baixado(tmp_path) is esperado
+
+
+def test_refazer_uma_secao_nao_perde_as_prontas(M, monkeypatch, tmp_path):
+    """The raw files of the finished sections may be gone: their rows are kept."""
+    _clickhouse(M, monkeypatch, ("h1", "bu", "a-bu.dat", b"1"), ("h1", "vota", "a-vota.vsc", b"2"))
+    base = dict(zip(COLUNAS[:4], SECAO, strict=True))
+    pd.DataFrame([base | {"hash": "h1"}, base | {"secao": "0002", "hash": "h9"}]).to_parquet(
+        tmp_path / "lista.parquet")
+    (tmp_path / "uf").mkdir()
+    chave = "/".join(SECAO)
+    pronta = {"chave": chave[:-4] + "0002", "hash": "h9", "ausentes": None, "lidos": "saved"}
+    pd.DataFrame([{"chave": chave, "hash": "h1", "ausentes": "rdv", "lidos": "old"}, pronta]).to_parquet(
+        tmp_path / "uf" / "ac.parquet")
+    pd.DataFrame([{"chave": chave, "cargo": 1, "v": "old"},
+                  {"chave": pronta["chave"], "cargo": 1, "v": "saved"}]).to_parquet(
+        tmp_path / "uf" / "ac_cargos.parquet")
+    monkeypatch.setattr(M.A, "_rdv_um", lambda t: {
+        "cargos": [{"chave": t[0]["chave"], "cargo": 1, "v": "new"}],
+        "secao": {"chave": t[0]["chave"], "hash": t[0]["hash"], "ausentes": "rdv", "lidos": "new"}})
+    monkeypatch.setattr(concurrent.futures, "ProcessPoolExecutor", concurrent.futures.ThreadPoolExecutor)
+    M.cmd_processar(argparse.Namespace(saida=str(tmp_path), ufs="", brutos=str(tmp_path / "b"),
+                                       brutos_amostra=str(tmp_path / "a"), workers=1))
+    assert pd.read_parquet(tmp_path / "uf" / "ac.parquet")["lidos"].tolist() == ["new", "saved"]
+    assert pd.read_parquet(tmp_path / "uf" / "ac_cargos.parquet")["v"].tolist() == ["new", "saved"]
+
+
+def test_arquivo_que_o_tse_deixou_de_servir_continua_no_ok_json(M, monkeypatch, tmp_path):
+    from dataurnas.downloader import ele2026 as E
+
+    class F:
+        stats: dict = {}
+
+        def __init__(self, **k):
+            pass
+
+        def rate_info(self):
+            return ""
+
+        async def close(self):
+            pass
+
+        async def get(self, url):
+            return None
+
+        get_json = get
+
+    monkeypatch.setattr(E, "HttpFetcher", F)
+    r = {**dict(zip(COLUNAS[:5], (*SECAO, "h1"), strict=True)), "chave": "/".join(SECAO), "turno": 2}
+    monkeypatch.setattr(M.A, "pedidos", lambda a: [r])
+    d = M.A.dir_bruto(tmp_path, r)
+    d.mkdir(parents=True)
+    (d / "a-rdv.dat").write_bytes(b"rdv")
+    (d / "ok.json").write_text(json.dumps({"nomes": {"rdv": "a-rdv.dat", "bu": "gone.dat"},
+                                           "ausentes": ["vota"]}))
+    asyncio.run(M.A._baixar(None, tmp_path, 1))
+    meta = json.loads((d / "ok.json").read_text())
+    assert meta["nomes"] == {"rdv": "a-rdv.dat"} and sorted(meta["ausentes"]) == ["bu", "vota"]

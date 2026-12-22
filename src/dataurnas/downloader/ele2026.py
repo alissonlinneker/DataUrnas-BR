@@ -139,6 +139,9 @@ def url_aux(uf: str, mun: str, zona: str, secao: str,
 
 def url_arquivo(uf: str, mun: str, zona: str, secao: str, hash_val: str,
                 nome: str, pleito: str = PLEITO, ciclo: str = CICLO) -> str:
+    # the name comes from aux.json and also names the local file
+    if "/" in nome or "\\" in nome or nome.startswith("."):
+        raise ValueError(f"nome de arquivo inválido: {nome!r}")
     return f"{_secao_base(uf, mun, zona, secao, pleito, ciclo)}/{hash_val}/{nome}"
 
 
@@ -579,9 +582,9 @@ class HttpFetcher:
             except (self._httpx.HTTPError, OSError) as e:
                 last = e
                 self.stats["retry"] += 1
-                if attempt < self.retries - 1:  # no wait after the last attempt
-                    await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
-                                        + random.random())
+                # also after the last attempt: under a lasting 403 it slows the next URL down
+                await asyncio.sleep(max(pause, min(60.0, 0.5 * 2 ** attempt))
+                                    + random.random())
         self.stats["fail"] += 1
         raise RuntimeError(f"falha após {self.retries} tentativas: {url}: {last!r}")
 

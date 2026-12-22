@@ -522,6 +522,14 @@ def parametros_verif(parte: Path) -> Optional[dict]:
     return json.loads(v) if v else None
 
 
+def _verif_serve(parte: Path, parametros: dict) -> bool:
+    """True if the part was made with the same AC certificates and checked at least
+    the fraction asked for: a smaller request must not throw a fuller check away."""
+    p = parametros_verif(parte)
+    return (p is not None and p["acs"] == parametros["acs"]
+            and p["todas_fracao"] >= parametros["todas_fracao"])
+
+
 def _job_verificar(caminho: str, destino: str, ac_dir: Optional[str],
                    parametros: dict) -> int:
     _init_acs(ac_dir)
@@ -536,16 +544,19 @@ def _job_verificar(caminho: str, destino: str, ac_dir: Optional[str],
 def verificar(saida: Path, ac_dir: Optional[Path], processos: int = 0,
               todas_fracao: float = 0.0, log=print) -> dict:
     """Checks every extract whose part is missing, older than the extract or made
-    with other parameters (or before the parameters were recorded)."""
+    with other AC certificates or a smaller fraction (or before both were recorded)."""
     ext = saida / "_partes" / "extrato"
     dest = saida / "_partes" / "verif"
-    acs = AC.carregar_acs(Path(ac_dir)) if ac_dir and Path(ac_dir).exists() else []
+    if ac_dir and not Path(ac_dir).exists():
+        # going on would redo every part without the certificate chain
+        raise FileNotFoundError(f"certificados das AC não encontrados: {ac_dir}")
+    acs = AC.carregar_acs(Path(ac_dir)) if ac_dir else []
     parametros = {"todas_fracao": todas_fracao, "acs": AC.impressao_acs(acs)}
     jobs = []
     entradas = sorted(ext.glob("*.vsc.parquet"))
     for p in entradas:
         d = dest / p.name.replace(".vsc.parquet", ".verif.parquet")
-        if not _atual(d, p) or parametros_verif(d) != parametros:
+        if not _atual(d, p) or not _verif_serve(d, parametros):
             jobs.append((str(p), str(d), str(ac_dir) if ac_dir else None, parametros))
     log(f"verificar: {len(entradas)} extratos; pendentes: {len(jobs)}")
     if processos <= 0:

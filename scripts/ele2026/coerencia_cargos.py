@@ -299,15 +299,23 @@ def membros(url: str, sufixo: str) -> tuple[list[dict], str | None]:
     return out, f.last_modified
 
 
-def ja_extraida(saida: Path, base: str) -> bool:
-    """True if the UF was extracted without losing any member to the network.
+def _falhas_download(erros: list[dict]) -> int:
+    """Members lost to the network. Decoding errors do not count: they would be
+    the same with the same bytes."""
+    return sum(e["erro"].startswith("download:") for e in erros)
 
-    Decoding errors do not count: they would be the same with the same bytes.
-    """
+
+def falhas_gravadas(saida: Path, base: str) -> int | None:
+    """Members the saved extraction of the UF lost to the network; None if there is none."""
     erros = saida / f"erros_{base}.json"
-    return ((saida / f"cargos_{base}.parquet").exists() and erros.exists()
-            and not any(e["erro"].startswith("download:")
-                        for e in json.loads(erros.read_text())["erros"]))
+    if not (saida / f"cargos_{base}.parquet").exists() or not erros.exists():
+        return None
+    return _falhas_download(json.loads(erros.read_text())["erros"])
+
+
+def ja_extraida(saida: Path, base: str) -> bool:
+    """True if the UF was extracted without losing any member to the network."""
+    return falhas_gravadas(saida, base) == 0
 
 
 def cmd_extrair(a: argparse.Namespace) -> None:
@@ -317,6 +325,7 @@ def cmd_extrair(a: argparse.Namespace) -> None:
     saida = Path(a.saida).expanduser()
     saida.mkdir(parents=True, exist_ok=True)
     ufs = a.ufs.split(",") if a.ufs else UFS
+    incompletas = []
     with ThreadPoolExecutor(a.conns) as tex, ProcessPoolExecutor(a.workers) as pex:
         for uf in ufs:
             base = f"{a.ano}_{a.turno}_{uf.lower()}" + ("_sa" if a.sa else "")
@@ -334,14 +343,23 @@ def cmd_extrair(a: argparse.Namespace) -> None:
                 cargos += r["cargos"]
                 votos += r["votos"]
                 erros += r["erros"]
+            novas, antes = _falhas_download(erros), falhas_gravadas(saida, base)
+            if novas:
+                incompletas.append(base)
+            if antes is not None and novas >= antes:
+                _log(f"{base}: {novas} downloads failed, {antes} in the saved extraction; kept the saved one")
+                continue
             pq.write_table(pa.Table.from_pylist(votos), saida / f"votos_{base}.parquet")
+            pq.write_table(pa.Table.from_pylist(cargos), saida / f"cargos_{base}.parquet")
+            # errors last: an empty list marks the UF as done
             (saida / f"erros_{base}.json").write_text(json.dumps(
                 {"url": url, "last_modified": last_mod, "membros": len(infos),
                  "erros": erros}, ensure_ascii=False, indent=1))
-            # cargos last: its presence marks the UF as done
-            pq.write_table(pa.Table.from_pylist(cargos), saida / f"cargos_{base}.parquet")
             _log(f"{base}: {len(infos)} BUs, {len(cargos)} office rows, {len(votos)} vote "
                  f"rows, {len(erros)} errors, {time.time() - t0:.0f}s")
+    if incompletas:
+        _log(f"downloads missing in {', '.join(incompletas)}: run again")
+        raise SystemExit(2)
 
 
 # ---------------------------------------------------------------------------

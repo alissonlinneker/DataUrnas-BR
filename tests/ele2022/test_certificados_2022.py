@@ -292,6 +292,9 @@ def test_estrato_refeito_com_outra_amostra_ou_outras_acs(C, acs, tmp_path):
     assert C.consolidar(tmp_path, a2).empty      # sections of the other draw stay out
     assert ja_feitos(a2) == 0                    # another seed or fraction draws others
     assert C.consolidar(tmp_path, a2)["secao"].tolist() == ["0003"]
+    with pytest.raises(C.AmostraIncompleta):     # another sample with no part of its own
+        C.consolidar(tmp_path, a1)
+    assert len(pd.read_parquet(tmp_path / "certificados_amostra.parquet")) == 1
     assert ja_feitos(a2, acs[:1]) == 0 and ja_feitos(a2, acs) == 0 and ja_feitos(a2) == 1
     # a part from before the AC certificates were recorded is accepted
     p = tmp_path / "certificados_amostra_partes" / "t1_ac.parquet"

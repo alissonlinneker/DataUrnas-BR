@@ -475,8 +475,14 @@ def test_zip_com_sha512_diferente_fica_pendente(tmp_path, monkeypatch):
     a = argparse.Namespace(brutos=str(tmp_path), intervalo=0)
 
     def rodar() -> dict:
-        M.cmd_baixar(a)
-        return M._ler_manifesto(tmp_path / "manifesto.jsonl")[url]
+        saiu_com_erro = False
+        try:
+            M.cmd_baixar(a)
+        except SystemExit:
+            saiu_com_erro = True
+        r = M._ler_manifesto(tmp_path / "manifesto.jsonl")[url]
+        assert saiu_com_erro is not r["ok"]
+        return r
 
     assert rodar()["ok"] is False and not list(tmp_path.glob("*.zip"))   # "extrair" cannot read it
     with (tmp_path / "manifesto.jsonl").open("a") as fh:
@@ -514,6 +520,28 @@ def test_coerencia_refaz_a_uf_com_download_que_falhou(tmp_path):
                           ([{"erro": "download: OSError()"}], False)):
         (tmp_path / "erros_x.json").write_text(json.dumps({"erros": erros}))
         assert M.ja_extraida(tmp_path, "x") is pronta
+
+
+def test_coerencia_nao_troca_a_extracao_por_uma_pior(tmp_path, monkeypatch):
+    import pandas as pd
+
+    M = _carregar("coerencia_cargos")
+    monkeypatch.setattr(M, "ProcessPoolExecutor", M.ThreadPoolExecutor)
+    monkeypatch.setattr(M, "membros", lambda url, sufixo: ([{"nome": "a"}, {"nome": "b"}], None))
+    monkeypatch.setattr(M, "baixar_lote", lambda t: None)
+    a = argparse.Namespace(saida=str(tmp_path), ufs="ac", ano=2026, turno=2, sa=False,
+                           conns=1, workers=1, lote=9)
+
+    def rodada(falhas: int, cargos: int) -> int:
+        monkeypatch.setattr(M, "decodificar_lote", lambda t: {
+            "cargos": [{"c": 1}] * cargos, "votos": [{"v": 1}], "erros": [{"erro": "download: x"}] * falhas})
+        try:
+            M.cmd_extrair(a)
+        except SystemExit as e:
+            assert e.code == 2
+        return pd.read_parquet(tmp_path / "cargos_2026_2_ac.parquet").shape[0]
+
+    assert [rodada(1, 5), rodada(2, 0), rodada(0, 6), rodada(2, 0)] == [5, 5, 6, 6]
 
 
 def test_trava_libera_mesmo_com_erro(tmp_path):

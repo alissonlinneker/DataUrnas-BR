@@ -153,6 +153,13 @@ class RealtimeBuilder:
 
             with self._lock:
                 try:
+                    if rows and not self._compiled:
+                        # before the first insert, so an interrupted run is not left with the old
+                        # record; a run without new sections keeps it
+                        self._store.registrar_verificacao_hashes(
+                            self._analyzer.verify_hashes, incremental=True,
+                            secoes_anteriores=self._secoes_anteriores,
+                        )
                     # Lote inteiro em uma transação (idempotente por secao_id)
                     self._compiled += self._store.insert_rows(rows)
                     self._existing.update(r.secao_id for r in rows)
@@ -200,11 +207,6 @@ class RealtimeBuilder:
 
         # Snapshot final
         with self._lock:
-            if self._compiled:  # nothing new: the recorded check still describes the database
-                self._store.registrar_verificacao_hashes(
-                    self._analyzer.verify_hashes, incremental=True,
-                    secoes_anteriores=self._secoes_anteriores,
-                )
             create_snapshot(self._store)
 
         count = self._store._conn.execute("SELECT COUNT(*) FROM secoes").fetchone()[0]

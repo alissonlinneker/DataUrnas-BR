@@ -180,16 +180,27 @@ def _conteudos_uf(uf: str) -> dict[tuple[str, str, str, str, str], dict[str, tup
     return out
 
 
-def _uf_pronta(alvo: Path, regs: list[dict]) -> bool:
-    """True if the UF was processed with the packages of the current list and no
-    section lacked a file. Otherwise the whole UF is done again."""
+def _secoes_prontas(alvo: Path, regs: list[dict]) -> set[tuple[str, str]]:
+    """Sections already processed with the package of the current list and with no
+    file missing. Only the others are done again: the raw files of these may be gone."""
     import pandas as pd
 
     if not alvo.exists():
-        return False
+        return set()
     df = pd.read_parquet(alvo, columns=["chave", "hash", "ausentes"])
-    return bool(df["ausentes"].isna().all()) and (
-        set(zip(df["chave"], df["hash"], strict=True)) == {(r["chave"], r["hash"]) for r in regs})
+    df = df[df["ausentes"].isna()]
+    return set(zip(df["chave"], df["hash"], strict=True)) & {(r["chave"], r["hash"]) for r in regs}
+
+
+def _juntar(alvo: Path, novo, prontas: set[tuple[str, str]]):
+    """New rows plus the saved rows of the sections that were not done again."""
+    import pandas as pd
+
+    if not prontas or not alvo.exists():
+        return novo
+    velho = pd.read_parquet(alvo)
+    velho = velho[velho["chave"].isin({c for c, _ in prontas})]
+    return pd.concat([velho, novo], ignore_index=True).sort_values("chave", kind="stable", ignore_index=True)
 
 
 def cmd_processar(args: argparse.Namespace) -> None:
@@ -208,11 +219,16 @@ def cmd_processar(args: argparse.Namespace) -> None:
     for uf, grupo in lista.groupby("uf"):
         alvo = saida / "uf" / f"{uf}.parquet"
         regs = _registros(grupo)
-        if _uf_pronta(alvo, regs):
+        prontas = _secoes_prontas(alvo, regs)
+        gravadas = len(pd.read_parquet(alvo, columns=["chave"])) if alvo.exists() else -1
+        if len(prontas) == len(regs) == gravadas:
             continue
+        log.info("%s: %d seções prontas, %d a processar", uf, len(prontas), len(regs) - len(prontas))
         cont = _conteudos_uf(uf)
         tarefas = []
         for r in regs:
+            if (r["chave"], r["hash"]) in prontas:
+                continue
             d = A.dir_bruto(brutos, r)
             if not A.baixado(d):
                 d = A.dir_bruto(amostra, r)
@@ -234,9 +250,12 @@ def cmd_processar(args: argparse.Namespace) -> None:
         with ProcessPoolExecutor(max_workers=args.workers) as ex:
             res = list(ex.map(A._rdv_um, tarefas, chunksize=64))
         cargos = [c for x in res for c in x["cargos"]]
-        if cargos:
-            pd.DataFrame(cargos).to_parquet(saida / "uf" / f"{uf}_cargos.parquet", index=False)
-        df = pd.DataFrame([x["secao"] for x in res])
+        alvo_cargos = saida / "uf" / f"{uf}_cargos.parquet"
+        df_cargos = _juntar(alvo_cargos, pd.DataFrame(cargos), prontas)
+        if len(df_cargos):
+            df_cargos.to_parquet(alvo_cargos.with_suffix(".tmp"), index=False)
+            alvo_cargos.with_suffix(".tmp").replace(alvo_cargos)
+        df = _juntar(alvo, pd.DataFrame([x["secao"] for x in res]), prontas)
         df.to_parquet(alvo.with_suffix(".tmp"), index=False)
         alvo.with_suffix(".tmp").replace(alvo)   # last: its presence marks the UF as done
         shutil.rmtree(tmp, ignore_errors=True)

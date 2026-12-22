@@ -369,7 +369,9 @@ async def resolver_aux(f: E.HttpFetcher, s: dict, p: Optional[dict] = None) -> O
     if not hashes:
         return None
     conj = [h for h in hashes if any(a.get("tp") == "rdv" for a in h.get("arq") or [])]
-    h = (conj or hashes)[-1]
+    # the package the TSE counted comes first, as in ele2026.escolher_hash
+    tot = [h for h in conj or hashes if str(h.get("st", "")).lower().startswith("totalizad")]
+    h = (tot or conj or hashes)[-1]
     arqs = {a["tp"]: (a["nm"], None) for a in h.get("arq") or []
             if isinstance(a, dict) and a.get("tp") in TIPOS}
     return {**s, "hash": h["hash"], "arquivos": arqs, "n_conjuntos": len(hashes)}

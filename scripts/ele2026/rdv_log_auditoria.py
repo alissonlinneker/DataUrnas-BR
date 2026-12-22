@@ -137,6 +137,15 @@ def baixado(d: Path) -> bool:
         return False
 
 
+def nomes_em_disco(d: Path) -> dict[str, str]:
+    """Files of ok.json that are still in the folder, by type."""
+    try:
+        nomes = json.loads((d / "ok.json").read_text(encoding="utf-8"))["nomes"]
+    except (FileNotFoundError, ValueError):
+        return {}
+    return {tp: nm for tp, nm in nomes.items() if (d / nm).exists()}
+
+
 def nome_padrao(r: dict, tp: str) -> str:
     return (f"o{PLEITO[r['turno']]:05d}{r['uf']}{r['cd_mun']}{r['zona']}{r['secao']}"
             f"-{SUFIXO[tp]}")
@@ -164,11 +173,14 @@ async def _baixar(a, brutos: Path, rate: float) -> None:
             r["uf"], r["cd_mun"], r["zona"], r["secao"], h, nm,
             pleito=str(PLEITO[r["turno"]]), ciclo=CICLO)
         try:
-            nomes = {tp: nome_padrao(r, tp) for tp in SUFIXO}
+            # only what is missing: a file the TSE stopped serving must not be lost
+            em_disco = nomes_em_disco(d)
+            nomes = {tp: nome_padrao(r, tp) for tp in SUFIXO} | em_disco
             corpos = {}
             aux_usado = False
-            for tp, nm in nomes.items():
-                corpos[tp] = await f.get(url(nm))
+            for tp in SUFIXO:
+                if tp not in em_disco:
+                    corpos[tp] = await f.get(url(nomes[tp]))
             if any(v is None for v in corpos.values()):
                 aux_usado = True
                 aux = await f.get_json(E.url_aux(r["uf"], r["cd_mun"], r["zona"], r["secao"],
@@ -188,8 +200,8 @@ async def _baixar(a, brutos: Path, rate: float) -> None:
                     tmp.write_bytes(b)
                     tmp.rename(d / nomes[tp])
             meta = {"chave": r["chave"], "turno": r["turno"], "hash": r["hash"],
-                    "nomes": {tp: nomes[tp] for tp in SUFIXO if corpos[tp] is not None},
-                    "ausentes": [tp for tp in SUFIXO if corpos[tp] is None],
+                    "nomes": {tp: nomes[tp] for tp in SUFIXO if tp in em_disco or corpos[tp] is not None},
+                    "ausentes": [tp for tp, b in corpos.items() if b is None],
                     "aux_usado": aux_usado}
             (d / "ok.json").write_text(json.dumps(meta), encoding="utf-8")
         except Exception as e:  # noqa: BLE001  refeito na próxima execução
