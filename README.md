@@ -254,7 +254,7 @@ A soma dos BUs do 2º turno é igual ao último total do Brasil em 13, 22, branc
 - **Viradas por seção:** 31.341 seções passaram do 22 para o 13 entre os turnos, contra 32.604 previstas pelo modelo de 2022, 4% a menos ([viradas](docs/viradas-1t-2t-2026.md)).
 - **Equipamento e preparação:** nenhum efeito de modelo, troca, recarga, reserva ou contingência capaz de inverter o resultado ([efeito da urna](docs/efeito-urna-2026.md)); 99,83% das cargas conferem com os logs GEDAI ([GEDAI](docs/gedai-2turno-2026.md)).
 - **Dados abertos:** nenhuma divergência de voto entre os produtos do portal do TSE e os BUs assinados; as divergências são de registro de urna e de marcas de controle ([dados abertos](docs/confronto-dados-abertos-2026.md)).
-- **Base de análise:** as versões publicadas foram guardadas e indexadas num banco ClickHouse ([banco](docs/banco-clickhouse.md)).
+- **Base de análise:** as versões publicadas foram guardadas e indexadas num banco ClickHouse, desativado em novembro de 2026 ([registro e scripts](docs/banco-clickhouse.md)).
 
 ### 1º turno (04/10/2026)
 
@@ -880,7 +880,7 @@ DataUrnas-BR/
 | [Dados abertos x BU](docs/confronto-dados-abertos-2026.md) | Produtos do portal de dados abertos e correspondências urna x seção confrontados com os BUs |
 | [Hash do software da urna](docs/hash-software-urna-2026.md) | O que os arquivos públicos permitem verificar sobre o software e as listas oficiais de hashes |
 | [JWS da totalização](docs/jws-totalizacao-2026.md) | Assinatura dos resultados divulgados e confronto com a soma dos BUs |
-| [Banco ClickHouse](docs/banco-clickhouse.md) | Banco das versões coletadas de 2026, com 2022 ao lado |
+| [Banco ClickHouse](docs/banco-clickhouse.md) | Banco das versões coletadas de 2026, com 2022 ao lado (desativado; registro e scripts) |
 
 ---
 

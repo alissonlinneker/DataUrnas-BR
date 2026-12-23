@@ -220,7 +220,7 @@ Swing dessas seções contra o esperado (mesmo modelo do teste 2):
 
 ## Como reproduzir
 
-Exportação e análise rodam no servidor de processamento (o banco ClickHouse fica lá); as figuras são geradas localmente a partir das saídas pequenas.
+Exportação e análise rodam no servidor de processamento (o banco ClickHouse ficava lá, hoje [desativado](banco-clickhouse.md)); as figuras são geradas localmente a partir das saídas pequenas.
 
 ```sh
 # copiar o código para o servidor

@@ -52,7 +52,7 @@
 | [Cadeia de confiança 2026](cadeia-de-confianca-2026.md) | Software, assinaturas e limites: o que é verificável, o que não é com dados públicos e o que é impossível sem código-fonte e compilação reproduzível |
 | [Hash do software da urna](hash-software-urna-2026.md) | O que os arquivos públicos permitem verificar sobre o software e as listas oficiais de hashes |
 | [JWS da totalização](jws-totalizacao-2026.md) | Assinatura dos resultados divulgados e confronto com a soma dos BUs |
-| [Banco ClickHouse](banco-clickhouse.md) | Banco das versões coletadas de 2026, com 2022 ao lado |
+| [Banco ClickHouse](banco-clickhouse.md) | Banco das versões coletadas de 2026, com 2022 ao lado (desativado; registro e scripts) |
 | [Perguntas frequentes](faq.md) | O que o projeto prova e não prova, como reproduzir, BU x RDV, nulos técnicos e cobertura |
 
 Documentos na raiz do repositório:
