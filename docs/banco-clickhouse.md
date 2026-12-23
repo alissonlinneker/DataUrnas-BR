@@ -1,12 +1,22 @@
 # Banco ClickHouse das versões de 2026
 
-Banco colunar no servidor de processamento que indexa, de forma contínua, tudo o
-que os coletores do 2º turno de 2026 guardam (versões de aux.json, BU e assinatura,
-totais por abrangência e alertas), com o 1º turno de 2026 e 2022 ao lado para
-comparação. Serve de base única para os relatórios: encerramento tardio, viradas,
-BU x oficial, linha do tempo da totalização.
+> **Banco desativado.** O servidor está parado desde 12/11/2026, e a pasta com os
+> dados não existe mais. O site e o painel não usam esse banco. Os números dos
+> relatórios que citam o ClickHouse foram extraídos enquanto ele estava no ar.
+> Este documento fica como registro do que existiu e como guia para quem quiser
+> montar o seu com os arquivos de `scripts/ch/`. As correções de dezembro de 2026
+> em `schema.sql` e `referencias.sql` são posteriores e nunca foram aplicadas
+> naquele servidor.
+
+Banco colunar que ficava no servidor de processamento e indexava, de forma contínua,
+tudo o que os coletores do 2º turno de 2026 guardavam (versões de aux.json, BU e
+assinatura, totais por abrangência e alertas), com o 1º turno de 2026 e 2022 ao lado
+para comparação. Serviu de base única para os relatórios: encerramento tardio,
+viradas, BU x oficial, linha do tempo da totalização.
 
 ## Visão geral
+
+Configuração usada enquanto o banco esteve no ar, que é também a que os scripts montam.
 
 | Item | Valor |
 |---|---|

@@ -8,6 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Documentação: `docs/banco-clickhouse.md` passa a dizer que o banco ClickHouse foi desativado em novembro de 2026. O site e o painel não usam esse banco.
 - Base de 2022: saem 30.572 ocorrências A01 (voto em trânsito) e 691 A05 (erro de fuso do projeto no oeste do Amazonas), e M06 passa de 3.221 para 22.638 com o denominador certo. O total vai de 511.121 para 499.294 ocorrências. Votos e comparecimento não mudam.
 - Painel de 2022, contas erradas: a variação dos candidatos entre turnos passa a usar todos os votos válidos (13 com +2,47 pontos e 22 com +5,90; antes -1,95 e +1,95). As seções com 95% ou mais dos votos dados a 13 e 22 para um dos dois são 5.781 para o 13 e 53 para o 22 (antes 500 e 0, porque a lista vinha cortada). As seções atípicas em nulos ou brancos são 28.587 (antes 1.000), cada uma comparada com as do seu turno.
 - Painel de 2022: sai a linha do tempo de reinícios, que desenhava horários inexistentes na base. A frase sobre a capacidade de as ocorrências mudarem o resultado passa a ser montada da conta e diz o que ela não alcança.
