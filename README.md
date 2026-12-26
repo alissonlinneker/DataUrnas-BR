@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="DataUrnas-BR: auditoria independente dos arquivos públicos da urna eletrônica. Quadro com as 13 falhas de controle da eleição de 2026 (3 críticas, 7 altas e 3 médias), 998.414 boletins lidos, 0 divergências na recontagem do RDV, 199.942 boletins com certificado vencido e prazo de 07/01/2027 para pedir a verificação das urnas. Nenhum voto alterado foi encontrado" width="100%">
+  <img src="docs/assets/banner.png" alt="DataUrnas-BR: auditoria independente dos arquivos públicos da urna eletrônica. Quadro com as 15 falhas de controle da eleição de 2026 (3 críticas, 9 altas e 3 médias), 998.414 boletins lidos, 0 divergências na recontagem do RDV, 199.942 boletins com certificado vencido e prazo de 07/01/2027 para pedir a verificação das urnas. Nenhum voto alterado foi encontrado" width="100%">
 </p>
 
 <p align="center">
@@ -28,7 +28,9 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 >
 > **Não provado:** que alguém tenha usado essas falhas. **Nenhum voto, boletim ou soma alterados foi encontrado.** Quem citar este alerta deve citar as duas frases.
 >
-> ### As 13 falhas
+> ### As 15 falhas
+>
+> **Novas em 26/12/2026:** os modelos de urna do certificado vencido ficaram fora do teste público desta eleição, e a mídia que ativou o 2º turno deu erro sem explicação em quase todas as urnas.
 >
 > | Gravidade | Falha | Dimensão |
 > |---|---|---|
@@ -36,6 +38,8 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 > | 🔴 **Crítica** | **[Não existe recontagem do voto fora do software da urna](docs/falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)** | 998.414 boletins (100%) |
 > | 🔴 **Crítica** | **[Geração de chaves e compilação excluídas dos testes públicos](docs/testes-publicos-seguranca.md)** nos seis editais de 2016 a 2025. A comissão de 2019 pediu para incluir as chaves; o relatório de 2021 registra: "O TSE não atendeu esta recomendação" | 998.414 boletins (100%) |
 > | 🟠 **Alta** | **[Certificado de autoridade vencido em 18/07/2026 e usado nos dois turnos](docs/ac-urna-vencida-2026.md)**. No 2º turno, todas as urnas dessa autoridade foram [preparadas ao menos 59 dias depois do vencimento](docs/ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado). O TSE tinha a data e o plano de uso [quase dois anos antes](docs/ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito). A Justiça Eleitoral afirma que o vencimento não compromete os resultados nem a segurança. **[Explicação para leigos](docs/certificado-vencido-explicado.md)** · **[Resposta ponto a ponto](docs/resposta-tse-certificado-2026.md)** | 199.942 boletins (20%); 98 pela regra mais branda de validação |
+> | 🟠 **Alta** | **[NOVA: o teste público desta eleição usou um só modelo de urna](docs/falhas-de-controle-2026.md#14-o-teste-público-desta-eleição-usou-um-só-modelo-de-urna-alta)**. As UE2013 e UE2015, que dependem do certificado vencido, ficaram fora do teste de 2023 e do de 2025 | 124.442 urnas (22%), que fizeram 199.942 boletins |
+> | 🟠 **Alta** | **[NOVA: a mídia que ativou o 2º turno deu erro em quase todas as urnas](docs/falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta)** e não tem hash público. Em 212 seções, todas com UE2013 ou UE2015, o programa de votação falhou ao abrir; abriu depois, e a votação ocorreu. Não localizamos explicação do TSE | 497.702 das 499.178 seções com log no 2º turno; uma no 1º |
 > | 🟠 **Alta** | **[Sem registro público do que essa autoridade emitiu](docs/falhas-de-controle-2026.md#4-sem-registro-público-do-que-a-autoridade-emitiu-alta)** | 54 certificados com data posterior ao vencimento; 892 números de série sem registro, o que pode ser rotina |
 > | 🟠 **Alta** | **[Voto liberado sem que o log identifique o mesário](docs/falhas-de-controle-2026.md#6-voto-liberado-sem-mesário-identificado-no-log-alta)**. Isso não prova voto falso: pode ser outro dedo do mesário, leitura ruim ou digital de outra pessoa, e o log não diz | Cerca de 3,3 milhões de liberações no 1º turno e 2,8 milhões no 2º, [estimadas por amostra de 5.000 seções por turno](docs/liberacao-manual-nacional-2026.md) |
 > | 🟠 **Alta** | **[Liberados sem digital que não assinaram o caderno](docs/documentos-oficiais-2026.md#5-pernambuco-liberados-sem-digital-e-sem-assinatura-no-caderno)**, segundo cartórios de Pernambuco, que atribuem a erro dos mesários | Poucas seções examinadas, com ressalva sobre o turno em duas delas; dimensão no país desconhecida |
@@ -50,9 +54,9 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 >
 > **O certificado vencido foi de propósito?** Não está provado, e não encontramos indício disso. O que está provado é falha de gestão: a data era conhecida, o uso foi planejado e nenhum registro público mostra aviso ou providência antes da eleição. **[Veja o que falta para responder](docs/ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito)**
 >
-> A gravidade é avaliação deste projeto. A lista tinha 10 itens até 22/12/2026. Nenhuma falha nova foi descoberta: três delas estavam reunidas com outras e passaram a ser contadas em separado.
+> A gravidade é avaliação deste projeto. A lista tinha 10 itens até 22/12/2026, quando três que estavam reunidos com outros passaram a ser contados em separado. Em 26/12/2026 entraram mais dois: o do teste público, que estava resumido em outro item, e o da mídia do 2º turno, que é novo.
 >
-> **[Ler as 13 falhas, com evidência e limites](docs/falhas-de-controle-2026.md)** · **[O resultado poderia ter sido outro? Veja as simulações](docs/cenarios-inversao-2026.md)**
+> **[Ler as 15 falhas, com evidência e limites](docs/falhas-de-controle-2026.md)** · **[O resultado poderia ter sido outro? Veja as simulações](docs/cenarios-inversao-2026.md)**
 >
 > Auditoria independente de dados públicos, não orientação jurídica.
 
@@ -111,7 +115,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 - **2022 completo:** 941.987 seções dos dois turnos da eleição presidencial, em todas as 27 UFs, decodificadas e auditadas. Ficam fora 2.031 seções do exterior e 33 do Brasil, conferidas à parte na [integridade](docs/integridade-2022.md).
 - **2026 completo, nos dois turnos:** resultado oficial agregado (Brasil, 27 UFs, exterior e 5.757 municípios) e os Boletins de Urna de todas as 499.207 seções instaladas em cada turno. A soma dos BUs reproduz exatamente o resultado oficial: no 1º turno em todas as 28 UFs (27 mais o exterior) e nos 5.757 municípios; no 2º turno, voto a voto no total do Brasil (13: 64.256.232; 22: 59.826.041).
 - **[Veredicto da auditoria 2026](#veredicto-da-auditoria-2026):** 33 verificações nos dois turnos, sem nenhuma evidência de manipulação, de contagem errada ou de dado impossível nos arquivos públicos. O limite real também está descrito: o software que rodou em cada urna não é verificável com dados públicos.
-- **[Falhas de controle](docs/falhas-de-controle-2026.md):** 13 falhas, 3 delas críticas na avaliação deste projeto, com a evidência, os limites e o que cada uma não prova.
+- **[Falhas de controle](docs/falhas-de-controle-2026.md):** 15 falhas, 3 delas críticas na avaliação deste projeto, com a evidência, os limites e o que cada uma não prova.
 - **[O resultado poderia ter sido outro?](docs/cenarios-inversao-2026.md)** Simulações de troca e de criação de votos, nos dois sentidos, com o que os dados descartam e o que não conseguem descartar.
 - **[Reconferência de dezembro](docs/reconferencia-dezembro-2026.md):** os 998.414 BUs foram recontados com um segundo leitor, escrito do zero, e os 23.144 arquivos de totais foram baixados de novo. Nenhum voto diferente.
 - **RDV recontado em todas as seções dos dois turnos:** no 1º turno, 749.119.391 registros de voto em 499.206 seções, iguais ao BU em todos os cargos; no 2º turno, 499.205 seções com RDV, iguais ao BU, e a soma nacional do RDV é exatamente o resultado oficial. Nenhuma divergência. Detalhes na [recontagem do 1º turno](#recontagem-voto-a-voto-pelo-rdv-2026) e na [do 2º turno](#integridade-e-recontagem-do-2º-turno).
@@ -609,8 +613,8 @@ O painel é uma aplicação Streamlit com várias páginas. A página inicial, *
 
 <table>
   <tr>
-    <td width="76%" valign="top"><img src="docs/assets/telas/2026-t2-desktop.png" alt="Página Presidente 2º turno do painel no computador, com o alerta das 13 falhas de controle, o prazo de 07/01/2027 e o resultado oficial do 2º turno de 2026, com Lula (PT) 64.256.232 votos (51,79% dos válidos) e Flávio Bolsonaro (PL) 59.826.041 (48,21%), margem de 4.430.191 votos e comparecimento de 80,78%" width="100%"></td>
-    <td width="24%" valign="top"><img src="docs/assets/telas/2026-t2-mobile.png" alt="A mesma página do 2º turno de 2026 em tela de celular, com o alerta das 13 falhas de controle e o prazo de 07/01/2027" width="100%"></td>
+    <td width="76%" valign="top"><img src="docs/assets/telas/2026-t2-desktop.png" alt="Página Presidente 2º turno do painel no computador, com o alerta das 15 falhas de controle, o prazo de 07/01/2027 e o resultado oficial do 2º turno de 2026, com Lula (PT) 64.256.232 votos (51,79% dos válidos) e Flávio Bolsonaro (PL) 59.826.041 (48,21%), margem de 4.430.191 votos e comparecimento de 80,78%" width="100%"></td>
+    <td width="24%" valign="top"><img src="docs/assets/telas/2026-t2-mobile.png" alt="A mesma página do 2º turno de 2026 em tela de celular, com o alerta das 15 falhas de controle e o prazo de 07/01/2027" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><sub>Computador (1440 x 900)</sub></td>
@@ -621,7 +625,7 @@ O painel é uma aplicação Streamlit com várias páginas. A página inicial, *
 A página **Veredicto da auditoria 2026** resume as verificações, o que não pode ser verificado com dados públicos e as pendências para o TSE:
 
 <p align="center">
-  <img src="docs/assets/telas/2026-veredicto.png" alt="Página Veredicto da auditoria 2026 do painel: alerta das 13 falhas de controle, prazo de 07/01/2027 e a conclusão de que não foi encontrada evidência de manipulação, de contagem errada ou de dado impossível nos dois turnos" width="100%">
+  <img src="docs/assets/telas/2026-veredicto.png" alt="Página Veredicto da auditoria 2026 do painel: alerta das 15 falhas de controle, prazo de 07/01/2027 e a conclusão de que não foi encontrada evidência de manipulação, de contagem errada ou de dado impossível nos dois turnos" width="100%">
 </p>
 
 A página **Presidente 1º turno** apresenta o resultado do 1º turno de 2026:
@@ -842,7 +846,7 @@ DataUrnas-BR/
 | [Veredicto da auditoria 2026](docs/veredicto-auditoria-2026.md) | Veredicto dos dois turnos de 2026: 33 verificações, limites e 13 pendências para o TSE |
 | [RDV x BU x log (2026)](docs/rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](docs/certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
-| [Alerta: falhas de controle](docs/falhas-de-controle-2026.md) | Treze falhas com evidência, gravidade e limite, o prazo para agir e o que o TSE diz sobre criptografia pós-quântica |
+| [Alerta: falhas de controle](docs/falhas-de-controle-2026.md) | Quinze falhas com evidência, gravidade e limite, o prazo para agir e o que o TSE diz sobre criptografia pós-quântica |
 | [O certificado vencido, explicado](docs/certificado-vencido-explicado.md) | Para leigos: para que serve, o que funciona com ele vencido, o que se perde, possibilidades e teste para repetir |
 | [Documentos oficiais](docs/documentos-oficiais-2026.md) | O que contratos, relatórios e respostas de órgãos públicos mostram sobre os controles, com o que provam e o que não provam |
 | [Resposta ao TSE sobre o certificado](docs/resposta-tse-certificado-2026.md) | O que o TSE publicou, ponto a ponto, e o que ainda não respondeu |

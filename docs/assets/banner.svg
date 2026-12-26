@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" role="img" aria-labelledby="t d">
 <title id="t">DataUrnas-BR</title>
-<desc id="d">Auditoria independente dos arquivos públicos da urna eletrônica. Eleição presidencial de 2026: 13 falhas de controle (3 críticas, 7 altas, 3 médias), 998.414 boletins lidos e 0 divergências na recontagem do RDV. Prazo para pedir a verificação das urnas: 07/01/2027. Nenhum voto alterado foi encontrado.</desc>
+<desc id="d">Auditoria independente dos arquivos públicos da urna eletrônica. Eleição presidencial de 2026: 15 falhas de controle (3 críticas, 9 altas, 3 médias), 998.414 boletins lidos e 0 divergências na recontagem do RDV. Prazo para pedir a verificação das urnas: 07/01/2027. Nenhum voto alterado foi encontrado.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#071F33"/><stop offset="0.55" stop-color="#0B3A5B"/>
@@ -39,33 +39,37 @@
 <text x="94.0" y="526.0" font-size="18.5" font-weight="500" fill="#FFFFFF" text-anchor="start" fill-opacity="0.85">Último dia para as entidades pedirem a verificação</text>
 <rect x="600.0" y="40.0" width="624.0" height="510.0" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
 <g transform="translate(624 58) scale(1.0)"><path d="M24 5 L45 42 H3 Z" fill="#F0AE2B" stroke="#F0AE2B" stroke-width="5" stroke-linejoin="round"/><rect x="21.5" y="16" width="5" height="14" rx="2.5" fill="#0B3A5B"/><circle cx="24" cy="36" r="3" fill="#0B3A5B"/></g>
-<text x="686.0" y="95.0" font-size="33" font-weight="800" fill="#FFFFFF" text-anchor="start">13 falhas de controle em 2026</text>
+<text x="686.0" y="95.0" font-size="33" font-weight="800" fill="#FFFFFF" text-anchor="start">15 falhas de controle em 2026</text>
 <rect x="626.0" y="120.0" width="88.0" height="24.0" rx="12.0" fill="#FF7A6B"/><text x="670.0" y="136.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">CRÍTICA</text>
 <text x="728.0" y="138.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Não dá para provar qual software rodou na urna</text>
-<rect x="626.0" y="152.0" width="88.0" height="24.0" rx="12.0" fill="#FF7A6B"/><text x="670.0" y="168.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">CRÍTICA</text>
-<text x="728.0" y="170.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Sem recontagem do voto fora do software da urna</text>
-<rect x="626.0" y="184.0" width="88.0" height="24.0" rx="12.0" fill="#FF7A6B"/><text x="670.0" y="200.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">CRÍTICA</text>
-<text x="728.0" y="202.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Chaves e compilação fora dos testes públicos</text>
-<rect x="626.0" y="216.0" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="232.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
-<text x="728.0" y="234.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Certificado vencido usado nos dois turnos</text>
-<rect x="626.0" y="248.0" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="264.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
-<text x="728.0" y="266.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Sem registro público dos certificados emitidos</text>
-<rect x="626.0" y="280.0" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="296.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
-<text x="728.0" y="298.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Voto liberado sem mesário identificado no log</text>
-<rect x="626.0" y="312.0" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="328.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
-<text x="728.0" y="330.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Teste de integridade com casos sem explicação</text>
-<rect x="626.0" y="344.0" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="360.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
-<text x="728.0" y="362.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Urnas destruídas sem lista de números de série</text>
-<rect x="626.0" y="376.0" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="392.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
-<text x="728.0" y="394.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Biometria aceitou a digital errada no teste</text>
-<rect x="626.0" y="408.0" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="424.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
-<text x="728.0" y="426.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Liberados sem digital e sem assinar o caderno</text>
-<rect x="626.0" y="440.0" width="88.0" height="24.0" rx="12.0" fill="#56B4E9"/><text x="670.0" y="456.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">MÉDIA</text>
-<text x="728.0" y="458.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Hashes oficiais sem assinatura digital</text>
-<rect x="626.0" y="472.0" width="88.0" height="24.0" rx="12.0" fill="#56B4E9"/><text x="670.0" y="488.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">MÉDIA</text>
-<text x="728.0" y="490.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Pacotes de resultados trocados sem aviso</text>
-<rect x="626.0" y="504.0" width="88.0" height="24.0" rx="12.0" fill="#56B4E9"/><text x="670.0" y="520.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">MÉDIA</text>
-<text x="728.0" y="522.5" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Sistemas adaptados na noite do 2º turno</text>
+<rect x="626.0" y="147.7" width="88.0" height="24.0" rx="12.0" fill="#FF7A6B"/><text x="670.0" y="164.4" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">CRÍTICA</text>
+<text x="728.0" y="166.2" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Sem recontagem do voto fora do software da urna</text>
+<rect x="626.0" y="175.5" width="88.0" height="24.0" rx="12.0" fill="#FF7A6B"/><text x="670.0" y="192.1" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">CRÍTICA</text>
+<text x="728.0" y="194.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Chaves e compilação fora dos testes públicos</text>
+<rect x="626.0" y="203.2" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="219.9" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="221.7" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Certificado vencido usado nos dois turnos</text>
+<rect x="626.0" y="230.9" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="247.6" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="249.4" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Sem registro público dos certificados emitidos</text>
+<rect x="626.0" y="258.7" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="275.3" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="277.2" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Voto liberado sem mesário identificado no log</text>
+<rect x="626.0" y="286.4" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="303.1" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="304.9" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Teste de integridade com casos sem explicação</text>
+<rect x="626.0" y="314.1" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="330.8" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="332.6" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Urnas destruídas sem lista de números de série</text>
+<rect x="626.0" y="341.9" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="358.5" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="360.4" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Biometria aceitou a digital errada no teste</text>
+<rect x="626.0" y="369.6" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="386.3" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="388.1" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Liberados sem digital e sem assinar o caderno</text>
+<rect x="626.0" y="397.3" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="414.0" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="415.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Urnas do certificado vencido fora do teste</text>
+<rect x="626.0" y="425.1" width="88.0" height="24.0" rx="12.0" fill="#F0AE2B"/><text x="670.0" y="441.7" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">ALTA</text>
+<text x="728.0" y="443.6" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Erro sem explicação na mídia do 2º turno</text>
+<rect x="626.0" y="452.8" width="88.0" height="24.0" rx="12.0" fill="#56B4E9"/><text x="670.0" y="469.5" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">MÉDIA</text>
+<text x="728.0" y="471.3" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Hashes oficiais sem assinatura digital</text>
+<rect x="626.0" y="480.5" width="88.0" height="24.0" rx="12.0" fill="#56B4E9"/><text x="670.0" y="497.2" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">MÉDIA</text>
+<text x="728.0" y="499.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Pacotes de resultados trocados sem aviso</text>
+<rect x="626.0" y="508.3" width="88.0" height="24.0" rx="12.0" fill="#56B4E9"/><text x="670.0" y="524.9" font-size="13" font-weight="800" fill="#071F33" text-anchor="middle">MÉDIA</text>
+<text x="728.0" y="526.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="start">Sistemas adaptados na noite do 2º turno</text>
 <rect x="64.0" y="574.0" width="275.0" height="138.0" rx="18" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
 <rect x="64.0" y="574.0" width="7.0" height="138.0" rx="3.5" fill="#56B4E9"/>
 <text x="88.0" y="628.0" font-size="42" font-weight="800" fill="#FFFFFF" text-anchor="start">998.414</text>

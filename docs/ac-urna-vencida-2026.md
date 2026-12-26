@@ -4,7 +4,7 @@
 
 > **Prazo para agir: 07/01/2027.** É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01. Ver o [checklist](#checklist-o-que-precisa-ser-preservado-e-respondido).
 
-Análise de 18/12/2026, revista em 22/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros) e [Nuvo News](https://www.nuvonews.com.br/noticia/apos-investigacao-independente-tse-reconhece-que-manteve-certificado-digital-de-urnas-vencido)). Segundo elas, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado da AC URNA, vencido em 18/07/2026, não foi renovado nem substituído e foi usado em caráter excepcional.
+Análise de 18/12/2026, revista em 26/12/2026, motivada por duas reportagens de 16 e 17/12/2026 ([Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros) e [Nuvo News](https://www.nuvonews.com.br/noticia/apos-investigacao-independente-tse-reconhece-que-manteve-certificado-digital-de-urnas-vencido)). Segundo elas, a Ouvidoria do TSE respondeu em 27/11/2026 que o certificado da AC URNA, vencido em 18/07/2026, não foi renovado nem substituído e foi usado em caráter excepcional.
 
 **A posição do TSE.** Segundo as mesmas reportagens, o tribunal afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. O Aliados Brasil registra que a resposta não trouxe documentação técnica adicional. O que este projeto conferiu é compatível com parte dessa afirmação: as assinaturas dos arquivos são válidas.
 
@@ -143,7 +143,12 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 - **Nenhum registro público mostra aviso.** Lemos 18,7 milhões de linhas dos sistemas de preparação das 28 UFs e os logs de 183 urnas do 2º turno (leitura única, sem script publicado). Não há mensagem sobre certificado vencido, cadeia ou revogação, nem nas urnas das autoridades válidas. Silêncio no log não prova que a checagem não existe: emissão, recepção e totalização não têm log público.
 - **O programa de conferência que o TSE oferece ao público também não confere a data.** O pacote de formatos com arquivos de 11/09/2026, 55 dias depois do vencimento, traz embutido o certificado vencido, e a função `valida_certificado` verifica só a assinatura ([detalhes](resposta-tse-certificado-2026.md#o-programa-de-conferência-do-tse-traz-o-certificado-já-vencido)). É indício, não prova, de como funciona o sistema interno.
 
-**O vencimento não impede compilar o código.** A AC URNA identifica as urnas UE2013 e UE2015 e entra na assinatura dos boletins. Não encontramos sinal de que ela assine o software, que usa outra chave. Em teste de 22/12/2026, um programa com o certificado vencido dentro foi compilado com todos os avisos ligados, sem nenhum aviso ([etapa por etapa](certificado-vencido-explicado.md#etapa-por-etapa-deveria-ter-parado)).
+<a id="o-certificado-vencido-e-o-software-da-urna"></a>
+**Na UE2015, a AC URNA está acima das chaves que conferem o software.** A apresentação [Hardware da UE2015](https://www.justicaeleitoral.jus.br/tps/arquivos/2021/apresentacao-7-tps-2021-cotel-urna-eletronica.pdf), feita pelo TSE no teste público de 2021, mostra a AC URNA como emissora dos certificados "Inicializador" e "Oficial" (slide 13). A chave "Inicializador" serve para conferir o programa de partida (BIOS). No uso oficial, a chave "Oficial" serve para conferir o carregador e o sistema da urna (slides 16 a 18). As conferências são feitas com o módulo de segurança (MSD), e, se a assinatura não for válida, a partida é interrompida (slides 21 a 23). O documento não diz se a data de validade é conferida, e as urnas ligaram normalmente depois do vencimento. Ele é de 2021 e trata da UE2015: não encontramos versão de 2026 nem o equivalente da UE2013.
+
+**Correção (26/12/2026).** Até esta data o projeto dizia: "Não encontramos sinal de que ela assine o software, que usa outra chave". Estava errado, pelo documento acima.
+
+**O vencimento não impede compilar o código.** Em teste de 22/12/2026, um programa com o certificado vencido dentro foi compilado com todos os avisos ligados, sem nenhum aviso ([etapa por etapa](certificado-vencido-explicado.md#etapa-por-etapa-deveria-ter-parado)).
 
 **O programa público de conferência já não olhava a data em 2024.** A função `valida_certificado` é idêntica, byte a byte, na versão de 2024 e na de 2026. Isso pesa contra a hipótese de mudança feita às pressas para aceitar o certificado vencido. Vale para o programa público, não para o sistema interno, que não conhecemos.
 
@@ -266,6 +271,7 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 
 - [ ] As urnas UE2013 e UE2015 usadas em 2026, começando pelas 54 cujo certificado tem data posterior ao vencimento. O termo de referência do Pregão TSE 90005/2026 prevê a saída das UE2013 do contrato de manutenção em dezembro de 2026.
 - [ ] As memórias e mídias dessas urnas, e os registros do sistema que emitiu os certificados.
+- [ ] As mídias de resultado do 2º turno, começando pelas das [212 seções em que o programa de votação falhou ao abrir](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta). A partir de 13/01/2027 elas podem ser formatadas.
 - [ ] As urnas UE2010 e UE2011 ainda não trituradas, até a conferência por entidade externa.
 
 **Publicar**

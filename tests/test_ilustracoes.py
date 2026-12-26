@@ -99,7 +99,7 @@ def test_2022_coverage_draws_the_critical_severity(tmp_path, monkeypatch):
 def test_covers_follow_the_published_documents():
     # The cover must not drift from the failures document nor from the published counts
     failures = gerar.falhas_de_controle()
-    assert [n for n, _, _ in failures] == [1, 2, 5, 3, 4, 6, 7, 8, 11, 12, 9, 10, 13]
+    assert [n for n, _, _ in failures] == [1, 2, 5, 3, 4, 6, 7, 8, 11, 12, 14, 15, 9, 10, 13]
     doc = (ROOT / "docs/falhas-de-controle-2026.md").read_text(encoding="utf-8")
     assert gerar.fmt_int(gerar.BUS_CERTIFICADO_VENCIDO) in doc
     assert gerar.PRAZO_VERIFICACAO in doc

@@ -1083,6 +1083,8 @@ FALHAS_CURTAS = {
     11: "Biometria aceitou a digital errada no teste",
     12: "Liberados sem digital e sem assinar o caderno",
     13: "Sistemas adaptados na noite do 2º turno",
+    14: "Urnas do certificado vencido fora do teste",
+    15: "Erro sem explicação na mídia do 2º turno",
 }
 
 # BUs signed under the expired AC URNA in both rounds (docs/ac-urna-vencida-2026.md)

@@ -2,7 +2,7 @@
 
 > **Prazo para agir: 07/01/2027.** É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01. **[O que fazer](#o-que-fazer)**
 
-Atualizado em 22/12/2026. Auditoria independente de arquivos públicos. O autor não é advogado e este texto não é orientação jurídica.
+Atualizado em 26/12/2026. Auditoria independente de arquivos públicos. O autor não é advogado e este texto não é orientação jurídica.
 
 **O que está provado:** há pontos da cadeia eletrônica em que uma manipulação não seria percebida por quem só tem os dados públicos, e há controles que falharam ou não foram explicados.
 
@@ -25,8 +25,10 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 | 11 | Biometria que aceitou a digital errada no teste oficial | **Alta** | Provado nos relatórios do TCU |
 | 12 | Liberados sem digital que não assinaram o caderno | **Alta** | Informado por cartórios de Pernambuco |
 | 13 | Sistemas adaptados na noite do 2º turno, sem registro público do que mudou | **Média** | Declarado pelo TSE; nenhum registro localizado |
+| 14 | Teste público desta eleição feito só com a UE2022; os modelos do certificado vencido ficaram fora | **Alta** | Provado no edital |
+| 15 | Mídia que ativou o 2º turno sem hash público, com erro sem explicação em 497.702 seções | **Alta** | Provado nos logs; causa desconhecida |
 
-**Por que eram 10 e agora são 13.** Nenhuma falha nova foi descoberta. As falhas 11 e 12 estavam dentro da 6, e a 13, dentro da 9. Como são problemas diferentes, com prova e alcance próprios, passaram a ser contadas em separado em 22/12/2026. Os números de 1 a 10 não mudaram.
+**Por que a lista cresceu.** Eram 10 falhas até 22/12/2026, quando três que estavam dentro da 6 e da 9 passaram a ser contadas em separado, como 11, 12 e 13. Em 26/12/2026 entraram a 14, que estava resumida dentro da 5, e a 15, que é nova. Os números antigos não mudaram.
 
 ## Alcance: quantos boletins dependem de cada controle
 
@@ -36,7 +38,7 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 |---|---:|---|
 | Software da urna e sua compilação (falhas 1, 2 e 5) | **998.414 (100%)** | **Não**, se feita antes da assinatura e igual em todas as urnas, ou espalhada por metade delas nos dois turnos |
 | Geração das chaves que identificam as urnas (falha 5) | **998.414 (100%)** | **Não**: uma chave gerada ou copiada indevidamente assina como a verdadeira |
-| Urnas de modelos fora do teste público desta eleição, que só usou a UE2022 (falha 5) | 600.909 (60%) | Não se aplica: mede o que deixou de ser testado |
+| Urnas de modelos fora do teste público desta eleição, que só usou a UE2022 (falha 14) | 600.909 (60%) | Não se aplica: mede o que deixou de ser testado |
 | Autoridade certificadora vencida (falha 3) | 199.942 (20%) | Não pela assinatura, que continua conferindo. Para 90,7% dos certificados, há prova de que já existiam em 2022 |
 | Certificado de urna com data posterior ao vencimento (falhas 3 e 4) | 98 | A data aparece no certificado; o motivo não é público |
 | Totalização no TSE, também fora dos testes públicos | 998.414 entram na soma | **Sim**: a soma dos boletins foi refeita por este projeto e é igual à oficial |
@@ -104,8 +106,7 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **Fato:** sobre a compilação, o relatório de 2019 registra que o TSE atendeu outra recomendação, a de estudar ataques nessa etapa. Ele cita a análise dos binários produzidos e a lacração dos compiladores. O ambiente continuou fora do teste público.
 - **Fato:** no teste de 2025, parte das correções foi aceita sem repetir o ataque, segundo o compêndio oficial ([documentos oficiais](documentos-oficiais-2026.md#6-teste-público-de-2025-correções-aceitas-sem-repetir-o-ataque)).
 - **Fato:** o edital de 2025 é o da eleição de 2026. O item 1.1 fala em sistemas "para uso nas eleições de 2026". O teste foi em dezembro de 2025 e a confirmação, em maio de 2026.
-- **Fato:** os testes de 2023 e de 2025 não listaram urnas UE2013 nem UE2015, justamente as que dependem da autoridade vencida. Os modelos fora do teste desta eleição passaram por testes em anos anteriores, com software de outras eleições: a UE2013 em 2016, a UE2015 em 2017, 2019 e 2021, e a UE2020 em 2023.
-- **Alcance:** a compilação e as chaves estão por trás dos 998.414 boletins dos dois turnos. Desses, 600.909 saíram de modelos que não estavam no teste desta eleição, e 199.942 dependem da autoridade vencida.
+- **Alcance:** a compilação e as chaves estão por trás dos 998.414 boletins dos dois turnos. Os modelos de urna que ficaram fora do teste estão na [falha 14](#14-o-teste-público-desta-eleição-usou-um-só-modelo-de-urna-alta).
 - **Consequência:** o público não pôde testar, em nenhuma das edições que lemos, os pontos que sustentam a confiança nas assinaturas e no programa. Uma adulteração ali não seria percebida pelos arquivos públicos.
 - **O que existe contra isso:** inspeção do código pelas entidades fiscalizadoras, compilação na cerimônia de lacração, aberta a elas, e verificações por amostragem. São controles feitos dentro do TSE ou por ele organizados.
 - **Por que passou de alta para crítica:** a falha ajuda a impedir a detecção de uma adulteração na origem, que é o critério desta lista.
@@ -187,6 +188,37 @@ Houve duas trocas, e não encontramos aviso de nenhuma:
 - **O que isso não significa:** pode ter sido só pausa ou configuração. A soma refeita por este projeto é igual à oficial.
 - **Prova:** [documentos oficiais](documentos-oficiais-2026.md#2-sistemas-adaptados-na-noite-do-2º-turno-sem-registro-público-do-que-mudou).
 
+## 14. O teste público desta eleição usou um só modelo de urna (alta)
+
+- **Fato:** o [edital de 2025](https://web.archive.org/web/20250815123619/https://www.tse.jus.br/eleicoes/arquivos/edital-2025/@@display-file/file/Edital-2025.pdf), que vale para a eleição de 2026, lista como objeto do teste só a "Urna modelo UE2022, com seus respectivos firmwares e mídias eletrônicas" (item 1.4, f).
+- **Fato:** o [TSE informou em agosto de 2026](https://www.tse.jus.br/comunicacao/noticias/2026/Agosto/veja-os-modelos-de-urna-que-serao-utilizados-nas-eleicoes-gerais-2026) ter 563.910 urnas em uso: 217.145 UE2022, 222.323 UE2020, 95.065 UE2015 e 29.377 UE2013. Só 39% são do modelo testado.
+- **Fato:** as UE2013 e UE2015 (124.442 urnas, 22%) também ficaram fora do teste de 2023. São elas que dependem da autoridade certificadora vencida (falha 3) e fizeram 199.942 boletins em 2026.
+- **Fato: a parte que muda de um modelo para outro não estava no teste.** Pelas listas oficiais de hash, o programa de votação é o mesmo arquivo nos quatro modelos. A camada que controla o equipamento é diferente. O módulo `msd.ko` e a biblioteca `libapihwilmsd.so` só existem nas UE2013 e UE2015.
+- **Fato: a norma permite testar o equipamento.** O art. 2º da Res. TSE 23.444/2015 inclui no objeto do teste "o hardware da urna e seus softwares embarcados". Não encontramos nela a obrigação de oferecer todos os modelos.
+- **Fato: testes antigos usaram outro software.** A UE2013 foi testada em 2016 e a UE2015, em 2017, 2019 e 2021. A versão da urna era 8.26 em 2022 e 10.23 em 2026.
+- **O que o TSE diz:** o modelo UE2022 é "tecnicamente quase idêntico à UE2020", e "os recursos são os mesmos em todas as versões do aparelho". Isso reduz o peso da ausência da UE2020, mas não trata das diferenças das UE2013 e UE2015.
+- **Consequência:** o teste público desta eleição não permitiu atacar o equipamento das UE2013 e UE2015.
+- **Não localizamos** explicação do TSE para a escolha de um só modelo.
+- **Correção possível:** exigir em norma que todo modelo usado na eleição esteja no teste.
+- **Prova:** [o que os testes públicos deixam de fora](testes-publicos-seguranca.md), com o edital de cada ano, e as [listas oficiais de hash](https://www.tse.jus.br/eleicoes/urna-eletronica/seguranca-da-urna/hash/resumos-digitais-hashes-das-eleicoes-2026-1o-e-2o-turnos).
+
+## 15. A mídia que ativou o 2º turno não tem hash público e deu erro em quase todas as urnas (alta)
+
+- **Fato:** para o 2º turno, a norma manda inserir uma nova mídia de resultado (MR) na urna usada no 1º (Res. TSE 23.751/2026, art. 108). A urna instala dela um pacote de dados, o `turno2.jez`. Mensagens de erro do log mostram isso, como "Descompactação dos dados de 2º turno da MR para a MI" (a memória interna).
+- **Fato: o log não registra essa instalação quando ela dá certo.** Antes de ativar o 2º turno, ele cita pelo nome a conferência de assinatura dos dados do 1º. Depois, em 314 logs completos, não cita nenhum arquivo do 2º turno. Em 75 logs de 2022 já era assim.
+- **Fato: o pacote não tem hash publicado.** As [32 listas oficiais de 2026](https://www.tse.jus.br/eleicoes/urna-eletronica/seguranca-da-urna/hash/resumos-digitais-hashes-das-eleicoes-2026-1o-e-2o-turnos) trazem programas e chaves. Elas não incluem arquivos de dados, nem os do 1º turno. Não localizamos descrição do conteúdo do `turno2.jez` nem de quem o assina. Em [vídeo oficial de 2025](https://www.youtube.com/watch?v=RKPlIo__9tY) (aos 11 minutos), o chefe da área que faz o software diz que são assinados "todos os arquivos de dados que entram na urna".
+- **Fato: erro sem explicação.** No dia do 2º turno, 497.702 das 499.178 seções com log registraram "Problema ao desmontar a MR". No dia do 1º, foi uma. O [manual de logs do TSE](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/log-do-ecossistema) define ERRO como "situações de exceção" e não traz essa mensagem.
+- **Fato: não ocorria em 2022.** Em 1.120 logs do 2º turno de 2022, sorteados nas 27 UFs e no exterior, a urna também leu essa mídia e nenhum traz o erro. Outra auditoria independente, o [Lab Transparência](https://site.urnas2026.here.now/), informa ter lido todos os logs disponíveis daquele turno: zero em 471.983 seções.
+- **Fato: em 212 seções o programa de votação falhou ao abrir.** O log mostra "Falha na execução do aplicativo" junto com a falha ao desmontar a mídia. No momento da falha, todas usavam UE2015 (206) ou UE2013 (6), que são 20% das urnas do 2º turno. Nas UE2020 e UE2022, nenhum caso. A mesma urna abriu ao ser religada, na mediana 6 minutos e meio depois, e as 212 votaram e encerraram.
+- **Fato: a conferência por amostragem não alcança essa mídia.** No Teste de Autenticidade, a MR é retirada antes da verificação e recolocada depois (Res. TSE 23.673/2021, arts. 78 e 79). A ata de preparação registra a quantidade de mídias por tipo (Res. TSE 23.751/2026, art. 105), e não exige hash nem número de série.
+- **Fato: a urna aceitou um pendrive comum como mídia de resultado.** No teste público de 2025, um investigador usou "um pendrive comum" no lugar da MR. Segundo o [compêndio do TSE](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/compendio-teste-publico-de-seguranca-dos-sistemas-eleitorais-de-2025-teste-publico-da-urna) (p. 486), "a urna não acusou erro em seu autoteste, gravou os dados da eleição e imprimiu o BU normalmente", e os dados foram enviados. O teste foi registrado como "sem achado", porque o objetivo era quebrar o sigilo do voto, o que não ocorreu. Foi na UE2022 e não tratou da ativação do 2º turno.
+- **O que o TSE diz:** a [checagem oficial sobre essas mídias](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-uso-de-midias-e-computadores-na-transmissao-dos-resultados-permita-manipular-votos) as descreve como transporte dos resultados. Ela não menciona que, no 2º turno, a mídia também leva dados para dentro da urna.
+- **O que existe contra isso:** a urna confere a assinatura do pacote. Em Vespasiano, Bambuí e Montes Claros (MG), 73 urnas recusaram a mídia, que foi trocada. A gravação e a preparação seguem as mesmas formalidades públicas do 1º turno (Res. TSE 23.751/2026, art. 107).
+- **Consequência:** quem só tem os dados públicos não consegue saber o que o pacote continha nem conferir se era o esperado.
+- **O que falta saber:** a causa do erro, e por que os 212 bloqueios ficaram só nos dois modelos mais antigos.
+- **Correção possível:** publicar o hash de cada `turno2.jez`, registrar no log a instalação e o hash, anotar em ata a série de cada mídia e explicar o erro.
+- **Prova:** [lista das 212 seções](../data/parquet/2026/t2/midia_resultado/bloqueios.csv), [contagem nacional das mensagens](pacote-nacional-imgbu-logs-2026.md) e o script `scripts/ele2026/midia_resultado_t2.py`, que refaz a lista e a amostra de 2022. A leitura dos 314 logs completos e das 73 recusas foi única, sem script publicado.
+
 ## Item retirado da lista
 
 A versão anterior citava como falha três seções assinadas por urna diferente da registrada. São 17 (14 no 1º turno e 3 no 2º), e a correspondência oficial explica todas como "BU gerado por RED em urna de seção": o Recuperador de Dados emitiu o boletim em outra urna. As assinaturas são válidas. **Não é consequência do certificado vencido:** em 12 das 17, a autoridade da urna que assinou estava válida. Continua faltando publicar o motivo de cada recuperação ([confronto](confronto-dados-abertos-2026.md)).
@@ -222,8 +254,10 @@ Não encontramos, na notícia, afirmação sobre esse tema que os arquivos prove
 
 O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-respondido) lista o que precisa ser preservado e publicado.
 
-## Correções de 21 e 22/12/2026
+## Correções de 21 a 26/12/2026
 
+- Entram as falhas 14 e 15 (26/12/2026). O trecho sobre os modelos de urna sai da falha 5 e vai para a 14.
+- Certificado vencido (26/12/2026): o projeto dizia não haver sinal de ligação entre a AC URNA e o software da urna. Estava errado: na UE2015, ela está acima das chaves que conferem a partida e o sistema ([detalhes](ac-urna-vencida-2026.md#o-certificado-vencido-e-o-software-da-urna)).
 - A lista passa de 10 para 13 falhas (22/12/2026), sem achado novo: as falhas 6 e 9 reuniam problemas diferentes, agora separados nas falhas 11, 12 e 13. As correções abaixo usam a numeração anterior.
 - O prazo passa a ser 07/01/2027. A versão anterior citava só 12/01/2027, data dos lacres.
 - Entram a posição do TSE relatada pela imprensa, os dois modelos de validação e a prova de que 90,7% dos certificados da AC URNA já existiam em 2022.

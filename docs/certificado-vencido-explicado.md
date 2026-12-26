@@ -54,14 +54,16 @@ Outra urna do mesmo município (zona 31, seção 159) tem certificado emitido em
 
 | Etapa | O certificado entra aqui? | Funciona com ele vencido? | O que os dados mostram |
 |---|---|---|---|
-| **Compilar o programa** (31/08 a 04/09) | Não encontramos sinal disso. O programa usa outra chave | **Sim.** Compilador não confere validade de certificado | Compilamos um programa com o certificado vencido dentro, com todos os avisos ligados: 0 avisos |
-| **Assinar e lacrar os sistemas** (04/09) | Não diretamente | Sim | 48 dias depois do vencimento. Era a hora de informar as entidades presentes. Não há registro público de que isso foi feito |
+| **Compilar o programa** (31/08 a 04/09) | Não. Ele entra na conferência da partida da urna, mais abaixo | **Sim.** Compilador não confere validade de certificado | Compilamos um programa com o certificado vencido dentro, com todos os avisos ligados: 0 avisos |
+| **Assinar e lacrar os sistemas** (04/09) | **Sim, na UE2015**, segundo documento do TSE de 2021: a autoridade emite os certificados das chaves que conferem a partida e o sistema da urna | Sim | 48 dias depois do vencimento. Era a hora de informar as entidades presentes. Não há registro público de que isso foi feito |
 | **Emitir o certificado de uma urna** | **Sim, é a função dele** | Depende do sistema. Um controle de validade deveria recusar | **54 certificados emitidos depois do vencimento.** É a falha mais clara |
 | **Carregar a urna** (15/09 a 25/10, 2º turno) | Não sabemos se é conferido | Sim, foi o que ocorreu | 99.957 urnas carregadas de 59 a 99 dias depois; no 1º turno, as 99.985 também foram carregadas depois do vencimento. Nenhum aviso em 18,7 milhões de linhas de log (leitura única, sem script publicado) |
-| **Ligar a urna e votar** | Não encontramos sinal de que seja exigido | Sim, foi o que ocorreu | Nenhuma mensagem de vencimento nos logs das 183 urnas examinadas |
+| **Ligar a urna e votar** | **Sim, na UE2015**: o módulo de segurança usa essas chaves para conferir o programa de partida, o carregador e o sistema. O documento não diz se ele olha a validade ([fonte](ac-urna-vencida-2026.md#o-certificado-vencido-e-o-software-da-urna)) | Sim, foi o que ocorreu | Nenhuma mensagem de vencimento nos logs das 183 urnas examinadas |
 | **Assinar o boletim** | **Sim** | Sim. A chave da urna continua igual | 199.942 boletins assinados, com assinatura que confere |
 | **Receber e somar no TSE** | Deveria conferir | Só se a data não for exigida, ou se bastar ela na emissão | Todos foram aceitos e somados. A regra usada não é pública |
 | **Conferir de fora** | **Sim** | Só ignorando a data | O programa que o TSE oferece ao público não olha a data |
+
+**Correção (26/12/2026).** A tabela dizia não haver sinal de que o certificado fosse usado na compilação ou para ligar a urna. O documento do TSE de 2021 mostra a ligação com a partida da UE2015.
 
 **A contagem poderia ter acontecido?** Tecnicamente, sim, e aconteceu. Contar votos não depende do certificado. O que depende dele é a garantia de que o boletim saiu de uma urna reconhecida. Somamos de novo todos os boletins e o total é igual ao oficial.
 
@@ -106,7 +108,8 @@ São possibilidades, não conclusões. Os dados públicos não escolhem entre as
 2. Que sistema emitiu 54 certificados com a autoridade vencida, e ele mostrou algum aviso?
 3. A recepção dos boletins confere a validade? Se confere, por que aceitou? Se não confere, para que serve o prazo?
 4. As entidades que assinaram os sistemas em 04/09/2026 foram informadas?
-5. Houve mudança de código ligada à validade de certificados entre a inspeção das entidades e a lacração?
+5. O módulo de segurança das UE2013 e UE2015 confere a validade da autoridade ao ligar a urna?
+6. Houve mudança de código ligada à validade de certificados entre a inspeção das entidades e a lacração?
 
 Os textos prontos para cobrar essas respostas estão em [pedidos de informação](pedidos-lai-tse-2026.md).
 
