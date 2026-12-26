@@ -1,7 +1,7 @@
 {
   "titulo": "Veredicto da auditoria independente: eleição presidencial de 2026 (1º e 2º turnos)",
   "fonte": "docs/veredicto-auditoria-2026.md",
-  "data_referencia": "22/12/2026",
+  "data_referencia": "26/12/2026",
   "escopo": "Auditoria feita sobre os arquivos públicos das urnas e da totalização (BU, RDV, log, assinaturas .vsc, aux.json, totais .json/.jws, dados abertos, logs de preparação GEDAI e listas oficiais de hashes), sem partir de nenhuma premissa sobre a confiabilidade do TSE nem sobre o resultado político.",
   "resultado_oficial_2t": {
     "data_eleicao": "25/10/2026",
