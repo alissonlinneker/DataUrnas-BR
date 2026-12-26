@@ -128,6 +128,18 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 
 **Como escolher as seções:** sorteie. Pedir só as que parecem estranhas não permite dizer nada sobre o estado. Peça também algumas comuns, para comparar.
 
+## Pedido 10: mídia do 2º turno e modelos de urna no teste público
+
+> Com base na Lei 12.527/2011, solicito, sobre as Eleições 2026:
+>
+> 1. A causa da mensagem "Problema ao desmontar a MR", de nível ERRO, registrada no log de quase todas as urnas em 25/10/2026, com os chamados, relatórios ou análises técnicas sobre ela, e a informação de quando o TSE a identificou.
+> 2. A causa da falha "Falha na execução do aplicativo", acompanhada de "Falha ao desmontar mídia de resultado", ocorrida em 25/10/2026 em urnas UE2013 e UE2015, e o motivo de não ter ocorrido nos outros modelos.
+> 3. A descrição do conteúdo do arquivo `turno2.jez`, gravado na mídia de resultado do 2º turno, o resumo digital (hash) de cada versão gerada e a identificação da chave que o assina.
+> 4. O documento que definiu a UE2022 como único modelo de urna do Teste Público de Segurança de 2025 e a justificativa para a ausência das UE2013, UE2015 e UE2020.
+> 5. A informação sobre se o módulo de segurança das UE2013 e UE2015 confere a validade da AC URNA ao verificar o programa de partida, o carregador e o sistema operacional.
+>
+> Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
+
 ## Representação ao Ministério Público Eleitoral: verificação e preservação das urnas
 
 **É o texto mais urgente desta página.** O Ministério Público é uma das entidades que podem pedir a verificação das urnas depois da eleição, e o prazo dele acaba em **07/01/2027**. Envie com antecedência, porque alguém precisa ler, decidir e montar um plano de trabalho.
@@ -142,7 +154,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 >
 > [Nome completo], [CPF], [e-mail], venho apresentar os fatos abaixo e pedir providências.
 >
-> **Origem das informações.** Os fatos 1 a 4 constam de relatório público do projeto DataUrnas-BR, auditoria independente feita sobre arquivos publicados pelo TSE. Eu os apresento com base nesse relatório, cujos dados e código são públicos e podem ser conferidos.
+> **Origem das informações.** Os fatos 1 a 4 e 7 constam de relatório público do projeto DataUrnas-BR, auditoria independente feita sobre arquivos publicados pelo TSE. Eu os apresento com base nesse relatório, cujos dados e código são públicos e podem ser conferidos.
 >
 > **Fatos**
 >
@@ -152,6 +164,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > 4. Relatórios do Teste de Integridade, publicados pelo TSE, registram quatro divergências sem explicação concluída: AP zona 4 seção 68, AP zona 6 seção 134 e RR zona 4 seção 25, no 1º turno, e PA zona 73 seção 807, no 2º turno.
 > 5. Segundo a imprensa, a Ouvidoria do TSE confirmou em 27/11/2026 que o certificado da AC URNA não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Não tive acesso à resposta original.
 > 6. O termo de referência do Pregão TSE 90005/2026, item 3.3.2.1, prevê a saída das urnas do modelo 2013 do contrato de manutenção em dezembro de 2026.
+> 7. Em 25/10/2026, 497.702 das 499.178 seções com log publicado registraram o erro "Problema ao desmontar a MR", na mídia que ativa o 2º turno. No dia do 1º turno, foi uma. Em 212 seções, todas com urnas UE2013 ou UE2015, o programa de votação falhou ao abrir, com a mensagem "Falha ao desmontar mídia de resultado"; ele abriu depois e a votação ocorreu. O relatório não localizou explicação do TSE. Esses dois modelos não estavam no teste público de segurança desta eleição, cujo edital lista só a UE2022.
 >
 > **Prazos**
 >
@@ -160,8 +173,8 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 >
 > **Pedidos**
 >
-> 1. Que o Ministério Público Eleitoral avalie requerer, **até 07/01/2027**, a verificação prevista nos arts. 51 e 52 da Resolução TSE 23.673/2021, com o plano de trabalho exigido, nos sistemas instalados nas urnas. Sugiro incluir as urnas dos 54 certificados do fato 2 e uma amostra sorteada dos quatro modelos, com exibição dos logs e reimpressão do boletim.
-> 2. Que avalie requerer a preservação das urnas, memórias e mídias usadas nas Eleições 2026, com prioridade para as dos modelos 2013 e 2015, dos registros do sistema que emitiu os certificados e do material do Teste de Integridade, até que os fatos sejam esclarecidos.
+> 1. Que o Ministério Público Eleitoral avalie requerer, **até 07/01/2027**, a verificação prevista nos arts. 51 e 52 da Resolução TSE 23.673/2021, com o plano de trabalho exigido, nos sistemas instalados nas urnas. Sugiro incluir as urnas dos 54 certificados do fato 2, as das 212 seções do fato 7 e uma amostra sorteada dos quatro modelos, com exibição dos logs e reimpressão do boletim.
+> 2. Que avalie requerer a preservação das urnas, memórias e mídias usadas, inclusive as mídias de resultado do 2º turno, nas Eleições 2026, com prioridade para as dos modelos 2013 e 2015, dos registros do sistema que emitiu os certificados e do material do Teste de Integridade, até que os fatos sejam esclarecidos.
 > 3. Que avalie requisitar ao TSE o ato que autorizou o uso do certificado vencido, a regra de validação adotada na recepção dos boletins, o registro de emissões da AC URNA posteriores a 18/07/2026 e os alertas, chamados e processos internos que mostrem quando o vencimento foi identificado, com a preservação desses registros.
 > 4. Que eu seja informado do número do procedimento e das providências adotadas.
 >
@@ -171,6 +184,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 >
 > Relatórios técnicos:
 >
+> - Falhas de controle, com as 212 seções do fato 7: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/falhas-de-controle-2026.md
 > - Certificado vencido: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/ac-urna-vencida-2026.md
 > - Lista das 53 seções do 2º turno com certificado tardio (a do 54º está no relatório acima): https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/certificados-2turno-2026.md
 > - Falhas de controle: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/falhas-de-controle-2026.md

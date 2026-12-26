@@ -54,7 +54,7 @@ Repetir estes erros ajuda a desacreditar a pergunta legítima:
 
 - **"O certificado vencido prova fraude."** Não prova.
 - **"Todas as urnas estavam vencidas."** São as UE2013 e UE2015, um quinto dos boletins.
-- **"O código foi compilado com certificado vencido."** Esse certificado identifica urnas e entra na assinatura dos boletins. Não encontramos sinal de que assine o programa, e compilador não confere validade de certificado ([teste](certificado-vencido-explicado.md#etapa-por-etapa-deveria-ter-parado)).
+- **"O código foi compilado com certificado vencido."** Compilador não confere validade de certificado ([teste](certificado-vencido-explicado.md#etapa-por-etapa-deveria-ter-parado)). O que existe é outra ligação: na UE2015, um documento do TSE de 2021 mostra a AC URNA acima das chaves que conferem a partida e o sistema da urna, sem dizer se a validade é conferida ([detalhes](ac-urna-vencida-2026.md#o-certificado-vencido-e-o-software-da-urna)). Até 26/12/2026 este texto dizia não haver sinal disso, e estava errado.
 - **"Os certificados foram criados depois do vencimento."** São 54 de 101.756. Além disso, 90,7% do total já aparecia em boletins de 2022.
 - **"Ninguém estava na lacração."** Confea, Polícia Federal, CNMP, OAB, Defensoria Pública da União e Ministério Público Eleitoral assinaram os sistemas. O que falta saber é se foram avisados do vencimento.
 - **"Mudaram o código para o vencido passar."** Não está provado. A função pública que valida o certificado é a mesma desde 2024.

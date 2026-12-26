@@ -1,0 +1,13 @@
+{
+ "secoes": 212,
+ "por_modelo": {
+  "UE2015": 206,
+  "UE2013": 6
+ },
+ "abriram_depois": 212,
+ "segundos_ate_abrir": {
+  "minimo": 332.0,
+  "mediana": 396.5,
+  "maximo": 3329.0
+ }
+}

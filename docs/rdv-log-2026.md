@@ -207,7 +207,7 @@ Habilitação manual no total: 9,28% dos eleitores no 1º turno e 8,50% no 2º; 
 | Nenhum ritmo fisicamente impossível; menor intervalo entre votos 18 s | nenhuma |
 | Sequências longas de habilitação manual, explicadas por leitor de digitais (UE2013 e UE2015) | baixa (operacional) |
 | PA 04723/0080/0254 (2T): 7 últimos eleitores habilitados à mão | baixa, a verificar com `wsqman.jez` |
-| "Problema ao desmontar a MR" em 2.993 das 2.997 urnas no 2º turno | baixa, pedir explicação ao TSE |
+| "Problema ao desmontar a MR" em 2.993 das 2.997 urnas no 2º turno | alta, sem explicação do TSE ([falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta); até 26/12/2026 constava como baixa) |
 | AM 02755 com votos "antes das 8h": erro da tabela de fusos do projeto | nenhuma (`timezones.py` já corrigido) |
 
 Nesta amostra, nada nos arquivos públicos da urna indica voto inserido, alterado ou removido: o RDV, que é o registro de cada voto, soma exatamente o BU; o log registra um eleitor habilitado para cada voto, no horário de votação; e as assinaturas fecham. O que esses arquivos não podem mostrar é se o eleitor habilitado era de fato quem dizia ser quando a habilitação foi manual ou sem biometria cadastrada; para isso seria preciso o caderno de votação e as imagens de digitais das habilitações manuais, que a urna grava mas o TSE não publica.
