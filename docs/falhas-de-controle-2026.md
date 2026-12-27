@@ -2,7 +2,7 @@
 
 > **Prazo para agir: 07/01/2027.** É o último dia para as entidades fiscalizadoras, entre elas o Ministério Público, pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01. **[O que fazer](#o-que-fazer)**
 
-Atualizado em 26/12/2026. Auditoria independente de arquivos públicos. O autor não é advogado e este texto não é orientação jurídica.
+Atualizado em 27/12/2026. Auditoria independente de arquivos públicos. O autor não é advogado e este texto não é orientação jurídica.
 
 **O que está provado:** há pontos da cadeia eletrônica em que uma manipulação não seria percebida por quem só tem os dados públicos, e há controles que falharam ou não foram explicados.
 
