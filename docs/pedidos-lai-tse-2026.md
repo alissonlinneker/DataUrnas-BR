@@ -133,7 +133,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > Com base na Lei 12.527/2011, solicito, sobre as Eleições 2026:
 >
 > 1. A causa da mensagem "Problema ao desmontar a MR", de nível ERRO, registrada no log de quase todas as urnas em 25/10/2026, com os chamados, relatórios ou análises técnicas sobre ela, e a informação de quando o TSE a identificou.
-> 2. A causa da falha "Falha na execução do aplicativo", acompanhada de "Falha ao desmontar mídia de resultado", ocorrida em 25/10/2026 em urnas UE2013 e UE2015, e o motivo de não ter ocorrido nos outros modelos.
+> 2. A causa da falha "Falha na execução do aplicativo", acompanhada de "Falha ao desmontar mídia de resultado", ocorrida em 25/10/2026 em urnas UE2013 e UE2015, o significado do código 19 que acompanha essa mensagem, e o motivo de não ter ocorrido nos outros modelos.
 > 3. A descrição do conteúdo do arquivo `turno2.jez`, gravado na mídia de resultado do 2º turno, o resumo digital (hash) de cada versão gerada e a identificação da chave que o assina.
 > 4. O documento que definiu a UE2022 como único modelo de urna do Teste Público de Segurança de 2025 e a justificativa para a ausência das UE2013, UE2015 e UE2020.
 > 5. A informação sobre se o módulo de segurança das UE2013 e UE2015 confere a validade da AC URNA ao verificar o programa de partida, o carregador e o sistema operacional.
