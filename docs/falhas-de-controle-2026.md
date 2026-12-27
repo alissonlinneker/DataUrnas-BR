@@ -289,4 +289,4 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 - Falha 3 (22/12/2026): entram a data de carga das urnas, posterior ao vencimento, o estudo técnico de 2024 e a checagem publicada pela Justiça Eleitoral em 18/12, que a versão anterior não conhecia.
 - Falhas 3, 5, 6 e 9 (22/12/2026): entram documentos oficiais sobre os cofres de chaves, o teste público, a identificação do mesário, o caderno em Pernambuco e as mudanças de sistema entre os turnos.
 - Falha 12 (22/12/2026, numeração nova): entra a ressalva de que, em duas seções de Caruaru, o número citado pelo cartório é o do 2º turno. O caso mais claro passa a ser o da seção 105/247.
-- Falha 3 (22/12/2026): a carga depois do vencimento vale também para todas as 99.985 urnas do 1º turno ([detalhes](ac-urna-vencida-2026.md)). O documento detalhado citava 98.025.
+- Falha 3 (22/12/2026): a carga depois do vencimento vale também para as urnas de todas as 99.985 seções do 1º turno ligadas a essa autoridade ([detalhes](ac-urna-vencida-2026.md)). O documento detalhado citava 98.025.
