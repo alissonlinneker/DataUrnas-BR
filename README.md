@@ -1008,14 +1008,14 @@ As mudanças de cada versão ficam no [CHANGELOG](CHANGELOG.md).
 
 Use o botão **Cite this repository** do GitHub (gerado a partir de [CITATION.cff](CITATION.cff)) ou:
 
-A versão 0.3.0, de 02/11/2026, é anterior ao alerta das falhas de controle. Para citar as falhas ou um número atual, use o link permanente do arquivo no GitHub (tecla `y`), que fixa o commit, e a data de acesso.
+A versão 0.4.0, de 27/12/2026, é a primeira com as 16 falhas de controle; a 0.3.0 é anterior ao alerta. Para citar um número atual, use o link permanente do arquivo no GitHub (tecla `y`), que fixa o commit, e a data de acesso.
 
 ```bibtex
 @software{linneker_dataurnas_br,
   author  = {Linneker, Alisson},
   title   = {DataUrnas-BR: auditoria independente dos arquivos públicos da urna eletrônica},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.4.0},
   url     = {https://github.com/alissonlinneker/DataUrnas-BR},
   license = {MIT}
 }

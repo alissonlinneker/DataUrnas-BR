@@ -13,8 +13,8 @@ abstract: >-
 authors:
   - family-names: Linneker
     given-names: Alisson
-version: 0.3.0
-date-released: "2026-11-02"
+version: 0.4.0
+date-released: "2026-12-27"
 license: MIT
 repository-code: "https://github.com/alissonlinneker/DataUrnas-BR"
 url: "https://huggingface.co/spaces/alissonlinneker/dataurnas-br"

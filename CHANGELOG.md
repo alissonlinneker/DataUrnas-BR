@@ -6,6 +6,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não publicado]
 
+## [0.4.0] - 2026-12-27
+
+Falhas de controle da eleição de 2026, com prova, limite e prazo: 16 falhas, 3 delas críticas na avaliação do projeto. Inclui a reconferência dos boletins, os documentos oficiais guardados e a revisão completa do repositório. Nenhum voto, boletim ou soma alterados foi encontrado.
+
 ### Adicionado
 
 - Revisão completa de 26/12/2026: todos os documentos, o painel, os dados e o código foram relidos contra os originais do TSE e contra os dados. Nenhuma soma e nenhum resultado mudou. As correções estão abaixo.
@@ -24,6 +28,28 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Falha 14: o teste público desta eleição usou só a UE2022. As UE2013 e UE2015, que dependem do certificado vencido, ficaram fora. O tema estava resumido na falha 5.
 - Falha 15: a mídia que ativou o 2º turno não tem hash público e deu erro sem explicação em 497.702 seções. Em 212 delas, todas com UE2013 ou UE2015, o programa de votação falhou ao abrir. Entram a lista das seções, a amostra de 2022 e o script `scripts/ele2026/midia_resultado_t2.py`.
 - Pedido 10 ao TSE e novo fato na representação ao Ministério Público, sobre a mídia do 2º turno e os modelos de urna no teste.
+- Capa do README e imagem de prévia do repositório com as falhas de controle (hoje 16), a gravidade de cada uma e o prazo de 07/01/2027. O texto e os números saem dos documentos e dos resultados versionados.
+- Amostra reproduzível das liberações manuais sem mesário identificado (`scripts/ele2026/liberacao_manual_amostra.py`).
+- Inventário datado dos 946 arquivos de dados abertos de 2026, com comparador (`scripts/ele2026/inventario_tse.py`).
+- Verificação das assinaturas dos 18.201 logs de preparação do GEDAI-UE (`scripts/ele2026/gedai_assinaturas.py`). O emissor `Coruscant_Assinatura` não tem certificado público.
+- Reconferência de dezembro (`docs/reconferencia-dezembro-2026.md`): recontagem dos 998.414 BUs com um segundo leitor (`scripts/ele2026/recontagem_independente/`), totais baixados de novo, pacotes do 1º turno comparados com a versão de 07/10 (`scripts/ele2026/comparar_pacotes_arquivados.py`) e logs das 184 seções assinadas com atraso. O veredicto passa a 33 verificações.
+- Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2019, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
+- Alerta de falhas de controle, hoje com 16 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
+- Cenários de inversão do resultado (`docs/cenarios-inversao-2026.md`, `scripts/ele2026/cenarios_inversao.py`): troca e criação de votos, simuladas nos dois sentidos, contra o teste de integridade, os dados por seção e 2022.
+- Alcance das falhas de controle em boletins e votos (`scripts/ele2026/alcance_falhas.py`): 998.414 dependem do software e das chaves, 600.909 saíram de modelos fora do teste público desta eleição e 199.942 dependem da autoridade vencida. A exclusão de chaves e compilação passa a crítica.
+- Leitura dos 54 relatórios do TCU sobre o Teste de Integridade (`docs/teste-integridade-tcu-2026.md`): divergências, 4 casos sem explicação concluída e liberações com a digital do operador. Corrige a afirmação de que uma rotina ativada depois das 17h não seria vista no teste.
+- Textos para pedidos de acesso à informação e representação ao Ministério Público Eleitoral (`docs/pedidos-lai-tse-2026.md`). A representação pede que se avalie requerer a verificação das urnas até 07/01/2027 e pode ser usada por quem não fez a auditoria.
+- Certificado vencido da AC URNA e urnas trituradas (`docs/ac-urna-vencida-2026.md`, `scripts/ele2026/ac_urna_vencida.py`), com checklist do que preservar e publicar.
+- Cadeia de confiança (`docs/cadeia-de-confianca-2026.md`) e mapa de verificações (`docs/mapa-verificacoes-2026.md`).
+- Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
+- Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
+- Documentos oficiais (`docs/documentos-oficiais-2026.md`): cofres de chaves sem suporte, sistemas adaptados em 25/10, módulo de divulgação fora da lista de hashes, caderno de votação em Pernambuco e correções do teste público de 2025.
+- Resposta à manifestação do TSE sobre o certificado vencido (`docs/resposta-tse-certificado-2026.md`) e pedidos de informação 7, 8 e 9.
+- Limites de detecção (`docs/limites-deteccao-2026.md`, `scripts/ele2026/poder_deteccao.py`): quais formatos de alteração os testes estatísticos enxergam e quais nenhum enxerga, com o 2º turno de 2022 contra o de 2026 na mesma seção.
+- Certificado vencido explicado para leigos (`docs/certificado-vencido-explicado.md`), com ilustração, etapa por etapa, possibilidades, o que está e o que não está provado, e dois certificados reais de urna para repetir o teste.
+- Releitura byte a byte concluída nos dois turnos: 1.996.828 BUs e assinaturas servidos pelo TSE entre 19 e 22/12 com o SHA-512 igual ao do acervo de 05/11, sem diferença, ausência ou arquivo novo.
+- Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
+- As pendências para o TSE passam de 12 para 13.
 
 ### Corrigido
 
@@ -98,31 +124,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Data da versão 0.3.0: 02/11/2026, a da etiqueta e da release, e não 30/10/2026.
 - Verificação 15 do veredicto: 7 BUs do 2º turno e 48 do 1º têm hora de emissão posterior à totalização da própria seção, ligada na maioria dos casos a relógio de urna adiantado.
 - Revisão dos documentos de 2026: hora da totalização final (23:26:38), contagem completa dos votos depois das 17h (34.747), pior caso do efeito do modelo de urna (477.208 votos), escopo da linha do tempo, indicadores forenses maiores que em 2022, relógio adiantado na zona 0053 de MT no 1º turno e erro de assinatura em que a votação seguiu (SP 71072/0389/0154).
-
-### Adicionado
-
-- Capa do README e imagem de prévia do repositório com as falhas de controle (hoje 16), a gravidade de cada uma e o prazo de 07/01/2027. O texto e os números saem dos documentos e dos resultados versionados.
-- Amostra reproduzível das liberações manuais sem mesário identificado (`scripts/ele2026/liberacao_manual_amostra.py`).
-- Inventário datado dos 946 arquivos de dados abertos de 2026, com comparador (`scripts/ele2026/inventario_tse.py`).
-- Verificação das assinaturas dos 18.201 logs de preparação do GEDAI-UE (`scripts/ele2026/gedai_assinaturas.py`). O emissor `Coruscant_Assinatura` não tem certificado público.
-- Reconferência de dezembro (`docs/reconferencia-dezembro-2026.md`): recontagem dos 998.414 BUs com um segundo leitor (`scripts/ele2026/recontagem_independente/`), totais baixados de novo, pacotes do 1º turno comparados com a versão de 07/10 (`scripts/ele2026/comparar_pacotes_arquivados.py`) e logs das 184 seções assinadas com atraso. O veredicto passa a 33 verificações.
-- Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2019, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
-- Alerta de falhas de controle, hoje com 16 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
-- Cenários de inversão do resultado (`docs/cenarios-inversao-2026.md`, `scripts/ele2026/cenarios_inversao.py`): troca e criação de votos, simuladas nos dois sentidos, contra o teste de integridade, os dados por seção e 2022.
-- Alcance das falhas de controle em boletins e votos (`scripts/ele2026/alcance_falhas.py`): 998.414 dependem do software e das chaves, 600.909 saíram de modelos fora do teste público desta eleição e 199.942 dependem da autoridade vencida. A exclusão de chaves e compilação passa a crítica.
-- Leitura dos 54 relatórios do TCU sobre o Teste de Integridade (`docs/teste-integridade-tcu-2026.md`): divergências, 4 casos sem explicação concluída e liberações com a digital do operador. Corrige a afirmação de que uma rotina ativada depois das 17h não seria vista no teste.
-- Textos para pedidos de acesso à informação e representação ao Ministério Público Eleitoral (`docs/pedidos-lai-tse-2026.md`). A representação pede que se avalie requerer a verificação das urnas até 07/01/2027 e pode ser usada por quem não fez a auditoria.
-- Certificado vencido da AC URNA e urnas trituradas (`docs/ac-urna-vencida-2026.md`, `scripts/ele2026/ac_urna_vencida.py`), com checklist do que preservar e publicar.
-- Cadeia de confiança (`docs/cadeia-de-confianca-2026.md`) e mapa de verificações (`docs/mapa-verificacoes-2026.md`).
-- Verificações 20 a 27 do veredicto: pacote oficial do 2º turno x arquivos da noite (`scripts/ele2026/confronto_pacote_t2.py`), pacote nacional com imagem do BU e logs (`docs/pacote-nacional-imgbu-logs-2026.md`), chegada dos BUs (`docs/chegada-bus-2026.md`), virada e probabilidades (`docs/virada-2026-probabilidades.md`), zerésima (`docs/zeresima-2026.md`), coerência entre cargos (`docs/coerencia-cargos-2026.md`), seções tardias do PR (`docs/pr-secoes-tardias-1t-2026.md`) e encerramento x voto (`docs/encerramento-minuto-t2-2026.md`).
-- Republicação do pacote do MA (`docs/ma-republicacao-2026.md`) e acervo dos BUs assinados dos dois turnos (`docs/acervo-bu-2026.md`).
-- Documentos oficiais (`docs/documentos-oficiais-2026.md`): cofres de chaves sem suporte, sistemas adaptados em 25/10, módulo de divulgação fora da lista de hashes, caderno de votação em Pernambuco e correções do teste público de 2025.
-- Resposta à manifestação do TSE sobre o certificado vencido (`docs/resposta-tse-certificado-2026.md`) e pedidos de informação 7, 8 e 9.
-- Limites de detecção (`docs/limites-deteccao-2026.md`, `scripts/ele2026/poder_deteccao.py`): quais formatos de alteração os testes estatísticos enxergam e quais nenhum enxerga, com o 2º turno de 2022 contra o de 2026 na mesma seção.
-- Certificado vencido explicado para leigos (`docs/certificado-vencido-explicado.md`), com ilustração, etapa por etapa, possibilidades, o que está e o que não está provado, e dois certificados reais de urna para repetir o teste.
-- Releitura byte a byte concluída nos dois turnos: 1.996.828 BUs e assinaturas servidos pelo TSE entre 19 e 22/12 com o SHA-512 igual ao do acervo de 05/11, sem diferença, ausência ou arquivo novo.
-- Releitura dos BUs por SHA-512 com retomada e um registro por UF: `conferir_acervo_bu.py conferir --tse --estado` (`docs/reconferencia-dezembro-2026.md`, seção 6).
-- As pendências para o TSE passam de 12 para 13.
 
 ### Alterado
 
@@ -271,7 +272,8 @@ Auditoria completa do 2º turno da eleição presidencial de 2026 (25/10/2026, e
 - Banco DuckDB, exportação Parquet com ZSTD e painel Streamlit com filtros e exportação.
 - Deploy no Hugging Face Spaces via GitHub Actions.
 
-[Não publicado]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.3.0...HEAD
+[Não publicado]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/alissonlinneker/DataUrnas-BR/compare/v0.2.0...v0.2.1
