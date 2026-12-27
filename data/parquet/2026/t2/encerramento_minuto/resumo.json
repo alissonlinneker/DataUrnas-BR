@@ -599,38 +599,38 @@
   "brasil": [
    {
     "grupo": 1,
-    "inicio": "16:00:35",
-    "fim": "17:02:10",
+    "inicio": "17:00:06",
+    "fim": "17:02:11",
     "secoes": 45876,
-    "pct13_t2": 48.03,
-    "pct_nordeste": 23.0,
-    "aptos_medio": 322.1
+    "pct13_t2": 47.85,
+    "pct_nordeste": 23.4,
+    "aptos_medio": 321.9
    },
    {
     "grupo": 2,
-    "inicio": "17:02:10",
+    "inicio": "17:02:11",
     "fim": "17:02:36",
     "secoes": 45876,
-    "pct13_t2": 49.19,
-    "pct_nordeste": 25.9,
+    "pct13_t2": 49.18,
+    "pct_nordeste": 25.6,
     "aptos_medio": 321.6
    },
    {
     "grupo": 3,
     "inicio": "17:02:36",
-    "fim": "17:02:58",
+    "fim": "17:02:59",
     "secoes": 45876,
-    "pct13_t2": 49.97,
-    "pct_nordeste": 27.0,
-    "aptos_medio": 323.0
+    "pct13_t2": 50.02,
+    "pct_nordeste": 27.3,
+    "aptos_medio": 323.1
    },
    {
     "grupo": 4,
-    "inicio": "17:02:58",
+    "inicio": "17:02:59",
     "fim": "17:03:22",
     "secoes": 45877,
-    "pct13_t2": 50.7,
-    "pct_nordeste": 28.8,
+    "pct13_t2": 50.71,
+    "pct_nordeste": 28.7,
     "aptos_medio": 324.2
    },
    {
@@ -638,8 +638,8 @@
     "inicio": "17:03:22",
     "fim": "17:03:48",
     "secoes": 45876,
-    "pct13_t2": 50.93,
-    "pct_nordeste": 28.9,
+    "pct13_t2": 50.95,
+    "pct_nordeste": 29.0,
     "aptos_medio": 327.1
    },
    {
@@ -648,25 +648,25 @@
     "fim": "17:04:19",
     "secoes": 45876,
     "pct13_t2": 51.12,
-    "pct_nordeste": 29.2,
-    "aptos_medio": 329.9
+    "pct_nordeste": 29.1,
+    "aptos_medio": 329.8
    },
    {
     "grupo": 7,
     "inicio": "17:04:19",
     "fim": "17:04:59",
     "secoes": 45877,
-    "pct13_t2": 51.33,
-    "pct_nordeste": 29.2,
-    "aptos_medio": 333.0
+    "pct13_t2": 51.41,
+    "pct_nordeste": 29.3,
+    "aptos_medio": 333.1
    },
    {
     "grupo": 8,
     "inicio": "17:04:59",
     "fim": "17:05:56",
     "secoes": 45876,
-    "pct13_t2": 51.82,
-    "pct_nordeste": 29.7,
+    "pct13_t2": 51.8,
+    "pct_nordeste": 29.5,
     "aptos_medio": 336.8
    },
    {
@@ -676,14 +676,14 @@
     "secoes": 45876,
     "pct13_t2": 52.17,
     "pct_nordeste": 29.4,
-    "aptos_medio": 342.2
+    "aptos_medio": 342.3
    },
    {
     "grupo": 10,
     "inicio": "17:07:36",
     "fim": "20:50:20",
     "secoes": 45877,
-    "pct13_t2": 53.37,
+    "pct13_t2": 53.41,
     "pct_nordeste": 31.0,
     "aptos_medio": 348.1
    }
@@ -705,7 +705,7 @@
     "secoes": 9850,
     "pct13_t2": 41.86,
     "pct_nordeste": 0.0,
-    "aptos_medio": 335.5
+    "aptos_medio": 335.6
    },
    {
     "grupo": 3,

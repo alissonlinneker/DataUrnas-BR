@@ -408,6 +408,9 @@ def consolidar(pasta: Path, amostra: Optional[pd.DataFrame] = None) -> pd.DataFr
     for p in sorted(partes_dir(pasta).glob("t*_*.parquet")):
         frames.append(pd.read_parquet(p))
     if not frames:
+        # The parts are outside git: in a clean clone an empty summary would replace the published one
+        if (pasta / "certificados_amostra.json").exists():
+            raise AmostraIncompleta("nenhuma parte lida; certificados_amostra.json foi mantido")
         return pd.DataFrame(columns=COLS)
     df = pd.concat(frames, ignore_index=True).reindex(columns=COLS)
     if amostra is not None:

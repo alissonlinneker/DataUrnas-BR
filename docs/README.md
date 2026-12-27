@@ -1,5 +1,7 @@
 # Documentação
 
+**Comece por aqui:** [falhas de controle](falhas-de-controle-2026.md) (o que está errado e o prazo de 07/01/2027), [veredicto](veredicto-auditoria-2026.md) (o que foi conferido), [certificado vencido, explicado](certificado-vencido-explicado.md) (sem linguagem técnica), [pedidos e representação](pedidos-lai-tse-2026.md) (textos prontos) e [fontes oficiais](fontes-oficiais/README.md) (as provas).
+
 | Documento | Conteúdo |
 |---|---|
 | [Metodologia](metodologia.md) | Arquivos da urna, verificações, códigos de ocorrência com severidade e limiares, análises agregadas, índice de confiança e reconciliação de 2026 |
@@ -14,6 +16,7 @@
 | [Veredicto da auditoria 2026](veredicto-auditoria-2026.md) | Veredicto dos dois turnos de 2026: 33 verificações, o que não pode ser verificado e 13 pendências para o TSE |
 | [RDV x BU x log (2026)](rdv-log-2026.md) | RDV, BU e log eleitor a eleitor nos dois turnos e recontagem nacional do RDV do 2º turno |
 | [Certificados do 2º turno](certificados-2turno-2026.md) | Assinaturas de todos os arquivos e cadeia de certificados nas 499.207 seções do 2º turno |
+| [Summary in English](summary-en.md) | Resumo da auditoria em inglês: o que confere, as 16 falhas, alegações conferidas e como repetir |
 | [Alerta: falhas de controle](falhas-de-controle-2026.md) | Dezesseis falhas com evidência, gravidade e limite, o prazo para agir e o que o TSE diz sobre criptografia pós-quântica |
 | [Regras da AC URNA](regras-ac-urna-2026.md) | O que a norma do TSE mandava fazer com o certificado e o que ocorreu, item por item, com a exceção, as datas e os certificados bloqueados |
 | [Fontes oficiais](fontes-oficiais/README.md) | Cópias dos documentos do TSE usados como prova, com endereço, data e SHA-256 |

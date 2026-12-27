@@ -74,6 +74,7 @@ Observação de método: as páginas de `tse.jus.br`, `tre-sp.jus.br` e `tre-rs.
   - Não foi encontrado comunicado oficial do TSE com o horário exato da pausa. A divergência 17h06 / 17h20 / 17h21 pode refletir momentos diferentes (corte no painel e anúncio), mas nenhuma fonte explica isso.
 - **Outras notícias do TSE do dia** (títulos indexados; páginas não lidas diretamente): 2º, 3º, 4º e 5º Boletins (o 5º com dados de 20h, publicado 20h24); "Presidente do TSE destaca baixo índice de ocorrências no 2º turno"; teste de integridade do 2º turno às 20h11 (389 votos, sem divergência, segundo o resumo do buscador; a leitura dos relatórios por este projeto achou 38 urnas com divergência no 2º turno, quase todas por erro de digitação: [detalhes](teste-integridade-tcu-2026.md)); "Saiba como acompanhar a totalização dos votos após as 17h".
 - Não foi encontrada resolução do TSE específica sobre a prorrogação. O único ato normativo/administrativo localizado é o Ofício-Circular 354/2026.
+- **Sistemas adaptados (acréscimo de 26/12/2026).** O TSE declarou que a prorrogação "exigiu adaptações nos sistemas e nas rotinas de apuração". Não localizamos ata nem aviso do que mudou. Pode ter sido só pausa ou configuração: a frase não prova troca de programa. A soma dos boletins refeita por este projeto é igual à oficial. É a [falha 13](falhas-de-controle-2026.md#13-sistemas-adaptados-na-noite-do-2º-turno-sem-registro-público-média), com fonte e norma em [documentos oficiais](documentos-oficiais-2026.md#2-sistemas-adaptados-na-noite-do-2º-turno-sem-registro-público-do-que-mudou).
 
 ## 4. Aplicação por TRE
 
@@ -107,6 +108,8 @@ Os números da tabela são declarações dos tribunais, feitas no calor do dia. 
 | SP | cerca de 80% encerradas às 17h18 | 101.425 de 103.656 até 17:18 (97,8%) |
 | PR | cerca de 87% dos locais encerrados às 18h18 | 27.141 de 27.142 seções até 18:18 |
 | BA | número não informado | 1.047 seções encerraram depois de 17:30, e 727 depois de 19:00 |
+| RJ | número não informado | 3.316 seções encerraram depois de 17:30, e 2.029 depois de 19:00 |
+| PE | número não informado | 715 seções encerraram depois de 17:30, e 411 depois de 19:00 |
 | Brasil | número não divulgado | 7.581 seções depois de 17:30, e 4.359 depois de 19:00 |
 
 As declarações podem se referir a outra coisa, como locais de votação ou boletins já recebidos. A diferença não indica erro nos boletins. O horário é o do relógio da urna. Fonte: `data/parquet/2026/t2/encerramento/nacional/secoes_encerramento.parquet`; detalhes em [encerramento tardio](encerramento-tardio-2turno-2026.md).

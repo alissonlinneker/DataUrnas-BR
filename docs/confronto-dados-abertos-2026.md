@@ -112,7 +112,7 @@ cada seção) e `ccont` (urnas de contingência esperadas de cada zona).
 
 ### 3.2 Referência (BU)
 
-ClickHouse do servidor (`docs/banco-clickhouse.md`):
+ClickHouse do servidor, hoje [desativado](banco-clickhouse.md). O passo `bu` só roda com o banco montado de novo:
 
 - 2º turno: `v_bu_ultima` (última versão do BU de cada seção) com os votos de
   `bu_votos` e o modelo do `.vsc` em `versoes_arquivo`; 499.207 seções.

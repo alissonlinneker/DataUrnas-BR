@@ -17,7 +17,7 @@ Registro da coleta: gerado em: 2026-10-14T13:41:17.
 - **2.658 arquivos listados e indisponíveis** (HTTP 404), todos fora da conferência de BU, RDV e log: ver [Arquivos listados e indisponíveis](#arquivos-listados-e-indisponíveis-no-servidor-do-tse).
 - **Auditoria do BU e do log:** nenhuma ocorrência do grupo 1; ver [Auditoria do BU e do log](#auditoria-do-bu-e-do-log-de-2026).
 
-**O que mudou desde a geração do relatório (até 19/12/2026):**
+**O que mudou desde a geração do relatório (até 26/12/2026):**
 
 - O RDV que faltava está no [pacote do MA republicado em 03/11](ma-republicacao-2026.md) e confere com a assinatura da urna. As imagens do BU estão no [pacote nacional](pacote-nacional-imgbu-logs-2026.md) e são iguais aos BUs. Os dois casos abaixo descrevem o site de resultados em outubro.
 - As 14 seções assinadas por outra urna constam na correspondência oficial como "BU gerado por RED em urna de seção", isto é, pelo Recuperador de Dados ([confronto](confronto-dados-abertos-2026.md#47-correspondência-efetivada-do-2º-turno-confronto-de-19122026)).
@@ -272,9 +272,9 @@ Cada modelo de urna tem uma única AC emissora e um único algoritmo.
 
 **Até onde vai a cadeia.** A conferência chega à AC intermediária (AC URNA, AC UE2020 e AC UE2022). O trecho até a raiz foi conferido à parte em 26/12/2026, com os certificados obtidos na página oficial do TSE ([resultado](regras-ac-urna-2026.md#o-que-confere)).
 
-**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja assinatura confere com a chave dessa AC (por exemplo, seção `sp-66818-0400-0141`: emitido em 2026-08-03; AC URNA válida de 2011-07-22 a 2026-07-18). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Nos dois turnos, 54 certificados de urna têm data de emissão posterior ao vencimento e foram usados em 98 boletins. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)); sozinha, não indica adulteração.
+**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja assinatura confere com a chave dessa AC (por exemplo, seção `sp-66818-0400-0141`: emitido em 2026-08-03; AC URNA válida de 2011-07-22 a 2026-07-18). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Em 18/12/2026 o TSE publicou que o uso "foi uma decisão técnica deliberada do Tribunal", "divulgada antes do pleito". Não localizamos essa divulgação. A norma da AC URNA manda gerar novas chaves três meses antes do vencimento e traz uma exceção que permite usar o certificado vencido ([regra por regra](regras-ac-urna-2026.md)). Nos dois turnos, 54 certificados de urna têm data de emissão posterior ao vencimento e foram usados em 98 boletins. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)); sozinha, não indica adulteração.
 
-**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software que o TSE identifica como CEPESC. O formato dela segue o da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), que é pública, mas o TSE não confirma o algoritmo nem divulga a chave pública. Por isso ela não pode ser verificada por quem está de fora ([detalhes](hash-software-urna-2026.md#chave-da-parte-de-software)). A conferência acima usa a assinatura de hardware de cada urna.
+**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software que o TSE identifica como CEPESC. O formato dela segue o da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), que é pública, e o [manual de logs](fontes-oficiais/manuais/manual-log-do-ecossistema-2026.pdf) (p. 10) informa Ed448 com Dilithium. O TSE não divulga a chave pública. Por isso ela não pode ser verificada por quem está de fora ([detalhes](hash-software-urna-2026.md#chave-da-parte-de-software)). A conferência acima usa a assinatura de hardware de cada urna.
 
 ## Catálogo de hashes por arquivo
 
@@ -354,6 +354,6 @@ O resultado do passo 3 deve ser idêntico ao do passo 4 e ao valor do catálogo 
 python scripts/docs/gerar_relatorio_integridade.py --md /tmp/relatorio.md --svg /tmp/relatorio.svg
 ```
 
-Sem `--md`, o script substitui este arquivo e apaga as notas escritas depois de 15/10.
+Sem `--md`, o script substitui este arquivo e apaga as notas escritas depois de 15/10. Antes de rodar, baixe o [catálogo de hashes](#catálogo-de-hashes-por-arquivo) para `data/parquet/2026/integridade`: ele não está no git, e sem ele o script informa 0 arquivos indisponíveis em vez de 2.658. Antes de rodar, baixe o [catálogo de hashes](#catálogo-de-hashes-por-arquivo) para `data/parquet/2026/integridade`. Ele não está no git, e sem ele o script informa 0 arquivos indisponíveis em vez de 2.658.
 
 Os dados de entrada ficam em `data/parquet/2026/integridade` (`arquivos_<uf>.parquet`, `secoes.parquet`, `resumo.json`, `divergencias.jsonl`, `ocorrencias_publicacao.jsonl` e `certificados_resumo.json`) e em `data/parquet/2026/auditoria`; o número de seções instaladas vem de `data/parquet/2026/resultado_uf.parquet`. Veja também a [metodologia](metodologia.md#integridade-em-2026) e as [perguntas frequentes](faq.md).

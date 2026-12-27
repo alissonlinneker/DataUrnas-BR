@@ -17,7 +17,7 @@ O TSE guarda em 12 equipamentos (HSM) as chaves privadas da autoridade que certi
 
 - **24/10/2026:** depois da conferência de véspera, o presidente do TSE disse que ela "atesta que nenhuma linha de programa foi alterada, omitida ou acrescentada" ([TSE](https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/tse-verifica-os-sistemas-eleitorais-na-vespera-do-2o-turno-das-eleicoes-2026)).
 - **25/10/2026:** a prorrogação da votação "exigiu adaptações nos sistemas e nas rotinas de apuração" ([TSE](https://www.tse.jus.br/comunicacao/noticias/2026/Outubro/presidente-do-tse-anuncia-reeleicao-de-lula-e-faz-balanco-do-2o-turno-das-eleicoes-2026)).
-- **A norma:** mudança de programa no dia da eleição deve ser aferida pelas entidades fiscalizadoras presentes (Res. TSE 23.673/2021, art. 29, § 4º).
+- **A norma:** mudança de programa depois da lacração deve ser autorizada por quem preside o TSE, divulgada no site e comunicada às entidades fiscalizadoras (Res. TSE 23.673/2021, art. 28). No dia da eleição, os procedimentos são aferidos pelas entidades presentes (art. 29, § 4º).
 
 **O que prova:** o tribunal declara que mexeu em sistemas ou rotinas depois da conferência. **O que não prova:** troca de programa ou descumprimento da norma. Pode ter sido só pausa ou configuração. Não localizamos ata nem aviso, e o Diário da Justiça Eletrônico não abriu. A soma refeita por este projeto é igual à oficial.
 
@@ -26,7 +26,7 @@ O TSE guarda em 12 equipamentos (HSM) as chaves privadas da autoridade que certi
 - **04/10/2026:** "uma contenção no processamento de dados paralisou um dos módulos dos sistemas utilizados para divulgar os resultados na internet". O TSE informou que uma "nova rotina técnica está em desenvolvimento para evitar interrupções" ([checagem de 06/10](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-a-interrupcao-na-divulgacao-dos-resultados-tenha-fraudado-o-resultado-do-1o-turno-para-presidente)).
 - As 32 listas oficiais de hashes que guardamos são de 01 e 02/09/2026, e nenhuma cita um módulo de divulgação.
 
-**O que prova:** um programa usado na noite da eleição falhou, seria mudado e está fora da lista pública. **O que não prova:** que a nova rotina foi instalada, nem efeito no voto. A divulgação só exibe a soma, que refizemos a partir dos boletins.
+**O que prova:** um programa usado na noite da eleição falhou, seria mudado e está fora da lista pública. **O que não prova:** que a nova rotina foi instalada, nem efeito no voto. Se foi, e se o programa era um dos lacrados, a mudança teria de ser divulgada no site (Res. TSE 23.673/2021, art. 28). Não localizamos aviso. A divulgação só exibe a soma, que refizemos a partir dos boletins.
 
 ## 4. A urna não identifica o mesário, segundo o próprio TSE
 

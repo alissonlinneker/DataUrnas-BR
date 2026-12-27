@@ -4,7 +4,7 @@ Lista única de tudo o que uma auditoria independente da eleição presidencial 
 
 Estados: **feito** (com documento e números), **falta** (possível com dados públicos, ainda não feito), **depende do TSE** (o dado não é público), **impossível hoje** (nenhum dado existente permite).
 
-Atualizado em 22/12/2026.
+Atualizado em 26/12/2026.
 
 > **Prazo: 07/01/2027.** É o último dia para as entidades fiscalizadoras pedirem verificação das urnas (Res. TSE 23.673/2021, art. 51). Os lacres são obrigatórios até 12/01/2027 e podem ser removidos a partir de 13/01.
 
@@ -13,7 +13,8 @@ Atualizado em 22/12/2026.
 | Verificação | Estado | Resultado ou próximo passo | Documento |
 |---|---|---|---|
 | Assinatura de hardware de todos os arquivos de todas as seções, 2º turno | feito | 5.487.289 assinaturas, 0 inválidas | [certificados do 2º turno](certificados-2turno-2026.md) |
-| Cadeia de certificados até a AC intermediária | feito | 1º turno: amostra de 5% sem falha; 2º turno: todas as 499.207 seções, sem falha; raízes não publicadas | [README](../README.md), [certificados do 2º turno](certificados-2turno-2026.md) |
+| Cadeia de certificados até a raiz | feito em 26/12 | até a AC intermediária: amostra de 5% no 1º turno e todas as 499.207 seções no 2º, sem falha; da intermediária à raiz: seis autoridades, sem falha | [certificados do 2º turno](certificados-2turno-2026.md), [regras da AC URNA](regras-ac-urna-2026.md#o-que-confere) |
+| Certificados bloqueados x placas-mãe reparadas | feito em 26/12; motivo depende do TSE | três bloqueios, diante de 1.412 reparos em UE2013 e UE2015 de 2022 a outubro de 2024; nenhum bloqueado foi usado em 2026 | [regras da AC URNA](regras-ac-urna-2026.md#placas-mãe-reparadas-e-certificados-bloqueados) |
 | Validade da AC URNA, emissora dos certificados das UE2013 e UE2015 | feito em 18/12 | vencida desde 18/07/2026 e usada em 199.942 boletins dos dois turnos; 54 certificados de urna com data posterior ao vencimento, em 98 boletins. Falham os 199.942 pela RFC 5280 e só os 98 pelo modelo de cadeia; a [norma do TSE](regras-ac-urna-2026.md) segue, na prática, o segundo, com exceção para o certificado vencido. 90,7% dos certificados já existiam em 2022 | [certificado vencido](ac-urna-vencida-2026.md) |
 | Lista de revogação (LCR) das AC de urna e de totalização | feito em 26/12 | as listas das seis AC da urna foram obtidas e têm assinatura válida: três bloqueios na AC URNA, nenhum usado em 2026. A da raiz venceu em 03/11/2024. A da AC DIVULGACAO, de 06/11/2026, está no Internet Archive: assinatura válida e nenhum revogado | [regras da AC URNA](regras-ac-urna-2026.md), [reconferência](reconferencia-dezembro-2026.md) |
 | Formato da assinatura de software (CEPESC) | feito em 19/12 | 636 de 636 assinaturas testadas seguem o formato da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), contra 0 de 200.000 sequências aleatórias. Só o formato é reconhecido: sem a chave pública, nenhuma pode ser verificada | [hash do software](hash-software-urna-2026.md) |
@@ -52,7 +53,7 @@ Atualizado em 22/12/2026.
 | Relatórios das entidades que inspecionaram o código | depende do TSE e das entidades | nenhum publicado; 8 entidades inspecionaram | [verificações externas](verificacoes-externas-2turno-2026.md), seção 4 |
 | Relatórios do Teste de Autenticidade (hashes emitidos por urnas sorteadas) | depende do TSE | não publicados por seção; pedir pela Lei de Acesso à Informação | [cadeia de confiança](cadeia-de-confianca-2026.md), [textos prontos](pedidos-lai-tse-2026.md) |
 | **Relatórios do Teste de Integridade dos dois turnos** | feito em 19/12 | O TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos). Este projeto leu os 54: ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída. É a principal proteção contra adulteração igual em todas as urnas | [relatórios do TCU](teste-integridade-tcu-2026.md) |
-| Conferência independente das urnas do Teste de Integridade | depende do TSE | a norma veda fornecer o boletim, o RDV e os logs dessas urnas (art. 66-J da Res. TSE 23.673/2021); faltam também as atas e os vídeos dos 4 casos sem conclusão. O relatório consolidado do TSE pode sair até 23/01/2027 (art. 66, § 3º) | [relatórios do TCU](teste-integridade-tcu-2026.md) |
+| Conferência independente das urnas do Teste de Integridade | depende do TSE | a norma veda fornecer a imagem do boletim, o RDV e os logs dessas urnas (art. 66-J da Res. TSE 23.673/2021); faltam também as atas e os vídeos dos 4 casos sem conclusão. O relatório consolidado do TSE pode sair até 23/01/2027 (art. 66, § 3º) | [relatórios do TCU](teste-integridade-tcu-2026.md) |
 
 ## 3. Totalização e divulgação
 
@@ -67,12 +68,12 @@ Atualizado em 22/12/2026.
 | Ordem de chegada das seções e cruzamentos da curva acumulada | feito | os "vales" de 2022 são efeito do desempate na ordenação (um por segundo); a virada tardia vem da ordem das seções | [ordem de envio](ordem-de-envio-viradas-2022-2026.md) |
 | Últimas seções recebidas no 1º turno (PR, 07/10) | feito em 04/11 | já somadas no resultado oficial de 05/10; o horário de 07/10 é reenvio do mesmo pacote; o motivo do reenvio vai ao TSE | [seções tardias do PR](pr-secoes-tardias-1t-2026.md) |
 | Horário de encerramento da urna x voto (alegação de rotina a partir de 17:01) | feito em 05/11 | degrau explicado pelo local: some dentro do mesmo local de votação, já existia no 1º turno e em 2022. Parte das urnas do Teste de Integridade também fechou depois das 17h (até 17:56 no PA, 1º turno) | [encerramento x voto](encerramento-minuto-t2-2026.md), [relatórios do TCU](teste-integridade-tcu-2026.md#o-horário-de-encerramento) |
-| Voto por seção x horário de chegada (injeção tardia) | feito | curva reproduzida pela geografia de chegada; desvios de centésimos de ponto, abaixo de 1,5% da margem | [chegada dos BUs](chegada-bus-2026.md) |
-| Histórico oficial da totalização, evento por evento ([1º turno](https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/historicototalizacao/Historico_Totalizacao_Presidente_BR_1T_2026.zip) e [2º turno](https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/historicototalizacao/Historico_Totalizacao_Presidente_BR_2T_2026.zip)) x BUs | não publicado | o TSE publicou o arquivo em 03/11. Ele é gerado pelo próprio tribunal, portanto uma conferência mostra coerência, não independência | |
-| Relatórios oficiais do 1º turno reemitidos depois da eleição | feito em 21/12 | há relatórios de presidente com emissão até 14/12 (AP) e de cargos estaduais até 18/12. Nos 56 relatórios de presidente por UF, comparecimento e brancos são iguais à soma dos BUs, e os totais do 13 e do 22 aparecem em todos. A causa conhecida de parte das reemissões é decisão judicial sobre deputados; a do AP não foi encontrada | |
+| Voto por seção x horário de chegada (injeção tardia) | feito | curva reproduzida pela geografia de chegada; desvios de centésimos de ponto, que somam de 0,8% a 2,1% da margem, conforme o controle | [chegada dos BUs](chegada-bus-2026.md) |
+| Histórico oficial da totalização, evento por evento ([1º turno](https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/historicototalizacao/Historico_Totalizacao_Presidente_BR_1T_2026.zip) e [2º turno](https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/historicototalizacao/Historico_Totalizacao_Presidente_BR_2T_2026.zip)) x BUs | falta | o TSE publicou o arquivo em 03/11, e este projeto ainda não publicou a comparação. Ele é gerado pelo próprio tribunal, portanto uma conferência mostra coerência, não independência | |
+| Relatórios oficiais do 1º turno reemitidos depois da eleição | feito em 21/12, sem documento nem script publicado | há relatórios de presidente com emissão até 14/12 (AP) e de cargos estaduais até 18/12. Nos 56 relatórios de presidente por UF, comparecimento e brancos são iguais à soma dos BUs, e os totais do 13 e do 22 aparecem em todos. A causa conhecida de parte das reemissões é decisão judicial sobre deputados; a do AP não foi encontrada | |
 | Governador, senador e deputados: soma dos BUs x resultado oficial por seção | falta em parte | aptos, comparecimento e brancos dos seis cargos são iguais ao arquivo oficial por município e zona ([coerência entre cargos](coerencia-cargos-2026.md)). Falta comparar o voto de cada candidato | [reconferência](reconferencia-dezembro-2026.md) |
 | Comparecimento do cadastro (perfil do eleitorado) x comparecimento das urnas, por zona | falta | arquivo `perfil_comparecimento_abstencao_2026.zip` do portal de dados abertos | |
-| Logs do sistema de totalização e da transmissão (JE-Connect) | depende do TSE | não publicados | |
+| Logs do sistema de totalização e da transmissão (JE-Connect) | depende do TSE | não publicados. Entidade fiscalizadora pode pedir os logs do Transportador, do Receptor de Arquivos de Urna e do banco da totalização **até 12/01/2027** (Res. TSE 23.673/2021, arts. 46 e 48) | [representação](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas) |
 
 ## 4. Estatística e probabilidade
 
@@ -110,5 +111,9 @@ Atualizado em 22/12/2026.
 6. Logs da transmissão e da totalização.
 7. Motivo das 17 recuperações de dados (RED) em que o BU foi assinado por outra urna e das 67 trocas de urna ou de carga sem marca de divergência nos dois turnos.
 8. Laudo das liberações com a digital errada no Teste de Integridade e a taxa de erro do leitor.
+9. Causa do erro "Problema ao desmontar a MR", conteúdo e hash do `turno2.jez`.
+10. Parecer CTTI nº 388, ato que revalidou o uso do certificado vencido e versão 1.0 da norma da AC URNA.
+11. Quantas placas-mãe saíram para manutenção desde 2022 e quantos bloqueios foram pedidos.
+12. Motivo de o teste público desta eleição ter usado só a UE2022.
 
-Os textos prontos para enviar estão em [pedidos ao TSE](pedidos-lai-tse-2026.md). A lista completa de pendências com números está no [veredicto](veredicto-auditoria-2026.md#pendências-para-esclarecimento-do-tse).
+Os textos prontos para enviar estão em [pedidos ao TSE](pedidos-lai-tse-2026.md). As pendências com números estão no [veredicto](veredicto-auditoria-2026.md#pendências-para-esclarecimento-do-tse).

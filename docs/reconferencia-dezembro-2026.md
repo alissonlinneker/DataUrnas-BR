@@ -32,7 +32,7 @@ Se o leitor de boletins do projeto tivesse um erro, todas as contas teriam o mes
 
 Nos outros cargos, aptos, comparecimento e brancos são iguais ao arquivo oficial por município e zona ([coerência entre cargos](coerencia-cargos-2026.md)); o voto por candidato não foi comparado.
 
-Código: `scripts/ele2026/recontagem_independente/`.
+Código: `scripts/ele2026/recontagem_independente/`. Para refazer, em Linux e com o `uv` instalado: `bash scripts/ele2026/recontagem_independente/run.sh saida`. Baixa 5,26 GB do acervo, confere o `SHA512SUMS`, reconta e compara; termina com erro se algo diferir.
 
 ## 2. Totais oficiais baixados de novo
 
@@ -43,7 +43,7 @@ Código: `scripts/ele2026/recontagem_independente/`.
 - **Emissão depois da totalização:** 7 boletins do 2º turno e 48 do 1º têm hora de emissão posterior à própria totalização. Dos 48, 45 são de MT, onde [urnas estavam com o relógio adiantado](auditoria-consistencia-bu-2026.md).
 - **Lista de revogação:** o TSE responde 403. Uma cópia da lista da AC DIVULGACAO, de 06/11/2026, está no Internet Archive: assinatura válida e nenhum certificado revogado. A da autoridade acima dela não foi obtida.
 
-**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026.
+**Código desta conferência:** ainda não publicado. Os números vêm de execução de 19/12/2026. A verificação das assinaturas pode ser refeita com `scripts/ele2026/verificar_jws.py`.
 
 ## 3. Pacotes do 1º turno: o que mudou em 22/10
 

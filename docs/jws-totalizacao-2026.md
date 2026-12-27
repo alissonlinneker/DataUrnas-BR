@@ -56,7 +56,7 @@ A chave **não** foi tirada do próprio .jws. Ela foi copiada do documento ofici
 |---|---|
 | Documento | `https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/divulgacao-de-resultados/manual-verificacao-jws` |
 | Captura usada | Web Archive, `20261009105842` (o endereço direto do TSE respondeu 403 ao acesso automatizado em 27/10/2026) |
-| SHA-256 do PDF (8 páginas) | `db1145145e98283689e53d3261c2f9188369d42c9e1e9db351b9e62c38684244` |
+| SHA-256 do PDF (11 páginas) | `db1145145e98283689e53d3261c2f9188369d42c9e1e9db351b9e62c38684244` |
 | JWK oficial | `{"kty":"OKP","crv":"Ed25519","alg":"EdDSA","use":"sig","key_ops":["verify"],"kid":"sNbt9Q_fLS65zE1_ZLNV-XRRwPY","x":"kWlpNHjuws1csyQZwzn3Fhzbi3RD435RbpThtSr4hMc"}` |
 | SHA-256 da chave bruta (32 bytes de `x`) | `8246b7eaa1858ddd9aa77ad3931fd9ce82805ab13adb77d5963eb7aca80f7a5a` |
 | Impressão digital RFC 7638 (SHA-256 da JWK canônica) | `e466eb5998d61a42be7e4fe5e28b6ca0c9bc1ca6725de3f2f962e96599cd6ff6` |
@@ -89,7 +89,10 @@ cobre os dois turnos; ela não mostra uma eventual revogação feita depois de 2
 lista da autoridade raiz (`actot.crl`) não foi obtida. A raiz da confiança é o manual
 do TSE, que traz a data de 16/09/2026, anterior às duas votações. Essa data é a declarada
 no documento: a cópia arquivada mais antiga que usamos é de 09/10/2026, depois do 1º
-turno e antes do 2º.
+turno e antes do 2º. Em 26/12/2026 o mesmo arquivo foi obtido do endereço do TSE, com
+data de 17/09/2026 no servidor, também anterior ao 1º turno
+([cópia](fontes-oficiais/manuais/manual-verificacao-jws-2026.pdf)). Essa data é informada
+pelo servidor, sem carimbo de tempo de terceiro.
 
 ## Método
 

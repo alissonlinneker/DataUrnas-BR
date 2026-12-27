@@ -386,7 +386,7 @@ def _modelos(secoes: pd.DataFrame) -> None:
             {"label": "Urnas de seção", "value": fmt_int(tipos.get("secao", 0))},
             {"label": "Urnas de reserva", "value": fmt_int(tipos.get("reservaSecao", 0)), "tone": "amber"},
             {"label": "Contingência", "value": fmt_int(tipos.get("contingencia", 0)), "tone": "red",
-             "help": "Votação manual ou em urna de contingência"},
+             "help": "Boletim gerado pelo Sistema de Apuração, usado quando houve voto em cédula ou recuperação de dados"},
         ])
 
 

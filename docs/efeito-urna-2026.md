@@ -15,15 +15,15 @@ menos 59.826.041 (22) = **4.430.191 votos**.
 |---|---|---|---|---|---|
 | Urna antiga (UE2013) vota diferente, 2º turno 2026 | +0,78 p.p. para o 13 no mesmo local | +0,14 a +1,34 | 24.403 | 83.260 (1,9% da margem) | Baixa: diferença já existia em 2022 com outras urnas (placebo +0,64 p.p.) |
 | Urna UE2015, 2º turno 2026 | +0,57 p.p. para o 13 no mesmo local | -0,04 a +1,08 | 126.271 | 477.208 (10,8%) | Baixa: placebo de 2022 +0,52 p.p.; swing 2022 para 2026 = +0,05 p.p. |
-| Modelo muda o swing 1º para 2º turno 2026 | -0,10 a +0,00 p.p. | inclui zero em todos | menos de 21 mil | 182.462 (4,1%) | Nenhum efeito |
-| Modelo antigo em 2022 ("urnas antigas votam diferente") | +1,0 a +1,8 p.p. por zona; **+0,04 a +0,12 p.p. por local** | todos os IC por local incluem zero | | | Alegação desaparece com o controle geográfico correto |
-| Seção que trocou de urna (urna de seção) | +0,05 p.p. no swing | -0,06 a +0,14 | 183 | 1.113 | Nenhum efeito |
-| Seção que trocou para urna de reserva | -0,06 p.p. no swing | -0,15 a +0,02 | -435 | 2.163 | Nenhum efeito |
-| Mesma urna recarregada entre os turnos (370) | +0,15 p.p. no swing | -0,09 a +0,39 | 142 | 740 | Nenhum efeito |
+| Modelo muda o swing 1º para 2º turno 2026 | -0,10 a +0,00 p.p. | inclui zero em todos, no mesmo local; por zona, a UE2015 dá -0,08 (-0,18 a -0,02) | menos de 21 mil | 182.462 (4,1%) | Diferença por zona de menos de um décimo de ponto, contra o 13 |
+| Modelo antigo em 2022 ("urnas antigas votam diferente") | +1,0 a +1,8 p.p. por zona; **+0,04 a +0,12 p.p. por local** | todos os IC por local incluem zero | | | Não detectado no mesmo local, mas só 191 locais, 183 em SP, permitem a comparação; o intervalo admite cerca de 0,7 ponto para cada lado |
+| Seção que trocou de urna (urna de seção) | +0,05 p.p. no swing | -0,06 a +0,14 | 183 | 1.113 | Não detectado |
+| Seção que trocou para urna de reserva | -0,06 p.p. no swing | -0,15 a +0,02 | -435 | 2.163 | Não detectado |
+| Mesma urna recarregada entre os turnos (370) | +0,15 p.p. no swing | -0,09 a +0,39 | 142 | 740 | Não detectado |
 | Urna de contingência no 2º turno (5.714) | -0,02 p.p. no swing do 13; +0,05 p.p. em brancos e nulos | -0,07 a +0,04; +0,01 a +0,10 | -229; +799 brancos/nulos | 2.061 | Sem efeito partidário; aumento mínimo de brancos e nulos |
 | Carga fora do GEDAI (862) | -0,25 p.p. (-0,73 a +0,17), regressão com efeito de município; a diferença simples para o município dá +0,16 | não difere de zero na regressão; p de permutação 0,037 (otimista) na diferença simples | 116 | 3.155 | Desprezível e explicado pela geografia |
-| Carga em 25/10 (5) | -0,74 a +0,40 p.p. conforme o controle | todos incluem zero exceto um (4 clusters) | -8 a +4 | 42 | Nenhum efeito mensurável |
-| Certificado divergente (3) | -0,06 a +0,38 p.p. | inclui zero | 3 | 37 | Nenhum efeito |
+| Carga em 25/10 (5) | -0,74 a +0,40 p.p. conforme o controle | todos incluem zero exceto um (4 clusters) | -8 a +4 | 42 | Amostra pequena demais para concluir |
+| Certificado divergente (3) | -0,06 a +0,38 p.p. | inclui zero | 3 | 37 | Amostra pequena demais para concluir |
 | Mesma urna física em outra seção (81) | coeficiente do 1º turno da seção de origem: -0,07 (EP 0,045) | placebo: +0,07 (EP 0,042) | | | Nenhum "arrasto" do resultado da urna |
 
 Conclusão objetiva: nenhum dos efeitos de equipamento testados tem tamanho capaz
@@ -103,9 +103,11 @@ ignora a correlação espacial, então o p dela é otimista.
 
 | Modelo (x UE2020) | Sem controle | Mesma zona | Mesmo local | IC 95% (local) | Seções identificadas (local) |
 |---|---|---|---|---|---|
-| UE2013 | +2,41 | -1,25 | **+0,78** | +0,14 a +1,34 | 6.211 em 3.108 locais |
-| UE2015 | +0,46 | -0,77 | +0,57 | -0,04 a +1,08 | 19.479 em 3.197 locais |
+| UE2013 | +2,41 | -1,25 | **+0,78** | +0,14 a +1,34 | 51 em 23 locais com urna nova (6.211 em 3.108 locais com qualquer mistura) |
+| UE2015 | +0,46 | -0,77 | +0,57 | -0,04 a +1,08 | 465 em 112 locais com urna nova (19.479 em 3.197 locais com qualquer mistura) |
 | UE2022 | +0,30 | +0,20 | -0,04 | -0,11 a +0,05 | 22.684 em 5.392 locais |
+
+**Limite importante.** Só 123 locais têm, no mesmo prédio, urna antiga (UE2013 ou UE2015) e urna nova (UE2020 ou UE2022): 117 em SP, 3 no AM e 3 em MT. Nos outros locais mistos, a comparação é entre dois modelos antigos ou entre dois novos. Os coeficientes de UE2013 e UE2015 por local vêm desses 123 locais e não representam o país. A conversão em votos supõe que o efeito seja igual no resto do Brasil, o que não foi testado.
 
 O sinal troca conforme o controle: sem controle o UE2013 parece favorecer o 13
 em 2,4 p.p.; dentro da zona, favorece o 22 em 1,25 p.p.; dentro do local,
@@ -139,10 +141,11 @@ UE2015 já votavam diferente em 2022, com a urna que tinham na época?
 A diferença de 2026 já estava presente, com praticamente o mesmo tamanho, em
 2022. O swing por modelo entre os dois anos é zero. O swing 1º para 2º turno de
 2026 por modelo também é zero (UE2013 -0,07 [-0,41; +0,25]; UE2015 -0,10 [-0,42;
-+0,21]; UE2022 +0,00 [-0,04; +0,05], dentro do local). Uma urna que alterasse
-votos teria de fazer isso de forma idêntica em 2022 (com outro software e, em
-boa parte, outro equipamento) e nos dois turnos de 2026, o que não tem
-mecanismo plausível. A leitura consistente com os dados é que seções com urna
++0,21]; UE2022 +0,00 [-0,04; +0,05], dentro do local). Para explicar
+isso, uma alteração ligada ao modelo teria de ter o mesmo tamanho em 2022, com
+outro software e, na maioria das seções, outro modelo de urna, e nos dois turnos
+de 2026. Este teste não exclui uma alteração repetida nas mesmas seções nos dois
+anos. A leitura consistente com os dados é que seções com urna
 mais antiga diferem de eleitorado das vizinhas do mesmo prédio (por exemplo,
 seções mais antigas versus seções criadas recentemente).
 
@@ -161,10 +164,11 @@ Fatia do 13 nos válidos, 2º turno de 2022, modelo de 2022 contra o modelo 2020
 No 1º turno de 2022 o retrato é o mesmo (sem controle +3,3 a +5,7 p.p.; por zona
 +1,3 a +2,3 p.p.). Sem controle, a diferença de 2022 chega a 5 p.p., o número que
 circulou como "urnas antigas votam no 13". Dentro da zona ela cai para 1 a 2
-p.p., e dentro do mesmo local de votação some (todos os coeficientes entre -0,01
-e +0,12 p.p., IC incluindo zero). As urnas antigas estavam concentradas em
-regiões que votam mais no 13; dentro do mesmo prédio, o modelo não faz
-diferença. Limitação: a referência de 2022 não traz o local de votação; usou-se
+p.p., e dentro do mesmo local de votação não é detectada (coeficientes entre
+-0,01 e +0,12 p.p., IC de cerca de -0,7 a +0,7). Só 191 locais, 183 deles em SP,
+tinham urna 2020 e urna antiga em 2022. As urnas antigas estavam concentradas em
+regiões que votam mais no 13; dentro do mesmo prédio, a diferença não foi
+detectada. Limitação: a referência de 2022 não traz o local de votação; usou-se
 o local de 2026 da mesma seção, o que só pode diluir o controle (seções que
 mudaram de prédio), nunca criar um efeito nulo artificial.
 
@@ -174,7 +178,7 @@ Desfecho principal: swing da fatia do 13 (13+22), 2º menos 1º turno. Controle:
 as 490.611 seções estáveis. Quatro controles geográficos; abaixo o de local
 (onde há vizinhos) e o de município.
 
-| Grupo | Seções | Identificadas no local | Swing, local | IC 95% | Swing, município | IC 95% | Votos equivalentes (local) | Pior caso na margem |
+| Grupo | Seções | Identificadas no local | Swing, local | IC 95% | Swing, município | IC 95% | Votos equivalentes (local) | Pior caso na margem (maior entre local e município) |
 |---|---|---|---|---|---|---|---|---|
 | Trocou de urna, urna de seção | 1.608 | 1.527 | +0,05 | -0,06 a +0,14 | -0,02 | -0,12 a +0,08 | 183 | 1.113 |
 | Trocou de urna, urna de reserva | 2.818 | 2.654 | -0,06 | -0,15 a +0,02 | -0,04 | -0,12 a +0,03 | -435 | 2.163 |
@@ -284,11 +288,11 @@ em todos, exceto reserva no 2º turno (2 de 5.372) e reserva no 1º turno (2 de
 2.848). São taxas 7 e 13 vezes a das estáveis, mas com só 2 seções cada. A taxa
 das estáveis é subestimada, porque a própria seção entra na média do local.
 
-## 8. O que NÃO deu efeito
+## 8. Onde não foi detectado efeito
 
 - Modelo de urna sobre o swing entre os turnos de 2026 e entre 2022 e 2026.
 - Modelo de urna sobre brancos, nulos e abstenção dentro do local.
-- Modelo de 2022 dentro do mesmo local (a alegação de 2022 se desfaz).
+- Modelo de 2022 dentro do mesmo local, com só 191 locais comparáveis.
 - Troca de urna entre os turnos (urna de seção ou de reserva).
 - Recarga da mesma urna entre 14 e 24/10.
 - Carga no dia 25/10, certificado divergente, gerador sem log publicado.
@@ -301,7 +305,8 @@ das estáveis é subestimada, porque a própria seção entra na média do local
 ## 9. Limitações
 
 - Efeito fixo de local só identifica onde há variação dentro do local. No
-  modelo, isso cobre 71.498 seções em 8.525 locais; por isso o IC do local é
+  modelo, isso cobre 71.498 seções em 8.525 locais, mas urna antiga e nova
+  só convivem em 123 deles, quase todos em SP; por isso o IC do local é
   mais largo que o da zona.
 - A alocação de urnas dentro do local não é aleatória. O placebo de 2022 mostra
   que essa seleção existe e explica o nível; ela não afeta o swing.

@@ -13,8 +13,8 @@
    "assinaturas_validas": 4748,
    "valido_ao_assinar": 4748,
    "certificados_distintos": 4729,
-   "assinado_em_min": "2026-09-16T17:47:29-03:00",
-   "assinado_em_max": "2026-10-03T16:49:08-03:00"
+   "assinado_em_min": "2026-09-16T14:47:29-03:00",
+   "assinado_em_max": "2026-10-03T13:49:08-03:00"
   },
   "1t 041020261441": {
    "ufs": 28,
@@ -25,8 +25,8 @@
    "assinaturas_validas": 4760,
    "valido_ao_assinar": 4760,
    "certificados_distintos": 4742,
-   "assinado_em_min": "2026-09-16T17:47:29-03:00",
-   "assinado_em_max": "2026-10-04T17:45:55-03:00"
+   "assinado_em_min": "2026-09-16T14:47:29-03:00",
+   "assinado_em_max": "2026-10-04T14:45:55-03:00"
   },
   "2t 241020261329": {
    "ufs": 28,
@@ -37,8 +37,8 @@
    "assinaturas_validas": 4333,
    "valido_ao_assinar": 4333,
    "certificados_distintos": 4331,
-   "assinado_em_min": "2026-10-10T11:43:14-03:00",
-   "assinado_em_max": "2026-10-24T16:32:27-03:00"
+   "assinado_em_min": "2026-10-10T08:43:14-03:00",
+   "assinado_em_max": "2026-10-24T13:32:27-03:00"
   },
   "2t 251020261327": {
    "ufs": 28,
@@ -49,8 +49,8 @@
    "assinaturas_validas": 4360,
    "valido_ao_assinar": 4360,
    "certificados_distintos": 4358,
-   "assinado_em_min": "2026-10-10T11:43:14-03:00",
-   "assinado_em_max": "2026-10-25T16:29:59-03:00"
+   "assinado_em_min": "2026-10-10T08:43:14-03:00",
+   "assinado_em_max": "2026-10-25T13:29:59-03:00"
   }
  },
  "titular": {

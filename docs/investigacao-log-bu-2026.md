@@ -292,7 +292,7 @@ contingência e cujo log não concilia 2 votos.
 1. **Nenhuma inconsistência de resultado.** RDV igual ao BU nas 45 seções e na vizinha; hashes conferem.
 2. **Erro do leitor de log do projeto (7 seções):** logs aninhados repetidos contados duas vezes. Corrigido, com os dados regerados.
 3. **Método (31 seções):** o BU do Sistema de Apuração não tem eventos de voto no log; essas seções saíram da comparação.
-4. **Comportamento esperado da urna (5 seções, -5):** travamento logo após o voto para Presidente, com o voto contado.
+4. **Fragilidade do registro da urna (5 seções, -5):** travamento logo após o voto para Presidente, com o voto contado.
 5. **Encaminhado ao TSE** no [pedido de esclarecimentos](relatorio-tse-ocorrencias-2026.md) (trilha de log, não resultado):
    - BA 39934/0183/0175: log trocado com o da seção 0181 (troca de mídia externa), cerca de 136 votos sem log publicado e 100 votos de outra seção no pacote;
    - SP 71072/0002/0035: log da urna que abriu a votação ausente, 15 votos sem log;

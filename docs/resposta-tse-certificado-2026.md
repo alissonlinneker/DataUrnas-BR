@@ -26,6 +26,7 @@ Fonte: [checagem na página Fato ou Boato](https://www.justicaeleitoral.jus.br/f
 | É "uma camada adicional de segurança" | **Incompleto** | O [manual do pacote de formatos de 2026](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/formato-arquivos-de-bu-rdv-e-assinatura-digital/@@download/file/formato-arquivos-de-bu-rdv-e-assinatura-digital.zip) descreve duas assinaturas. A de hardware traz "o certificado que permite a validação independente das assinaturas dos arquivos e das tuplas do BU". A de software traz só "a tag do conjunto de chaves", e a chave pública dela não é divulgada. Para o público, a de hardware é a única conferível |
 | O vencimento "não compromete resultados" | **Compatível com o que conferimos, com um limite** | As assinaturas conferem e a soma é igual à oficial. Isso não prova qual programa rodou na urna, com certificado válido ou vencido |
 | "Decisão técnica deliberada", "divulgada antes do pleito" | **Assumida; divulgação não localizada** | Não achamos aviso nas resoluções nem nas notícias citadas por este projeto. O único documento anterior é um PDF com data de 03/10/2026 no servidor ([detalhes](regras-ac-urna-2026.md#divulgada-antes-do-pleito)) |
+| "O TSE revalidou o uso do certificado, sem alterar sua data" | **Declarado, sem o ato** | A checagem não diz quando, por quem nem em que documento. É compatível com a resposta da Ouvidoria relatada pela imprensa, de que não houve renovação nem substituição |
 | Trocar exigiria intervenção "urna a urna" | **Plausível; houve manuseio individual depois** | As urnas dessa autoridade passaram por carga individual depois do vencimento. Não sabemos se ela permitiria trocar o certificado |
 | A troca "poderia comprometer" os testes feitos | **Não verificável** | Os testes internos não são públicos. O vencimento era conhecido desde 2011 |
 | O tribunal "preservou as chaves criptográficas" | **Aparente descumprimento da própria norma** | O item 5.6 manda gerar novo par de chaves três meses antes do vencimento ([limites](regras-ac-urna-2026.md#troca-das-chaves)) |
@@ -48,7 +49,7 @@ SHA-256 do pacote lido: `b5ac413e81121d53de2bb1657af611f84a45fdc84388e9d98218729
 1. Quem autorizou o uso depois do vencimento, e em que data? O documento cita o Parecer CTTI nº 388, que não é público.
 2. Onde a decisão foi divulgada antes da eleição, e a exceção já existia antes de 18/07/2026?
 3. Por que o certificado não foi renovado, se as urnas foram carregadas [ao menos 59 dias depois do vencimento](ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado)?
-4. Qual regra de validação foi adotada na recepção dos boletins?
+4. Em que ato e em que data o TSE "revalidou o uso do certificado"? E a recepção dos boletins foi configurada para aceitar a "validade estendida e excepcional" do item 4.5.2 da norma?
 5. Por que foram emitidos 54 certificados de urna com data posterior ao vencimento?
 6. As entidades fiscalizadoras foram avisadas na cerimônia de lacração?
 

@@ -105,7 +105,8 @@ def oficial_resumo(turno: int) -> dict:
 CARGO_DISTRITAL_NA_BASE = "Cargo 8"
 CARGOS_SEM_NOME_NA_BASE = {
     CARGO_DISTRITAL_NA_BASE: "Deputado Distrital",
-    "Cargo 25": "Cargo local de Fernando de Noronha (25)",
+    # name taken from the official 2026 QR code manual, item 1.5 (page 17)
+    "Cargo 25": "Conselheiro Distrital de Fernando de Noronha (25)",
 }
 
 

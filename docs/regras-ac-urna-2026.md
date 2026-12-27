@@ -64,7 +64,9 @@ A norma da raiz e a da AC URNA têm a mesma estrutura, o mesmo autor nos metadad
 
 ### As normas novas são mais exigentes
 
-As normas das outras quatro autoridades são todas "versão 1.0", em PDF gerado em 24/11/2026, depois da eleição. A data pode ser só a da conversão do arquivo. Nas da [AC URNA v2](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACURNAV2.pdf), [AC UE2020](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACUE2020.pdf) e [AC UE2022](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACUE2022.pdf), a exceção só vale "por **deliberação formal** e por **prazo determinado**" (item 6.3.2). A norma da autoridade que venceu não tem essas duas exigências.
+As normas das outras quatro autoridades são todas "versão 1.0", em PDF gerado em 24/11/2026, depois da eleição. A data pode ser só a da conversão do arquivo. Nas quatro ([AC RAIZ UE v2](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACRAIZUEV2.pdf), [AC URNA v2](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACURNAV2.pdf), [AC UE2020](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACUE2020.pdf) e [AC UE2022](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACUE2022.pdf)), a exceção só vale "por **deliberação formal** e por **prazo determinado**" (item 6.3.2). A norma da autoridade que venceu não tem essas duas exigências.
+
+Duas regras novas da AC UE2020 e da AC UE2022 tratam do que falhou na AC URNA. A troca de chaves nunca pode ocorrer "após a data em que o período restante de validade se torne inferior ao dos certificados que ainda precise emitir" (item 5.6, p. 24). E o "descarte ou desfazimento da urna eletrônica" passa a ser motivo de bloqueio (item 4.9.1, p. 17). A norma da AC URNA não tem nenhuma das duas.
 
 ## O que a norma diz sobre conferir assinaturas
 
@@ -80,12 +82,13 @@ A checagem afirma que a decisão foi "deliberada e divulgada antes do pleito". P
 - as Resoluções TSE [23.673/2021](fontes-oficiais/normas/resolucao-tse-23673-2021.html), [23.751/2026](fontes-oficiais/normas/resolucao-tse-23751-2026.html), [23.760/2026](fontes-oficiais/normas/resolucao-tse-23760-2026.html) e [23.763/2026](fontes-oficiais/normas/resolucao-tse-23763-2026.html) não citam a AC URNA nem a validade do certificado da urna;
 - as notícias do TSE sobre inspeção, compilação, lacração e verificação dos sistemas citadas por este projeto também não.
 
-**A explicação possível:** o TSE pode considerar que a divulgação foi colocar a norma no repositório da AC URNA. O item 9.12.2 diz que versões novas são noticiadas ali. Os certificados dessa página têm data de 02/10/2026 no servidor, e a norma, de 03/10. Contra essa leitura: o item 2.4 define o repositório como "privativo", o 2.2 lista a norma "em intranet", e a página, na versão de 24/11/2026 que guardamos, não informa versão, data nem mudança alguma.
+**A explicação possível:** o TSE pode considerar que a divulgação foi colocar a norma no repositório da AC URNA. O item 9.12.2 diz que versões novas são noticiadas ali. Os certificados dessa página têm data de 02/10/2026 no servidor, e a norma, de 03/10. Contra essa leitura: o item 2.4 diz que as informações do repositório "são privativas do Comitê Técnico da ICP-URNA", o 2.2 lista a norma "em intranet", e a página, na versão de 24/11/2026 que guardamos, não informa versão, data nem mudança alguma.
 
 **As justificativas do TSE:**
 
 | O que o TSE diz | O que os documentos mostram |
 |---|---|
+| O tribunal "revalidou o uso do certificado, sem alterar sua data" | A norma prevê a exceção, mas não descreve um ato de revalidação. O único ato citado nela é o Parecer CTTI nº 388, sem data e não publicado |
 | A infraestrutura é "interna e fechada", "independente da ICP-Brasil" | Verdadeiro. Por isso a regra que vale é a do próprio TSE, e é com ela que este texto compara |
 | Trocar o certificado exigiria intervenção "urna a urna" | As urnas dessa autoridade usadas no 2º turno passaram por carga individual entre 15/09 e 25/10/2026. Não sabemos se a carga permitiria trocar o certificado da autoridade. A norma prevê substituir certificados nas urnas (itens 4.5.2 e 6.1.4) |
 | A troca "poderia comprometer os diversos testes" feitos nos equipamentos | Os testes internos não são públicos. O vencimento era conhecido desde 2011, e o uso em 2026 estava [previsto desde 2024](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito) |
@@ -123,6 +126,8 @@ As outras cinco listas valiam nos dois turnos. O prazo delas terminou em 26/12/2
 | **Total** | **1.037** | **375** |
 
 **Os bloqueios:** a lista da AC URNA tem **três** certificados, todos bloqueados em 16/05/2025, em menos de dois minutos. As listas das AC UE2020 e AC UE2022 estão vazias.
+
+**Certificados novos sem bloqueio novo:** entre as urnas do 2º turno, 90 (30 UE2013 e 60 UE2015) têm certificado emitido em 2026, 85 deles antes da lista de 27/09/2026. O último bloqueio é de 16/05/2025. A norma diz que, fora da fábrica, a urna gera chaves "em procedimentos de revogação e regeração de chaves" (item 4.3.1, p. 15). Que cada certificado novo corresponda a uma placa retirada é inferência: só o registro de emissão confirma.
 
 **Por que importa:** o certificado identifica a urna. Uma placa fora de controle, com certificado que ninguém bloqueou, poderia, em tese, assinar arquivos como se fosse aquela urna. É inferência técnica. Não há indício de que tenha ocorrido, e a totalização só aceita urna associada à seção.
 

@@ -183,15 +183,14 @@ def secao_certificados(pasta: Path) -> list[str]:
         L.append("")
     raiz = c.get("raiz") or {}
     if not raiz.get("disponivel"):
-        L.append("**Raiz não conferida.** Cada `.vscmr` traz só o certificado da urna. As AC "
-                 "superiores (AC RAIZ UE, emissora da AC URNA; AC URNA v2 e AC RAIZ UE v2, acima da "
-                 "AC UE2020) não são publicadas em endereço que se possa baixar, então a cadeia é "
-                 "conferida até a AC intermediária (`nivel_cadeia = intermediaria`). Tentativas em "
-                 "15/10/2026: " + "; ".join(f"`{t['url']}` ({t['resultado']})"
-                                           for t in raiz.get("tentativas") or [])
-                 + ". O TSE publica o SHA-512 desses arquivos no resumo digital do HOLOCRON de 2026, "
-                 "o que permite conferi-los byte a byte quando forem obtidos; basta colocá-los em "
-                 "`data/certificados/ac` e rodar o script de novo.")
+        L.append("**Raiz conferida à parte em 26/12/2026.** Cada `.vscmr` traz só o certificado da urna, e a "
+                 "rotina desta página para na AC intermediária (`nivel_cadeia = intermediaria`). Em "
+                 "15/10/2026 os certificados superiores não puderam ser baixados (HTTP 403). Em 26/12/2026 "
+                 "eles foram obtidos na página oficial do TSE e a cadeia confere até a raiz: AC URNA, "
+                 "assinada pela AC RAIZ UE; e AC UE2020, assinada pela AC URNA v2 e esta pela AC RAIZ UE v2. "
+                 "Todas estavam válidas nos dois turnos de 2022 "
+                 "([resultado](regras-ac-urna-2026.md#o-que-confere), "
+                 "[documentos](fontes-oficiais/README.md)).")
         L.append("")
     return L
 
@@ -423,7 +422,8 @@ def gerar(pasta: Path) -> str:
         L.append(f"- **Outras seções com motivo registrado ({fi(len(outros))}):** "
                  + "; ".join(f"`{m.secao_id}` ({m.motivo})" for m in outros.head(50).itertuples())
                  + ("; e outras" if len(outros) > 50 else "") + ".")
-    L.append("- **Assinatura de software (CEPESC):** algoritmo de governo não publicado; não verificada.")
+    L.append("- **Assinatura de software (CEPESC):** o TSE não divulga a chave pública; não verificada. "
+             "O formato é o da família Dilithium, nível 5, nas 24 assinaturas de 2022 examinadas ([detalhes](hash-software-urna-2026.md)).")
     if (pasta / "certificados_amostra.json").exists():
         L.append("- **Cadeia de certificados:** conferida numa amostra de 5% (ver [Cadeia de certificados]"
                  "(#cadeia-de-certificados-amostra-de-5)); subject, emissor, número de série e SHA-256 do "

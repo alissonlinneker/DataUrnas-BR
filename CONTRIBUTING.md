@@ -9,7 +9,8 @@ Ao participar, você concorda em seguir o [Código de Conduta](CODE_OF_CONDUCT.m
 - **Reprodutibilidade acima de tudo.** Toda conclusão precisa poder ser refeita a partir dos arquivos públicos do TSE e do código deste repositório.
 - **Neutralidade.** O projeto audita dados; ele não faz campanha nem comentário político. Issues, PRs e textos devem manter tom técnico.
 - **Indicador não é prova.** Uma ocorrência sinaliza algo a investigar. Descrições e documentação não devem apresentar indicadores como conclusões.
-- **Dados brutos não entram no git.** Os arquivos da urna ficam em `data/raw/` (ignorado). O repositório distribui só dados derivados, os certificados públicos, as listas oficiais de hashes e poucas amostras para teste.
+- **Dados brutos não entram no git.** Os arquivos da urna ficam em `data/raw/` (ignorado). O repositório distribui só dados derivados, os certificados públicos, as listas oficiais de hashes, cópias de documentos oficiais (`docs/fontes-oficiais/`, que não podem ser alteradas) e poucas amostras para teste.
+- **Documento e dado andam juntos.** Ao mudar o veredicto ou a lista de falhas, atualize também `data/parquet/2026/t2/veredicto_2026.json` e rode `python scripts/docs/gerar_ilustracoes.py`: os testes comparam os três.
 
 ## Preparando o ambiente
 
@@ -74,4 +75,4 @@ Mudanças que alteram números publicados (totais, contagens de ocorrências, í
 
 ## Dúvidas
 
-Abra uma issue com a pergunta. Para vulnerabilidades, siga a [política de segurança](SECURITY.md) e não abra issue pública.
+Pergunte em [Discussions](https://github.com/alissonlinneker/DataUrnas-BR/discussions). Para vulnerabilidades, siga a [política de segurança](SECURITY.md) e não abra issue pública.

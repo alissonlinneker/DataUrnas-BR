@@ -15,8 +15,8 @@ de 26/10/2026, cobre a coleta nacional completa.
 
 ## 1. Resumo
 
-- O GEDAI-UE é o sistema dos cartórios e TREs que gera as mídias de carga e de
-  votação, lê de volta a tabela de correspondência gravada na flash de carga
+- O GEDAI-UE é o sistema dos cartórios e TREs que gera as mídias de carga, de
+  votação e de resultado (Res. TSE 23.673/2021, art. 3º, I), lê de volta a tabela de correspondência gravada na flash de carga
   depois que as urnas são carregadas e transmite essas correspondências ao TSE.
   O log não registra a carga em si (ela acontece na urna); registra a geração da
   mídia de carga e a leitura posterior das correspondências.
@@ -203,6 +203,10 @@ o publicado. Dentro deles, as assinaturas foram conferidas em todas as estaçõe
 | 1º turno, 04/10 | 28 | 4.760 | 4.760 | 4.760 | 4.760 |
 | 2º turno, 24/10 | 28 | 4.333 | 4.333 | 4.333 | 4.333 |
 | 2º turno, 25/10 | 28 | 4.360 | 4.360 | 4.360 | 4.360 |
+
+A hora da assinatura está em UTC. Até 26/12/2026, o resumo a rotulava como hora de
+Brasília, 3 horas a mais. A conferência foi refeita nesse dia, com os 112 pacotes
+baixados outra vez e a hora certa: os números da tabela não mudaram.
 
 Nenhum dos 18.201 logs falhou. Isso mostra que cada log está igual ao que foi
 assinado com a chave que acompanha o arquivo. Não mostra quem criou a chave.
@@ -664,6 +668,9 @@ página do conjunto passou a listar os 112 recursos (seção 2).
 
 ## 14. Limitações
 
+- Este relatório trata das cargas. A geração das mídias de resultado que ativaram o
+  2º turno está na falha 15, com contagem própria (`gedai_midia_resultado.py`)
+  ([falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta)).
 - Esta conferência mostra qual carga foi para qual urna. Ela não prova qual
   programa rodou em cada uma ([falhas de controle](falhas-de-controle-2026.md)).
 - O GEDAI registra a leitura das correspondências, não a carga. A data de carga

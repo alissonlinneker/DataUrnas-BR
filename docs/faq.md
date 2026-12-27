@@ -23,6 +23,15 @@ Prova apenas o que pode ser conferido nos arquivos publicados:
 - **Não identifica eleitores.** Nenhum arquivo usado contém o voto associado a uma pessoa.
 - **Não substitui a totalização oficial.** O índice de confiança do painel resume indicadores do projeto e depende dos pesos escolhidos.
 
+## Quais são as falhas, e o que dá para fazer?
+
+São 16 falhas de controle na avaliação deste projeto: 3 críticas, 10 altas e 3 médias ([lista com prova e limites](falhas-de-controle-2026.md)). Elas mostram o que poderia ocorrer sem ser percebido. **Nenhum voto, boletim ou soma alterados foi encontrado.**
+
+- **Até 07/01/2027:** partidos, OAB, Ministério Público e outras entidades fiscalizadoras podem pedir a verificação das urnas (Res. TSE 23.673/2021, art. 51).
+- **Até 12/01/2027:** as mesmas entidades podem pedir cópias dos logs da recepção e da totalização (arts. 46 e 48).
+- **Qualquer cidadão** pode enviar antes disso a [representação ao Ministério Público Eleitoral](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas).
+- **A partir de 13/01/2027:** os lacres podem ser removidos e as mídias, formatadas, salvo processo judicial.
+
 ## O 22 pode ter ganhado?
 
 **Com os arquivos públicos, não dá para descartar por completo que o vencedor tenha sido outro. Também não há nenhuma evidência de que tenha sido.** As duas frases precisam andar juntas.
@@ -82,7 +91,7 @@ Há uma observação a esclarecer com o TSE: o certificado publicado da AC URNA 
 
 ## E a assinatura de software (CEPESC)?
 
-Cada arquivo de assinatura (`.vsc`) tem duas assinaturas: a de **hardware**, feita pela própria urna com a chave do seu certificado (Ed521 ou ECDSA P-521), e a de **software**, feita com o algoritmo do CEPESC (Centro de Pesquisa e Desenvolvimento para a Segurança das Comunicações). O TSE identifica o algoritmo como CEPESC e não publica a chave; o formato é da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), em 636 de 636 assinaturas testadas ([hash do software](hash-software-urna-2026.md)). Por isso, essa assinatura não pode ser verificada por quem só tem os arquivos públicos. O projeto lê a assinatura de software, mas a conferência de integridade se apoia na de hardware, que é verificável e cobre o BU, o RDV e o log.
+Cada arquivo de assinatura (`.vsc`) tem duas assinaturas: a de **hardware**, feita pela própria urna com a chave do seu certificado (Ed521 ou ECDSA P-521), e a de **software**, feita com o algoritmo do CEPESC (Centro de Pesquisa e Desenvolvimento para a Segurança das Comunicações). O TSE informa no [manual de logs](fontes-oficiais/manuais/manual-log-do-ecossistema-2026.pdf) (p. 10) que o algoritmo junta Ed448 e Dilithium, mas não publica a chave; o formato é da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), em 636 de 636 assinaturas testadas ([hash do software](hash-software-urna-2026.md)). Por isso, essa assinatura não pode ser verificada por quem só tem os arquivos públicos. O projeto lê a assinatura de software, mas a conferência de integridade se apoia na de hardware, que é verificável e cobre o BU, o RDV e o log.
 
 ## Como reproduzir os resultados?
 

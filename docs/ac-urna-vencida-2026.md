@@ -147,7 +147,7 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 - **O programa de conferência que o TSE oferece ao público também não confere a data.** O pacote de formatos com arquivos de 11/09/2026, 55 dias depois do vencimento, traz embutido o certificado vencido, e a função `valida_certificado` verifica só a assinatura ([detalhes](resposta-tse-certificado-2026.md#o-programa-de-conferência-do-tse-traz-o-certificado-já-vencido)). É indício, não prova, de como funciona o sistema interno.
 
 <a id="o-certificado-vencido-e-o-software-da-urna"></a>
-**Na UE2015, a AC URNA está acima das chaves que conferem o software.** A apresentação [Hardware da UE2015](https://www.justicaeleitoral.jus.br/tps/arquivos/2021/apresentacao-7-tps-2021-cotel-urna-eletronica.pdf), feita pelo TSE no teste público de 2021, mostra a AC URNA como emissora dos certificados "Inicializador" e "Oficial" (slide 13). A chave "Inicializador" serve para conferir o programa de partida (BIOS). No uso oficial, a chave "Oficial" serve para conferir o carregador e o sistema da urna (slides 16 a 18). As conferências são feitas com o módulo de segurança (MSD), e, se a assinatura não for válida, a partida é interrompida (slides 21 a 23). O documento não diz se a data de validade é conferida, e as urnas ligaram normalmente depois do vencimento. Ele é de 2021 e trata da UE2015: não encontramos versão de 2026 nem o equivalente da UE2013.
+**Na UE2015, a AC URNA está acima das chaves que conferem o software.** A apresentação [Hardware da UE2015](https://www.justicaeleitoral.jus.br/tps/arquivos/2021/apresentacao-7-tps-2021-cotel-urna-eletronica.pdf), feita pelo TSE no teste público de 2021, mostra a AC URNA como emissora dos certificados "Inicializador" e "Oficial" (slide 13). A chave "Inicializador" serve para conferir o programa de partida (BIOS). No uso oficial, a chave "Oficial" serve para conferir o carregador e o sistema da urna (slides 16 a 18). As conferências são feitas com o módulo de segurança (MSD), e, se a assinatura não for válida, a partida é interrompida (slides 21 a 23). O documento não diz se a data de validade é conferida, e as urnas ligaram normalmente depois do vencimento. Ele é de 2021 e trata da UE2015. A [norma da AC URNA](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACURNA.pdf), em PDF de 03/09/2026, confirma o vínculo para os modelos de 2009 a 2015: ela prevê certificados "emitidos especialmente para encadeamento de segurança de software das urnas eletrônicas" (itens 1.1, 3.4, 4.1.2 e 4.3.2). A norma não detalha o uso na partida da UE2013. A emissão deles deve ser comunicada ao Diretor-Geral "por meio de documento protocolizado", que pode ser pedido.
 
 **Correção (26/12/2026).** Até esta data o projeto dizia: "Não encontramos sinal de que ela assine o software, que usa outra chave". Estava errado, pelo documento acima.
 
@@ -160,7 +160,8 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 **No plano matemático, sim, sem trocar chave nem certificado das urnas.** Em laboratório, com uma autoridade de teste de mesmo formato, um certificado renovado com a mesma chave fez as assinaturas antigas voltarem a passar na conferência. Se fosse preciso gravar o certificado novo nas urnas, isso caberia na carga, que ocorreu depois do vencimento.
 
 - **Detalhe prático:** o certificado da urna aponta para o número de série 3 da autoridade. Com um número novo, o OpenSSL recusa e o Java aceita. Conferimos um certificado real de cada modelo.
-- **Limite:** o validador do TSE e a autoridade raiz não são públicos. Não sabemos se havia outro impedimento.
+- **O que a norma previa:** a da autoridade-raiz marca "Não se aplica" para a reemissão "por troca do prazo de validade" ([itens 4.6 e 4.7](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACRAIZUE.pdf), p. 16 e 17). O caminho escrito era gerar chaves novas (item 5.6). O certificado da raiz é público e vale até 17/07/2028.
+- **Limite:** o validador do TSE não é público. Não sabemos se havia outro impedimento.
 - **Substituir essas urnas não era simples:** eram 99.957 seções no 2º turno, contra [48.815 urnas de contingência](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/boletim-de-urna-2o-turno/18-00/relatorio_quadro_geral_quantitativos) no país. Isso não prova que a falta de urnas motivou o uso.
 
 ## O TSE sabia? Foi de propósito?
@@ -251,7 +252,7 @@ Uma releitura byte a byte, que baixa cada boletim e cada assinatura de novo e re
 
 1. **O software da urna.** Um programa alterado geraria boletim, registro de votos e log coerentes e assinados. A assinatura de software não pode ser conferida por fora: o TSE não divulga a chave pública.
 2. **A chave da autoridade certificadora.** Não localizamos registro público das emissões feitas com ela depois de 18/07/2026.
-3. **A revogação.** Não localizamos a lista de certificados revogados.
+3. **A revogação.** As listas foram obtidas em 26/12/2026. A da AC URNA tem só três bloqueios, diante de 1.412 reparos de placa-mãe, e a da autoridade-raiz está vencida desde 03/11/2024 ([detalhes](regras-ac-urna-2026.md#placas-mãe-reparadas-e-certificados-bloqueados)). Nenhum certificado bloqueado foi usado em 2026.
 4. **A raiz da cadeia.** Resolvido em 26/12/2026: os certificados da AC RAIZ UE e da AC URNA v2 foram obtidos, e a cadeia [confere até a raiz](regras-ac-urna-2026.md#o-que-confere).
 
 A verificação mais forte que não depende do TSE continua sendo comparar o boletim impresso na porta da seção com o arquivo publicado. As 98 ocorrências com certificado tardio são boas candidatas para começar.
@@ -265,7 +266,7 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 | Data | O que acontece | Fonte |
 |---|---|---|
 | **07/01/2027** | Último dia para as entidades fiscalizadoras pedirem verificação dos sistemas depois da eleição, com fatos, indícios e plano de trabalho | [Res. 23.673/2021](https://web.archive.org/web/20261220142126/https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021), art. 51; [calendário, Res. 23.760/2026](https://web.archive.org/web/20261210193208/https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-760-de-2-de-marco-de-2026) |
-| 12/01/2027 | Último dia dos lacres obrigatórios nas urnas e nas mídias de carga e de votação. É também o último dia para as entidades pedirem relatórios e cópias de arquivos com cadeia de custódia | Res. 23.751/2026, art. 272; Res. 23.673/2021, art. 48; [Justiça Eleitoral](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-urnas-usadas-nas-eleicoes-2026-estejam-sendo-destruidas) |
+| 12/01/2027 | Último dia dos lacres obrigatórios nas urnas e nas mídias de carga e de votação. **Exceção:** a urna que deu defeito no dia e foi substituída pode ir para manutenção "a qualquer tempo" (art. 272, § 1º). É também o último dia para as entidades pedirem relatórios e cópias de arquivos com cadeia de custódia | Res. 23.751/2026, art. 272; Res. 23.673/2021, art. 48; [Justiça Eleitoral](https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-urnas-usadas-nas-eleicoes-2026-estejam-sendo-destruidas) |
 | 13/01/2027 | Os lacres podem ser removidos e as mídias, formatadas, se o conteúdo não for objeto de processo **judicial** | Calendário, Res. 23.760/2026 |
 | 13/01/2027 | Cópias de segurança e meios de armazenamento podem ser descartados, e os sistemas, desinstalados, se não houver **procedimento administrativo** nem processo judicial sobre a votação | Calendário, Res. 23.760/2026; Res. 23.673/2021, art. 82 |
 
@@ -283,7 +284,7 @@ A verificação mais forte que não depende do TSE continua sendo comparar o bol
 **Publicar**
 
 - [ ] O ato que autorizou o uso da AC URNA vencida: data, responsável e justificativa técnica.
-- [ ] A regra de validação adotada: a autoridade precisa estar válida na conferência ou só na emissão? E por que os 98 boletins com certificado tardio foram aceitos?
+- [ ] O ato pelo qual o TSE diz que "revalidou o uso do certificado", e a configuração da recepção: ela aceita a "validade estendida e excepcional" do item 4.5.2 da norma? Foi por ela que os 98 boletins com certificado tardio passaram?
 - [ ] A data em que o TSE identificou o vencimento, e o Parecer CTTI nº 388, com data e autoria.
 - [ ] A versão 1.0 da declaração da AC URNA e o histórico de modificações.
 - [ ] O total de placas-mãe retiradas desde 2022 e os bloqueios de certificado pedidos.

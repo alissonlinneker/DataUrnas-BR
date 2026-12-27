@@ -170,6 +170,8 @@ def main() -> None:
     logger.info("Reboots T2: %d seções (%.1f%%)", reboots_t2, reboots_t2 / (t2 or 1) * 100)
     for sample in error_samples[:10]:
         logger.info("  erro: %s", sample)
+    if errors:
+        sys.exit(1)  # sections with an error are missing from the base
 
 
 if __name__ == "__main__":

@@ -112,7 +112,7 @@ def render() -> None:
     st.markdown(EXPLICACAO)
     st.caption(
         "Esta página cobre o 1º turno. No 2º turno, as 5.487.289 assinaturas verificadas são válidas "
-        f"([certificados do 2º turno]({REPO_URL}/blob/main/docs/certificados-2turno-2026.md)). Em 22/12/2026, os "
+        f"([certificados do 2º turno]({REPO_URL}/blob/main/docs/certificados-2turno-2026.md)). Entre 19 e 22/12/2026, os "
         "1.996.828 boletins e arquivos de assinatura dos dois turnos foram baixados de novo e têm o mesmo SHA-512 "
         f"([reconferência]({REPO_URL}/blob/main/docs/reconferencia-dezembro-2026.md))."
     )

@@ -125,7 +125,8 @@ def verificar_log(jez: bytes, vsc: bytes, acs: dict[str, bytes]) -> dict:
     digest = hashlib.sha512(jez).digest()
     cert = ler_certificado(hw["certificado"])
     chave = cert["chave"]
-    assinado_em = datetime.strptime(hw["data_hora"], "%Y%m%dT%H%M%S").replace(tzinfo=BRASILIA)
+    # The signing time is in UTC: the packages were closed 3 hours before the latest one of each
+    assinado_em = datetime.strptime(hw["data_hora"], "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
     return {
         "hash_do_log_confere": all([a["hash"] for a in p["arquivos"]] == [digest] for p in (sw, hw)),
         "hash_do_conteudo_confere": all(
@@ -140,7 +141,7 @@ def verificar_log(jez: bytes, vsc: bytes, acs: dict[str, bytes]) -> dict:
         "valido_ao_assinar": cert["nao_antes"] <= assinado_em <= cert["nao_depois"],
         "nao_antes": cert["nao_antes"].isoformat(),
         "nao_depois": cert["nao_depois"].isoformat(),
-        "assinado_em": assinado_em.isoformat(),
+        "assinado_em": assinado_em.astimezone(BRASILIA).isoformat(),
         "cert": cert["sha256"],
         "chave": hashlib.sha256(f"{chave.public_numbers().n:x}".encode()).hexdigest(),
     }

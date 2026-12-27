@@ -11,7 +11,7 @@ Lista datada de tudo o que o TSE mantinha publicado sobre 2026 no portal de dado
 | Responderam 200 | 946 |
 | Zips com os arquivos das urnas (28 por turno) | 56, com 219.202.414.224 bytes |
 
-Cada linha traz conjunto, nome, endereço, status, tamanho, `ETag`, `Last-Modified`, data de criação no catálogo e hora da consulta.
+Cada linha traz conjunto, nome, endereço, status, tamanho, `ETag`, `Last-Modified`, data de criação no catálogo e hora da consulta. Em 51 arquivos o servidor não informou o tamanho; neles a comparação usa só `ETag` e data.
 
 Os 56 zips das urnas têm o mesmo tamanho, `ETag` e `Last-Modified` registrados pelo projeto em 04 e 05/11/2026.
 

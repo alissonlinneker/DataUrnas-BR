@@ -215,7 +215,7 @@ if __name__ == '__main__':
     paths = sorted(glob.glob(f'{TMP}/acervo_bu_2026_*.tar.zst'), key=os.path.getsize, reverse=True)
     assert len(paths) == int(os.environ.get('N_TARS', 56)), len(paths)
     S = {}
-    with Pool(min(60, len(os.sched_getaffinity(0)))) as pool:
+    with Pool(min(60, os.cpu_count() or 1)) as pool:
         for tag, n, control in pool.imap_unordered(work, paths):
             S[tag] = {'arquivos': n, 'controle': control}
             print(tag, n, flush=True)

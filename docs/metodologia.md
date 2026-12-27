@@ -11,7 +11,7 @@ Este documento descreve como o DataUrnas-BR transforma os arquivos públicos da 
 
 ## Grupos de leitura
 
-A severidade de um código diz a prioridade de investigar. O grupo de leitura diz que tipo de conclusão o achado admite. A classificação tem fonte única em `src/dataurnas/dashboard/reference.py` (`GRUPOS`, `ISSUE_CATALOGO` e `INTEGRIDADE_CATEGORIAS`) e aparece no painel e nas tabelas deste documento (coluna **Grupo**).
+A severidade de um código diz a prioridade de investigar. O grupo de leitura diz que tipo de conclusão o achado admite. A classificação tem fonte única em `src/dataurnas/dashboard/reference.py` (`GRUPOS`, `ISSUE_CATALOGO`, `INTEGRIDADE_CATEGORIAS` e `RDV_CATEGORIAS`) e aparece no painel e nas tabelas deste documento (coluna **Grupo**).
 
 | Grupo | Critério | Códigos e categorias |
 |---|---|---|
@@ -93,11 +93,11 @@ Os certificados das AC estão em `data/certificados/ac/` (AC URNA, AC UE2020 e A
 
 Resultados em todas as 499.207 seções verificadas: 499.179 certificados distintos (um certificado de urna de apuração do exterior assina 29 BUs do sistema de apuração), nenhuma urna com dois certificados, nenhum certificado em urnas diferentes, pares emissor e número de série tão distintos quanto os certificados, CN no padrão `UEAO` + 8 dígitos em todas e igual ao número interno da urna registrado na carga do BU em 499.193 (as 14 restantes, com hash e assinatura válidos, estão listadas no relatório); UE2013 e UE2015 com AC URNA e ECDSA P-521, UE2020 com AC UE2020 e UE2022 com AC UE2022, ambos com Ed521, sem exceção. **Amostra da cadeia:** `--todas --fracao 0.05` escolhe as seções cujo SHA-256 da chave `uf/cd_mun/zona/secao` fica abaixo do limiar correspondente a 5%, o que dá uma amostra determinística e proporcional em todas as UFs; nas 24.846 seções sorteadas, todos os certificados de urna estavam válidos no dia da eleição e tiveram a assinatura conferida pela AC emissora, sem nenhuma falha de rede.
 
-**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há 54 certificados de urna emitidos depois disso, de 20/07 a 19/10/2026, cuja assinatura confere com a chave dessa AC. O script registra os dois fatos como observação (`ac_emissora_fora_da_validade_no_dia` e `certificado_emitido_fora_da_validade_da_ac`; no modo completo, `ac_valida_na_eleicao = false`). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada certificado de urna confere com a chave da AC.
+**Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há 54 certificados de urna emitidos depois disso, de 20/07 a 19/10/2026, cuja assinatura confere com a chave dessa AC. O script registra os dois fatos como observação (`ac_emissora_fora_da_validade_no_dia` e `certificado_emitido_fora_da_validade_da_ac`; no modo completo, `ac_valida_na_eleicao = false`). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). Em 18/12/2026 o TSE publicou que o uso "foi uma decisão técnica deliberada do Tribunal", "divulgada antes do pleito". Não localizamos essa divulgação. A norma da AC URNA manda gerar novas chaves três meses antes do vencimento e traz uma exceção que permite usar o certificado vencido ([regra por regra](regras-ac-urna-2026.md)). É uma falha de procedimento que, sozinha, não indica adulteração: a assinatura de cada certificado de urna confere com a chave da AC.
 
 **Modo completo.** `python scripts/ele2026/analisar_certificados.py --todas` lê o `-vota.vsc` de cada seção com status `ok` de `secoes_2026.parquet`, em fluxo e sem gravar o arquivo bruto: usa o hash já conhecido e o nome padrão do arquivo, e recorre ao `-aux.json` quando falta o hash ou o caminho direto responde 404. A concorrência padrão é 8, com taxa adaptativa que reduz ao receber 429; a verificação Ed521 (cerca de 0,2 s por certificado em Python puro) roda num pool de processos. Cada lote vira uma parte em `certificados_partes/`, e uma nova execução retoma das seções que faltam. A saída é `certificados.parquet`, uma linha por seção (`uf`, `cd_mun`, `zona`, `secao`, `cert_sha256`, `emissor`, `serial`, `not_before`, `not_after`, `valido_na_eleicao`, `cadeia_ok`, `nivel_cadeia`, `motivo` e campos auxiliares), e o bloco `todas` de `certificados_resumo.json`, com a cobertura e a situação (`em andamento` até cobrir todas as seções ou a amostra pedida com `--fracao`; ao terminar a amostra de 5%, `concluído (amostra de 5%)`).
 
-**Assinatura de software (CEPESC).** Cada `.vsc` traz também uma assinatura de software (algoritmo 3, usuário SEVIN) feita com o algoritmo de governo do CEPESC, que não é publicado. Ela é lida, mas não pode ser verificada com informação pública. A função `formato_mldsa87` (`src/dataurnas/parsers/signature.py`) só reconhece que o formato é da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), pós-quântica; isso não diz se a assinatura é válida ([detalhes](hash-software-urna-2026.md)). A conferência do projeto se apoia na assinatura de hardware de cada urna.
+**Assinatura de software (CEPESC).** Cada `.vsc` traz também uma assinatura de software (algoritmo 3, usuário SEVIN) feita com o algoritmo de governo do CEPESC: Ed448 com Dilithium, segundo o [manual de logs](fontes-oficiais/manuais/manual-log-do-ecossistema-2026.pdf) (p. 10). A chave pública não é divulgada. Ela é lida, mas não pode ser verificada com informação pública. A função `formato_mldsa87` (`src/dataurnas/parsers/signature.py`) só reconhece que o formato é da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), pós-quântica; isso não diz se a assinatura é válida ([detalhes](hash-software-urna-2026.md)). A conferência do projeto se apoia na assinatura de hardware de cada urna.
 
 ## Consistência do BU
 
@@ -119,7 +119,7 @@ O caso E02 merece nota: versões anteriores assumiam "nominal" quando o tipo de 
 O log é extraído em memória, com limite de tamanho descompactado, e as linhas são convertidas em eventos.
 
 - **Abertura:** primeira ocorrência de "Urna pronta para receber votos" na data do turno.
-- **Encerramento:** "Início do Encerramento".
+- **Encerramento:** última ocorrência de "Início do Encerramento" na data do turno, que é a efetiva quando o procedimento é repetido.
 - **Reinícios:** cada abertura adicional da mesma urna no mesmo dia conta como um reinício (C06: severidade média com 1, alta com 2 ou mais). Desde 22/12/2026, a troca de urna não conta. As bases distribuídas são anteriores a isso: no 1º turno de 2026, de 706 a 840 das 28.255 ocorrências C06 são troca de urna, e não reinício. O número exato exige ler os logs de novo.
 - **Filtro por turno:** no 2º turno de 2022 o log acumula os eventos do 1º. Só são considerados eventos da data do turno (02/10/2022 ou 30/10/2022).
 - **Troca de urna:** o pacote traz também o log da urna substituída, como `.jez` aninhado. Os dois são lidos, o da urna substituída primeiro, em 2022 (7z) e em 2026 (zip).
@@ -127,7 +127,7 @@ O log é extraído em memória, com limite de tamanho descompactado, e as linhas
 
 ### Limitação da base de 2022 distribuída
 
-A base de 2022 em `data/parquet` foi compilada antes de o leitor abrir o log aninhado, e ainda não foi refeita. Por isso, 19.354 das 941.987 seções (7.269 no 1º turno e 12.085 no 2º; 12.944 delas em urna de reserva) aparecem com 0 voto no log, e 19.285 dessas também sem horário de abertura. Em outras, só o log da segunda urna foi lido.
+A base de 2022 em `data/parquet` foi compilada antes de o leitor abrir o log aninhado, e ainda não foi refeita. Por isso, 19.354 das 941.987 seções (7.269 no 1º turno e 12.085 no 2º; 12.965 delas em urna de reserva) aparecem com 0 voto no log, e 19.285 dessas também sem horário de abertura. Em outras, só o log da segunda urna foi lido.
 
 - **Conferência com arquivos reais:** numa amostra de 31 seções com 0 voto no log, de 8 UFs e dos dois turnos, as 31 tinham log aninhado. Com o leitor corrigido, 30 passam a ter no log exatamente o comparecimento do BU, e a outra tem 132 de 138. Em 14 seções com A03 (votos no log diferentes do BU), 13 eram de urna de reserva com log aninhado, e as 13 passam a coincidir com o BU.
 - **Sentido do efeito:** os reinícios (C06) de 2022 estão subestimados. Nas 31 seções da amostra, 9 passam a ter reinício. A abertura da urna que entrou no lugar também conta como reinício. A04, A05 e os demais códigos do log também deixaram de ser avaliados nessas seções. A contagem de A03 (5.047) está superestimada: na amostra, quase toda ela vem da leitura parcial do log.
@@ -164,6 +164,18 @@ A amostra mostra a causa, mas não dá uma estimativa nacional: foi escolhida po
 
 O fuso é resolvido por município quando há exceção conhecida (`analyzer/timezones.py`): os 11 municípios do oeste do Amazonas (Amaturá, Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna, Itamarati, Jutaí, São Paulo de Olivença e Tabatinga) seguem UTC-5, e Fernando de Noronha (PE) segue UTC-2. A base de 2022 distribuída já usa o fuso certo no oeste do Amazonas (984 seções, corrigidas em 22/12/2026). As seções de Fernando de Noronha seguem no horário de Brasília até uma recompilação a partir dos dados brutos.
 
+## Recontagem do RDV e linha do tempo do log (2026)
+
+`src/dataurnas/analyzer/rdv_recontagem.py` soma os registros do RDV por cargo e candidato e compara com o BU da mesma seção. Também confere se o número de registros é igual ao comparecimento vezes as escolhas do cargo, e lê no log cada voto computado.
+
+| Grupo | Categorias |
+|---|---|
+| 1 | `rdv_bu_diverge`, `rdv_registros_diverge`, `rdv_estrutura`, `rdv_hash_diverge` |
+| 2 | `rdv_nao_decodificado`, `rdv_bu_diverge_sa`, `log_votos_diverge`, `log_voto_fora_sequencia`, `log_voto_outra_data` |
+| 3 | `log_voto_antes_8h`, `log_intervalo_curto`, `log_lacuna_60min`, `log_relogio_inverso` |
+
+**Limites:** o RDV sai do mesmo programa que o BU, portanto a igualdade não prova o que o eleitor digitou ([falha 2](falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)). Nas seções do Sistema de Apuração, o RDV é gerado a partir dos dados digitados. Resultados em [RDV x BU x log](rdv-log-2026.md). A comparação da imagem do BU está no [pacote nacional](pacote-nacional-imgbu-logs-2026.md).
+
 ## Indicadores estatísticos por seção
 
 | Código | Severidade | Regra | Grupo |
@@ -179,7 +191,7 @@ O fuso é resolvido por município quando há exceção conhecida (`analyzer/tim
 
 Distribuição esperada do primeiro dígito: `P(d) = log10(1 + 1/d)`, d = 1..9. Do segundo dígito: `P(d) = Σ_{k=1..9} log10(1 + 1/(10k + d))`, d = 0..9.
 
-O projeto calcula o qui-quadrado entre observado e esperado e, como amostras com centenas de milhares de seções rejeitam a hipótese nula com qualquer desvio mínimo, reporta também o **V de Cramér**, `V = √(χ² / (n · (k - 1)))`, como medida de efeito. No índice de confiança, V abaixo de 0,05 conta como conforme, de 0,05 a 0,10 como aceitável, de 0,10 a 0,20 como ponto de atenção e a partir de 0,20 como não conforme.
+O projeto calcula o qui-quadrado entre observado e esperado e, como amostras com centenas de milhares de seções rejeitam a hipótese nula com qualquer desvio mínimo, reporta também o **V de Cramér**, `V = √(χ² / (n · (k - 1)))`, como medida de efeito. Na página do painel, V abaixo de 0,05 é lido como efeito desprezível, abaixo de 0,10 como pequeno, abaixo de 0,20 como moderado e, a partir daí, como grande. No índice de confiança a Lei de Benford não recebe nota.
 
 Ressalva importante: votos por seção não seguem Benford por natureza, porque o tamanho das seções é limitado. O teste serve como comparação entre candidatos, UFs e turnos, não como prova isolada.
 

@@ -154,7 +154,7 @@ Certificados distintos: 499.179; chaves públicas distintas: 499.179; pares emis
 
 **Emissão a partir de junho de 2026, por mês:** 2026-06: 64, 2026-07: 71, 2026-08: 133, 2026-09: 86, 2026-10: 12.
 
-**Assinatura de software.** Algoritmo: cepesc: 499.207; usuário: SEVIN: 499.207; conjunto de chaves: 202607021654: 499.207. O TSE identifica o algoritmo só como CEPESC e não divulga a chave pública, por isso essa assinatura não pode ser conferida; só o hash do conteúdo da parte de software é conferido. Em 19/12/2026 o projeto verificou que o formato segue o da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), que é pública, sem confirmação oficial do algoritmo ([hash do software](hash-software-urna-2026.md#chave-da-parte-de-software)).
+**Assinatura de software.** Algoritmo: cepesc: 499.207; usuário: SEVIN: 499.207; conjunto de chaves: 202607021654: 499.207. O `.vsc` identifica o algoritmo só como CEPESC, e o TSE não divulga a chave pública, por isso essa assinatura não pode ser conferida; só o hash do conteúdo da parte de software é conferido. Em 19/12/2026 o projeto verificou que o formato segue o da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), que é pública. O [manual de logs](fontes-oficiais/manuais/manual-log-do-ecossistema-2026.pdf) (p. 10) confirma: Ed448 com Dilithium ([hash do software](hash-software-urna-2026.md#chave-da-parte-de-software)).
 
 ### Autoridades certificadoras
 
@@ -228,7 +228,7 @@ Seções com certificado emitido pela AC URNA: 99.957. Cadeia conferida: sim: 99
 | `SP/71072/0004/0114` | ueao01847509 | 18/10/2026 | UE2015 | True |
 | `SP/62634/0214/0003` | ueao01682541 | 19/10/2026 | UE2013 | True |
 
-A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)).
+A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). Em 18/12/2026 o TSE publicou que o uso "foi uma decisão técnica deliberada do Tribunal", "divulgada antes do pleito". Não localizamos essa divulgação. A norma da AC URNA manda gerar novas chaves três meses antes do vencimento e traz uma exceção que permite usar o certificado vencido ([regra por regra](regras-ac-urna-2026.md)).
 
 ### CN do certificado diferente do número interno da carga
 
@@ -653,7 +653,7 @@ A data da carga não está no banco; ela vem do extrato do BU gravado por `certi
 - **Raízes e AC URNA v2.** Os certificados foram obtidos em 26/12/2026, e a cadeia [confere até a raiz](regras-ac-urna-2026.md#o-que-confere). As tabelas deste relatório são anteriores e param na AC intermediária.
 - **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não localizamos registro público do que a AC emitiu depois dessa data.
 - **Revogação.** As listas das AC das urnas foram obtidas em 26/12/2026: nenhum certificado bloqueado foi usado em 2026 ([regras da AC URNA](regras-ac-urna-2026.md)).
-- **Assinatura de software (CEPESC).** A chave pública não é divulgada e o algoritmo não tem confirmação oficial.
+- **Assinatura de software (CEPESC).** A chave pública não é divulgada. O algoritmo é Ed448 com Dilithium, segundo o manual de logs do TSE.
 - **Arquivos fora deste estudo.** Só o `bu.dat` e o `.vsc` estão no versionamento da apuração. O hash dos demais arquivos listados no `.vsc` (RDV, log, imagens do BU) não foi comparado aqui, apenas a assinatura sobre a lista de hashes. O conteúdo desses arquivos foi lido depois, em todas as seções: [imagem do BU e log](pacote-nacional-imgbu-logs-2026.md) e [RDV](rdv-log-2026.md).
 - **Hora da urna.** A data e a hora da assinatura e da carga são as do relógio da urna, em hora local; a comparação com a validade do certificado usa tolerância de 3 horas.
 - **Seções sem BU.** As 41 seções do exterior com status "Nao instalada" no aux.json não têm BU nem assinatura; todas as seções com BU têm o `.vsc` do mesmo pacote.

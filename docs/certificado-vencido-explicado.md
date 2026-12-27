@@ -34,7 +34,7 @@ A comparação tem um limite: aqui o "cartório", a urna e a contagem são da me
 As duas coisas são verdadeiras ao mesmo tempo:
 
 - **O vencimento não estraga a conta.** A assinatura continua conferindo, porque a chave é a mesma.
-- **O vencimento retira uma garantia.** Ou o prazo vale e deveria ter barrado o uso, ou ele não é conferido e não protege nada. O TSE não disse qual dos dois casos é o dele.
+- **O vencimento retira uma garantia.** Um prazo que pode ser estendido depois de vencido deixa de limitar o uso da chave. O TSE afirma que "revalidou o uso do certificado, sem alterar sua data", e a norma interna manda os sistemas aceitarem essa "validade estendida e excepcional" ([regra por regra](regras-ac-urna-2026.md#a-exceção)). O ato de revalidação, com data e autor, não foi mostrado.
 
 ## O que um programa comum acusa
 
@@ -55,12 +55,12 @@ Outra urna do mesmo município (zona 31, seção 159) tem certificado emitido em
 | Etapa | O certificado entra aqui? | Funciona com ele vencido? | O que os dados mostram |
 |---|---|---|---|
 | **Compilar o programa** (31/08 a 04/09) | Não. Ele entra na conferência da partida da urna, mais abaixo | **Sim.** Compilador não confere validade de certificado | Compilamos um programa com o certificado vencido dentro, com todos os avisos ligados: 0 avisos |
-| **Assinar e lacrar os sistemas** (04/09) | **Sim, na UE2015**, segundo documento do TSE de 2021: a autoridade emite os certificados das chaves que conferem a partida e o sistema da urna | Sim | 48 dias depois do vencimento. Era a hora de informar as entidades presentes. Não há registro público de que isso foi feito |
+| **Assinar e lacrar os sistemas** (04/09) | **Sim.** A norma da autoridade prevê certificados para o "encadeamento de segurança de software" das urnas de 2009 a 2015. Na UE2015, documento do TSE de 2021 mostra que eles conferem a partida e o sistema da urna | Sim | 48 dias depois do vencimento. Era a hora de informar as entidades presentes. Não há registro público de que isso foi feito |
 | **Emitir o certificado de uma urna** | **Sim, é a função dele** | Depende do sistema. Um controle de validade deveria recusar | **54 certificados emitidos depois do vencimento.** É a falha mais clara |
 | **Carregar a urna** (15/09 a 25/10, 2º turno) | Não sabemos se é conferido | Sim, foi o que ocorreu | 99.929 urnas (99.957 seções) carregadas de 59 a 99 dias depois; no 1º turno, as urnas das 99.985 seções também foram carregadas depois do vencimento. Nenhum aviso em 18,7 milhões de linhas de log (leitura única, sem script publicado) |
 | **Ligar a urna e votar** | **Sim, na UE2015**: o módulo de segurança usa essas chaves para conferir o programa de partida, o carregador e o sistema. O documento não diz se ele olha a validade ([fonte](ac-urna-vencida-2026.md#o-certificado-vencido-e-o-software-da-urna)) | Sim, foi o que ocorreu | Nenhuma mensagem de vencimento nos logs das 183 urnas examinadas |
 | **Assinar o boletim** | **Sim** | Sim. A chave da urna continua igual | 199.942 boletins assinados, com assinatura que confere |
-| **Receber e somar no TSE** | Deveria conferir | Só se a data não for exigida, ou se bastar ela na emissão | Todos foram aceitos e somados. A regra usada não é pública |
+| **Receber e somar no TSE** | Deveria conferir | Só se a data não for exigida, ou se bastar ela na emissão | Todos foram aceitos e somados. A norma manda os sistemas aceitarem o certificado vencido por exceção. Como a recepção foi configurada não é público |
 | **Conferir de fora** | **Sim** | Só ignorando a data | O programa que o TSE oferece ao público não olha a data |
 
 **Correção (26/12/2026).** A tabela dizia não haver sinal de que o certificado fosse usado na compilação ou para ligar a urna. O documento do TSE de 2021 mostra a ligação com a partida da UE2015.
@@ -140,6 +140,6 @@ openssl verify -partial_chain -trusted data/certificados/ac/acurna.pem \
   -attime 1782918000 data/certificados/exemplos/urna-al-28894-0031-0159.pem
 ```
 
-- **`-partial_chain`** é necessário porque a raiz da cadeia (AC RAIZ UE) não é pública. Não muda a conferência das datas.
+- **`-partial_chain`** permite conferir só com o certificado da AC URNA. A raiz (AC RAIZ UE) também é pública e está em [fontes oficiais](fontes-oficiais/README.md): com ela, o resultado é o mesmo.
 - **Compilação:** o certificado foi colocado como texto dentro de um programa em C, compilado com `clang -Wall -Wextra -Werror`. Não reproduz o ambiente do TSE, que não é público.
 - **Comparação do código do TSE:** função `valida_certificado`, em `python/lib/mr_util.py`. A versão de 2024 vem de um [espelho no GitHub](https://github.com/doccaz/urnas-br/tree/main/docv2) registrado em 15/10/2024. A de 2026 vem do [pacote oficial](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/formato-arquivos-de-bu-rdv-e-assinatura-digital/@@download/file/formato-arquivos-de-bu-rdv-e-assinatura-digital.zip). O arquivo mudou em outros trechos, como a retirada de modelos antigos.

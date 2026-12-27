@@ -118,7 +118,9 @@ data/parquet/2026/t2/impacto/
 data/parquet/2026/t2/certificados/
 
 # Viradas de liderança entre turnos (2026 x 2022, derivado)
-data/parquet/2026/t2/viradas/
+data/parquet/2026/t2/viradas/*
+!data/parquet/2026/t2/viradas/atipicos_2026.csv
+!data/parquet/2026/t2/viradas/atipicos_2022.csv
 data/parquet/2026/t2/ordem_envio/
 
 # Biometria 1º x 2º turno de 2026 (derivado do BU e de amostra de logs)

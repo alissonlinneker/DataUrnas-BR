@@ -19,7 +19,7 @@ in one of these classes:
   sem_versao        the collector never stored this file name
 
 Output (in --saida): pacote_membros.parquet, confronto.parquet and
-resumo.json. Run it where the collector parts live (the London server).
+resumo.json. Run it where the collector parts live (the analysis server).
 
 Usage:
   python3 scripts/ele2026/confronto_pacote_t2.py \

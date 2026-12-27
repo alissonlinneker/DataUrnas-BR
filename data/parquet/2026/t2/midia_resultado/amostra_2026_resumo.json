@@ -1,0 +1,14 @@
+{
+ "ufs": 28,
+ "logs": 1120,
+ "aberturas": {
+  "leu_mr": {
+   "com_erro": 3575,
+   "sem_erro": 1
+  },
+  "nao_leu_mr": {
+   "com_erro": 1,
+   "sem_erro": 1
+  }
+ }
+}

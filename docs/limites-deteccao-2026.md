@@ -9,12 +9,12 @@ Estudo de 21/12/2026 sobre os votos por seção do 2º turno de 2026. Ele mede o
 1. **Troca igual, em proporção, em todas as seções**, em um turno ou nos dois. Média de 4,4 votos por seção.
 2. **Troca espalhada por cerca de metade das seções, ou metade dos municípios, feita nos dois turnos** nas mesmas urnas.
 3. **Troca só em São Paulo, ou só no Sudeste, feita nos dois turnos.**
-4. **Votos criados na mesma quantidade em todas as seções.** Com 2 milhões, nada reage. Com 4,4 milhões, o que inverte, só um sinal reage: a contagem de seções com excesso de voto sem digital ([biometria](biometria-1t-2t-2026.md#105-poder-de-detecção-quanto-voto-inserido-o-teste-enxergaria)). Se os votos fossem criados nos dois turnos, nem ele.
+4. **Votos criados na mesma quantidade em todas as seções, lançados conforme o cadastro de cada ausente.** Com 2 milhões, nada reage. Se fossem todos lançados como "sem biometria cadastrada", a [conferência de valores impossíveis](biometria-1t-2t-2026.md#102-valores-impossíveis) acusaria 151 seções, contra 0 observada. Com 4,4 milhões, o que inverte, só um sinal reage: a contagem de seções com excesso de voto sem digital ([biometria](biometria-1t-2t-2026.md#105-poder-de-detecção-quanto-voto-inserido-o-teste-enxergaria)). Se os votos fossem criados nos dois turnos, nem ele.
 5. **Votos criados nos dois turnos em metade das seções ou dos municípios, ou numa região inteira** (São Paulo, Nordeste ou Sudeste).
 6. **Qualquer alteração repetida em 2022 e 2026 nas mesmas seções**, porque ela some na comparação entre os dois anos.
 7. **Qualquer alteração menor que os limites das tabelas**, ou desenhada para imitar a variação real do voto.
 
-**O que seria notado:** com votos suficientes para inverter o resultado, troca ou criação feita só no 2º turno e desigual entre seções, municípios ou regiões, e troca nos dois turnos concentrada em 25% das seções ou municípios, ou menos. Nada disso aparece nos dados.
+**O que seria notado:** com votos suficientes para inverter o resultado, troca ou criação feita só no 2º turno e desigual entre seções, municípios ou regiões, e troca nos dois turnos em 25% das seções ou municípios espalhados pelo país, ou menos, ou só no Nordeste. Nada disso aparece nos dados.
 
 Não ser enxergado não é indício de que aconteceu. Para os formatos acima, a resposta depende do teste de integridade, da perícia nas urnas e da verificação do programa ([cenários de inversão](cenarios-inversao-2026.md)).
 

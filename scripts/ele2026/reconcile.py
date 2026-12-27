@@ -33,12 +33,18 @@ from dataurnas.downloader import ele2026 as E  # noqa: E402
 
 def reconciliar(base: Path, ufs: list[str] | None = None) -> tuple[list[dict], bool]:
     con = duckdb.connect()
-    sec = str(base / "secoes_2026.parquet")
-    vot = str(base / "votos_presidente_2026.parquet")
+    sec = f"read_parquet('{base / 'secoes_2026.parquet'}')"
+    vot = f"read_parquet('{base / 'votos_presidente_2026.parquet'}')"
+    t2 = base / "secoes_t2.parquet"
+    if t2.exists() and not (base / "secoes_2026.parquet").exists():
+        # the repository ships the 2nd round in one table: one row per section with a BU
+        sec = f"""(SELECT uf, 'ok' AS status, comparecimento, brancos AS votos_brancos,
+                          nulos AS votos_nulos, v13 + v22 AS votos_nominais FROM read_parquet('{t2}'))"""
+        vot = f"""(SELECT uf, 'nominal' AS tipo_voto, unnest([13, 22]) AS numero,
+                          unnest([v13, v22]) AS votos FROM read_parquet('{t2}'))"""
     res_uf = str(base / "resultado_uf.parquet")
     cand = str(base / "candidatos.parquet")
-    ufs_bu = [r[0] for r in con.execute(
-        f"SELECT DISTINCT uf FROM read_parquet('{sec}') ORDER BY 1").fetchall()]
+    ufs_bu = [r[0] for r in con.execute(f"SELECT DISTINCT uf FROM {sec} ORDER BY 1").fetchall()]
     # every UF asked for (all 28 by default) must be on both sides: a UF missing
     # from the sections or from the official result is a failure, not a skip
     ufs = ufs or sorted(e.lower() for e in ESTADOS + ["zz"])
@@ -65,9 +71,9 @@ def reconciliar(base: Path, ufs: list[str] | None = None) -> tuple[list[dict], b
                    coalesce(sum(votos_brancos), 0) AS brancos,
                    coalesce(sum(votos_nulos), 0) AS nulos,
                    coalesce(sum(votos_nominais), 0) AS nominais
-            FROM read_parquet('{sec}') WHERE uf = ?""", [uf]).fetchone()
+            FROM {sec} WHERE uf = ?""", [uf]).fetchone()
         por_cand = dict(con.execute(f"""
-            SELECT numero, sum(votos) FROM read_parquet('{vot}')
+            SELECT numero, sum(votos) FROM {vot}
             WHERE uf = ? AND tipo_voto = 'nominal' GROUP BY 1""", [uf]).fetchall())
         # Voto nominal no BU para número que não e candidato válido (registro
         # indeferido/cancelado) e contado pelo TSE como "nulo técnico" (vnt).

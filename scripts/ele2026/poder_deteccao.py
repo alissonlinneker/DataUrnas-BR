@@ -232,8 +232,8 @@ def main() -> None:
             "secoes": len(p), "media": float(c.mean()), **spread(c, p, a.bootstrap)}
     turnout = {}
     for y, e in ((2022, e22), (2026, e26)):
-        # 644 sections of 2022 have more voters than electorate in the 1st round (a defect
-        # of that base); sections whose electorate changed by over 10% are left out too
+        # 644 sections of 2022 had more voters than electorate in the 1st round (a defect
+        # of that base, fixed since: none today); sections whose electorate changed by over 10% are left out too
         e = e[enough(e) & (e["comp_1"] <= e["aptos_1"]) & (e["comp_2"] <= e["aptos_2"])
               & ((e["aptos_2"] / e["aptos_1"].clip(lower=1) - 1).abs() <= 0.1)]
         c = 100 * (e["comp_2"] / e["aptos_2"] - e["comp_1"] / e["aptos_1"]).to_numpy(float)

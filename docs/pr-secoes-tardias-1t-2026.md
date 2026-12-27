@@ -109,7 +109,7 @@ Fonte: `bu_imgbu_logjez_rdv_vscmr_2026_1t_PR.zip` (5.175.339.811 bytes, Last-Mod
 | Grupo | Seções | 13 | 22 | Fatia do 13 (13 + 22) |
 |---|---:|---:|---:|---:|
 | Tardias | 500 | 37.441 | 76.535 | 32,85% |
-| Mesmas zonas, a tempo | 1.046 | 76.170 | 160.151 | 32,23% |
+| Mesmo município e zona, a tempo | 1.046 | 76.170 | 160.151 | 32,23% |
 | Mesmos municípios, a tempo | 5.932 | 454.920 | 924.663 | 32,98% |
 | Resto do PR | 26.642 | 2.017.156 | 3.868.810 | 34,27% |
 
@@ -146,6 +146,8 @@ A base do projeto para 2022 não tem horário de recebimento por seção (só a 
 
 ## Limitações
 
+- **Certificado vencido.** "Assinatura válida" quer dizer que a conta da assinatura confere. Em 15 das 500 seções (as UE2015 de Jacarezinho), a autoridade que certifica a urna, a AC URNA, estava [vencida desde 18/07/2026](ac-urna-vencida-2026.md).
+- **Software.** A conferência vale do boletim em diante. Ela não prova qual programa rodou dentro da urna ([falhas de controle](falhas-de-controle-2026.md)).
 - O histórico de versões do `aux.json` só existe a partir do 2º turno. Para o 1º turno, a ligação entre o recebimento de 07/10 e um reenvio é inferida pelo padrão idêntico ao do 2º turno e pelo resultado de 05/10, não observada diretamente.
 - O pacote nacional do PR foi publicado em 22/10/2026 (Last-Modified). Ele confirma o conteúdo dos arquivos, mas não diz quando cada um chegou ao TSE: as datas internas do zip são de 05/10 para todas as 27.142 seções, tardias ou não.
 - O controle do pacote cobre 307 seções das mesmas zonas, não o PR inteiro. Para o PR inteiro, as verificações de assinatura e de imagem do BU contra o BU estão em [pacote nacional](pacote-nacional-imgbu-logs-2026.md).

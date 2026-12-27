@@ -173,7 +173,7 @@ No `aux.json` das "Recebida", `dg/hg` coincide com `dr/hr` do hash, e o `Last-Mo
 sempre entre 05 e 07/10. Nenhum `aux.json` amostrado mostra versão anterior do pacote.
 
 Achado paralelo: 88 seções "Totalizada" também têm `dr/hr` posterior a 05/10 12:51:05 (PE 76, PA 8, AM 3, RJ 1;
-a maioria em 06/10 entre 11:45 e 12:58, uma em 06/10 14:40). Elas também já estão nos totais de 05/10.
+77 em 06/10, num intervalo de 7 segundos, das 12:58:07 às 12:58:14; as 8 do PA em 05/10, das 12:53 às 12:54; a do RJ em 06/10 às 14:40; e 2 do AM em 07/10, às 11:40 e 11:45). Elas também já estão nos totais de 05/10.
 Isso reforça que `dr/hr` no `aux.json` é a data do pacote **publicado agora**, não necessariamente a do
 primeiro recebimento usado na totalização.
 
@@ -181,7 +181,7 @@ primeiro recebimento usado na totalização.
 
 Por UF:
 
-| UF | seções | municípios | zonas | primeiro recebimento | último recebimento | comparecimento |
+| UF | seções | municípios | pares município e zona | primeiro recebimento | último recebimento | comparecimento |
 |---|---:|---:|---:|---|---|---:|
 | PA | 1.613 | 22 | 28 | 05/10/2026 12:54:35 | 07/10/2026 10:57:41 | 429.664 |
 | PR | 500 | 14 | 14 | 07/10/2026 12:15:32 | 07/10/2026 15:00:09 | 132.758 |
@@ -210,7 +210,7 @@ Municípios com mais seções "Recebida":
 
 A concentração é por zona eleitoral: há zonas em que todas as seções estão "Recebida" (Ibitiara e Novo Horizonte,
 zona 0088/BA) e os horários de recebimento formam blocos contínuos por zona (ex.: Curitiba zona 0178 em 07/10
-das 13:29 às 14:54). O padrão é compatível com reenvio feito pelo cartório eleitoral, zona a zona.
+das 12:18 às 15:00). O padrão é compatível com reenvio feito pelo cartório eleitoral, zona a zona.
 
 Modelo da urna (extraído do `-vota.vsc`), comparado com o total de seções com BU:
 
@@ -221,7 +221,7 @@ Modelo da urna (extraído do `-vota.vsc`), comparado com o total de seções com
 | UE2015 | 392 | 14,6 | 88.064 | 17,6 |
 | UE2013 | 97 | 3,6 | 11.921 | 2,4 |
 
-Sem desvio relevante de modelo. Por UF o mix segue o parque local (MA concentra UE2015/UE2013; PR, UE2022; PA, UE2020).
+Sem desvio relevante de modelo. No país, as proporções são próximas. Dentro da UF, não: no MA, 89,3% das "Recebida" são UE2013 ou UE2015, contra 20,0% no estado; no PR, 96,2% são UE2022, contra 36,6%; no PA, 72,2% são UE2020, contra 43,1%. É compatível com a concentração em poucas zonas: na 0178 de Curitiba, as 415 seções são todas UE2022. O dado não indica defeito de modelo.
 
 Outros atributos:
 

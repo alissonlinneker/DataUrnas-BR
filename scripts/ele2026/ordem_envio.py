@@ -2,7 +2,7 @@
 
 Mede viradas de liderança na ordem real, em 3.000 ordens aleatórias e em ordens
 embaralhadas só dentro da mesma janela de tempo (1, 10 e 30 min), e lista os
-maiores vales da curva com o município que domina cada bloco. Roda no London
+maiores vales da curva com o município que domina cada bloco. Roda no servidor de análise
 sobre a exportação de scripts/ele2026/ordem_envio_ch.sql; saída em resultado.json.
 
 Ties: in 2022 the only clock is the BU emission time, in whole seconds, and about

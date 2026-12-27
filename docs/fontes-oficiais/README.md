@@ -19,7 +19,7 @@ Regras e listas de bloqueio das autoridades que reconhecem as urnas. Análise: [
 |---|---|---|---|
 | [Regras da AC URNA v1 (UE2009 a UE2015), versão 1.1](autoridades-certificadoras/DPC-PC-ACURNA.pdf) | **5.6 (p. 25):** novas chaves três meses antes de vencer. **6.3.2 (p. 29 e 30):** chave usada só na validade, regra para conferir assinaturas e a exceção. **4.5.2 (p. 17):** "validade estendida e excepcional". **4.9.1 (p. 19):** bloqueio quando a placa-mãe sai para manutenção. **9.12.2 (p. 37):** aviso de versões novas | 03/10/2026 18h13 | [TSE](https://acurna.tse.jus.br/dpc/DPC-PC-ACURNA.PDF) |
 | [Regras da AC RAIZ UE, versão 1.0, de 2016](autoridades-certificadoras/DPC-PC-ACRAIZUE.pdf) | **5.6 (p. 25)** e **6.3.2 (p. 29):** mesmo texto da AC URNA, **sem a exceção** | 04/10/2026 11h06 | [TSE](https://acurna.tse.jus.br/dpc/DPC-PC-ACRAIZUE.PDF) |
-| [Regras da AC RAIZ UE v2, versão 1.0](autoridades-certificadoras/DPC-PC-ACRAIZUEV2.pdf) | Gerada em 24/11/2026 | 24/11/2026 20h05 | [TSE](https://acurna.tse.jus.br/dpc/DPC-PC-ACRAIZUEV2.PDF) |
+| [Regras da AC RAIZ UE v2, versão 1.0](autoridades-certificadoras/DPC-PC-ACRAIZUEV2.pdf) | **6.3.2 (p. 27):** exceção só "por deliberação formal e por prazo determinado". Gerada em 24/11/2026 | 24/11/2026 20h05 | [TSE](https://acurna.tse.jus.br/dpc/DPC-PC-ACRAIZUEV2.PDF) |
 | [Regras da AC URNA v2, versão 1.0](autoridades-certificadoras/DPC-PC-ACURNAV2.pdf) | **6.3.2:** exceção só "por deliberação formal e por prazo determinado" | 24/11/2026 19h37 | [TSE](https://acurnav2.tse.jus.br/dpc/DPC-PC-ACURNAV2.PDF) |
 | [Regras da AC UE2020, versão 1.0](autoridades-certificadoras/DPC-PC-ACUE2020.pdf) | **6.3.2:** a mesma exigência; certificado não pode passar da validade da autoridade. **Tabela 4:** número de série aleatório | 24/11/2026 19h38 | [TSE](https://acue2020.tse.jus.br/dpc/DPC-PC-ACUE2020.PDF) |
 | [Regras da AC UE2022, versão 1.0](autoridades-certificadoras/DPC-PC-ACUE2022.pdf) | As mesmas da AC UE2020 | 24/11/2026 19h39 | [TSE](https://acue2022.tse.jus.br/dpc/DPC-PC-ACUE2022.PDF) |
@@ -89,8 +89,8 @@ Texto compilado do site do TSE. As páginas guardam o estilo do site só em part
 
 | Documento | O que prova | Data no servidor | Original |
 |---|---|---|---|
-| [Res. 23.673/2021: fiscalização e auditoria](normas/resolucao-tse-23673-2021.html) | Arts. 6º, 10, 12, 51, 78, 79 e 82 | não informada | [TSE](https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021) |
-| [Res. 23.751/2026: atos gerais das eleições](normas/resolucao-tse-23751-2026.html) | Arts. 105, 107 e 108: mídia do 2º turno | não informada | [TSE](https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-751-de-26-de-fevereiro-de-2026) |
+| [Res. 23.673/2021: fiscalização e auditoria](normas/resolucao-tse-23673-2021.html) | Arts. 6º, 10, 12, 15, 19, 22 a 25, 28, 29, 46, 48, 51, 52, 66, 66-J, 72, 78, 79, 81, 82 e 85-A | não informada | [TSE](https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021) |
+| [Res. 23.751/2026: atos gerais das eleições](normas/resolucao-tse-23751-2026.html) | Arts. 102, 105, 107 e 108: preparação e mídia do 2º turno. Art. 272: lacres | não informada | [TSE](https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-751-de-26-de-fevereiro-de-2026) |
 | [Res. 23.760/2026: calendário eleitoral](normas/resolucao-tse-23760-2026.html) | 07, 12 e 13/01/2027 | não informada | [TSE](https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-760-de-2-de-marco-de-2026) |
 | [Res. 23.444/2015: teste público](normas/resolucao-tse-23444-2015.html) | Art. 2º: o hardware da urna faz parte do objeto | não informada | [TSE](https://www.tse.jus.br/legislacao/compilada/res/2015/resolucao-no-23-444-de-30-de-abril-de-2015) |
 | [Res. 23.763/2026: política de segurança da informação](normas/resolucao-tse-23763-2026.html) | Não trata da validade de certificados | não informada | [TSE](https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-763-de-9-de-junho-de-2026) |
@@ -105,4 +105,4 @@ Texto compilado do site do TSE. As páginas guardam o estilo do site só em part
 
 - **Compêndio do teste público de 2025:** 118 MB, acima do limite por arquivo do GitHub. [Original no TSE](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/compendio-teste-publico-de-seguranca-dos-sistemas-eleitorais-de-2025-teste-publico-da-urna).
 - **Notícias do TSE e dos tribunais regionais:** citadas com link e trecho curto, porque são textos jornalísticos, não atos oficiais.
-- **Editais de 2009 a 2023:** com link para o Internet Archive em [testes públicos](../testes-publicos-seguranca.md).
+- **Teste público de 2012 e relatório da comissão de 2017:** o edital de 2012 não foi localizado, e o relatório de 2017 ainda não foi guardado.

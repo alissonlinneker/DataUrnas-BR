@@ -92,6 +92,7 @@ from coleta_comum import (  # noqa: E402
     fechar_linha_cortada,
     ler_jsonl,
     prefixo_lote,
+    ufs_perdidas,
     um_por_vez,
 )
 
@@ -626,6 +627,9 @@ def consolidar(out: Path, base_votos: Optional[Path] = None,
     con.execute(f"""CREATE TEMP TABLE s AS
         SELECT * FROM read_parquet('{parts / "secoes-*.parquet"}', union_by_name = true)
         QUALIFY row_number() OVER (PARTITION BY uf, cd_mun, zona, secao ORDER BY _lote DESC) = 1""")
+    if ufs_perdidas(con, out / "log_tempo_secoes.parquet",
+                    {r[0] for r in con.execute("SELECT DISTINCT uf FROM s").fetchall()}):
+        return False
     for nome in ("recontagem", "tempo", "presidente", "achados"):
         if any(parts.glob(f"{nome}-*.parquet")):
             con.execute(f"""CREATE TEMP TABLE {nome} AS

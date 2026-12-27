@@ -1,0 +1,32 @@
+{
+ "pacotes": 28,
+ "estacoes": 4360,
+ "estacoes_que_geraram_mr": 3286,
+ "lotes_de_mr_iniciados": 19323,
+ "serie_da_mr_sobrescrita": 11531,
+ "serie_da_midia_de_votacao_gerada": 4582,
+ "linhas_com_hash_da_mr": 0,
+ "copias_que_falharam": {
+  "infomidia.dat": 229,
+  "turno2.vsc": 15,
+  "infomidia.vsc": 6,
+  "turno2.jez": 5,
+  "99.id": 2,
+  "o03221se-pkgsa.vsc": 1
+ },
+ "ufs_com_falha_em_turno2": [
+  "AL",
+  "BA",
+  "MA",
+  "MG",
+  "MS",
+  "MT",
+  "PA",
+  "PB",
+  "PE",
+  "RJ",
+  "RS",
+  "SE",
+  "SP"
+ ]
+}
