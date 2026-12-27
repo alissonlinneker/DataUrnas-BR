@@ -12,6 +12,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - `docs/fontes-oficiais/numeracao-sei/`: seis atos do TSE que sustentam essa datação.
 - Pedido 11 ao TSE: a regra que autorizava emitir certificados depois do vencimento e antes do parecer.
 
+### Corrigido
+
+- Teste público de 2025: o plano sobre geração e uso de chaves não foi executado porque a investigadora desistiu, depois de concluir que não era possível extrair as chaves. O motivo está no compêndio do TSE (p. 471); o texto antigo dizia só que a tabela não o informava.
+
 ## [0.4.0] - 2026-12-27
 
 Falhas de controle da eleição de 2026, com prova, limite e prazo: 16 falhas, 3 delas críticas na avaliação do projeto. Inclui a reconferência dos boletins, os documentos oficiais guardados e a revisão completa do repositório. Nenhum voto, boletim ou soma alterados foi encontrado.
