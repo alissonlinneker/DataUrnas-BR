@@ -83,7 +83,7 @@ Os valores são pontos percentuais para cada 10 pontos a mais de liberações se
 
 "Menor efeito visível" é o que a amostra detectaria em 80% das vezes, num teste isolado de 5%. Efeitos menores que esse podem existir sem aparecer aqui.
 
-**Uma das seis relações existe.** No 1º turno, seções com mais liberações sem mesário identificado votaram um pouco mais no 13. É pouco: 0,13 ponto a cada 10 pontos de diferença.
+**Uma das seis relações aparece na amostra.** No 1º turno, seções com mais liberações sem mesário identificado votaram um pouco mais no 13. É pouco: 0,13 ponto a cada 10 pontos de diferença.
 
 **O que indica que ela não vem de voto acrescentado:**
 

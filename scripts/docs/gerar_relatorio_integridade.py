@@ -485,10 +485,8 @@ def secao_certificados(pasta: Path, consistencia: dict | None = None) -> str:
                           "Confere com o resumo digital do TSE"], linhas,
                          ["---", "---", "---", "---", "---"]) + "\n")
     p.append("**Até onde vai a cadeia.** A conferência chega à AC intermediária (AC URNA, AC UE2020 e "
-             "AC UE2022). Os certificados das raízes (AC RAIZ UE e AC RAIZ UE v2) e da AC URNA v2 não "
-             "estão disponíveis publicamente para download; o SHA-512 deles, publicado pelo TSE, já está "
-             "no script, que sobe até a raiz assim que os arquivos forem colocados em "
-             "`data/certificados/ac/`.\n")
+             "AC UE2022). O trecho até a raiz foi conferido à parte em 26/12/2026, com os certificados "
+             "obtidos na página oficial do TSE ([resultado](regras-ac-urna-2026.md#o-que-confere)).\n")
     fora = ((res.get("anomalias") or {}).get("certificado_emitido_fora_da_validade_da_ac") or {})
     exemplo = (fora.get("exemplos") or [{}])[0]
     detalhe = (f" (por exemplo, seção `{exemplo.get('secao_id')}`: {exemplo.get('detalhe')})"
@@ -498,7 +496,10 @@ def secao_certificados(pasta: Path, consistencia: dict | None = None) -> str:
              f"assinatura confere com a chave dessa AC{detalhe}. Segundo a imprensa, a Ouvidoria do TSE "
              "confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que "
              "não identificou comprometimento da autenticidade, da integridade ou da validação "
-             "criptográfica dos arquivos. Nos dois turnos, 54 certificados de urna têm data de emissão "
+             "criptográfica dos arquivos. Em 18/12/2026 o TSE publicou que o uso \"foi uma decisão técnica "
+             "deliberada do Tribunal\", \"divulgada antes do pleito\". Não localizamos essa divulgação. A "
+             "norma da AC URNA manda gerar novas chaves três meses antes do vencimento e traz uma exceção "
+             "que permite usar o certificado vencido ([regra por regra](regras-ac-urna-2026.md)). Nos dois turnos, 54 certificados de urna têm data de emissão "
              "posterior ao vencimento e foram usados em 98 boletins. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA]"
              "(ac-urna-vencida-2026.md)); sozinha, não indica adulteração.\n")
     p.append("**Assinatura de software (CEPESC).** O `.vsc` traz também uma assinatura de software feita "

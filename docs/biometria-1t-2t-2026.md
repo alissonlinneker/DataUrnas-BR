@@ -140,7 +140,7 @@ Nas 5.994 leituras, "Tipo de habilitação do eleitor [...]" só aparece com o v
 
 ### Textos exatos e contagens na amostra
 
-Mensagens da VOTA ligadas à identificação e à habilitação, na amostra de 2.997 seções, com os números trocados por N (`logs_vocabulario.csv`, que tem a lista inteira, 78 mensagens):
+Mensagens da VOTA ligadas à identificação e à habilitação, na amostra de 2.997 seções, com os números trocados por N (`logs_vocabulario.csv`, que tem a lista inteira, 77 mensagens):
 
 | Nível | Mensagem | Ocorrências 1º | Seções 1º | Ocorrências 2º | Seções 2º |
 |---|---|---|---|---|---|
@@ -401,7 +401,7 @@ Pergunta: o aumento de comparecimento do 1º para o 2º turno tem cara de votos 
 
 Dentro de cada município (diferença de cada seção para a média do município, por eleitor apto), cada eleitor a mais habilitado **sem digital** acompanha +0,103 voto no 13 e +0,073 no 22 (59% e 41%); cada eleitor a mais habilitado **por digital** acompanha +0,307 no 13 e +0,201 no 22 (60% e 40%). O eleitor extra sem digital divide o voto na mesma proporção do eleitor extra com digital, que é bem mais difícil de simular (não impossível: ver os limites no [resumo](#resumo)). Se houvesse votos inseridos sem digital a favor de um candidato, a primeira divisão seria puxada para ele e se afastaria da segunda. São duas regressões separadas; como as duas variações andam em sentidos opostos (correlação de -0,58), a conta conjunta dá valores maiores por eleitor (0,52 e 0,35 voto), com a mesma divisão de 60% a 40%.
 
-As 62 seções em que a parcela sem digital subiu 15 pontos ou mais tiveram a fatia do 13 subindo de 49,98% para 52,66% (+2,7 pontos), igual ao país (48,98% para 51,78%, +2,8 pontos); 58 delas usam UE2013 ou UE2015, o mesmo padrão de leitor que não reconhece da seção 6.
+As 62 seções em que os votantes sem digital aumentaram o equivalente a 15% dos aptos ou mais tiveram a fatia do 13 subindo de 49,98% para 52,66% (+2,7 pontos), igual ao país (48,98% para 51,78%, +2,8 pontos); 58 delas usam UE2013 ou UE2015, o mesmo padrão de leitor que não reconhece da seção 6.
 
 Conclusão: o voto sem digital não favorece nenhum candidato além do que o voto com digital favorece, e o comparecimento extremo não aumentou. Limite: o teste pega inserção que mude o voto de forma desigual entre seções; uma inserção pequena e espalhada igualmente não aparece no BU, e a identidade de quem votou (falecido, ausente) não está em nenhum arquivo público.
 
@@ -423,7 +423,7 @@ Script: `scripts/ele2026/sem_biometria_probabilidade.py`, com as exportações `
 | **Total sem digital** | **15.282.583 (12,23%)** | **15.884.126 (12,42%)** | **+601.543 (+3,94%)** |
 | Com digital | 109.650.927 | 111.969.845 | +2.318.918 (+2,11%) |
 
-O voto sem digital cresceu um pouco mais que o voto com digital (3,9% contra 2,1%), e a parcela dele no comparecimento passou de 12,23% para 12,42% (+0,19 ponto). Em 2022, medida do mesmo jeito (sem cadastro mais liberados à mão), a parcela sem digital foi de 24,74% para 24,14%: caiu 0,59 ponto, enquanto em 2026 subiu 0,19. Não há salto: para inverter o resultado com votos inseridos, seriam necessários pelo menos 4,43 milhões de votos sem digital a mais para um candidato, sete vezes todo o aumento observado (601.543), e a parcela sem digital teria de ir a cerca de 15,4%.
+O voto sem digital cresceu mais que o voto com digital (3,9% contra 2,1%, quase o dobro), e a parcela dele no comparecimento passou de 12,23% para 12,42% (+0,19 ponto). Em 2022, medida do mesmo jeito (sem cadastro mais liberados à mão), a parcela sem digital foi de 24,74% para 24,14%: caiu 0,59 ponto, enquanto em 2026 subiu 0,19. Não há salto: para inverter o resultado com votos inseridos, seriam necessários pelo menos 4,43 milhões de votos sem digital a mais para um candidato, sete vezes todo o aumento observado (601.543), e a parcela sem digital teria de ir a cerca de 15,4%.
 
 ### 10.2 Valores impossíveis
 
@@ -456,7 +456,7 @@ O "desvio robusto" usa a mediana dos desvios e não é afetado por poucas seçõ
 | 2022, liberados à mão (controle) | 470.246 | 0,96 | 1,28 | 2.001 | 714 |
 | 2022, total sem digital (controle) | 470.246 | 0,72 | 1,18 | 642 | 715 |
 
-1. **Eleitores sem biometria cadastrada se comportam como um grupo fixo de pessoas**: a variação entre turnos é menor que a de um sorteio (desvio de z de 0,31) e só uma seção do país foge do esperado. Inserir votos por esse caminho exigiria mais eleitores sem cadastro votando do que a seção teve no 1º turno, e isso não aparece.
+1. **Eleitores sem biometria cadastrada se comportam como um grupo fixo de pessoas**: a variação entre turnos é menor que a de um sorteio (desvio de z de 0,31) e só uma seção do país foge do esperado. O número deles subiu em 198.716 seções (39,9%) e caiu em 90.871, com saldo de 311.361, mas em cada seção a mudança cabe no esperado. Uma inserção grande numa seção por esse caminho sairia desse limite; um ou dois votos por seção, não.
 2. **A variação está na liberação pelo ano de nascimento**, que depende do leitor de digitais. As 660 seções com excesso somam só **15.414 votos** a mais que o esperado (0,35% da margem). Mediana de liberação pelo ano de nascimento nessas seções: 1,8% no 1º turno e 8,3% no 2º. A UE2013 é 10,6% dessas seções, contra 2,2% do país, e 123 das 154 seções com falta (a liberação caiu) também são UE2013: é o leitor que falha num turno e não no outro, como na seção 6.
 3. **2026 é igual ou mais calmo que 2022.** As três séries têm dispersão robusta parecida nos dois anos (0,73 contra 0,72 no total), e 2026 tem menos seções extremas: 219 e 157, contra 642 e 715.
 4. **O desvio padrão de 2,30 vem de 8 seções.** Nelas quase todos os votantes do 1º turno não usaram digital, a parcela esperada bate no teto de 99,99% e o z passa das centenas. Elas respondem por 77% da soma dos quadrados. Sem elas, o desvio é 1,10.
@@ -497,16 +497,16 @@ O teste detecta uma inserção concentrada em 20% das seções a partir de um po
 | 4 | 1.991.165 | 13,77% | 442 | -0,23 a +0,35 | **não** |
 | 9 | 4.476.562 | 15,39% | 1.141 | -0,14 a +0,35 | só pela contagem de seções extremas |
 
-Quase 2 milhões de votos passariam. Com 4,48 milhões, a divisão do voto continua sem mostrar nada; o que chama atenção é o número de seções extremas e a parcela nacional sem digital.
+Quase 2 milhões de votos passariam por estes dois testes. Lançados todos como "sem biometria cadastrada", eles apareceriam na conferência de valores impossíveis (seção 10.2): 151 seções, contra 0 observada. Lançados conforme o cadastro de cada ausente, passariam. Com 4,48 milhões, a divisão do voto continua sem mostrar nada; o que chama atenção é o número de seções extremas e a parcela nacional sem digital.
 
 **A troca de voto dentro da urna não muda nenhum campo de biometria.** Este teste é cego a ela, com qualquer quantidade. O alcance de cada teste por formato está nos [limites de detecção](limites-deteccao-2026.md).
 
 ### 10.6 Conclusão
 
-- **Nada impossível:** 0 violações do cadastro fechado em 442.489 seções e 0 seções com mais votantes que aptos.
+- **Nada impossível:** 0 violações do cadastro fechado em 442.489 seções e 0 seções com mais votantes que aptos. Isso pesa contra votos lançados sem respeitar o cadastro, não contra liberação em nome de ausente.
 - **Nada desproporcional:** o voto sem digital subiu 0,19 ponto na parcela do comparecimento, e o comparecimento dos eleitores sem biometria cadastrada é quase idêntico entre turnos em cada seção.
 - **Nada direcionado:** o eleitor extra sem digital votou na mesma proporção do eleitor extra com digital (63,02% e 63,02%), e as seções com excesso de voto sem digital deram **menos** ao 13 que o resto do município.
-- **Limite do método:** o teste vê a inserção desigual, a partir de um ponto entre 200 mil e 600 mil votos se concentrada em 20% das seções. A inserção igual em todas as seções passa mesmo com 2 milhões, e a troca de voto na urna não é vista. A identidade de quem votou (falecido, ausente) não está em nenhum arquivo público. A análise do log de cada eleitor em todas as seções (sequências rápidas de liberação sem digital, horários, mesário) está no [pacote nacional](pacote-nacional-imgbu-logs-2026.md). Um voto falso liberado por digital aceita por engano entraria como voto "com digital" e ficaria fora deste teste.
+- **Limite do método:** o teste vê a inserção desigual, a partir de um ponto entre 200 mil e 600 mil votos se concentrada em 20% das seções. A inserção igual em todas as seções passa mesmo com 2 milhões, se cada voto for lançado conforme o cadastro do ausente, e a troca de voto na urna não é vista. Votos inseridos nos dois turnos, nas mesmas seções, também não são vistos, porque o 1º turno é a referência ([limites de detecção](limites-deteccao-2026.md)). A identidade de quem votou (falecido, ausente) não está em nenhum arquivo público. A análise do log de cada eleitor em todas as seções (sequências rápidas de liberação sem digital, horários, mesário) está no [pacote nacional](pacote-nacional-imgbu-logs-2026.md). Um voto falso liberado por digital aceita por engano entraria como voto "com digital" e ficaria fora deste teste.
 
 ### 10.7 Correções de 21/12/2026
 

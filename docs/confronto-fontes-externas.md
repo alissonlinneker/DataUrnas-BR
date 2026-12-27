@@ -14,7 +14,7 @@ Levantamento feito em 14/10/2026. Objetivo: encontrar cópias de boletins de urn
 
 | Fonte | Quem publica | Cobertura | Formato e acesso | Licença ou termos | Independente do arquivo do TSE? |
 |---|---|---|---|---|---|
-| [Totalização Paralela](https://totalizacaoparalela.com.br/) (CMInd) | CMInd, sociedade civil, ativo desde 2018 | 2026, 1º turno: 38 seções em 14/10/2026 (MG, RS, SC, SP) | API JSON pública usada pelo próprio site: lista em `/api/public-bu?page=1&pageSize=100&_tp_mode=oficial`, detalhe em `/api/public-bu/<id>?_tp_mode=oficial` (campo `qr_raw` com o texto de todos os QR Codes) | Sem licença declarada. O site afirma que o BU é documento público (Res. TSE 23.554, art. 107, VI) e que não coleta dados pessoais além do QR Code. API não documentada, pode mudar | **Sim.** O texto vem da leitura do papel na seção. A assinatura da urna no QR Code não existe nos arquivos publicados pelo TSE, então uma assinatura válida prova que o conteúdo saiu da impressão da urna |
+| [Totalização Paralela](https://totalizacaoparalela.com.br/) (CMInd) | CMInd, sociedade civil, ativo desde 2018 | 2026, 1º turno: 38 seções em 14/10/2026 (MG, RS, SC, SP) | API JSON pública usada pelo próprio site: lista em `/api/public-bu?page=1&pageSize=100&_tp_mode=oficial`, detalhe em `/api/public-bu/<id>?_tp_mode=oficial` (campo `qr_raw` com o texto de todos os QR Codes) | Sem licença declarada. O site afirma que o BU é documento público (Res. TSE 23.554, art. 107, VI) e que não coleta dados pessoais além do QR Code. API não documentada, pode mudar | **Sim.** O texto vem da leitura do papel na seção. A assinatura válida prova que a urna produziu o conteúdo. Desde a publicação das imagens do BU no pacote nacional, ela não basta para provar que a leitura veio do papel |
 | Boletim na Mão (agora dentro do e-Título) | TSE | Qualquer BU que o usuário escanear | App Android/iOS. Lê o QR Code sem internet; em 2026 permite compartilhar vários BUs de uma vez. Não há base pública agregada | Termos do app do TSE | Leitura sim (feita do papel pelo próprio cidadão). Não existe conjunto de dados publicado; serve como ferramenta de coleta |
 | [urna-validador](https://github.com/lucas-zimerman/urna-validador) | Lucas Zimerman (GitHub) | Ferramenta; não publica BUs coletados | Site e código JavaScript; aceita texto do QR Code ou foto | MIT | Ferramenta de coleta. O README diz que não verifica as assinaturas do QR Code |
 | [verificador_boletim_urna](https://github.com/lucas-daniel-sm/verificador_boletim_urna) | Lucas Mendes (GitHub) | Ferramenta; sem dados | App Flutter e backend Kotlin que leem o QR Code | Sem licença | Ferramenta. Não verifica hash nem assinatura |
@@ -30,7 +30,7 @@ Não foram encontrados conjuntos de leituras de QR Code publicados por partidos,
 ### Especificação oficial
 
 - Manual de 2020, ainda válido em 2022 segundo o TSE: "QR Code no Boletim de Urna: manual para criação de aplicativos de leitura" (`https://www.tse.jus.br/hotsites/catalogo-publicacoes/pdf/Manual_QR_code_SEPREV_OK_final.pdf`). O site do TSE responde 403 a partir do ambiente deste levantamento; a cópia usada veio do Internet Archive (captura de 20/01/2022, 62 páginas).
-- Manual de 2026: `https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/manual-do-qr-code-no-boletim-de-urna/@@display-file/file/manual-do-qr-code-no-boletim-de-urna.pdf`. Não foi possível baixá-lo (403, sem cópia arquivada). As regras do formato 2026 abaixo foram **confirmadas empiricamente** em BUs reais: a verificação só passa com elas.
+- Manual de 2026: `https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/manual-do-qr-code-no-boletim-de-urna/@@display-file/file/manual-do-qr-code-no-boletim-de-urna.pdf`. Em outubro o endereço respondia 403, e as regras abaixo foram deduzidas de BUs reais. O manual foi obtido em 26/12/2026 ([cópia](fontes-oficiais/manuais/manual-qr-code-boletim-2026.pdf)) e confirma: hash cumulativo, assinatura pela própria urna, algoritmo por modelo e certificado em DER ou PEM (p. 14 a 23).
 - Chaves Ed25519 de 2022 (formato antigo): `http://qrcodenobu.tse.jus.br/tse.qrcodebu/20220829/LEGAL/o<uf>qrcode.pub` (32 bytes cada) e a lista oficial de SHA-512 de cada chave (`Anexo_2179302_TSE_lista_hashes_chave_publica_eleicoes_2022.zip`, na página de documentação técnica de 2022). A chave de AC arquivada confere com a lista (`oacqrcode.pub`, SHA-512 `11a30d1d...6946dbda`). Para 2024 a versão das chaves é `20240507`.
 
 ### Estrutura
@@ -73,7 +73,7 @@ Vetor de teste oficial (manual de 2020): o BU simulado de 2016 do manual verific
 3. Verificar `ASSI` com a chave correta. Em 2026, conferir também que o certificado é da mesma urna (`IDUE` e o CN `UEAO0<série>`) e que foi emitido por uma AC do TSE (`data/certificados/ac/`).
 4. Só então comparar os números com o BU publicado pelo TSE para a mesma UF, município, zona e seção.
 
-A assinatura do QR Code é diferente da assinatura do arquivo `.bu` (que fica no `-vota.vsc`) e não aparece em nenhum arquivo publicado pelo TSE. Por isso um QR Code com assinatura válida só pode ter vindo da impressão feita pela urna.
+A assinatura do QR Code é diferente da assinatura do arquivo `.bu` (que fica no `-vota.vsc`) e não está no `-bu.dat` nem no `-vota.vsc`. Uma assinatura válida prova que a urna produziu aquele conteúdo. Ela não prova, sozinha, que o código foi lido no papel: a imagem do boletim (`-imgbu.dat`), publicada pelo TSE no pacote nacional, também traz os blocos do QR Code e a assinatura ([pacote nacional](pacote-nacional-imgbu-logs-2026.md)). A independência depende de saber quem leu, onde e quando. Os 38 boletins deste confronto foram obtidos em 14/10/2026, antes da troca de 22/10 que acrescentou as imagens aos pacotes do 1º turno comparados.
 
 ## Resultado do confronto (1º turno de 2026)
 
@@ -103,7 +103,7 @@ Total: 38 BUs, 38 com cadeia de hash íntegra, 38 com assinatura válida da urna
 - **O que o papel resolve.** Este confronto detecta troca depois da urna, não dentro dela. O papel e o arquivo saem do mesmo programa ([falha 2](falhas-de-controle-2026.md#2-não-existe-recontagem-independente-do-voto-crítica)).
 - **Seleção pelo coletor.** Quem publica escolhe o que enviar. Uma assinatura válida garante a origem de cada BU, mas não garante que os BUs que não foram enviados também confeririam.
 - **Fonte sem licença e API sem documentação.** A API da Totalização Paralela pode mudar ou sair do ar. Os arquivos baixados não são redistribuídos neste repositório, exceto dois BUs usados como fixture de teste (documentos públicos afixados na seção).
-- **Manual de 2026 não lido.** As regras do formato 2026 foram deduzidas e confirmadas pela verificação em BUs reais. Se o manual trouxer casos não cobertos (por exemplo, urnas de contingência ou BUs do Recuperador de Dados), o script marca a assinatura como não verificada em vez de afirmar resultado.
+- **Recuperador de Dados e Sistema de Apuração não testados à parte.** O manual de 2026 descreve os campos próprios desses boletins (`ORIG:RED` e `ORIG:SA`, `DTEM`, `HREM`, `JUNT`, `TURM`, `MAJO`, `PROP`), e os do Sistema de Apuração não trazem `APTO` nem `COMP`. Se a assinatura não puder ser conferida, o script a marca como não verificada.
 - **Escopo do script.** Compara só o cargo de Presidente e, por padrão, o 1º turno de 2026. Com `--sem-escopo`, `--secoes` e `--votos` ele aceita outras tabelas no mesmo esquema.
 - **Seções agregadas.** O QR Code traz a seção principal e as agregadas em `AGRE`; o confronto usa a seção principal, como o TSE.
 
@@ -134,9 +134,9 @@ Autoteste sem rede (vetor oficial do manual, BU sintético com 3 QR Codes, alter
 
 ## Como contribuir
 
-- Envie ao projeto o arquivo de texto com os QR Codes da sua seção (o BU é documento público e não contém dados de eleitores). Um BU com assinatura válida dispensa confiança em quem o enviou.
+- Envie ao projeto o arquivo de texto com os QR Codes da sua seção (o BU é documento público e não contém dados de eleitores). A assinatura válida garante o conteúdo do BU. Envie também a foto do papel afixado, com data e local, porque os mesmos códigos existem nos arquivos do TSE.
 - Prefira coletar todas as seções de um local de votação, o que reduz o viés de seleção.
-- Se você tiver acesso ao manual do QR Code de 2026 ou às chaves de 2024, uma cópia ajuda a documentar formalmente o formato `VRQR:6.0`.
+- Se você tiver as chaves de 2024, uma cópia ajuda a conferir boletins daquele ano.
 - Próximo passo sugerido: comparar o SHA-256 do certificado impresso no QR Code com o certificado do `-vota.vsc` da mesma seção, já verificado por `scripts/ele2026/analisar_certificados.py`.
 
 ## Arquivos

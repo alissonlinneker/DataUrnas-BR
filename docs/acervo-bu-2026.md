@@ -45,7 +45,7 @@ Data de modificação (`Last-Modified`) dos zips lidos:
 
 Um tar por turno e UF, compactado com zstd (nível 19, janela longa de 2^27), com os BUs da UF (`-bu.dat` e, quando houver, `-busa.dat`) em ordem de nome. O tar é determinístico: cada membro tem modo 0644 e a data do membro no zip do TSE. Nenhum arquivo passou de 2 GB, então nenhuma UF precisou ser dividida em partes.
 
-Os arquivos de assinatura (`-vota.vsc` e `-sa.vsc`) **não** estão dentro dos tar.zst. Cada um tem cerca de 62 KB, quase todo em doze assinaturas de partes do software que não se compactam; juntos somam 31,2 GB por turno, contra 6,26 GB de BU no 1º turno e 0,50 GB no 2º. Todos foram lidos e conferidos na montagem, e o SHA-512 de cada um está no manifesto. O script tem a opção `--com-vsc` para incluí-los, se um dia for preciso.
+Os arquivos de assinatura (`-vota.vsc` e `-sa.vsc`) **não** estão dentro dos tar.zst. Cada um tem cerca de 62 KB, quase todo em doze assinaturas feitas com a chave de software do TSE (uma por arquivo de resultado e uma da lista), que não se compactam. Elas não assinam nenhum programa ([detalhes](hash-software-urna-2026.md#arquivos-cobertos)); juntos somam 31,2 GB por turno, contra 6,26 GB de BU no 1º turno e 0,50 GB no 2º. Todos foram lidos e conferidos na montagem, e o SHA-512 de cada um está no manifesto. O script tem a opção `--com-vsc` para incluí-los, se um dia for preciso.
 
 Os nomes seguem o padrão do TSE, `o0322<turno><uf><município><zona><seção>-bu.dat` (turno `0` = 1º, `1` = 2º).
 
@@ -126,7 +126,7 @@ Depois de publicado, o acervo foi conferido de novo a partir dos próprios arqui
 
 ## Como conferir
 
-Requisitos: Python 3.10 ou superior com as dependências do projeto (`pip install -e .`), e a ferramenta de linha de comando `zstd` para ler os tar.zst.
+Requisitos: Python 3.11 ou superior com as dependências do projeto (`pip install -e .`), e a ferramenta de linha de comando `zstd` para ler os tar.zst.
 
 1. Baixar os anexos para uma pasta (todos, ou só os de interesse mais os dois manifestos, os dois resumos e o `SHA512SUMS`):
 

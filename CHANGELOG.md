@@ -26,7 +26,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Painel de 2022, contas erradas: a variação dos candidatos entre turnos passa a usar todos os votos válidos (13 com +2,47 pontos e 22 com +5,90; antes -1,95 e +1,95). As seções com 95% ou mais dos votos dados a 13 e 22 para um dos dois são 5.781 para o 13 e 53 para o 22 (antes 500 e 0, porque a lista vinha cortada). As seções atípicas em nulos ou brancos são 28.587 (antes 1.000), cada uma comparada com as do seu turno.
 - Painel de 2022: sai a linha do tempo de reinícios, que desenhava horários inexistentes na base. A frase sobre a capacidade de as ocorrências mudarem o resultado passa a ser montada da conta e diz o que ela não alcança.
 - Painel de 2022: a Lei de Benford sai da nota de confiança e fica só como informação. A nota do 1º turno passa de 73 para 85,6 só por essa saída. O painel deixa de concluir sobre "o resultado": diz que não há indício direto de adulteração nos arquivos públicos e que isso não prova que não houve.
-- Painel: "nenhuma ocorrência" e "100% válido" só aparecem quando a conferência foi feita. O relatório em Excel volta a funcionar. A página inicial mostra o alerta das 13 falhas e o prazo de 07/01/2027.
+- Painel: "nenhuma ocorrência" e "100% válido" só aparecem quando a conferência foi feita. O relatório em Excel volta a funcionar. A página inicial mostra o alerta das falhas de controle e o prazo de 07/01/2027.
 - Painel: link direto para uma página, como `/veredicto`, abria em branco quando era a primeira visita depois de reiniciar o servidor. A pasta `pages/` passa a se chamar `paginas/`, porque o Streamlit tratava aquele nome como navegação própria. A versão mínima do Streamlit sobe para 1.56.
 - Analisador: troca de urna deixa de contar como reinício. As bases distribuídas são anteriores a essa correção (ver `docs/metodologia.md`).
 - Base de 2022: 21 seções que encerraram com urna de reserva passam a ser marcadas assim (28.008, antes 27.987).
@@ -87,13 +87,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
-- Capa do README e imagem de prévia do repositório com as 13 falhas de controle, a gravidade de cada uma e o prazo de 07/01/2027. O texto e os números saem dos documentos e dos resultados versionados.
+- Capa do README e imagem de prévia do repositório com as falhas de controle (hoje 16), a gravidade de cada uma e o prazo de 07/01/2027. O texto e os números saem dos documentos e dos resultados versionados.
 - Amostra reproduzível das liberações manuais sem mesário identificado (`scripts/ele2026/liberacao_manual_amostra.py`).
 - Inventário datado dos 946 arquivos de dados abertos de 2026, com comparador (`scripts/ele2026/inventario_tse.py`).
 - Verificação das assinaturas dos 18.201 logs de preparação do GEDAI-UE (`scripts/ele2026/gedai_assinaturas.py`). O emissor `Coruscant_Assinatura` não tem certificado público.
 - Reconferência de dezembro (`docs/reconferencia-dezembro-2026.md`): recontagem dos 998.414 BUs com um segundo leitor (`scripts/ele2026/recontagem_independente/`), totais baixados de novo, pacotes do 1º turno comparados com a versão de 07/10 (`scripts/ele2026/comparar_pacotes_arquivados.py`) e logs das 184 seções assinadas com atraso. O veredicto passa a 33 verificações.
 - Testes públicos de segurança (`docs/testes-publicos-seguranca.md`): geração de chaves e compilação excluídas nos editais de 2016, 2017, 2019, 2021, 2023 e 2025, e recomendação da comissão avaliadora não atendida.
-- Alerta de falhas de controle, hoje com 13 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
+- Alerta de falhas de controle, hoje com 16 itens: entram a ausência de recontagem independente, a exclusão dos testes públicos e as liberações manuais sem mesário identificado; sai o item das seções assinadas por outra urna, explicado pela correspondência oficial.
 - Cenários de inversão do resultado (`docs/cenarios-inversao-2026.md`, `scripts/ele2026/cenarios_inversao.py`): troca e criação de votos, simuladas nos dois sentidos, contra o teste de integridade, os dados por seção e 2022.
 - Alcance das falhas de controle em boletins e votos (`scripts/ele2026/alcance_falhas.py`): 998.414 dependem do software e das chaves, 600.909 saíram de modelos fora do teste público desta eleição e 199.942 dependem da autoridade vencida. A exclusão de chaves e compilação passa a crítica.
 - Leitura dos 54 relatórios do TCU sobre o Teste de Integridade (`docs/teste-integridade-tcu-2026.md`): divergências, 4 casos sem explicação concluída e liberações com a digital do operador. Corrige a afirmação de que uma rotina ativada depois das 17h não seria vista no teste.

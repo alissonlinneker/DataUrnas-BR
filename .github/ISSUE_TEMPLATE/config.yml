@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Tirar uma dúvida
+    url: https://github.com/alissonlinneker/DataUrnas-BR/discussions
+    about: Perguntas sobre os dados, os documentos ou o método.
   - name: Reportar vulnerabilidade
     url: https://github.com/alissonlinneker/DataUrnas-BR/security/advisories/new
     about: Use o reporte privado para falhas de segurança.

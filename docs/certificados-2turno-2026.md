@@ -228,7 +228,7 @@ Seções com certificado emitido pela AC URNA: 99.957. Cadeia conferida: sim: 99
 | `SP/71072/0004/0114` | ueao01847509 | 18/10/2026 | UE2015 | True |
 | `SP/62634/0214/0003` | ueao01682541 | 19/10/2026 | UE2013 | True |
 
-A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)).
+A situação é a mesma do 1º turno: a assinatura confere com a chave do certificado publicado da AC URNA, que venceu em 18/07/2026. Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)). Em 18/12/2026 o TSE publicou que o uso "foi uma decisão técnica deliberada do Tribunal", "divulgada antes do pleito". Não localizamos essa divulgação. A norma da AC URNA manda gerar novas chaves três meses antes do vencimento e traz uma exceção que permite usar o certificado vencido ([regra por regra](regras-ac-urna-2026.md)).
 
 ### CN do certificado diferente do número interno da carga
 

@@ -1,5 +1,7 @@
 # Documentação
 
+**Comece por aqui:** [falhas de controle](falhas-de-controle-2026.md) (o que está errado e o prazo de 07/01/2027), [veredicto](veredicto-auditoria-2026.md) (o que foi conferido), [certificado vencido, explicado](certificado-vencido-explicado.md) (sem linguagem técnica), [pedidos e representação](pedidos-lai-tse-2026.md) (textos prontos) e [fontes oficiais](fontes-oficiais/README.md) (as provas).
+
 | Documento | Conteúdo |
 |---|---|
 | [Metodologia](metodologia.md) | Arquivos da urna, verificações, códigos de ocorrência com severidade e limiares, análises agregadas, índice de confiança e reconciliação de 2026 |

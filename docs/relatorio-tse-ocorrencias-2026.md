@@ -4,7 +4,7 @@
 
 **Origem:** projeto DataUrnas-BR, auditoria independente dos arquivos públicos da urna eletrônica (<https://github.com/alissonlinneker/DataUrnas-BR>).
 
-**Data de referência:** 15/10/2026, com acréscimos até 19/12/2026.
+**Data de referência:** 15/10/2026, com acréscimos até 26/12/2026.
 
 ## 1. Contexto
 
@@ -44,7 +44,7 @@ O arquivo de assinatura da seção traz o SHA-512 do `rdv.dat`, mas o `aux.json`
 
 ## 3. Imagens do BU listadas e indisponíveis em seções com status "Recebida"
 
-Em 2.658 seções, o `aux.json` lista a imagem do BU (`-imgbu.dat`) e o endereço do arquivo responde HTTP 404. Todas têm status de seção "Recebida" e status de conjunto "Recebido", com data de recebimento entre 05 e 07/10/2026, posterior à geração do resultado oficial (05/10/2026 12:51:05). O BU, o RDV, o log e o `.vsc` dessas seções estão publicados e conferem com o que a urna assinou, e os votos delas estão contidos no resultado oficial.
+Em 2.658 seções, o `aux.json` lista a imagem do BU (`-imgbu.dat`) e o endereço do arquivo responde HTTP 404. Todas têm status de seção "Recebida" e status de conjunto "Recebido", com data de recebimento entre 05 e 07/10/2026, posterior à totalização oficial (05/10/2026 12:51:05). O BU, o RDV, o log e o `.vsc` dessas seções estão publicados e conferem com o que a urna assinou, e os votos delas estão contidos no resultado oficial.
 
 | UF | Seções |
 |---|---:|
@@ -143,6 +143,12 @@ Na seção BA 39934/0183/0175, a urna original da seção passou a gravar, às 1
 Também se registra a seção RJ 58971/0087/0184: uma única urna reiniciou 17 vezes no dia, sem contingência, com 12 votos interrompidos; o log publicado soma 256 votos contra 258 no BU, e não permite identificar quais 2 eleitores concluíram o voto antes de um reinício.
 
 **Pedido:** publicar ou disponibilizar os logs das urnas 02424441 (BA 39934/0183/0175), da urna que abriu a votação em SP 71072/0002/0035 (1º turno) e em MA 08893/0047/0609 (2º turno), as duas únicas seções sem registro de zerésima no log publicado ([zeresima-2026.md](zeresima-2026.md)), e da urna 01675257 (RS 89036/0083/0044), e esclarecer como a mídia externa da seção 0181 passou a integrar o pacote da seção 0175.
+
+### Erro na mídia de resultado do 2º turno
+
+No dia do 2º turno, 497.702 das 499.178 seções com log registraram "Problema ao desmontar a MR", de nível ERRO. No dia do 1º, foi uma. Em 212 seções, 206 com UE2015 e 6 com UE2013, o programa de votação falhou ao abrir junto com esse erro; todas votaram e encerraram depois. O arquivo `turno2.jez`, que a urna lê dessa mídia, não tem hash publicado ([falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta)).
+
+**Pedido:** informar a causa do erro e do bloqueio, o conteúdo e o hash do `turno2.jez` ([Pedido 10](pedidos-lai-tse-2026.md#pedido-10-mídia-do-2º-turno-e-modelos-de-urna-no-teste-público)).
 
 ## 7. Teste de Integridade: horário de encerramento e resultado urna a urna
 

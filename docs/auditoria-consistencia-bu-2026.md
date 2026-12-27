@@ -12,7 +12,7 @@ Gravidade: **explicável** (há explicação benigna documentada ou demonstrada 
 |---|---|---|---|
 | 1 | Comparecimento acima dos aptos, total do cargo diferente do comparecimento, soma por tipo ou por candidato diferente do total, voto negativo, voto de legenda | 0 seções nos dois turnos | nenhum achado |
 | 2 | Soma dos BUs do 1º turno x resultado oficial por município | igual nos 5.757 municípios em 13, 22, válidos, brancos, nulos, comparecimento e eleitorado | nenhum achado |
-| 3 | Soma dos BUs do 2º turno x último total do Brasil | igual em 13, 22, brancos, nulos e comparecimento (128.236.074) | nenhum achado |
+| 3 | Soma dos BUs do 2º turno x resultado oficial por município e do Brasil | igual nos 5.757 municípios em 13, 22, brancos, nulos e comparecimento (128.236.074 no Brasil) | nenhum achado |
 | 4 | Seções do 2º turno sem par no 1º e vice-versa | 0 e 0; as 41 seções não instaladas são as mesmas nos dois turnos | nenhum achado |
 | 5 | Aptos que mudam entre turnos | 55.722 seções; total idêntico (158.745.079); toda a mudança fecha pelo voto em trânsito | explicável |
 | 6 | BUs com o mesmo vetor de votos em seções distintas | 1.180 pares no 2º turno, espalhados pelo país, nenhum repetido no 1º turno, nenhum na mesma urna | explicável (coincidência) |
@@ -151,7 +151,7 @@ As 12 seções do 2º turno com 100%:
 
 As 15 do 1º turno: BA 38750 0143/0230, BA 39659 0041/0400, CE 13307 0067/0275, CE 15415 0044/0193, CE 15970 0055/0163, CE 15989 0055/0160, MG 40690 0016/0347, MG 43591 0085/0151, PA 04235 0035/0238, PA 04430 0025/0364, PA 05258 0003/0153, PA 05452 0053/0266 (só trânsito), RR 03107 0007/0124, SP 61557 0299/0229 (só trânsito), SP 61565 0190/0154 (só trânsito).
 
-Leitura: nas 12 seções do 2º turno, 771 dos 862 eleitores (89%) foram identificados pela digital, 86 foram habilitados por ano de nascimento depois de a digital não ser reconhecida e 5 votaram sem biometria cadastrada. A digital exige a presença física do eleitor, o que torna improvável voto em nome de ausente na grande maioria desses comparecimentos. Seção pequena com 100% acontece (2022 teve 9 no 1º turno e 4 no 2º). A de Vitória da Conquista é de eleitores em trânsito, que pediram para votar ali e por isso comparecem quase todos. **Precisam esclarecimento**, com baixa prioridade, as três seções sem trânsito com 100% nos dois turnos: Santana do Acaraú 0044/0193 (69), Deputado Irapuan Pinheiro 0055/0160 (127) e Baião 0035/0238 (51). A explicação benigna mais comum é um cadastro recém-revisado em comunidade pequena, com quem se mudou já transferido; a lista de eleitores da seção e a ata confirmariam.
+Leitura: nas 12 seções do 2º turno, 771 dos 862 eleitores (89%) foram identificados pela digital, 86 foram habilitados por ano de nascimento depois de a digital não ser reconhecida e 5 votaram sem biometria cadastrada. A digital exige a presença física do eleitor, o que torna improvável voto em nome de ausente na grande maioria desses comparecimentos. Seção pequena com 100% acontece (2022 teve 9 no 1º turno e 4 no 2º). A de Vitória da Conquista é de eleitores em trânsito, que pediram para votar ali e por isso comparecem quase todos. **Precisam esclarecimento**, com baixa prioridade, as três seções sem trânsito com 100% nos dois turnos: Santana do Acaraú 0044/0193 (69), Deputado Irapuan Pinheiro 0055/0160 (127) e Baião 0035/0238 (51). Uma explicação benigna possível, não verificada, é um cadastro recém-revisado em comunidade pequena, com quem se mudou já transferido; a lista de eleitores da seção e a ata confirmariam.
 
 ### Quedas e altas fortes de comparecimento entre turnos
 
@@ -159,12 +159,12 @@ Seções do Brasil com 50 aptos ou mais no 2º turno:
 
 | Variação do comparecimento (1º para 2º turno) | 2026 | 2022 |
 |---|---:|---:|
-| Queda de 30 pontos ou mais | 42 | 18 |
+| Queda de 30 pontos ou mais | 43 | 18 |
 | Queda de 20 pontos ou mais | 288 | 203 |
 | Alta de 20 pontos ou mais | 8 | 6 |
 | Alta de 30 pontos ou mais | 0 | 3 |
 
-Há mais quedas fortes que em 2022: 42 contra 18 de 30 pontos ou mais, e 288 contra 203 de 20 pontos ou mais (a conta anterior, 283 e 202, perdia casos de exatamente 20 pontos por arredondamento). Até 21/12/2026 este texto dizia o contrário (300 e 688 em 2022), porque os aptos de 2022 não somavam os eleitores em trânsito e o comparecimento do 1º turno daquele ano saía inflado nessas seções. As 42 quedas de 30 pontos ou mais estão concentradas em municípios ribeirinhos e de acesso difícil: AC (Marechal Thaumaturgo, Porto Walter, Sena Madureira, Jordão, Tarauacá, Cruzeiro do Sul, Mâncio Lima), AP (Itaubal, Cutias, Pracuúba, Mazagão, Macapá), RR (Rorainópolis, Normandia, Caracaraí) e AM (Novo Airão). Explicável por transporte e clima. Dois casos fogem do padrão e entram como **a esclarecer, baixa prioridade**:
+Há mais quedas fortes que em 2022: 43 contra 18 de 30 pontos ou mais, e 288 contra 203 de 20 pontos ou mais (contas anteriores, 42, 283 e 202, perdiam casos no limite exato por arredondamento). Até 21/12/2026 este texto dizia o contrário (300 e 688 em 2022), porque os aptos de 2022 não somavam os eleitores em trânsito e o comparecimento do 1º turno daquele ano saía inflado nessas seções. Das 43 quedas de 30 pontos ou mais, 36 estão concentradas em municípios ribeirinhos e de acesso difícil: AC (Marechal Thaumaturgo, Porto Walter, Sena Madureira, Jordão, Tarauacá, Cruzeiro do Sul, Mâncio Lima), AP (Itaubal, Cutias, Pracuúba, Mazagão, Macapá), RR (Rorainópolis, Normandia, Caracaraí, Caroebe) e AM (Novo Airão). As outras sete são de MA (Humberto de Campos e Icatu), PR (Inácio Martins, duas, e Prudentópolis) e RJ (Mangaratiba, duas). Transporte e clima são uma causa possível, que o BU não permite confirmar. Dois casos fogem do padrão e entram como **a esclarecer, baixa prioridade**:
 
 - PR Inácio Martins (75990) 0034/0133: 170 de 215 no 1º turno, **18 de 215 (8,4%)** no 2º, com abertura às 10:05. Na mesma zona, as seções 0014, 0117 e 0189 abriram entre 10:02 e 10:49 e a 0182 às 10:58; a 0117 caiu de 83,7% para 51,7%. Compatível com o problema de chuva e falta de energia que a campanha do 22 relatou no PR (ver [prorrogação](prorrogacao-votacao-2turno-2026.md)), mas o BU não diz a causa.
 - RJ Mangaratiba (58513) 0054/0140: 89 de 131 no 1º turno, **18 de 131 (13,7%)** no 2º, com abertura normal às 8h; a 0054/0126 caiu de 78,2% para 45,4%.
@@ -303,7 +303,7 @@ Horários convertidos para Brasília no Brasil; exterior no horário local.
 
 Abertura antes das 7h locais: todas as 2.826 são do AC e dos 11 municípios do oeste do AM, em UTC-5, onde 8h de Brasília são 6h locais. Em Fernando de Noronha (10 seções) a abertura está às 9h locais, que também são 8h de Brasília. Pelo relógio gravado, nenhuma urna abriu antes do horário; a exceção, pela hora real, está no próximo parágrafo. **Explicável.**
 
-**Relógio adiantado na zona 0053 de MT, 1º turno.** Nas 78 seções da zona (Querência 54, Bom Jesus do Araguaia 19 e Serra Nova Dourada 5), os horários gravados não valem como hora real. Fatos: nenhuma registrou abertura antes das 8h06 de Brasília nem encerramento antes das 18h, enquanto nas demais zonas de MT a mediana de abertura foi 8h02; e em 53 das 78 o TSE recebeu o BU antes da hora de emissão gravada nele, com diferença de até 54 min 31 s. No 2º turno as mesmas seções abriram entre 8h00 e 8h04. A leitura dos logs, em 19/12/2026, confirmou a causa:
+**Relógio adiantado na zona 0053 de MT, 1º turno.** Nas 78 seções da zona (Querência 54, Bom Jesus do Araguaia 19 e Serra Nova Dourada 5), os horários gravados não valem como hora real. Fatos: nenhuma registrou abertura antes das 8h06 de Brasília nem encerramento antes das 18h, enquanto nas demais zonas de MT a mediana de abertura foi 8h00min01s; e em 53 das 78 o TSE recebeu o BU antes da hora de emissão gravada nele, com diferença de até 54 min 31 s. No 2º turno as mesmas seções abriram entre 8h00 e 8h04. A leitura dos logs, em 19/12/2026, confirmou a causa:
 
 - **Fato:** na carga de 23/09, o operador digitou uma hora 57 a 61 minutos adiantada. Em 15/10, o relógio foi atrasado em 59 a 61 minutos. No 1º turno, portanto, essas urnas marcavam a hora de Brasília, e não a de MT.
 - **Efeito na abertura:** com a hora real, 59 das 78 abriram antes das 8h de Brasília. As 19 que aparecem com abertura às 9h ou depois abriram entre 8h e 8h30. Sem elas, o total de 213 cai para 194.
@@ -386,13 +386,13 @@ Explicação benigna possível: depois de encerrar, a mesa demorou a confirmar a
 | Fase diferente de "oficial" | 0 | 0 |
 | Versão de software diferente de 10.23.0.0 | 0 | 0 |
 
-Nenhum BU de urna com tipo `contingencia` e nenhum `busa.dat` com outro tipo. A urna de reserva quase dobrou do 1º para o 2º turno (3.033 para 5.714 seções, 0,61% para 1,14%), em proporção parecida com a de 2022 (10.077 para 17.931 seções, 1,78 vezes; em 2026, 1,88 vezes). **Explicável**: urnas que falharam no 1º turno são trocadas e a substituição é registrada como reserva no 2º.
+Nenhum BU de urna com tipo `contingencia` e nenhum `busa.dat` com outro tipo. A urna de reserva quase dobrou do 1º para o 2º turno (3.033 para 5.714 seções, 0,61% para 1,14%), em proporção parecida com a de 2022 (10.077 para 17.931 seções, 1,78 vezes; em 2026, 1,88 vezes). **Explicável em parte**: 2.976 das 5.714 já estavam com reserva no 1º turno (2.893 com a mesma urna) e continuam registradas assim. As outras 2.738 são novas: tinham urna de seção no 1º turno, e em 2.735 o número da urna mudou. O número é próximo das 3.033 do 1º turno. O motivo de cada troca está no log e na ata, não no BU.
 
 **Detalhe a esclarecer (19/12/2026).** Os dois BUs `reservaEncerrandoSecao`, ES 57932/0009/0112 e SP 61654/0014/0250, trazem um código de carga que não está no próprio histórico de cargas. São os únicos dois com esse tipo de urna. Os votos fecham com o comparecimento.
 
 ## Conclusão
 
-Nos 998.414 BUs dos dois turnos (499.207 por turno) não há número impossível. Cada BU fecha por dentro (comparecimento, aptos, total do cargo, soma por tipo e por candidato), a soma dos BUs reproduz o resultado oficial do 1º turno em todos os municípios e o total do Brasil no 2º, os aptos fecham entre turnos até o último eleitor, nenhuma urna de votação é registrada em duas seções no mesmo turno e nenhum horário gravado fica fora do dia ou antes da abertura. As repetições de vetor de votos e as seções com zero voto para um finalista têm o tamanho e a geografia esperados pela linha de base de 2022.
+Nos 998.414 BUs dos dois turnos (499.207 por turno) não há número impossível. Cada BU fecha por dentro (comparecimento, aptos, total do cargo, soma por tipo e por candidato), a soma dos BUs reproduz o resultado oficial dos dois turnos em todos os municípios, os aptos fecham entre turnos até o último eleitor, nenhuma urna de votação é registrada em duas seções no mesmo turno e nenhum horário gravado fica fora do dia ou antes da abertura. As repetições de vetor de votos e as seções com zero voto para um finalista têm o tamanho e a geografia esperados pela linha de base de 2022.
 
 Ficam para esclarecimento, em ordem de prioridade:
 
@@ -701,7 +701,7 @@ Nas 352 seções a urna ficou parada nessa tela de registro de mesários:
 | Emissão do BU (Brasília) | de 18:02:19 a 19:12:08 |
 | Retomadas às 19:00:00 de Brasília ou depois | 73 |
 
-Retomada por faixa de horário de Brasília: 17:30 a 17:44, 1; 17:30 a 17:44, 1; 17:45 a 17:59, 15; 18:00 a 18:14, 77; 18:15 a 18:29, 80; 18:30 a 18:44, 50; 18:45 a 18:59, 56; 19:00 a 19:14, 73. Nenhuma das 352 retomou depois de 19:10:58 de Brasília.
+Retomada por faixa de horário de Brasília: 17:30 a 17:44, 1; 17:45 a 17:59, 15; 18:00 a 18:14, 77; 18:15 a 18:29, 80; 18:30 a 18:44, 50; 18:45 a 18:59, 56; 19:00 a 19:14, 73. Nenhuma das 352 retomou depois de 19:10:58 de Brasília.
 
 Última linha antes da espera: `Operador confirmou o registro de mesários` (151), `Operador indagado se continua registrando mesários` (86), `Operador indagado se finaliza registro mesários` (46), `Pedido de leitura da biometria do mesário` (25), `Registrando mesários após a votação` (16), `Digitado título inválido para o registro de mesário` (12), `Operador indagado se ocorrerá registro de mesários` (7) e outras 9. Primeira linha depois da espera: `Pedido de leitura da biometria do mesário` (128), `Operador confirmou o registro de mesários` (75), `Operador indagado se finaliza registro mesários` (45), `Operador cancelou o registro de mesários` (44), `Digitado título inválido para o registro de mesário` (27), `Operador encerrou ciclo de registro de mesários` (18) e outras 15. Ou seja, a espera começa e termina dentro do registro de mesários, com a urna aguardando um comando do operador.
 

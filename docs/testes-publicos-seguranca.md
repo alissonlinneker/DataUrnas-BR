@@ -47,7 +47,7 @@ A justificativa transcrita fala da biometria e da totalização ("facilmente aud
 
 ## O que as próprias comissões escreveram
 
-- **2017:** investigadores executaram código estranho na urna, por meio de bibliotecas sem assinatura.
+- **2017** (relatório da comissão avaliadora, lido em cópia do Internet Archive e ainda não guardado neste projeto): investigadores executaram código estranho na urna, por meio de bibliotecas sem assinatura.
 - **2017, outro grupo:** obteve a chave usada pelo núcleo do sistema. A comissão descreveu a "possibilidade teórica de construção de programa que assine os produtos de uma urna (modelo anterior a 2009, sem MDS7), que provavelmente seria aceito pelo totalizador". Observou também que o ataque exigiria acesso em momentos específicos e que os verificadores poderiam identificar a adulteração.
 - **2019:** um exame confiável deve usar sistema externo ao analisado, e "as rotinas de verificação hoje disponíveis na urna não obedecem tais princípios".
 - **2023:** uma intervenção no carregador de inicialização, com acesso à semente usada para gerar chave, "deve ser analisada e corrigida".

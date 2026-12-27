@@ -189,6 +189,8 @@ Por tipo de arquivo: `.logjez`: 61; `.rdv`: 56; `.imgbu`: 56.
 
 Cada linha é um arquivo que a urna listou e assinou no `.vscmr` (com o SHA-512 abaixo) e que não está no zip de dados abertos do TSE da UF e do turno. São 173 arquivos em 64 seções. O arquivo de assinatura dessas seções foi verificado e é válido; o que falta é o próprio arquivo, então não há como conferir o conteúdo. Esta tabela pode servir de base a um pedido de esclarecimento ao TSE: publicação dos arquivos ou explicação da ausência. A coluna SHA-512 mostra os 16 primeiros caracteres; o valor completo está em `data/parquet/2022/integridade/divergencias.jsonl` (campo `sha512_assinado`).
 
+**A falta é concentrada em Lisboa.** Das 173 ausências, 162 são de 54 das 58 seções de Lisboa (município 29955) no 1º turno: faltam o RDV, o log e a imagem do BU de cada uma, e estão publicados o BU e a assinatura. No 2º turno, as 58 seções estão completas. O motivo não é conhecido. É lacuna de publicação, não sinal de alteração.
+
 | # | Turno | UF | Município | Zona | Seção | Arquivo | SHA-512 assinado (início) |
 |---:|---|---|---|---|---|---|---|
 | 1 | 1º | BA | 33197 | 0036 | 0015 | `o00406-3319700360015.rdv` | `63bca2ddf61965cf` |
@@ -443,13 +445,13 @@ Certificados de AC usados (pasta `data/certificados/ac`, origem e conferência e
 | AC UE2022 | AC URNA v2 | 2023-02-28 a 2039-02-24 | não (emitida depois de 2022) | 1T: não, 2T: não | `6ae65790dae7cc5d97394e461204744c8e2f7a810d0303af828d4d3dbecfa293` |
 | AC URNA | AC RAIZ UE | 2011-07-22 a 2026-07-18 | sim | 1T: sim, 2T: sim | `dc20a4c3b8aef01794b80efe8e143e1fbf719707e00bb0d4ba8865191dc2731d` |
 
-**Raiz não conferida.** Cada `.vscmr` traz só o certificado da urna. As AC superiores (AC RAIZ UE, emissora da AC URNA; AC URNA v2 e AC RAIZ UE v2, acima da AC UE2020) não são publicadas em endereço que se possa baixar, então a cadeia é conferida até a AC intermediária (`nivel_cadeia = intermediaria`). Tentativas em 15/10/2026: `http://dpc.acue2020.tse.jus.br/acraizue.crt` (HTTP 403); `http://dpc.acue2020.tse.jus.br/acurnav2.crt` (HTTP 403); `https://dpc.acue2020.tse.jus.br/acraizue.crt` (sem resposta (HTTPS)); `http://dpc.acraizue.tse.jus.br/` (HTTP 403); `http://lcr.acraizue.tse.jus.br/` (HTTP 403). O TSE publica o SHA-512 desses arquivos no resumo digital do HOLOCRON de 2026, o que permite conferi-los byte a byte quando forem obtidos; basta colocá-los em `data/certificados/ac` e rodar o script de novo.
+**Raiz conferida à parte em 26/12/2026.** Cada `.vscmr` traz só o certificado da urna, e a rotina desta página para na AC intermediária (`nivel_cadeia = intermediaria`). Em 15/10/2026 os certificados superiores não puderam ser baixados (HTTP 403). Em 26/12/2026 eles foram obtidos na página oficial do TSE e a cadeia confere até a raiz: AC URNA, assinada pela AC RAIZ UE; e AC UE2020, assinada pela AC URNA v2 e esta pela AC RAIZ UE v2. Todas estavam válidas nos dois turnos de 2022 ([resultado](regras-ac-urna-2026.md#o-que-confere), [documentos](fontes-oficiais/README.md)).
 
 ## Observações
 
 - **Votos não conferidos (2.398):** 2.064 são seções fora do banco; as outras 334 estão no banco, mas a base Parquet (`votos_t*.parquet`) não traz votos de Presidente para elas (traz os demais cargos): 1º turno BA: 167; 2º turno BA: 166; 2º turno GO: 1. É uma lacuna da base do projeto, não do arquivo da urna; o hash e a assinatura dessas seções conferem.
 - **Certificado com CN diferente do usuário registrado (2 seções):** a assinatura é válida; o nome comum do certificado difere do identificador de usuário gravado no arquivo de assinatura. Seções: `1T/se/31690/0012/0018` (UE2013: CN do certificado (ueao01654951) difere do usuário (ueao01308856)); `2T/mg/40720/0167/0080` (UE2010: CN do certificado (ueao01221893) difere do usuário (ueao01241440)).
-- **Assinatura de software (CEPESC):** algoritmo de governo não publicado; não verificada.
+- **Assinatura de software (CEPESC):** o TSE não divulga a chave pública nem confirma o algoritmo; não verificada. O formato é o da família Dilithium, nível 5, nas 24 assinaturas de 2022 examinadas ([detalhes](hash-software-urna-2026.md)).
 - **Cadeia de certificados:** conferida numa amostra de 5% (ver [Cadeia de certificados](#cadeia-de-certificados-amostra-de-5)); subject, emissor, número de série e SHA-256 do certificado de cada urna ficam em `secoes.parquet`.
 
 ## Catálogo de hashes por arquivo
@@ -520,11 +522,12 @@ Publicado como anexos da versão [v0.2.2](https://github.com/alissonlinneker/Dat
 
 ## Reproduzir este relatório
 
+Com o repositório clonado, basta gerar o texto a partir dos resultados versionados:
+
 ```bash
-python scripts/ele2022/fetch_integridade.py --so-consolidar   # refaz resumo.json a partir das partes
-python scripts/ele2022/registrar_metadados_integridade.py --gravar
-python scripts/ele2022/analisar_certificados.py --so-consolidar   # cadeia de certificados (amostra)
-python scripts/docs/gerar_relatorio_integridade_2022.py
+python scripts/docs/gerar_relatorio_integridade_2022.py --saida /tmp/integridade-2022.md
 ```
+
+Para refazer a leitura dos arquivos do TSE, rode `scripts/ele2022/fetch_integridade.py` e `scripts/ele2022/analisar_certificados.py` sem `--so-consolidar`. Essa opção só serve depois da leitura, porque usa arquivos parciais que não estão no git.
 
 Os dados de entrada ficam em `data/parquet/2022/integridade`. Veja também a [metodologia](metodologia.md) e o [relatório de 2026](relatorio-integridade-2026.md).

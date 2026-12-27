@@ -312,7 +312,7 @@ Textos prontos para enviar em [pedidos de informação](pedidos-lai-tse-2026.md#
 
 - Explicação para os nove pacotes da carga ausentes da lista (`avbootcfg.vst` e os `avmodue20NN.vst`/`avusrlibue20NN.vst`) e os hashes deles; papel do `avusrbinof.vst`.
 - Inclusão de `app.ini.vsc` na lista do GEDAI ou explicação de por que não entra; versão do HotSwapFlash lacrada e motivo das estações com 8.10.0.0.
-- Publicação de `versoes.properties`, `99.pub` (e `90`, `91`, `97`), `acurna` e das raízes `acraiz-ue`, `acraizuev2`, `acurnav2`.
+- Publicação de `versoes.properties`, `99.pub` (e `90`, `91`, `97`). Os certificados das autoridades já são públicos ([cópias](fontes-oficiais/README.md)).
 - Assinatura digital das listas de resumos, e descrição do cálculo do `HASH GERAL UF`.
 - Acesso aos arquivos sem bloqueio para clientes automatizados (o mesmo endereço responde 403 sem os cabeçalhos de navegador).
 

@@ -41,7 +41,7 @@ Isso não é evidência de fraude. É a descrição do ponto em que a confiança
 
 O que falta:
 
-- **As listas não têm assinatura digital.** São um HTML dentro de um zip, garantido só pelo HTTPS do site. Não há como provar depois que a lista de hoje é a mesma do dia da lacração, a não ser por cópias guardadas por terceiros. **[verificado]**
+- **As listas não têm assinatura digital.** São um HTML dentro de um zip, garantido só pelo HTTPS do site. A norma manda assinar digitalmente o arquivo de hashes (Res. TSE 23.673/2021, art. 24, parágrafo único), mas a assinatura não foi publicada com as listas. Não há como provar depois que a lista de hoje é a mesma do dia da lacração, a não ser por cópias guardadas por terceiros. **[verificado]**
 - **O hash é dos binários compilados no TSE, não do código que as entidades leram.** Quem inspecionou o código não consegue, fora do TSE, compilar o mesmo código e chegar ao mesmo hash. O TSE não publica compilação reproduzível (*reproducible build*): ambiente, compilador e passos que permitam a qualquer pessoa gerar bit a bit o mesmo binário. **[limite]**
 - **Parte dos arquivos não tem hash publicado**, porque são gerados na própria urna (`uenux.cfg`, `avbootcfg.vsu`). Há também pacotes verificados na carga que não aparecem na lista pelo nome, e um que está na lista e nunca é verificado. O detalhe está em `docs/hash-software-urna-2026.md`. **[verificado]**
 
@@ -110,10 +110,10 @@ Também foram encontrados 54 certificados de urna com data de emissão posterior
 ### 3.2 Não verificável com dados públicos (só com acesso a dados que o TSE tem e não publica)
 
 - Qual programa rodou em cada urna: os hashes emitidos pelas urnas e os relatórios do Teste de Autenticidade não são publicados.
-- Os arquivos das urnas do Teste de Integridade. Os relatórios foram publicados, mas a norma veda fornecer o boletim, o RDV e os logs dessas urnas (art. 66-J da Res. TSE 23.673/2021).
+- Os arquivos das urnas do Teste de Integridade. Os relatórios foram publicados, mas a norma veda fornecer a imagem do boletim, o RDV e os logs dessas urnas (art. 66-J da Res. TSE 23.673/2021).
 - A assinatura de software (SEVIN e CEPESC).
 - O conteúdo de `-hash.dat` e `-mr.ver`.
-- Os logs e certificados da autoridade certificadora: quem emitiu cada certificado, quando, e se algum foi revogado. No site do TSE, a lista de revogação da AC de totalização respondeu 403. Uma cópia da lista da AC DIVULGACAO, de 06/11/2026, foi encontrada no Internet Archive, com assinatura válida e nenhum certificado revogado. A da autoridade acima dela não foi obtida ([reconferência](reconferencia-dezembro-2026.md)).
+- Os logs e certificados da autoridade certificadora: quem emitiu cada certificado, quando e por quê. As listas de bloqueio das AC das urnas foram obtidas em 26/12/2026: três bloqueios, nenhum usado em 2026, e a da raiz vencida desde 03/11/2024 ([detalhes](regras-ac-urna-2026.md#placas-mãe-reparadas-e-certificados-bloqueados)). A da AC de totalização respondeu 403 no site do TSE. Uma cópia da lista da AC DIVULGACAO, de 06/11/2026, foi encontrada no Internet Archive, com assinatura válida e nenhum certificado revogado. A da autoridade acima dela não foi obtida ([reconferência](reconferencia-dezembro-2026.md)).
 - Se a lista de hashes publicada hoje é a mesma do dia da lacração. Não há assinatura; dependemos de cópias de terceiros, como a do Internet Archive de 05/10/2026.
 
 ### 3.3 Impossível, mesmo com acesso, sem código-fonte aberto e compilação reproduzível
@@ -132,7 +132,7 @@ A lista completa, com gravidade, prova e alcance, está em [falhas de controle](
 4. **Amostras sem dado público por seção.** Os testes que ligam software e resultado (Autenticidade e Integridade) são amostrais. Os relatórios de Integridade foram publicados por estado, sem os arquivos das urnas; os de Autenticidade não foram localizados.
 5. **Hashes sem assinatura e sem compilação reproduzível.** A lista publicada só vale enquanto se confia no site e na cerimônia.
 6. **Chaves e compilação fora dos testes públicos.** Os seis editais lidos, de 2016 a 2025, excluem do Teste Público de Segurança a geração de chaves criptográficas e o ambiente de compilação ([testes públicos](testes-publicos-seguranca.md)).
-7. **Validade da autoridade certificadora não funcionou como barreira.** A AC URNA venceu em 18/07/2026 e continuou em uso. O caso mais claro são os 98 boletins com certificado datado de depois do vencimento. Segundo a imprensa, o TSE afirma que não identificou comprometimento dos arquivos ([certificado vencido](ac-urna-vencida-2026.md)).
+7. **Validade da autoridade certificadora não funcionou como barreira.** A AC URNA venceu em 18/07/2026 e continuou em uso. O caso mais claro são os 98 boletins com certificado datado de depois do vencimento. O TSE afirma que foi "uma decisão técnica deliberada do Tribunal" e que ela não comprometeu os resultados ([checagem](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html), [análise](ac-urna-vencida-2026.md)).
 8. **O que é forte:** a cadeia **depois da urna**. Do momento em que o BU é assinado até o resultado divulgado, qualquer alteração feita por quem não controla as chaves seria detectável, e nenhuma foi encontrada. Uma fraude teria de acontecer **dentro da urna**, antes da assinatura, de forma igual em todas as urnas ou espalhada por cerca de metade delas nos dois turnos, sem deixar padrão estatístico ([limites de detecção](limites-deteccao-2026.md)); ou **na raiz de chaves do TSE**, o que seria exposto pelo confronto com os BUs impressos.
 
 ## 5. O que qualquer pessoa pode fazer

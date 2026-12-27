@@ -277,6 +277,13 @@ def test_pacote_indisponivel(C, acs, tmp_path):
     assert C.resumir(df, {"1T/ac": (1, 1)}, 1, 1.0, None)["situacao"] == "concluído"
 
 
+def test_no_parts_never_replace_a_published_summary(C, tmp_path):
+    assert C.consolidar(tmp_path).empty
+    (tmp_path / "certificados_amostra.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(C.AmostraIncompleta):
+        C.consolidar(tmp_path)
+
+
 def test_estrato_refeito_com_outra_amostra_ou_outras_acs(C, acs, tmp_path):
     from dataurnas.downloader import zip_remoto as Z
 

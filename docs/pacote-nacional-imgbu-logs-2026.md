@@ -20,11 +20,11 @@ Pergunta: no pacote que o TSE publicou com todos os arquivos de todas as seçõe
 | 2º | RJ 58971/0068/0154 | 02164896 | 02226870 |
 | 2º | RS 84913/0138/0014 | 02334491 | 02282678 |
 
-**B. Log x BU: 16 seções (9 no 1º turno, 7 no 2º) em que os votos do log não somam o comparecimento do BU.** Em 15 delas o log tem **menos** votos que o BU, e o motivo aparece no próprio pacote: falta o log da urna substituída, ou falta o trecho final do log antes de um reinício. Em 1 o log tem **mais** votos, porque o pacote traz o log de outra seção. Em nenhuma o BU e a imagem divergem, e a recontagem nacional do RDV dos dois turnos ([rdv-log-2026.md](rdv-log-2026.md)) já mostrou RDV igual ao BU em todas as seções. Ou seja: o que falta é registro no log, não voto no resultado.
+**B. Log x BU: 16 seções (9 no 1º turno, 7 no 2º) em que os votos do log não somam o comparecimento do BU.** Em 15 delas o log tem **menos** votos que o BU, e o motivo aparece no próprio pacote: falta o log da urna substituída, ou falta o trecho final do log antes de um reinício. Em 1 o log tem **mais** votos, porque o pacote traz também o log de outra seção. A BA 39934/0183/0175 tem os dois problemas: log de outra seção e falta do próprio. Em nenhuma o BU e a imagem divergem, e a recontagem nacional do RDV dos dois turnos ([rdv-log-2026.md](rdv-log-2026.md)) já mostrou RDV igual ao BU em todas as seções com voto. Ou seja: o que falta é registro no log, não voto no resultado.
 
 | Turno | Seção | Votos no log | Comparecimento no BU | O que o pacote mostra |
 |---|---|---:|---:|---|
-| 1º | BA 39934/0183/0175 | 236 | 272 | três urnas; os logs das duas substituídas trazem 100 e 24 votos, o da última 112 |
+| 1º | BA 39934/0183/0175 | 236 | 272 | 100 dos 236 votos são da urna da seção vizinha 0181, cujo log veio no pacote; faltam cerca de 136 votos da manhã, da urna original ([detalhes](investigacao-log-bu-2026.md)) |
 | 1º | ES 56995/0053/0211 | 264 | 265 | uma urna, reinício às 17:05 |
 | 1º | RJ 58971/0087/0184 | 256 | 258 | uma urna, 17 reinícios |
 | 1º | RN 16039/0029/0028 | 241 | 242 | troca de urna às 13:58 |
@@ -244,9 +244,10 @@ Mensagens de nível ERRO mais frequentes (lista completa, com ALERTA e os demais
 | Erro inesperado, ERROR opening the biometric reader | 589 / 217 | 479 / 188 |
 | Erro inesperado, ERROR starting image acquisition | 497 / 417 | 414 / 349 |
 | Erro inesperado durante a votação, o voto do eleitor NÃO foi registrado | 368 / 260 | 334 / 242 |
+| Falha na execução do aplicativo, ao iniciar a votação oficial | 5 / 5 | 236 / 234 |
 | Impressora com atolamento de papel | 201 / 175 | 78 / 68 |
 
-"Problema ao desmontar a MR" já tinha sido visto na amostra ([rdv-log-2026.md](rdv-log-2026.md)): aparece na inicialização do aplicativo, antes da "Urna pronta", e agora se confirma em praticamente todas as urnas do 2º turno. "O voto do eleitor NÃO foi registrado" é a mensagem da urna que trava com o eleitor na cabine: o voto daquele eleitor não entra e a urna é reiniciada.
+"Problema ao desmontar a MR" já tinha sido visto na amostra ([rdv-log-2026.md](rdv-log-2026.md)): aparece na inicialização do aplicativo, antes da "Urna pronta", e agora se confirma em 497.702 das 499.178 seções com log do 2º turno. Não localizamos explicação do TSE. Em 212 seções, todas com UE2013 ou UE2015, o programa de votação falhou ao abrir junto com esse erro, e abriu depois. É a [falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta), de gravidade alta. "O voto do eleitor NÃO foi registrado" é a mensagem da urna que trava com o eleitor na cabine: o voto daquele eleitor não entra e a urna é reiniciada.
 
 ## 1º x 2º turno e teste de swing
 
@@ -308,8 +309,8 @@ Lista completa, com os números dos dois lados, em `data/parquet/2026/pacote_nac
 ## Resposta à pergunta
 
 1. A imagem impressa e o BU digital trazem os mesmos votos em todas as seções dos dois turnos. A única diferença é o número da urna em 9 seções de contingência, explicada pela recuperação dos dados por outra urna.
-2. O log fecha com o BU em 499.167 seções do 1º turno e 499.171 do 2º. As 16 exceções são falhas de composição do log no pacote: log da urna substituída ausente, trecho perdido antes de um reinício, ou log de outra seção incluído. Nenhuma tem voto a mais no BU sem explicação: o RDV de todas as seções já conferiu com o BU.
-3. Não há rastro de mesário votando em série no lugar de ausentes. Não existe voto da mesma urna a menos de 10 s do anterior. Sequências rápidas só sem biometria: uma no Brasil (6 votos). A variação do voto sem biometria entre os turnos não favorece nenhum candidato; no extremo, os números apontam levemente contra o 13. O volume compatível com qualquer hipótese de fraude por esse caminho fica na casa de milhares de votos, contra uma diferença de 4,43 milhões.
+2. O log fecha com o BU em 499.167 seções do 1º turno e 499.171 do 2º. As 16 exceções são falhas de composição do log no pacote: log da urna substituída ausente, trecho perdido antes de um reinício, ou log de outra seção incluído. Nenhuma tem voto a mais no BU sem explicação: o RDV de todas as seções com voto já conferiu com o BU.
+3. Não há rastro de mesário votando em série no lugar de ausentes. Não existe voto da mesma urna a menos de 10 s do anterior. Sequências rápidas só sem biometria: uma no Brasil (6 votos). A variação do voto sem biometria entre os turnos não favorece nenhum candidato; no extremo, os números apontam levemente contra o 13. Isso descarta votação em série rápida em escala. Não descarta votos espalhados em pequena quantidade por todas as seções: numa simulação, quase 2 milhões de votos sem biometria, 4 por seção, passariam sem ser notados ([poder de detecção](biometria-1t-2t-2026.md#105-poder-de-detecção-quanto-voto-inserido-o-teste-enxergaria), [limites](limites-deteccao-2026.md)). Não há indício de que isso tenha ocorrido.
 
 ## Comparação com a versão de 07/10/2026
 
@@ -337,7 +338,7 @@ Código: `scripts/ele2026/comparar_pacotes_arquivados.py`. Outras conferências 
 - Nem toda liberação manual identifica o mesário. Em amostra de 5.000 seções por turno, a digital usada não foi ligada a mesário registrado em 39,1% das liberações manuais do 1º turno e em 32,0% das do 2º ([amostra](liberacao-manual-nacional-2026.md); antes, com 500 seções, 35,9% e 31,8%; [falha 6](falhas-de-controle-2026.md#6-voto-liberado-sem-mesário-identificado-no-log-alta)). Isso não é prova de voto falso.
 - "Sem biometria" junta o eleitor sem biometria cadastrada (liberado pelo título ou documento) e o que tinha biometria e foi habilitado por dado pessoal depois de a digital falhar. Os dois são contados separadamente nas colunas `log_votos_sem_digital` e `log_votos_biog` dos arquivos por seção.
 - O limite de 30 s e o mínimo de 5 votos para sequência rápida são escolhas; os intervalos abaixo de 10 s (zero) não dependem delas.
-- O teste de swing compara seções do mesmo município; não controla outras diferenças entre seções vizinhas (local de votação, perfil do eleitor). Vários testes foram feitos; os dois coeficientes com p abaixo de 0,05 têm sinal contrário ao 13 e tamanho de centésimos de ponto.
+- O teste de swing compara seções do mesmo município; não controla outras diferenças entre seções vizinhas (local de votação, perfil do eleitor). Vários testes foram feitos; os dois coeficientes com p abaixo de 0,05 têm sinal contrário ao 13 e são pequenos: 0,04 e 0,18 ponto.
 - Três arquivos foram republicados pelo TSE durante a leitura (MA 1º turno, MG 1º turno, SP 2º turno). As diferenças encontradas estão nos destaques; para o MA 1º turno, a conferência do zip novo não achou mudança em nenhum arquivo de urna; ele traz um RDV que faltava na versão de 07/10 ([detalhes](ma-republicacao-2026.md)).
 - No exterior o BU não tem as contagens de habilitação e todos os votos são sem biometria; por isso os números sem o exterior aparecem separados.
 

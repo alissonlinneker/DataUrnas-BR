@@ -96,6 +96,8 @@ flowchart LR
 | `scripts/ch/` | Banco ClickHouse das versões de 2026 ([banco-clickhouse.md](banco-clickhouse.md)) |
 | `scripts/docs/` | Ilustrações, capturas de tela e relatórios de integridade |
 
+A API de resultados não serve mais os arquivos de urna de 2022 (HTTP 404). Os scripts `download_full*.py` e `download_and_build.py` ficam como registro de como a base foi montada. Os arquivos continuam nos pacotes de dados abertos, lidos por `scripts/ele2022/fetch_integridade.py`.
+
 Os demais scripts de `scripts/ele2026/` atendem a um estudo cada. O documento do estudo, listado no [índice](README.md), mostra como rodar.
 
 `fetch_resultados.py`, `fetch_secoes.py`, `reconcile.py`, `fetch_integridade.py`, `fetch_rdv.py` e `analisar_certificados.py` aceitam `--turno 2`; o padrão é o 1º turno.

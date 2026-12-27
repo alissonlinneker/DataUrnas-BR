@@ -6,7 +6,7 @@ Estudo de 19/12/2026 com os dados das 499.207 seções do 2º turno. Todas as si
 
 **Com os arquivos públicos, não dá para descartar por completo que o vencedor tenha sido outro. Também não há nenhuma evidência de que tenha sido.** As duas frases precisam andar juntas.
 
-Testamos as formas de inverter o resultado. Quase todas deixariam rastro, e o rastro não aparece. Sobra um tipo de cenário: **um programa adulterado na origem, que soubesse quando estava sendo testado e agisse igual em quase todas as urnas, ou em boa parte delas nos dois turnos.** Ele exigiria participação interna. Não encontramos sinal dele, mas os dados publicados não permitem excluí-lo.
+Testamos as formas de inverter o resultado. Quase todas deixariam rastro, e o rastro não aparece. Sobra um tipo de cenário: **um programa adulterado na origem, que soubesse quando estava sendo testado e agisse igual em quase todas as urnas, ou, nos dois turnos, em boa parte delas ou só em São Paulo ou no Sudeste.** Ele exigiria participação interna. Não encontramos sinal dele, mas os dados publicados não permitem excluí-lo.
 
 Esse cenário não tem lado. O mesmo programa poderia ter aumentado a votação do 22, e a vitória real do 13 ter sido maior.
 
@@ -42,13 +42,13 @@ A conta supõe sorteio simples. No teste real, parte das urnas foi escolhida por
 Além do teste, há os dados, e o que eles dizem depende de quando a troca teria sido feita:
 
 - **Só no 2º turno.** A [simulação](virada-2026-probabilidades.md#6-quanta-fraude-seria-necessária-e-se-ela-apareceria) mostra que uma troca em 50% das seções ou menos não combina com a dispersão da variação entre os turnos.
-- **Nos dois turnos, nas mesmas urnas.** A variação entre turnos cancela a troca e não mostra nada. A comparação do 2º turno de 2022 com o de 2026 exclui a troca em 25% das seções ou menos, mas não a espalhada por metade delas ([limites de detecção](limites-deteccao-2026.md)). Nesse caso, o argumento é o teste de integridade, que também houve no 1º turno.
+- **Nos dois turnos, nas mesmas urnas.** A variação entre turnos cancela a troca e não mostra nada. A comparação do 2º turno de 2022 com o de 2026 exclui a troca em 25% das seções ou menos, quando elas estão espalhadas pelo país. Não exclui a espalhada por metade delas, nem a feita só em São Paulo (20,8% das seções) ou só no Sudeste ([limites de detecção](limites-deteccao-2026.md)). Nesse caso, o argumento é o teste de integridade, que também houve no 1º turno.
 
 **Conclusão: não combina com os dados se feita só no 2º turno. Se feita nos dois, é muito improvável pelo teste de integridade, desde que o programa não distinguisse o teste (ver 1d).**
 
 ### 1b. Só nas urnas do certificado vencido
 
-Seria preciso desviar, em média, 8,88 pontos percentuais em todas as urnas UE2013 e UE2015. Nos mesmos locais de votação, a mudança delas entre os turnos difere das outras em -0,13 ponto, com intervalo de -0,42 a +0,17 ([estudo](ac-urna-vencida-2026.md#as-urnas-da-autoridade-vencida-votam-diferente)). Essa comparação cobre poucos locais, quase todos em SP. **Conclusão: muito improvável. O certificado vencido, sozinho, não explica uma inversão.**
+Seria preciso desviar, em média, 8,88 pontos percentuais em todas as urnas UE2013 e UE2015 (sem o exterior). Nos mesmos locais de votação, a mudança delas entre os turnos difere das outras em -0,13 ponto, com intervalo de -0,42 a +0,17. Essa medida não vê uma troca feita nos dois turnos. A que vê é a mudança de 2022 para 2026: +0,09 ponto, de -0,35 a +0,53. No nível, elas deram ao 13 meio ponto a mais que as vizinhas (+0,66 no 1º turno e +0,53 no 2º), perto do que já ocorria em 2022 (+0,44) e muito abaixo de 8,88 ([estudo](ac-urna-vencida-2026.md#as-urnas-da-autoridade-vencida-votam-diferente)). Essa comparação cobre poucos locais, quase todos em SP. **Conclusão: muito improvável. O certificado vencido, sozinho, não explica uma inversão.**
 
 ### 1c. Em todas as urnas, pouco em cada uma
 
@@ -112,20 +112,20 @@ Comparando por zona, e não por local, a diferença subiu de 0,108 em 2022 para 
 
 ## Cenário 3: alterar depois da urna
 
-Trocar boletins ou mexer na soma deixaria diferença entre o boletim assinado, o impresso na seção e o total. Os 998.414 boletins dos dois turnos somam exatamente o resultado oficial. **Conclusão: descartado nos dados publicados.**
+Trocar boletins ou mexer na soma deixaria diferença entre o boletim assinado, o impresso na seção e o total. Os 998.414 boletins dos dois turnos somam exatamente o resultado oficial, e as assinaturas conferem. **Conclusão: alteração na soma, descartada. Troca de boletins por quem não controla as chaves, descartada pela assinatura.** Troca por quem controla a emissão de chaves só apareceria no boletim impresso. Até agora, 38 boletins do 1º turno foram comparados com o papel, e todos conferem ([fontes externas](confronto-fontes-externas.md)). Do 2º turno, nenhum.
 
 ## Resumo
 
 | Cenário | Inverteria o resultado? | Deixaria rastro? | Rastro encontrado? |
 |---|---|---|---|
 | 1a. Troca em parte das urnas, só no 2º turno | Sim | Sim, nos votos e no teste de integridade | Não |
-| 1a. Troca em parte das urnas, nos dois turnos | Sim | Sim, no teste de integridade; nos votos, só se concentrada em cerca de 25% das seções ou menos | Não |
+| 1a. Troca em parte das urnas, nos dois turnos | Sim | Sim, no teste de integridade; nos votos, só se feita em cerca de 25% das seções ou menos, espalhadas pelo país; não se feita só em São Paulo ou só no Sudeste | Não |
 | 1b. Só nas urnas do certificado vencido | Sim, com 8,88 pontos | Sim | Não |
 | 1c. Troca em todas, sem distinguir o teste | Sim | Sim, no teste de integridade | Não |
-| **1d. Troca em todas, ou em metade delas nos dois turnos, menos no teste** | **Sim** | **Não nos arquivos públicos** | **Não verificável** |
+| **1d. Troca em todas, ou, nos dois turnos, em metade delas ou só em São Paulo ou no Sudeste, menos no teste** | **Sim** | **Não nos arquivos públicos** | **Não verificável** |
 | 2a. Mesas enchendo seções | Não alcança | Sim | Não |
 | 2b. Votos criados pelo programa | Sim | Nos votos, só se desiguais entre seções e feitos só no 2º turno; no caderno, sempre | Não nos votos; caderno não conferido |
-| 3. Alteração depois da urna | Sim | Sim | Não |
+| 3. Alteração depois da urna | Sim | Na soma, sim; em boletim trocado por quem controla as chaves, só no papel | Não na soma nem nas assinaturas; papel conferido em 38 seções do 1º turno |
 
 ## Qual é a probabilidade?
 

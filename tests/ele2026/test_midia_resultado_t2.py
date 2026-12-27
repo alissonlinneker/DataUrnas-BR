@@ -45,6 +45,35 @@ def test_plain_unmount_error_is_not_a_blocked_start():
     assert mod.bloqueio(_log(MODELO, FALHA, outro_dia, ABRIU)) is None
 
 
+LEU_MR = ("INFO", "GAP", "Aplicativo presente na MR [VOTA - Oficial - 2º Turno]")
+ERRO = ("ERRO", "GAP", "Problema ao desmontar a MR")
+ABRE_2T = ("INFO", "GAP", "Solicitação ao INIT para executar o aplicativo - ELEIÇÃO OFICIAL SEGUNDO TURNO")
+ABRE_TESTE = ("INFO", "GAP", "Solicitação ao INIT para executar o aplicativo - AUTOTESTE")
+LIGOU = ("INFO", "GAP", "Versão da aplicação: 10.23.0.0 - Onça-pintada")
+
+
+def test_starts_of_the_2nd_round_program_with_and_without_the_media():
+    mod = _modulo()
+    antes, dia = "17/10/2026 10:00:00", "25/10/2026 07:00:00"
+    texto = _log((antes, *LIGOU), (antes, *LEU_MR), (antes, *ABRE_TESTE), (antes, *LEU_MR), (antes, *ERRO),
+                 (antes, *ABRE_2T), (dia, *LEU_MR), (dia, *LIGOU), (dia, *ABRE_2T))
+    # the self-test does not count, and a restart forgets what was read before it
+    assert mod.aberturas(texto) == [{"hora": antes, "leu_mr": True, "erro": True},
+                                    {"hora": dia, "leu_mr": False, "erro": False}]
+
+
+def test_sections_without_the_error_on_election_day_are_told_apart():
+    mod = _modulo()
+    antes, dia = "24/10/2026 10:00:00", "25/10/2026 07:00:00"
+    preparo = [(antes, *LIGOU), (antes, *LEU_MR), (antes, *ERRO), (antes, *ABRE_2T)]
+    ligada = mod.situacao_sem_erro(_log(*preparo))
+    assert ligada == {"erro_antes": True, "motivo": "não reabriu o programa no dia"}
+    sem_mr = mod.situacao_sem_erro(_log(*preparo, (dia, *LIGOU), (dia, *ABRE_2T)))
+    assert sem_mr == {"erro_antes": True, "motivo": "reabriu no dia sem ler a mídia"}
+    contra = mod.situacao_sem_erro(_log((dia, *LIGOU), (dia, *LEU_MR), (dia, *ABRE_2T)))
+    assert contra == {"erro_antes": False, "motivo": "leu a mídia no dia e não registrou o erro"}
+
+
 def test_published_list_matches_its_summary_and_the_document():
     with (DADOS / "bloqueios.csv").open(encoding="utf-8") as f:
         linhas = list(csv.DictReader(f))

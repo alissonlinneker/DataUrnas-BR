@@ -87,7 +87,7 @@ A primeira leitura considerava só `-bu.dat` e deixou de fora 31 BUs do Sistema 
 
 ### Terceira eleição em Fernando de Noronha (PE)
 
-Nas 10 seções de Fernando de Noronha (PE, município 30015, zona 4) o BU tem uma terceira eleição (6261) com um cargo de código 25, que o parser não nomeia. Na especificação do BU, os códigos a partir de 25 são de cargo ou consulta definidos no cadastro de cada eleição. É, portanto, uma votação local; os arquivos não dizem o nome do cargo. (Correção de 19/12/2026: o texto anterior a chamava de eleição municipal suplementar, sem prova disso.) Ela também fecha: comparecimento igual ao da eleição estadual em 3 seções e menor em 7, sempre dentro da diferença de aptos. Essa eleição não consta do arquivo `detalhe_votacao_munzona` das eleições gerais.
+Nas 10 seções de Fernando de Noronha (PE, município 30015, zona 4) o BU tem uma terceira eleição (6261) com um cargo de código 25, que o parser não nomeia. Na especificação do BU, os códigos a partir de 25 são de cargo ou consulta definidos no cadastro de cada eleição. O manual do QR Code de 2026 dá o nome do código 25: Conselheiro Distrital ([p. 17](fontes-oficiais/manuais/manual-qr-code-boletim-2026.pdf)). É a votação local para o conselho do distrito, com 2.445 votantes. (Correção de 19/12/2026: o texto anterior a chamava de eleição municipal suplementar, sem prova disso.) Ela também fecha: comparecimento igual ao da eleição estadual em 3 seções e menor em 7, sempre dentro da diferença de aptos. Essa eleição não consta do arquivo `detalhe_votacao_munzona` das eleições gerais.
 
 ## 2º turno de 2026
 
@@ -196,7 +196,7 @@ Voto dividido não é erro de contagem: o eleitor escolhe cada cargo separadamen
 - o resíduo extremo aparece nos dois sentidos (governador alinhado acima e abaixo do previsto) e a sua frequência por UF em 2026 está dentro da faixa de 2022;
 - as seções se agrupam em poucos municípios, como se espera de redutos eleitorais, e não em um padrão espalhado que favoreça um só lado.
 
-Para quem quiser conferir no campo, os grupos mais densos de 2026 são ES 57053 (zona 1) e RN 17590 (zonas 33 e 34), onde o governador alinhado ao 13 teve 20 a 28 pontos menos que o previsto, e AM 2151, 2194 e 2020, onde teve mais.
+Para quem quiser conferir no campo, os grupos mais densos de 2026 são ES 57053 (zona 1) e RN 17590 (zonas 33 e 34), onde o governador alinhado ao 13 ficou abaixo do previsto (12 a 20 pontos nas 20 seções do ES, até 28 em 9 das 11 do RN), e AM 2151 e 2020, onde ficou acima. Em AM 2194 há casos nos dois sentidos.
 
 ## Limites
 
@@ -204,7 +204,7 @@ Para quem quiser conferir no campo, os grupos mais densos de 2026 são ES 57053 
 - 2022 entrou só como base do 2º turno (12 UFs); o 1º turno de 2022 não foi relido aqui.
 - A leitura é da versão final do pacote nacional (datas `Last-Modified` gravadas em `resumo.json`), não das versões intermediárias guardadas durante a apuração.
 - O modelo de voto dividido controla só o município. Ele não sabe de bairro, local de votação ou aldeia, então parte dos resíduos extremos é heterogeneidade local que um modelo mais fino absorveria.
-- O cargo de código 25 da eleição local de Fernando de Noronha não foi identificado pelo nome; só a sua coerência interna foi verificada.
+- Da eleição de Conselheiro Distrital de Fernando de Noronha (código 25) só a coerência interna foi verificada: ela não está no arquivo oficial usado no confronto.
 - BUs com cargos coerentes entre si podem ter sido gerados por um programa com erro. Esta checagem vale do BU em diante ([falhas de controle](falhas-de-controle-2026.md)).
 
 ## Arquivos

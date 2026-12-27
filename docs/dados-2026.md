@@ -4,7 +4,7 @@ Este documento descreve primeiro os arquivos do 1º turno. Os do 2º turno e os 
 
 1º turno: eleição de 04/10/2026. Identificadores no TSE: ciclo `ele2026`, eleição `6257`, pleito `3220`, cargo Presidente (código 1). Os BUs de 2026 usam a especificação ASN.1 v2 (`spec/v2`), com arquivos `-bu.dat` e assinatura `-vota.vsc`.
 
-Todos os arquivos ficam em `data/parquet/2026/` e são gravados em Parquet com compressão ZSTD. Os valores agregados são cópia fiel do que o TSE publica; o projeto não altera nenhum número oficial.
+Todos os arquivos ficam em `data/parquet/2026/`. As tabelas grandes são Parquet, quase todas com compressão ZSTD; resumos e listas curtas são JSON ou CSV. Os valores agregados são cópia fiel do que o TSE publica; o projeto não altera nenhum número oficial.
 
 ## Arquivos
 
@@ -44,6 +44,8 @@ Eleição de 25/10/2026, eleição `6258`, pleito `3221`. Ficam em `data/parquet
 | `chegada/` | [Chegada dos BUs](chegada-bus-2026.md) |
 | `eleitorado_populacao/` | Eleitorado x população por município |
 | `encerramento_minuto/` | [Encerramento x voto](encerramento-minuto-t2-2026.md) |
+| `midia_resultado/` | Erro da mídia que ativou o 2º turno ([falha 15](falhas-de-controle-2026.md)): `bloqueios.csv` (as 212 seções em que o programa de votação falhou ao abrir, com modelo, hora da falha e hora em que abriu) e os resumos em JSON. Script: `midia_resultado_t2.py` |
+| `viradas/` | As 968 seções atípicas de 2026 e as 778 de 2022 (`atipicos_2026.csv`, `atipicos_2022.csv`), citadas em [viradas](viradas-1t-2t-2026.md). As tabelas por seção do estudo ficam fora do git, pelo tamanho |
 
 Resultado oficial do 2º turno (totalização final de 25/10/2026 às 23:26:38): 13 com 64.256.232 votos, 22 com 59.826.041, margem de 4.430.191. Brancos 1.430.496, nulos 2.723.305, comparecimento 128.236.074.
 

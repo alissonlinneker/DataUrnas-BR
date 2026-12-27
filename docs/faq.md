@@ -23,6 +23,15 @@ Prova apenas o que pode ser conferido nos arquivos publicados:
 - **Não identifica eleitores.** Nenhum arquivo usado contém o voto associado a uma pessoa.
 - **Não substitui a totalização oficial.** O índice de confiança do painel resume indicadores do projeto e depende dos pesos escolhidos.
 
+## Quais são as falhas, e o que dá para fazer?
+
+São 16 falhas de controle na avaliação deste projeto: 3 críticas, 10 altas e 3 médias ([lista com prova e limites](falhas-de-controle-2026.md)). Elas mostram o que poderia ocorrer sem ser percebido. **Nenhum voto, boletim ou soma alterados foi encontrado.**
+
+- **Até 07/01/2027:** partidos, OAB, Ministério Público e outras entidades fiscalizadoras podem pedir a verificação das urnas (Res. TSE 23.673/2021, art. 51).
+- **Até 12/01/2027:** as mesmas entidades podem pedir cópias dos logs da recepção e da totalização (arts. 46 e 48).
+- **Qualquer cidadão** pode enviar antes disso a [representação ao Ministério Público Eleitoral](pedidos-lai-tse-2026.md#representação-ao-ministério-público-eleitoral-verificação-e-preservação-das-urnas).
+- **A partir de 13/01/2027:** os lacres podem ser removidos e as mídias, formatadas, salvo processo judicial.
+
 ## O 22 pode ter ganhado?
 
 **Com os arquivos públicos, não dá para descartar por completo que o vencedor tenha sido outro. Também não há nenhuma evidência de que tenha sido.** As duas frases precisam andar juntas.

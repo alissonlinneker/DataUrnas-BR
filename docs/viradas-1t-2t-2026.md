@@ -151,7 +151,7 @@ Em 2022 o movimento foi para o 22, e as viradas no sentido do movimento foram as
 |---|---:|---:|---:|---:|
 | Seções | 1.491 | 19.383 | 449.934 | 470.808 |
 | Lula (13) | +27.354 (+17,0%) | +52.234 (+2,2%) | +2.991.859 (+5,5%) | +3.071.447 (+5,4%) |
-| Flávio (22) | +12.464 (+7,4%) | +413.744 (+19,1%) | +6.683.644 (+13,8%) | +7.109.852 (+14,0%) |
+| Jair Bolsonaro (22) | +12.464 (+7,4%) | +413.744 (+19,1%) | +6.683.644 (+13,8%) | +7.109.852 (+14,0%) |
 | Outros candidatos | -39.787 (-100,0%) | -449.081 (-100,0%) | -9.373.622 (-100,0%) | -9.862.490 (-100,0%) |
 | Brancos | -115 (-2,0%) | -13.221 (-13,6%) | -182.756 (-9,8%) | -196.092 (-10,0%) |
 | Nulos | +1.532 (+13,9%) | +17.400 (+11,6%) | +422.368 (+12,7%) | +441.300 (+12,7%) |
@@ -485,7 +485,7 @@ A distribuição de 2026 é, em forma, um espelho da de 2022: centro deslocado p
 
 "Troca alta" é o critério 1 (pelo menos 10 votos e 5% do comparecimento), em qualquer seção, virada ou não. O esperado de 2026 é a taxa de 2022 por faixa de movimento do município e de reserva. Em 2022 a taxa cresce muito com o movimento: 1,6 por 10 mil seções com movimento de 1-2 pontos, 20,7 com 3-4 pontos e 83 com 4-6 pontos. Em 2026, com o país inteiro, ela cresce bem menos: 7,1, 5,3 e 10,5 nas mesmas faixas. Como em 2026 a maior parte das seções está nas faixas de 2-6 pontos, o esperado pela régua de 2022 (659) fica bem acima do observado (330).
 
-Por UF, troca alta observada contra esperada em 2026: AC 5 / 3,5; AL 22 / 20,8; AM 17 / 16,0; AP 0 / 6,7; BA 17 / 17,9; CE 52 / 17,6; DF 0 / 7,9; ES 0 / 11,3; GO 1 / 7,5; MA 35 / 27,5; MG 11 / 56,5; MS 4 / 24,2; MT 10 / 25,0; PA 22 / 29,2; PB 11 / 9,1; PE 8 / 12,6; PI 10 / 7,8; PR 1 / 39,9; RJ 45 / 114,2; RN 32 / 16,9; RO 0 / 6,8; RR 2 / 8,3; RS 3 / 30,2; SC 0 / 28,8; SE 6 / 2,8; SP 13 / 103,9; TO 3 / 6,4. No CE, 18 das 52 estão em Caucaia (9) e São Gonçalo do Amarante (9), dois municípios vizinhos em que o 13 cresceu mais que o estado (de 59,9% para 63,1% e de 58,7% para 62,1%, contra +2,0 pontos no CE). No RN, 9 das 32 estão em Rafael Godeiro (ver acima). No RJ, 9 das 45 estão em Campos dos Goytacazes.
+Por UF, troca alta observada contra esperada em 2026: AC 5 / 3,5; AL 22 / 20,8; AM 17 / 16,0; AP 0 / 6,7; BA 17 / 17,9; CE 52 / 17,6; DF 0 / 7,9; ES 0 / 11,3; GO 1 / 7,5; MA 35 / 27,5; MG 11 / 56,5; MS 4 / 24,2; MT 10 / 25,0; PA 22 / 29,2; PB 11 / 9,1; PE 8 / 12,6; PI 10 / 7,8; PR 1 / 39,9; RJ 45 / 114,2; RN 32 / 16,9; RO 0 / 6,8; RR 2 / 8,3; RS 3 / 30,2; SC 0 / 28,8; SE 6 / 2,8; SP 13 / 103,9; TO 3 / 6,4. No CE, 18 das 52 estão em Caucaia (9) e São Gonçalo do Amarante (9), dois municípios vizinhos em que o 13 cresceu mais que o estado (de 59,9% para 63,1% e de 60,4% para 64,3%, contra +2,0 pontos no CE). No RN, 9 das 32 estão em Rafael Godeiro (ver acima). No RJ, 9 das 45 estão em Campos dos Goytacazes.
 
 ### Atípicos: 2026 contra 2022
 
@@ -627,6 +627,22 @@ Casos que merecem destaque:
 | SE | TOBIAS BARRETO | 0023 | 0087 | 22 para 13 | troca | 79 x 82 | 6 / 4 | 102 x 65 | 4 | 171 / 171 | 207 / 207 | 17 (13) | 0 | +3,8 | não | não | seção / reserva | 17:04 / 17:05 |
 
 ## Consultas registradas
+
+O banco foi [desativado](banco-clickhouse.md). A contagem de viradas pode ser refeita com DuckDB, só com arquivos deste repositório:
+
+```sql
+WITH t1 AS (
+  SELECT uf, cd_mun, zona, secao,
+         coalesce(sum(votos) FILTER (numero = 13), 0) AS a1,
+         coalesce(sum(votos) FILTER (numero = 22), 0) AS b1
+  FROM 'data/parquet/2026/votos_presidente_2026.parquet' GROUP BY ALL)
+SELECT count(*) AS secoes,
+       count(*) FILTER (b1 > a1 AND v13 > v22) AS viradas_22_para_13,
+       count(*) FILTER (a1 > b1 AND v22 > v13) AS viradas_13_para_22
+FROM t1 JOIN 'data/parquet/2026/t2/secoes_t2.parquet' USING (uf, cd_mun, zona, secao)
+WHERE uf <> 'zz';
+-- 497.897; 31.341; 555
+```
 
 Além dos dois arquivos SQL, os números de conferência deste documento vieram destas consultas no ClickHouse (26/10/2026, 09h20 a 09h30):
 

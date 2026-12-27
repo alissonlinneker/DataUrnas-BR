@@ -48,10 +48,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from dataurnas.analyzer.timezones import get_tz_offset  # noqa: E402
 
 KEY = ["uf", "cd_mun", "zona", "secao"]
 LOCAL = ["uf", "cd_mun", "zona", "local_votacao"]
@@ -166,7 +171,9 @@ def load_2022(data: Path) -> pd.DataFrame:
     p.columns = ["v13", "v22"]
     s = s.merge(p, left_on="id", right_index=True)
     local = pd.to_datetime(s.hora_encerramento, format="%d/%m/%Y %H:%M:%S", errors="coerce")
-    s["enc"] = local - pd.to_timedelta(s.fuso_offset, unit="h")
+    # The stored fuso_offset is the one of the state; western AM and Fernando de Noronha differ.
+    fuso = {k: get_tz_offset(*k) for k in set(zip(s.uf, s.municipio, strict=True))}
+    s["enc"] = local - pd.to_timedelta([fuso[k] for k in zip(s.uf, s.municipio, strict=True)], unit="h")
     s = s[s.enc.notna() & (s.enc.dt.date == pd.Timestamp("2022-10-30").date())]
     return s.rename(columns={"eleitores_aptos": "aptos"})
 
