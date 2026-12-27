@@ -16,7 +16,7 @@ Fonte: [checagem na página Fato ou Boato](https://www.justicaeleitoral.jus.br/f
 - **O TSE está certo num ponto:** vencer não muda a assinatura, e este projeto não encontrou voto, boletim ou soma alterados.
 - **"Camada adicional" é incompleto.** Pelo manual do próprio TSE, é esse tipo de certificado que "permite a validação independente das assinaturas". Para quem está fora do tribunal, não há outra assinatura do arquivo que se possa conferir.
 - **O texto completo assume a decisão:** o uso "foi uma decisão técnica deliberada do Tribunal", "divulgada antes do pleito". Não mostra o ato, a data nem onde foi divulgada.
-- **A norma do próprio TSE pede outra coisa, e tem uma exceção.** Ela manda gerar novas chaves três meses antes do vencimento e, por exceção, permite usar o certificado vencido. Há indício de que a exceção foi acrescentada depois ([regra por regra](regras-ac-urna-2026.md)).
+- **A norma do próprio TSE pede outra coisa, e tem uma exceção.** Ela manda gerar novas chaves três meses antes do vencimento e, por exceção, permite usar o certificado vencido. O parecer que aprovou esse texto foi criado entre 27/08 e 03/09/2026, com o certificado já vencido ([como se sabe](regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento)).
 
 ## Ponto a ponto
 
@@ -46,8 +46,8 @@ SHA-256 do pacote lido: `b5ac413e81121d53de2bb1657af611f84a45fdc84388e9d98218729
 
 ## O que o TSE ainda não respondeu
 
-1. Quem autorizou o uso depois do vencimento, e em que data? O documento cita o Parecer CTTI nº 388, que não é público.
-2. Onde a decisão foi divulgada antes da eleição, e a exceção já existia antes de 18/07/2026?
+1. Quem autorizou o uso depois do vencimento, e em que data? O documento cita o Parecer CTTI nº 388, que não é público e foi [criado depois do vencimento](regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento). Que regra autorizava os 18 certificados emitidos antes dele?
+2. Onde a decisão foi divulgada antes da eleição, e a versão 1.0 da norma já tinha a exceção?
 3. Por que o certificado não foi renovado, se as urnas foram carregadas [ao menos 59 dias depois do vencimento](ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado)?
 4. Em que ato e em que data o TSE "revalidou o uso do certificado"? E a recepção dos boletins foi configurada para aceitar a "validade estendida e excepcional" do item 4.5.2 da norma?
 5. Por que foram emitidos 54 certificados de urna com data posterior ao vencimento?

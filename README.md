@@ -36,7 +36,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 >
 > ### As 16 falhas
 >
-> **Novas em 26/12/2026, com documentos do próprio TSE:** o tribunal afirma que usar o certificado vencido foi "decisão técnica deliberada". A norma dele permite isso por uma exceção que não existe na norma irmã, de 2016. E a lista de urnas bloqueadas tem três itens, diante de 1.412 reparos de placa-mãe. **[Regra por regra](docs/regras-ac-urna-2026.md)** · **[Documentos guardados](docs/fontes-oficiais/README.md)**
+> **Novas em 26/12/2026, com documentos do próprio TSE:** o tribunal afirma que usar o certificado vencido foi "decisão técnica deliberada". A norma dele permite isso por uma exceção que não existe na norma irmã, de 2016. **Em 27/12: pela numeração do sistema do próprio TSE, o parecer que aprovou esse texto foi criado [de 40 a 47 dias depois do vencimento](docs/regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento).** E a lista de urnas bloqueadas tem três itens, diante de 1.412 reparos de placa-mãe. **[Regra por regra](docs/regras-ac-urna-2026.md)** · **[Documentos guardados](docs/fontes-oficiais/README.md)**
 >
 > | Gravidade | Falha | Dimensão |
 > |---|---|---|
@@ -59,7 +59,7 @@ O projeto baixa os arquivos que cada urna gera ao fim da votação, decodifica o
 >
 > **Um alerta grave partiu do próprio TSE.** Os 12 cofres digitais que guardam as chaves da autoridade que certifica as urnas ficaram 13 meses sem suporte, de 28/12/2024 a 26/01/2026. O tribunal já tinha registrado, por escrito, o risco de "consequências catastróficas" se elas se perdessem. Não há sinal de perda ou uso indevido. **[Ver os documentos oficiais](docs/documentos-oficiais-2026.md)**
 >
-> **O certificado vencido foi de propósito?** Foi "uma decisão técnica deliberada do Tribunal", diz a [checagem oficial](docs/fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html). A norma manda gerar novas chaves três meses antes do vencimento e permite, por exceção, usar o certificado vencido. O arquivo com a exceção foi criado 47 dias depois de vencer; não sabemos se uma versão anterior já a trazia. Deliberado não quer dizer fraudulento: não há indício de intenção de alterar votos. **[O que se sabe](docs/ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito)**
+> **O certificado vencido foi de propósito?** Foi "uma decisão técnica deliberada do Tribunal", diz a [checagem oficial](docs/fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html). A norma manda gerar novas chaves três meses antes do vencimento e permite, por exceção, usar o certificado vencido. O parecer que aprovou esse texto [foi criado com o certificado já vencido](docs/regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento), e antes dele a autoridade vencida já tinha emitido ao menos 18 certificados. Não sabemos se a versão anterior da norma já trazia a exceção. Deliberado não quer dizer fraudulento: não há indício de intenção de alterar votos. **[O que se sabe](docs/ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito)**
 >
 > A gravidade é avaliação deste projeto. A lista tinha 10 itens até 22/12/2026, quando três que estavam reunidos com outros passaram a ser contados em separado. Em 26/12/2026 entraram mais três: o do teste público, que estava resumido em outro item, o da mídia do 2º turno e o dos certificados bloqueados.
 >

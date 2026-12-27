@@ -94,3 +94,14 @@ def test_resultado_publicado():
         assert r["revogados_usados"][turno]["certificados_conferidos"] > 490_000
     assert r["numeros_2022_e_2026"]["com_dois_certificados"] == 0
     assert r["emitidos_apos_vencimento_2t"]["total"] == 53
+    assert r["emitidos_apos_vencimento_2t"]["antes_do_parecer_388"] == 18
+
+
+def test_data_minima_do_parecer_vem_do_documento_guardado():
+    """Opinion 388 (SEI 3756469) is newer than SEI 3750964, whose own file carries this date."""
+    m = _modulo()
+    pdf = (FONTES / "numeracao-sei/anexos-resolucao-23775-2026-sei-3750964.pdf").read_bytes()
+    criado = re.search(rb"CreationDate \(D:(\d{14})-03'00'\)", pdf)[1].decode()
+    local = pd.Timestamp(criado).tz_localize("America/Sao_Paulo")
+    assert local == pd.Timestamp(m.PARECER_388_DEPOIS_DE)
+    assert m.PARECER_388_DEPOIS_DE < m.PDF_EXCECAO
