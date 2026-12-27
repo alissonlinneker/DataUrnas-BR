@@ -121,6 +121,7 @@
   "emitidos_apos_vencimento_2t": {
     "total": 53,
     "antes_do_pdf_da_excecao": 25,
+    "antes_do_parecer_388": 18,
     "primeiro": "2026-07-20T18:25:51+00:00",
     "ultimo": "2026-10-19T18:04:26+00:00"
   }

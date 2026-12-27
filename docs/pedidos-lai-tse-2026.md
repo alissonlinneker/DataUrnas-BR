@@ -145,7 +145,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 
 > Com base na Lei 12.527/2011, solicito, sobre a Declaração de Práticas de Certificação e Política de Certificados da AC URNA v1 (DPC-PC, versão 1.1, publicada em `acurna.tse.jus.br`):
 >
-> 1. O Parecer CTTI nº 388 (documento SEI 3756469), na íntegra, com data e autoria, e o ato do Secretário de Tecnologia da Informação que aprovou a versão 1.1 (item 1.5.4).
+> 1. O Parecer CTTI nº 388 (documento SEI 3756469), na íntegra, com data de criação, data de assinatura e autoria, e o ato do Secretário de Tecnologia da Informação que aprovou a versão 1.1 (item 1.5.4).
 > 2. Todas as versões anteriores da DPC-PC e o histórico de modificações mantido pelo Comitê Técnico da ICP-URNA (item 1.5.1), com a data de inclusão dos trechos sobre a "validade estendida e excepcional" (item 4.5.2) e sobre o uso após a expiração (item 6.3.2).
 > 3. A informação sobre se foi gerado novo par de chaves para a AC URNA, como prevê o item 5.6, com a data, ou o motivo de não ter sido.
 > 4. O ato pelo qual o TSE "revalidou o uso do certificado, sem alterar sua data", conforme a checagem publicada em 18/12/2026, com data e autoria, e a data e o meio em que a decisão foi "divulgada antes do pleito", com as comunicações enviadas às entidades fiscalizadoras.
@@ -153,6 +153,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > 6. Todas as listas de certificados revogados emitidas pelas AC URNA, AC URNA v2, AC UE2020 e AC UE2022.
 > 7. As datas e as conclusões das auditorias da AC URNA previstas no item 8.1, de 2022 a 2026, com a parte não restrita dos relatórios.
 > 8. O motivo de a lista de certificados revogados da AC RAIZ UE publicada em dezembro de 2026 ser a de 04/10/2024, com validade até 03/11/2024.
+> 9. A norma ou o ato que autorizava a AC URNA a emitir certificados de urna em 20/07, 27/07 e 03/08/2026, depois do vencimento dela em 18/07/2026 e antes da criação do Parecer CTTI nº 388, e a quantidade de certificados emitidos por ela a partir de 19/07/2026.
 >
 > Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
 

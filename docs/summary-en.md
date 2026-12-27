@@ -30,7 +30,7 @@ Severity is this project's own assessment.
 | 1 | **Critical** | The public files cannot prove which software ran on each machine. On election day, 6 machines rejected the signature of the voting program itself; 5 of them were just restarted and took the votes, with no new load in the log. The cause is unknown and may be a memory read error | 998,414 tallies (100%) |
 | 2 | **Critical** | No recount of the vote exists outside the machine's own software | 998,414 tallies (100%) |
 | 5 | **Critical** | Key generation and software compilation were left out of the public security tests, from 2016 to 2025 | 998,414 tallies (100%) |
-| 3 | **High** | The certificate authority of the older machines expired on July 18, 2026 and was used in both rounds. The TSE calls it "a deliberate technical decision" | 199,942 tallies (1 in 5) |
+| 3 | **High** | The certificate authority of the older machines expired on July 18, 2026 and was used in both rounds. The TSE calls it "a deliberate technical decision". The opinion approving the rule that allows it was created [40 to 47 days after the expiry](regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento) | 199,942 tallies (1 in 5) |
 | 4 | **High** | No public record of what that authority issued | 54 certificates dated after it expired |
 | 6 | **High** | Votes released without a fingerprint and without an identified poll worker in the log. This does not prove a false vote | About 3.3 million in the 1st round and 2.8 million in the runoff, estimated from a sample |
 | 7 | **High** | Official integrity test: differences left unexplained, and files closed to the public | 4 machines without a conclusion |

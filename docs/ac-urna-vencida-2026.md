@@ -20,7 +20,7 @@ Análise de 18/12/2026, revista em 26/12/2026, motivada por duas reportagens de 
 4. **Há uma pergunta para o TSE.** Entre o primeiro e o último certificado tardio vistos há 946 números de série, e só 54 aparecem em boletins. Os outros 892 são lacunas de numeração: podem ser certificados não usados ou números que nunca foram emitidos.
 5. **As urnas trituradas, segundo a imprensa, são dos modelos 2010 e 2011.** Nenhuma urna desses modelos aparece nos boletins de 2026. Não localizamos lista pública de números de série que permita confirmar quais aparelhos foram destruídos.
 6. **As urnas dessa autoridade foram preparadas depois do vencimento.** No 2º turno, as 99.929 (em 99.957 seções) receberam carga entre 15/09 e 25/10/2026, ao menos 59 dias depois. Houve oportunidade de tratar o caso, e nenhum registro público mostra aviso ([linha do tempo](#o-uso-poderia-ter-sido-barrado)).
-7. **O uso foi deliberado, segundo o próprio TSE.** A norma do tribunal manda gerar novas chaves três meses antes do vencimento e tem uma exceção que permite usar o certificado vencido. Há indício de que a exceção foi acrescentada depois ([regra por regra](regras-ac-urna-2026.md), [o que se sabe](#o-tse-sabia-foi-de-propósito)).
+7. **O uso foi deliberado, segundo o próprio TSE.** A norma do tribunal manda gerar novas chaves três meses antes do vencimento e tem uma exceção que permite usar o certificado vencido. O parecer que aprovou esse texto foi criado de 40 a 47 dias depois do vencimento ([como se sabe](regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento), [o que se sabe](#o-tse-sabia-foi-de-propósito)).
 8. **Nada disso prova fraude, e nada disso prova que não houve.** Os dados públicos não permitem verificar o software que rodou em cada urna.
 
 ## Correção de um texto anterior deste projeto
@@ -132,8 +132,9 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 | Data | O que ocorreu | Dias após o vencimento |
 |---|---|---:|
 | 18/07/2026 | A AC URNA vence | 0 |
-| 20/07/2026 | Primeiro dos 54 certificados de urna com data posterior ao vencimento | 2 |
+| 20/07/2026 | Primeiro dos 54 certificados de urna com data posterior ao vencimento. Até 03/08 foram ao menos 18 | 2 |
 | 31/08 a 04/09/2026 | [Compilação](https://www.tse.jus.br/comunicacao/noticias/2026/Agosto/comeca-hoje-31-cerimonia-de-compilacao-assinatura-digital-e-lacracao-dos-sistemas-das-eleicoes-2026) e [lacração](https://www.tse.jus.br/comunicacao/noticias/2026/Setembro/sistemas-das-eleicoes-gerais-de-2026-sao-assinados-digitalmente-e-lacrados-pelo-tse) dos sistemas | 44 a 48 |
+| **27/08 a 03/09/2026** | **[Criação do Parecer CTTI nº 388](regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento), que aprovou a norma com a exceção** | **40 a 47** |
 | **03/09/2026** | **Criação do PDF com a [exceção para o certificado vencido](regras-ac-urna-2026.md#a-exceção)** | **47** |
 | **15/09 a 25/10/2026** | **Carga das 99.929 urnas dessa autoridade usadas em 99.957 seções do 2º turno. Todas depois do vencimento** | **59 a 99** |
 | 27/09/2026 | A chave vencida assina a [lista de certificados bloqueados](regras-ac-urna-2026.md#a-chave-vencida-continuou-assinando) | 71 |
@@ -173,12 +174,13 @@ Duas contas que não dependem desse teste (votos do 2º turno, sem o exterior):
 | Esse estudo tratou do vencimento? | **Provado que não** | O texto não cita certificado digital, criptografia nem a AC URNA |
 | Alguém percebeu antes da eleição? | **Sim, segundo o TSE** | A [checagem de 18/12/2026](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html) afirma que a decisão foi "divulgada antes do pleito". O arquivo com a exceção foi criado em 03/09/2026 ([detalhes](regras-ac-urna-2026.md#a-exceção)) |
 | Houve decisão formal antes da eleição? | **Declarada, sem o ato** | A declaração da AC URNA cita o "Parecer CTTI nº 388 (3756469)", sem data. O parecer não é público |
+| E antes do vencimento? | **Não é o que os números indicam** | O parecer foi criado entre 27/08 e 03/09/2026, pela [ordem dos números no sistema do TSE](regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento). O certificado venceu em 18/07 |
 | O uso foi deliberado? | **Sim, segundo o TSE** | "Foi uma decisão técnica deliberada do Tribunal" |
 | Houve intenção de alterar votos? | **Não provado, e sem nenhum indício encontrado** | Decidir usar um certificado vencido não é o mesmo que fraudar |
 
 **O que se pode afirmar:** o TSE tinha a data e o plano de uso quase dois anos antes, não publicou chaves novas nem certificado renovado e afirma ter decidido usar o vencido. Não localizamos a divulgação que o tribunal diz ter feito. É uma exceção assumida, sem o ato que a aprovou. Não é prova de fraude.
 
-**O que ainda falta:** o parecer, com data e autoria, e a versão anterior do documento. Se a exceção já existia antes de 18/07/2026, a decisão foi planejada. Se foi escrita depois, a regra foi ajustada com o certificado já vencido. O [Pedido 11](pedidos-lai-tse-2026.md#pedido-11-regras-da-ac-urna-exceção-e-certificados-bloqueados) pede os dois.
+**O que ainda falta:** o parecer, com data e autoria, e a versão anterior do documento. O parecer que aprovou a versão 1.1 é [posterior ao vencimento](regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento). Se a versão 1.0 já tinha a exceção, a decisão foi planejada. Se não tinha, a regra foi mudada com o certificado já vencido. O [Pedido 11](pedidos-lai-tse-2026.md#pedido-11-regras-da-ac-urna-exceção-e-certificados-bloqueados) pede os dois.
 
 **Correção (26/12/2026).** Até esta data o projeto respondia que não estava provado que alguém tivesse percebido o vencimento nem que o uso fosse deliberado. O TSE afirma que foi, no texto completo da checagem.
 

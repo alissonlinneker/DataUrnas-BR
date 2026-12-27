@@ -11,20 +11,21 @@ Análise de 26/12/2026. Todas as regras citadas aqui são do próprio TSE. Os do
 1. **O uso do certificado vencido foi deliberado, segundo o TSE.** A [checagem oficial de 18/12/2026](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html) diz: "foi uma decisão técnica deliberada do Tribunal".
 2. **A norma da AC URNA manda gerar novas chaves três meses antes do vencimento,** o que daria 18/04/2026. O TSE diz que preservou as antigas.
 3. **A mesma norma tem uma exceção que permite usar o certificado vencido.** Há indício forte de que ela foi acrescentada depois: a norma irmã, de 2016, tem o mesmo texto **sem** a exceção, e o arquivo que a traz foi criado em 03/09/2026, 47 dias após o vencimento.
+   - **Novo em 27/12/2026: o parecer que aprovou esse texto nasceu com o certificado já vencido,** entre 27/08 e 03/09/2026 ([como se sabe](#o-parecer-foi-criado-depois-do-vencimento)). Antes disso, a autoridade vencida já tinha emitido ao menos 18 certificados de urna.
 4. **A chave continuou assinando depois de vencida.** A norma diz que ela é usada "apenas durante o período de validade".
 5. **A lista de certificados bloqueados tem três itens.** De 2022 a outubro de 2024, o TSE registrou 1.412 reparos de placa-mãe nesses modelos, e a norma prevê bloquear o certificado quando a placa sai para manutenção.
 6. **Nada disso prova fraude.** As assinaturas conferem até a raiz e nenhum certificado bloqueado foi usado em 2026. O que está provado é que regras escritas pelo TSE não combinam com o que os arquivos dele mostram.
 
 ## Regra por regra
 
-O documento é a [Declaração de Práticas de Certificação e Política de Certificados da AC URNA v1, versão 1.1](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACURNA.pdf) (DPC). O rodapé informa a aprovação pelo "Parecer CTTI nº 388 (3756469)", sem data. As páginas são as numeradas no rodapé.
+O documento é a [Declaração de Práticas de Certificação e Política de Certificados da AC URNA v1, versão 1.1](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACURNA.pdf) (DPC). O rodapé informa a aprovação pelo "Parecer CTTI nº 388 (3756469)", sem data. [O número permite delimitar quando ele foi criado](#o-parecer-foi-criado-depois-do-vencimento). As páginas são as numeradas no rodapé.
 
 | Item | O que a regra diz | O que os arquivos mostram | Situação |
 |---|---|---|---|
 | [5.6, p. 25](#troca-das-chaves) | "Um novo par de chaves para a AC URNA deve ser gerado três meses antes da data de expiração de seu certificado" | O TSE diz que a decisão "preservou as chaves criptográficas". A página oficial oferece só o certificado vencido | **Aparente descumprimento** |
 | [6.3.2, p. 29](#a-chave-vencida-continuou-assinando) | "A chave privada da AC URNA é utilizada apenas durante o período de validade do certificado correspondente" | 54 certificados de urna e uma lista de bloqueio assinados depois do vencimento | **Contrariada na letra** |
 | [6.3.2, p. 30](#o-que-a-norma-diz-sobre-conferir-assinaturas) | A chave pública vale "por tempo indeterminado, para verificação de assinaturas geradas durante o período de validade" | Cobre 199.844 dos 199.942 boletins. Ficam fora os 98 com certificado tardio | **Favorece o TSE, menos nos 98** |
-| [6.3.2, p. 30](#a-exceção) | "Excepcionalmente [...] o certificado digital da AC URNA poderá continuar sendo considerado válido", "desde que os modelos de urnas eletrônicas que dependam desse certificado continuem em uso operacional" | O certificado foi usado nos dois turnos | **Permite o uso; origem da regra a esclarecer** |
+| [6.3.2, p. 30](#a-exceção) | "Excepcionalmente [...] o certificado digital da AC URNA poderá continuar sendo considerado válido", "desde que os modelos de urnas eletrônicas que dependam desse certificado continuem em uso operacional" | O certificado foi usado nos dois turnos | **Permite o uso, em texto aprovado depois do vencimento** |
 | [4.5.2, p. 17](#a-exceção) | Os sistemas devem "reconhecer a validade estendida e excepcional" do certificado | É regra interna, dirigida aos equipamentos da Justiça Eleitoral (item 1.3.4) | **Não exige aviso ao público** |
 | [4.9.1, p. 19](#placas-mãe-reparadas-e-certificados-bloqueados) | O certificado é revogado "por retirada das placa-mãe da urna eletrônica para manutenção" | 1.412 reparos de placa-mãe e 3 certificados bloqueados | **Diferença sem explicação** |
 | 5.7, p. 25 e 26 | Procedimentos se a chave for comprometida | "A serem definidos" | **Não definidos nesta norma.** As das autoridades mais novas citam um plano de acesso restrito |
@@ -44,7 +45,7 @@ O documento é a [Declaração de Práticas de Certificação e Política de Cer
 - O texto está nos itens 4.5.2 e 6.3.2 da versão 1.1.
 - O PDF foi criado em **03/09/2026, às 12h56**, segundo a data gravada nele. São 47 dias depois do vencimento, dentro da [semana de lacração dos sistemas](https://www.tse.jus.br/comunicacao/noticias/2026/Agosto/comeca-hoje-31-cerimonia-de-compilacao-assinatura-digital-e-lacracao-dos-sistemas-das-eleicoes-2026), de 31/08 a 04/09.
 - O servidor informa que o arquivo é de **03/10/2026, às 18h13 de Brasília**. O 1º turno foi no dia seguinte.
-- Dos 53 certificados tardios vistos no 2º turno, **25 foram emitidos antes de esse PDF ser criado**.
+- Dos 53 certificados tardios vistos no 2º turno, **25 foram emitidos antes de esse PDF ser criado**, e 18 deles antes de o parecer existir.
 
 ### A norma irmã, de 2016, não tem a exceção
 
@@ -60,7 +61,36 @@ A norma da raiz e a da AC URNA têm a mesma estrutura, o mesmo autor nos metadad
 
 **O que isso indica:** que a exceção foi acrescentada na versão 1.1. **O que não prova:** a raiz ainda não venceu, e a versão 1.0 da AC URNA pode já ter o trecho. O próprio documento diz que o Comitê Técnico da ICP-URNA mantém "o histórico de suas modificações" (item 1.5.1). Esse histórico resolve a dúvida.
 
-**A favor do TSE:** o PDF de 03/09/2026 já cita o Parecer CTTI nº 388. Se a data está certa, houve um ato de aprovação antes da eleição. Ele não é público.
+### O parecer foi criado depois do vencimento
+
+O TSE não informa a data do Parecer CTTI nº 388, que aprovou o texto em vigor. A norma dá, porém, o número dele no SEI, o sistema de processos do tribunal: **3756469**. Esse número é "sequencial gerado automaticamente" para cada documento, na definição da [Instrução Normativa ME/SE nº 23/2022](https://www.normasbrasil.com.br/norma/instrucao-normativa-23-2022_431519.html), do Ministério da Economia, que usa o mesmo sistema. Documentos do TSE com números próximos mostram quando ele surgiu:
+
+| Número SEI | Documento do TSE | Data que consta nele |
+|---:|---|---|
+| 3689574 | [Portaria 433](fontes-oficiais/numeracao-sei/portaria-tse-433-2026-sei-3689574-3689592.pdf) | Assinada em 15/07/2026, às 10h50 |
+| | **Vencimento da AC URNA** | **18/07/2026, às 18h59** |
+| 3699702 | [Portaria 452](fontes-oficiais/numeracao-sei/portaria-tse-452-2026-sei-3699702.pdf) | Assinada em 22/07/2026, às 15h41 |
+| 3723332 | [Portaria 499](fontes-oficiais/numeracao-sei/portaria-tse-499-2026-sei-3723332.pdf) | Assinada em 07/08/2026, às 17h31 |
+| 3750964 | [Anexos da Resolução 23.775](fontes-oficiais/numeracao-sei/anexos-resolucao-23775-2026-sei-3750964.pdf), aprovada em 20/08/2026 | **Arquivo gerado em 27/08/2026, às 17h07** |
+| 3753180 | [Portaria 567](fontes-oficiais/numeracao-sei/portaria-tse-567-2026-sei-3753180.pdf) | Assinada em 31/08/2026, às 17h24 |
+| **3756469** | **Parecer CTTI nº 388** | **Não informada** |
+| | Norma da AC URNA que já cita o parecer | PDF gerado em 03/09/2026, às 12h56 |
+| 3779624 | [Portaria 619](fontes-oficiais/numeracao-sei/portaria-tse-619-2026-sei-3779624.pdf) | Assinada em 15/09/2026, às 15h55 |
+
+**Conclusão:** o parecer foi criado **entre 27/08 e 03/09/2026, de 40 a 47 dias depois do vencimento**. Ele tem número maior que o de um arquivo gerado em 27/08 e já aparece em um PDF de 03/09. A lacração dos sistemas foi de 31/08 a 04/09.
+
+**O que isso muda:**
+
+- **O texto que permite usar o certificado vencido foi aprovado quando ele já estava vencido.** O TSE tinha a data de vencimento desde 2011.
+- **A autoridade vencida emitiu certificados antes dessa aprovação.** Pelo menos **18 dos 54** certificados tardios têm data de 20/07, 27/07 ou 03/08/2026. Falta o TSE dizer que regra autorizava essas emissões.
+
+**A favor do TSE:** o parecer já é citado em um PDF de 03/09/2026, um mês antes do 1º turno.
+
+**Limites:**
+
+- A data é a da criação do documento no sistema. A assinatura do parecer pode ter ocorrido depois.
+- A delimitação supõe que o número segue a ordem de criação e que o arquivo do documento 3750964 não foi trocado mais tarde. Lemos os números de 37 atos do TSE assinados de 26/06 a 16/12/2026: em 34, número e data de assinatura crescem juntos. Os outros 3 (3727349, 3744840 e 3876311) foram assinados depois de atos com número maior, o que é compatível com um documento criado antes e assinado mais tarde.
+- O parecer aprovou a versão 1.1. Se a versão 1.0 já tinha a exceção, a regra é mais antiga que ele. O TSE não publicou a versão 1.0.
 
 ### As normas novas são mais exigentes
 
@@ -88,7 +118,7 @@ A checagem afirma que a decisão foi "deliberada e divulgada antes do pleito". P
 
 | O que o TSE diz | O que os documentos mostram |
 |---|---|
-| O tribunal "revalidou o uso do certificado, sem alterar sua data" | A norma prevê a exceção, mas não descreve um ato de revalidação. O único ato citado nela é o Parecer CTTI nº 388, sem data e não publicado |
+| O tribunal "revalidou o uso do certificado, sem alterar sua data" | A norma prevê a exceção, mas não descreve um ato de revalidação. O único ato citado nela é o Parecer CTTI nº 388, sem data, não publicado e [criado depois do vencimento](#o-parecer-foi-criado-depois-do-vencimento) |
 | A infraestrutura é "interna e fechada", "independente da ICP-Brasil" | Verdadeiro. Por isso a regra que vale é a do próprio TSE, e é com ela que este texto compara |
 | Trocar o certificado exigiria intervenção "urna a urna" | As urnas dessa autoridade usadas no 2º turno passaram por carga individual entre 15/09 e 25/10/2026. Não sabemos se a carga permitiria trocar o certificado da autoridade. A norma prevê substituir certificados nas urnas (itens 4.5.2 e 6.1.4) |
 | A troca "poderia comprometer os diversos testes" feitos nos equipamentos | Os testes internos não são públicos. O vencimento era conhecido desde 2011, e o uso em 2026 estava [previsto desde 2024](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito) |
@@ -156,7 +186,7 @@ As normas de 24/11/2026 são posteriores à emissão desses certificados. Mesmo 
 
 O [Pedido 11](pedidos-lai-tse-2026.md#pedido-11-regras-da-ac-urna-exceção-e-certificados-bloqueados) traz o texto pronto.
 
-1. O Parecer CTTI nº 388, com data e autoria.
+1. O Parecer CTTI nº 388, com data de assinatura e autoria, e a regra que autorizava emitir certificados em 20/07, 27/07 e 03/08/2026, antes dele.
 2. A versão 1.0 da norma da AC URNA e o histórico de modificações.
 3. Onde e quando a decisão foi divulgada antes da eleição, e se as entidades fiscalizadoras foram avisadas.
 4. Quantas placas-mãe saíram para manutenção desde 2022, quantos bloqueios foram pedidos e todas as listas emitidas.

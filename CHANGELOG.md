@@ -6,6 +6,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não publicado]
 
+### Adicionado
+
+- Falha 3, dado novo: o Parecer CTTI nº 388, que aprovou a norma com a exceção para o certificado vencido, foi criado entre 27/08 e 03/09/2026, de 40 a 47 dias depois do vencimento. A data vem da ordem dos números no sistema de processos do TSE. Antes dele, a autoridade vencida já tinha emitido ao menos 18 dos 54 certificados tardios.
+- `docs/fontes-oficiais/numeracao-sei/`: seis atos do TSE que sustentam essa datação.
+- Pedido 11 ao TSE: a regra que autorizava emitir certificados depois do vencimento e antes do parecer.
+
 ## [0.4.0] - 2026-12-27
 
 Falhas de controle da eleição de 2026, com prova, limite e prazo: 16 falhas, 3 delas críticas na avaliação do projeto. Inclui a reconferência dos boletins, os documentos oficiais guardados e a revisão completa do repositório. Nenhum voto, boletim ou soma alterados foi encontrado.

@@ -374,5 +374,53 @@
   "coletado_em": "Sun, 27 Dec 2026 02:02:19 GMT",
   "bytes": 1532568,
   "sha256": "77200164de439ec0f20d4fd925ad6a94a7a61dd075fccc024f2af1fcddbe7e19"
+ },
+ {
+  "arquivo": "numeracao-sei/anexos-resolucao-23775-2026-sei-3750964.pdf",
+  "url": "https://sintse.tse.jus.br/documentos/2026/Set/14/diario-da-justica-eletronico-tse/anexos-republicacao-resolucao-no-23-775-de-20-de-agosto-de-2026",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 04:27:57 GMT",
+  "bytes": 1361563,
+  "sha256": "bf5ff5f80325654615ca958f363c94654ae578220c3c8049c203bba30b92d7dc"
+ },
+ {
+  "arquivo": "numeracao-sei/portaria-tse-433-2026-sei-3689574-3689592.pdf",
+  "url": "https://sintse.tse.jus.br/documentos/2026/Jul/16/diario-da-justica-eletronico-tse/portaria-no-433-de-14-de-julho-de-2026-designacao-paula-christina-batista-dos-santos-substituicao",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 04:35:56 GMT",
+  "bytes": 42808,
+  "sha256": "7ea5934b09e8cb3de5005410fd85c0f3b8531597a030fed5382b103a30bbfc17"
+ },
+ {
+  "arquivo": "numeracao-sei/portaria-tse-452-2026-sei-3699702.pdf",
+  "url": "https://sintse.tse.jus.br/documentos/2026/Jul/23/diario-da-justica-eletronico-tse/portaria-no-452-de-21-de-julho-de-2026-designacoes-substituicao-chefe-da-secao-de-museu-fc6",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 04:35:56 GMT",
+  "bytes": 47522,
+  "sha256": "35f6c51ca310d7effa34ec289feb9f0006337c0434ada21e248d3afd95019d47"
+ },
+ {
+  "arquivo": "numeracao-sei/portaria-tse-499-2026-sei-3723332.pdf",
+  "url": "https://sintse.tse.jus.br/documentos/2026/Ago/13/diario-da-justica-eletronico-tse/portaria-no-499-de-7-de-agosto-de-2026-designacoes-substituicao-chefe-da-secao-de-biblioteca-fc6",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 04:27:57 GMT",
+  "bytes": 46762,
+  "sha256": "97862ccbfac7b1586fb92c19886dcdfc50bd66454559501ec6cc8ab4172e176e"
+ },
+ {
+  "arquivo": "numeracao-sei/portaria-tse-567-2026-sei-3753180.pdf",
+  "url": "https://sintse.tse.jus.br/documentos/2026/Set/1/diario-da-justica-eletronico-tse/portaria-no-567-de-28-de-agosto-de-2026-revoga-a-portaria-tse-no-114-de-18-de-marco-de-2026",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 04:27:57 GMT",
+  "bytes": 35875,
+  "sha256": "b29bf9ec5c78646f982ba0c1570407bb2242916ba8a825b17dc5a9f67bf2c730"
+ },
+ {
+  "arquivo": "numeracao-sei/portaria-tse-619-2026-sei-3779624.pdf",
+  "url": "https://sintse.tse.jus.br/documentos/2026/Set/16/diario-da-justica-eletronico-tse/portaria-no-619-de-14-de-setembro-de-2026-designacoes-substituicoes-secretaria-integrada-de-saude",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 04:27:57 GMT",
+  "bytes": 52950,
+  "sha256": "2d9860b06861c44d204aea8c27888493f2ab7db488780dea6fbbdf3d076b5a60"
  }
 ]
