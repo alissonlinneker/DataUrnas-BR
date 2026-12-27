@@ -13,3 +13,5 @@
 
 # Dados derivados não contam nas estatísticas de linguagem do GitHub
 data/** linguist-generated=true
+# Evidence: never convert line endings
+docs/fontes-oficiais/** -text

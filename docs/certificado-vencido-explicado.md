@@ -6,7 +6,7 @@ O TSE usou nos dois turnos de 2026 uma autoridade de certificação vencida em 1
 
 ## Resposta curta
 
-- **É grave?** Sim, como falha de controle. Um prazo de segurança venceu, nada parou, ninguém avisou em público e o TSE ainda não mostrou quem autorizou.
+- **É grave?** Sim, como falha de controle. Um prazo de segurança venceu, nada parou, não localizamos aviso público, e o TSE ainda não mostrou o ato que autorizou.
 - **Prova fraude?** Não. Nenhum voto, boletim ou soma alterados foi encontrado.
 - **Dava para perceber?** Sim. Um comando de uma linha acusa o vencimento, e o TSE tinha a data desde 2011.
 - **Todas as urnas?** Não. São as dos modelos UE2013 e UE2015: 199.942 boletins nos dois turnos, um em cada cinco.
@@ -57,7 +57,7 @@ Outra urna do mesmo município (zona 31, seção 159) tem certificado emitido em
 | **Compilar o programa** (31/08 a 04/09) | Não. Ele entra na conferência da partida da urna, mais abaixo | **Sim.** Compilador não confere validade de certificado | Compilamos um programa com o certificado vencido dentro, com todos os avisos ligados: 0 avisos |
 | **Assinar e lacrar os sistemas** (04/09) | **Sim, na UE2015**, segundo documento do TSE de 2021: a autoridade emite os certificados das chaves que conferem a partida e o sistema da urna | Sim | 48 dias depois do vencimento. Era a hora de informar as entidades presentes. Não há registro público de que isso foi feito |
 | **Emitir o certificado de uma urna** | **Sim, é a função dele** | Depende do sistema. Um controle de validade deveria recusar | **54 certificados emitidos depois do vencimento.** É a falha mais clara |
-| **Carregar a urna** (15/09 a 25/10, 2º turno) | Não sabemos se é conferido | Sim, foi o que ocorreu | 99.957 urnas carregadas de 59 a 99 dias depois; no 1º turno, as 99.985 também foram carregadas depois do vencimento. Nenhum aviso em 18,7 milhões de linhas de log (leitura única, sem script publicado) |
+| **Carregar a urna** (15/09 a 25/10, 2º turno) | Não sabemos se é conferido | Sim, foi o que ocorreu | 99.929 urnas (99.957 seções) carregadas de 59 a 99 dias depois; no 1º turno, as 99.985 também foram carregadas depois do vencimento. Nenhum aviso em 18,7 milhões de linhas de log (leitura única, sem script publicado) |
 | **Ligar a urna e votar** | **Sim, na UE2015**: o módulo de segurança usa essas chaves para conferir o programa de partida, o carregador e o sistema. O documento não diz se ele olha a validade ([fonte](ac-urna-vencida-2026.md#o-certificado-vencido-e-o-software-da-urna)) | Sim, foi o que ocorreu | Nenhuma mensagem de vencimento nos logs das 183 urnas examinadas |
 | **Assinar o boletim** | **Sim** | Sim. A chave da urna continua igual | 199.942 boletins assinados, com assinatura que confere |
 | **Receber e somar no TSE** | Deveria conferir | Só se a data não for exigida, ou se bastar ela na emissão | Todos foram aceitos e somados. A regra usada não é pública |
@@ -67,7 +67,7 @@ Outra urna do mesmo município (zona 31, seção 159) tem certificado emitido em
 
 **A contagem poderia ter acontecido?** Tecnicamente, sim, e aconteceu. Contar votos não depende do certificado. O que depende dele é a garantia de que o boletim saiu de uma urna reconhecida. Somamos de novo todos os boletins e o total é igual ao oficial.
 
-**A eleição poderia ter ocorrido assim pela lei?** Não encontramos norma que proíba nem que autorize ([leitura das normas](ac-urna-vencida-2026.md#a-eleição-poderia-ter-ocorrido-assim)).
+**A eleição poderia ter ocorrido assim pela lei?** Não encontramos resolução que proíba. Uma norma interna do TSE permite, por exceção, usar o certificado vencido ([regra por regra](regras-ac-urna-2026.md#a-exceção), [leitura das normas](ac-urna-vencida-2026.md#a-eleição-poderia-ter-ocorrido-assim)).
 
 ## O que muda com o certificado vencido
 
@@ -79,12 +79,12 @@ Outra urna do mesmo município (zona 31, seção 159) tem certificado emitido em
 
 ## O que pode ter acontecido
 
-São possibilidades, não conclusões. Os dados públicos não escolhem entre as duas primeiras.
+Até 26/12/2026 os dados não escolhiam entre as duas primeiras. O TSE afirma que foi a B.
 
 | Possibilidade | O que apoia | O que pesa contra | O que resolveria |
 |---|---|---|---|
-| **A. Ninguém percebeu** | O estudo que decidiu usar essas urnas não cita o vencimento. O programa de conferência não olha a data | A data estava no certificado, e controlar prazo é rotina | Primeiro registro do assunto só depois da eleição |
-| **B. Perceberam e seguiram sem avisar** | A imprensa relata que o TSE falou em uso "em caráter excepcional". Exceção pressupõe decisão | A data dessa decisão não é conhecida. Pode ser só a explicação dada em novembro | O ato da exceção, com data e autor |
+| **A. Ninguém percebeu** | O estudo que decidiu usar essas urnas não cita o vencimento | **O TSE afirma que o uso foi "uma decisão técnica deliberada"** ([checagem de 18/12](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html)). | O registro de quando o assunto surgiu |
+| **B. Perceberam e seguiram com o vencido** | **O TSE confirma a decisão.** A norma interna manda gerar novas chaves três meses antes, e a exceção está em um PDF criado 47 dias depois do vencimento ([regra por regra](regras-ac-urna-2026.md)) | O TSE diz que a decisão foi "divulgada antes do pleito". Não localizamos onde | O Parecer CTTI nº 388, com data, e o lugar da divulgação |
 | **C. Alguém usou a chave vencida para criar urna falsa** | É tecnicamente possível para quem controla a chave, com certificado vencido ou válido | 9 em cada 10 certificados já estavam em boletins de 2022, nenhuma urna aparece com dois, e as 53 seções do 2º turno com certificado tardio somam 13.458 votos nos dois candidatos, contra uma margem de 4.430.191. **Nenhum sinal encontrado** | O registro de emissão da autoridade e a comparação com os boletins impressos |
 
 ## O que se diz por aí e o que está provado
@@ -92,7 +92,7 @@ São possibilidades, não conclusões. Os dados públicos não escolhem entre as
 | Afirmação | Situação | Por quê |
 |---|---|---|
 | "O TSE tinha como saber" | **Provado** | A data está no certificado de 2011, que o tribunal distribuiu de novo em 2024. O plano de usar essas urnas em 2026 é de outubro de 2024 |
-| "Sabiam e esconderam, não foi esquecimento" | **Não provado** | Nenhum documento encontrado mostra que alguém ligou o vencimento ao uso antes da eleição. [O que se sabe](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito) |
+| "Sabiam, não foi esquecimento" | **Declarado pelo TSE** | O tribunal diz que foi decisão deliberada. Que tenha **escondido** não está provado: ele afirma que divulgou, e [não localizamos essa divulgação](regras-ac-urna-2026.md#divulgada-antes-do-pleito) |
 | "A compilação nunca pôde ser testada pelo público" | **Provado de 2016 a 2025** | Os seis editais desse período excluem a geração de chaves e o ambiente de compilação. O de 2009 não traz lista de exclusões, e não localizamos o de 2012 ([editais](testes-publicos-seguranca.md)) |
 | "A compilação teria acusado o vencimento" | **Não se sustenta** | Compilador não confere certificado. Testamos. O aviso deveria surgir na emissão, na carga e na recepção |
 | "O TSE escondeu relatórios que acusavam o problema" | **Não provado** | Não achamos relatório assim. O que falta é resposta: emissão, recepção e totalização não têm log público. O [Pedido 7](pedidos-lai-tse-2026.md#pedido-7-quem-soube-do-vencimento-e-quando) cobra os alertas |

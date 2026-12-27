@@ -8,12 +8,18 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Pasta `docs/fontes-oficiais/`: 37 documentos do TSE, da Justiça Eleitoral e do portal de contratações, sem alteração, com endereço, data informada pelo servidor e SHA-256. O teste falha se um byte mudar.
+- `docs/regras-ac-urna-2026.md`: a norma da AC URNA confrontada com o que ocorreu, item por item, com a comparação com a norma da raiz, de 2016, e o script `scripts/ele2026/conferir_regras_ac.py`.
+- Cadeia de certificados conferida até a raiz e listas de bloqueio das seis autoridades. A da raiz estava vencida desde 03/11/2024.
+- Falha 16: a lista de certificados bloqueados da AC URNA tem três itens, diante de 1.412 reparos de placa-mãe registrados pelo TSE de 2022 a outubro de 2024.
+- Pedido 11 ao TSE, sobre o Parecer CTTI nº 388, as versões da norma da AC URNA, a divulgação da decisão e os bloqueios de certificado.
 - Falha 14: o teste público desta eleição usou só a UE2022. As UE2013 e UE2015, que dependem do certificado vencido, ficaram fora. O tema estava resumido na falha 5.
 - Falha 15: a mídia que ativou o 2º turno não tem hash público e deu erro sem explicação em 497.702 seções. Em 212 delas, todas com UE2013 ou UE2015, o programa de votação falhou ao abrir. Entram a lista das seções, a amostra de 2022 e o script `scripts/ele2026/midia_resultado_t2.py`.
 - Pedido 10 ao TSE e novo fato na representação ao Ministério Público, sobre a mídia do 2º turno e os modelos de urna no teste.
 
 ### Corrigido
 
+- Certificado vencido: o projeto dizia não estar provado que o uso fosse deliberado. O texto completo da checagem do TSE de 18/12/2026, lido em 26/12, afirma que foi "uma decisão técnica deliberada do Tribunal". A norma da AC URNA também mostra a regra de validação, que o projeto dizia não conhecer. Corrigidos a falha 3, o documento do certificado, a resposta ao TSE, a explicação para leigos e o README.
 - Certificado vencido: o projeto dizia não haver sinal de ligação entre a AC URNA e o software da urna. Um documento do TSE de 2021 mostra que, na UE2015, ela está acima das chaves que conferem a partida e o sistema. O texto antigo fica registrado em `docs/ac-urna-vencida-2026.md`.
 - Documentação: `docs/banco-clickhouse.md` passa a dizer que o banco ClickHouse foi desativado em novembro de 2026. O site e o painel não usam esse banco.
 - Base de 2022: saem 30.572 ocorrências A01 (voto em trânsito) e 691 A05 (erro de fuso do projeto no oeste do Amazonas), e M06 passa de 3.221 para 22.638 com o denominador certo. O total vai de 511.121 para 499.294 ocorrências. Votos e comparecimento não mudam.

@@ -14,8 +14,8 @@ Atualizado em 22/12/2026.
 |---|---|---|---|
 | Assinatura de hardware de todos os arquivos de todas as seções, 2º turno | feito | 5.487.289 assinaturas, 0 inválidas | [certificados do 2º turno](certificados-2turno-2026.md) |
 | Cadeia de certificados até a AC intermediária | feito | 1º turno: amostra de 5% sem falha; 2º turno: todas as 499.207 seções, sem falha; raízes não publicadas | [README](../README.md), [certificados do 2º turno](certificados-2turno-2026.md) |
-| Validade da AC URNA, emissora dos certificados das UE2013 e UE2015 | feito em 18/12 | vencida desde 18/07/2026 e usada em 199.942 boletins dos dois turnos; 54 certificados de urna com data posterior ao vencimento, em 98 boletins. Falham os 199.942 pela RFC 5280 e só os 98 pelo modelo de cadeia; a regra do TSE não é conhecida. 90,7% dos certificados já existiam em 2022 | [certificado vencido](ac-urna-vencida-2026.md) |
-| Lista de revogação (LCR) das AC de urna e de totalização | feito em parte em 19/12; o resto depende do TSE | o TSE responde 403. Uma cópia da lista da AC DIVULGACAO, de 06/11/2026, está no Internet Archive: assinatura válida e nenhum certificado revogado. A da autoridade acima dela e as das AC de urna não foram obtidas | [reconferência](reconferencia-dezembro-2026.md), [veredicto](veredicto-auditoria-2026.md) |
+| Validade da AC URNA, emissora dos certificados das UE2013 e UE2015 | feito em 18/12 | vencida desde 18/07/2026 e usada em 199.942 boletins dos dois turnos; 54 certificados de urna com data posterior ao vencimento, em 98 boletins. Falham os 199.942 pela RFC 5280 e só os 98 pelo modelo de cadeia; a [norma do TSE](regras-ac-urna-2026.md) segue, na prática, o segundo, com exceção para o certificado vencido. 90,7% dos certificados já existiam em 2022 | [certificado vencido](ac-urna-vencida-2026.md) |
+| Lista de revogação (LCR) das AC de urna e de totalização | feito em 26/12 | as listas das seis AC da urna foram obtidas e têm assinatura válida: três bloqueios na AC URNA, nenhum usado em 2026. A da raiz venceu em 03/11/2024. A da AC DIVULGACAO, de 06/11/2026, está no Internet Archive: assinatura válida e nenhum revogado | [regras da AC URNA](regras-ac-urna-2026.md), [reconferência](reconferencia-dezembro-2026.md) |
 | Formato da assinatura de software (CEPESC) | feito em 19/12 | 636 de 636 assinaturas testadas seguem o formato da família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), contra 0 de 200.000 sequências aleatórias. Só o formato é reconhecido: sem a chave pública, nenhuma pode ser verificada | [hash do software](hash-software-urna-2026.md) |
 | RDV x BU, voto a voto, todas as seções, dois turnos | feito | 0 divergências | [RDV x BU x log](rdv-log-2026.md) |
 | Recontagem dos BUs com um segundo leitor, escrito do zero | feito em 19/12 | 998.414 BUs, 0 erro de estrutura, 0 diferença de voto para presidente por seção, município, UF e Brasil. Nos outros cargos, o voto por candidato não foi comparado com os totais oficiais | [reconferência](reconferencia-dezembro-2026.md) |
@@ -105,7 +105,7 @@ Atualizado em 22/12/2026.
 1. Relatórios do Teste de Autenticidade por urna, com os hashes emitidos. Do Teste de Integridade, as atas completas, os vídeos dos 4 casos sem conclusão e a lista das 648 urnas por turno.
 2. Listas de hashes assinadas digitalmente, com as assinaturas das entidades.
 3. Publicação de `-hash.dat` e `-mr.ver` de cada seção.
-4. Certificados das AC raiz e lista de revogação acessível.
+4. Explicação para a lista de revogação da raiz, vencida desde 03/11/2024 ([detalhes](regras-ac-urna-2026.md#a-lista-da-autoridade-raiz-estava-vencida)). Os certificados das raízes foram obtidos em 26/12/2026.
 5. Ambiente e passos de compilação para reprodução independente.
 6. Logs da transmissão e da totalização.
 7. Motivo das 17 recuperações de dados (RED) em que o BU foi assinado por outra urna e das 67 trocas de urna ou de carga sem marca de divergência nos dois turnos.

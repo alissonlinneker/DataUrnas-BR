@@ -1562,15 +1562,13 @@ def gerar_relatorio(res: dict) -> str:
         a("")
     a("## O que não pode ser verificado com dados públicos")
     a("")
-    a("- **Raízes e AC URNA v2.** Os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2 "
-      "não estão publicados para download; só o SHA-512 deles consta do resumo digital do TSE. "
-      "A cadeia termina na AC intermediária (AC URNA, AC UE2020, AC UE2022). O script sobe até "
-      "a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.")
+    a("- **Raízes e AC URNA v2.** Os certificados foram obtidos em 26/12/2026, e a cadeia "
+      "[confere até a raiz](regras-ac-urna-2026.md#o-que-confere). As tabelas deste relatório são "
+      "anteriores e param na AC intermediária.")
     a("- **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não há "
       "registro público do que a AC emitiu depois dessa data.")
-    a("- **Revogação.** Os certificados apontam para listas de revogação (cRLDistributionPoints) "
-      "que não são públicas na internet; não foi possível conferir se algum certificado foi "
-      "revogado.")
+    a("- **Revogação.** As listas das AC das urnas foram obtidas em 26/12/2026: nenhum certificado "
+      "bloqueado foi usado em 2026 ([regras da AC URNA](regras-ac-urna-2026.md)).")
     a("- **Assinatura de software (CEPESC).** Algoritmo de governo não publicado.")
     a("- **Arquivos não guardados.** Só o `bu.dat` e o `.vsc` estão no versionamento; o hash "
       "dos demais arquivos listados no `.vsc` (RDV, log, imagens do BU) não foi comparado com "

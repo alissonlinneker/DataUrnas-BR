@@ -1,0 +1,302 @@
+[
+ {
+  "arquivo": "autoridades-certificadoras/DPC-PC-ACURNA.pdf",
+  "url": "https://acurna.tse.jus.br/dpc/DPC-PC-ACURNA.PDF",
+  "data_no_servidor": "Sat, 03 Oct 2026 21:13:16 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:18:55 GMT",
+  "bytes": 718152,
+  "sha256": "be71fa8dff6b42158c17c155c00ea821bf5a383cb788e44efe7a380a472cd8f1"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/DPC-PC-ACURNAV2.pdf",
+  "url": "https://acurnav2.tse.jus.br/dpc/DPC-PC-ACURNAV2.PDF",
+  "data_no_servidor": "Tue, 24 Nov 2026 22:37:07 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:18:58 GMT",
+  "bytes": 363748,
+  "sha256": "01d9d46ca2bcbcced94bddacb549a4ad6f0d93fcc8c3781e57950ef244b2e15e"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/DPC-PC-ACUE2020.pdf",
+  "url": "https://acue2020.tse.jus.br/dpc/DPC-PC-ACUE2020.PDF",
+  "data_no_servidor": "Tue, 24 Nov 2026 22:38:24 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:19:50 GMT",
+  "bytes": 374235,
+  "sha256": "291b0013ad6246ac309be2fe806c17b184e275eaf6f2f6b67a38eff29c49e334"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/DPC-PC-ACUE2022.pdf",
+  "url": "https://acue2022.tse.jus.br/dpc/DPC-PC-ACUE2022.PDF",
+  "data_no_servidor": "Tue, 24 Nov 2026 22:39:19 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:19:54 GMT",
+  "bytes": 374285,
+  "sha256": "4262ada197442c2d1388682461ee0cf073e0884f5a37aad2014809b1d2c1fc51"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acurna.crl",
+  "url": "https://acurna.tse.jus.br/lcr/acurna.crl",
+  "data_no_servidor": "Tue, 29 Sep 2026 12:33:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:18:57 GMT",
+  "bytes": 418,
+  "sha256": "a70dd9d786bb962ab02d5dff370736828242fff278f710afc65a37ae6adf12c4"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acurnav2.crl",
+  "url": "https://acurnav2.tse.jus.br/lcr/acurnav2.crl",
+  "data_no_servidor": "Tue, 29 Sep 2026 15:09:48 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:19:03 GMT",
+  "bytes": 353,
+  "sha256": "c37d7a96baef88772117325d6d6c1a13c7320c8ffdaec0c8ef39efbfd804758e"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acue2020.crl",
+  "url": "https://acue2020.tse.jus.br/lcr/acue2020.crl",
+  "data_no_servidor": "Tue, 29 Sep 2026 15:11:49 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:59 GMT",
+  "bytes": 352,
+  "sha256": "dc4c91e7da5fab37ad1c543560ed5ef29c0cccca66dcd12a9fda86690c5a8058"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acue2022.crl",
+  "url": "https://acue2022.tse.jus.br/lcr/acue2022.crl",
+  "data_no_servidor": "Tue, 29 Sep 2026 15:12:12 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:20:00 GMT",
+  "bytes": 352,
+  "sha256": "cc9b2ce0721aa1ee418293525db38fb8120cfb2a83b3a1e469384823130a68d7"
+ },
+ {
+  "arquivo": "normas/resolucao-tse-23763-2026.html",
+  "url": "https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-763-de-9-de-junho-de-2026",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 01:32:02 GMT",
+  "bytes": 148875,
+  "sha256": "c710e5774cb3be20555b1f22c78536fe916726ec26bf8acb5f062aad12b25a32"
+ },
+ {
+  "arquivo": "normas/resolucao-tse-23673-2021.html",
+  "url": "https://www.tse.jus.br/legislacao/compilada/res/2021/resolucao-no-23-673-14-de-dezembro-de-2021",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 01:32:02 GMT",
+  "bytes": 267830,
+  "sha256": "6ccaaff459bad608cc7d9ef756bbacd605b23824f262675e26546314d462d8d2"
+ },
+ {
+  "arquivo": "normas/resolucao-tse-23751-2026.html",
+  "url": "https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-751-de-26-de-fevereiro-de-2026",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 01:32:03 GMT",
+  "bytes": 397241,
+  "sha256": "48652f6792131846da0401bcd187fce3cff97556203ad6f4f04746e706d25cf7"
+ },
+ {
+  "arquivo": "normas/resolucao-tse-23760-2026.html",
+  "url": "https://www.tse.jus.br/legislacao/compilada/res/2026/resolucao-no-23-760-de-2-de-marco-de-2026",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 01:32:04 GMT",
+  "bytes": 329811,
+  "sha256": "c1500d08df3344aaf1d601c7d3127f56ecdf7e19cf0133d1d39c92e8e9278252"
+ },
+ {
+  "arquivo": "normas/resolucao-tse-23444-2015.html",
+  "url": "https://www.tse.jus.br/legislacao/compilada/res/2015/resolucao-no-23-444-de-30-de-abril-de-2015",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 01:32:05 GMT",
+  "bytes": 126527,
+  "sha256": "8417227d4301d5ac3afd1c914ef58416896495a4ebd8b4944b93ebb0fc44427c"
+ },
+ {
+  "arquivo": "manuais/manual-log-do-ecossistema-2026.pdf",
+  "url": "https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/log-do-ecossistema",
+  "data_no_servidor": "Wed, 21 Oct 2026 19:30:22 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:32:06 GMT",
+  "bytes": 331192,
+  "sha256": "06bac6ca0d51ed25240a86988a4348a80a04cb4c35b588b6763d3fbdbf9b588a"
+ },
+ {
+  "arquivo": "manuais/manual-verificacao-jws-2026.pdf",
+  "url": "https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/divulgacao-de-resultados/manual-verificacao-jws",
+  "data_no_servidor": "Thu, 17 Sep 2026 18:41:17 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:32:06 GMT",
+  "bytes": 209941,
+  "sha256": "db1145145e98283689e53d3261c2f9188369d42c9e1e9db351b9e62c38684244"
+ },
+ {
+  "arquivo": "teste-publico/edital-teste-publico-2025.pdf",
+  "url": "https://www.tse.jus.br/eleicoes/arquivos/edital-2025",
+  "data_no_servidor": "Wed, 08 Jul 2026 04:07:48 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:32:07 GMT",
+  "bytes": 119173,
+  "sha256": "1b1d87a830351633fbe8461b68b5989c99c6c56f1c625285339d32db7b62c963"
+ },
+ {
+  "arquivo": "teste-publico/relatorio-comissao-avaliadora-teste-publico-2025.pdf",
+  "url": "https://www.tse.jus.br/eleicoes/arquivos/tpu-relatorio-final-da-comissao-avaliadora",
+  "data_no_servidor": "Wed, 08 Jul 2026 04:07:49 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:32:08 GMT",
+  "bytes": 144301,
+  "sha256": "2875d77f24b75ebea31b83a34ba8eb805593cadab806b1a55fba22b2c1337257"
+ },
+ {
+  "arquivo": "manuais/manual-qr-code-boletim-2026.pdf",
+  "url": "https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/manual-do-qr-code-no-boletim-de-urna",
+  "data_no_servidor": "Sat, 05 Sep 2026 20:29:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:32:09 GMT",
+  "bytes": 5434260,
+  "sha256": "ffded7303cdb883b11a4640b547afecaf486afc5dcdb6ca532f168c981461790"
+ },
+ {
+  "arquivo": "manuais/formato-arquivos-bu-rdv-assinatura-2026.zip",
+  "url": "https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/formato-arquivos-de-bu-rdv-e-assinatura-digital",
+  "data_no_servidor": "Wed, 21 Oct 2026 19:30:31 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:32:10 GMT",
+  "bytes": 1265306,
+  "sha256": "b5ac413e81121d53de2bb1657af611f84a45fdc84388e9d9821872994bbfbafd"
+ },
+ {
+  "arquivo": "teste-publico/apresentacao-tse-tps-2021-hardware-ue2015.pdf",
+  "url": "https://www.justicaeleitoral.jus.br/tps/arquivos/2021/apresentacao-7-tps-2021-cotel-urna-eletronica.pdf",
+  "data_no_servidor": "Sun, 19 Apr 2026 18:19:41 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:35:10 GMT",
+  "bytes": 4483640,
+  "sha256": "8f419b68497a85bc9bb8c1a982419e052e1e6fdb329f1647ec1416ff62e5dadb"
+ },
+ {
+  "arquivo": "comunicados/fato-ou-boato-midias-2026.html",
+  "url": "https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-falso-que-uso-de-midias-e-computadores-na-transmissao-dos-resultados-permita-manipular-votos",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 01:35:12 GMT",
+  "bytes": 62622,
+  "sha256": "511cde2ba61a9c1776a112ba256b9ea75e0268bb80659de1e4b90a8883b707e0"
+ },
+ {
+  "arquivo": "comunicados/fato-ou-boato-certificado-2026.html",
+  "url": "https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/e-mentira-que-data-do-certificado-digital-coloque-em-risco-a-seguranca-das-eleicoes",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 01:35:13 GMT",
+  "bytes": 61742,
+  "sha256": "377086f2faf8de331d11da059ffb30c62acbda5252a722f051ca263da899d779"
+ },
+ {
+  "arquivo": "contratos/pregao-90005-2026-termo-de-referencia.pdf",
+  "url": "https://pncp.gov.br/pncp-api/v1/orgaos/00509018000113/compras/2026/107/arquivos/1",
+  "data_no_servidor": null,
+  "coletado_em": "27/12/2026 (UTC)",
+  "bytes": 414851,
+  "sha256": "6a3b2eb4893d564989cf661fe953972b8cc62b7f3cc985fc88c3d4e5d1b6f4e8",
+  "dentro_de": "07000105900052026000.zip > Edital e Anexos PRE 90005.zip > Edital e Anexos/2. Anexo I do Edital - Termo de Referência.pdf",
+  "sha256_do_pacote": "a196b94e6e3f0ae6302d2a7fb3afc65963222a41d6cc48d953839df748647ba3"
+ },
+ {
+  "arquivo": "contratos/pregao-90005-2026-estudo-tecnico-preliminar.html",
+  "url": "https://pncp.gov.br/pncp-api/v1/orgaos/00509018000113/compras/2026/107/arquivos/1",
+  "data_no_servidor": null,
+  "coletado_em": "27/12/2026 (UTC)",
+  "bytes": 384450,
+  "sha256": "4fd05b37776e53bad130cad8ee9e37e416badb1a26ac1e7e1036f2b7b92f1af8",
+  "dentro_de": "07000105900052026000.zip > Edital e Anexos PRE 90005.zip > Documentos Iniciais/2. Estudo Técnico Preliminar (ETP).html",
+  "sha256_do_pacote": "a196b94e6e3f0ae6302d2a7fb3afc65963222a41d6cc48d953839df748647ba3"
+ },
+ {
+  "arquivo": "contratos/cofres-de-chaves-documento-de-demanda.pdf",
+  "url": "https://pncp.gov.br/pncp-api/v1/orgaos/00509018000113/compras/2026/115/arquivos/2",
+  "data_no_servidor": null,
+  "coletado_em": "27/12/2026 (UTC)",
+  "bytes": 345929,
+  "sha256": "ed42ed5b40d8ef97e7cb30a7c2a630af8a2ef94ee1822e6c09a9eb9dd6f147ee"
+ },
+ {
+  "arquivo": "contratos/cofres-de-chaves-estudo-tecnico-preliminar.pdf",
+  "url": "https://pncp.gov.br/pncp-api/v1/orgaos/00509018000113/compras/2026/115/arquivos/3",
+  "data_no_servidor": null,
+  "coletado_em": "27/12/2026 (UTC)",
+  "bytes": 436932,
+  "sha256": "af68ca875f629076ff40975a2be2e2e7bfab6f201bdadd464eead1277eb1551a"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acraizue.crt",
+  "url": "https://acurna.tse.jus.br/crt/acraizue.crt",
+  "data_no_servidor": "Fri, 02 Oct 2026 17:26:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:54 GMT",
+  "bytes": 1249,
+  "sha256": "c0bc684f386cb09e0b6f2b0574cdaf2cb548fab7a2b28e0b779613dd62b5a6e4"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acraizuev2.crt",
+  "url": "https://acurna.tse.jus.br/crt/acraizuev2.crt",
+  "data_no_servidor": "Fri, 02 Oct 2026 17:26:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:55 GMT",
+  "bytes": 1164,
+  "sha256": "f7902841248bcb0f6525c7b794431486056fde958b9d951e249991656e67e6a9"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acurna.crt",
+  "url": "https://acurna.tse.jus.br/crt/acurna.crt",
+  "data_no_servidor": "Fri, 02 Oct 2026 17:26:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:55 GMT",
+  "bytes": 1440,
+  "sha256": "5ccf7c696458bd643d773e9b5b0385ad209bac2b5b5ee657a5f00c5a1e15e271"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acurnav2.crt",
+  "url": "https://acurna.tse.jus.br/crt/acurnav2.crt",
+  "data_no_servidor": "Fri, 02 Oct 2026 17:26:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:56 GMT",
+  "bytes": 1155,
+  "sha256": "a5cd2116fa9774888273ede1412afdc99231e9e94b377683d34befbc6160ccf5"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acue2020.crt",
+  "url": "https://acurna.tse.jus.br/crt/acue2020.crt",
+  "data_no_servidor": "Fri, 02 Oct 2026 17:26:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:57 GMT",
+  "bytes": 1147,
+  "sha256": "90fa46d45d93015290631416ce8cfacf78b3d69d37bb3d493c9c537a9b901454"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acue2022.crt",
+  "url": "https://acurna.tse.jus.br/crt/acue2022.crt",
+  "data_no_servidor": "Fri, 02 Oct 2026 17:26:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:57 GMT",
+  "bytes": 1147,
+  "sha256": "ff1d8f27a3d3a3cc24b5dd42515e4975f69628660d814b18091e62a9a1394e29"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acraizue.crl",
+  "url": "https://acurna.tse.jus.br/lcr/acraizue.crl",
+  "data_no_servidor": "Thu, 10 Sep 2026 19:52:17 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:58 GMT",
+  "bytes": 356,
+  "sha256": "1687bd6805da264da70f816bb5ffc182049c19cd712ee07c462eb9f3570fadbc"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/acraizuev2.crl",
+  "url": "https://acurna.tse.jus.br/lcr/acraizuev2.crl",
+  "data_no_servidor": "Tue, 29 Sep 2026 12:33:55 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:58 GMT",
+  "bytes": 358,
+  "sha256": "75c9340b0827694549ce402926025a81d63a5747173300fbd8bc0e2a5daaa124"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/DPC-PC-ACRAIZUE.pdf",
+  "url": "https://acurna.tse.jus.br/dpc/DPC-PC-ACRAIZUE.PDF",
+  "data_no_servidor": "Sun, 04 Oct 2026 14:06:01 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:47:00 GMT",
+  "bytes": 638471,
+  "sha256": "03398a2c71ea30ce4c881e8aefdab6e532003d492f73cbc254b5c6b60c29e809"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/DPC-PC-ACRAIZUEV2.pdf",
+  "url": "https://acurna.tse.jus.br/dpc/DPC-PC-ACRAIZUEV2.PDF",
+  "data_no_servidor": "Tue, 24 Nov 2026 23:05:45 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:47:01 GMT",
+  "bytes": 370359,
+  "sha256": "eb8390968ac95d8ee206e4a5025af99f9fbfc871497185b26a0a778c23e8eb79"
+ },
+ {
+  "arquivo": "autoridades-certificadoras/pagina-autoridade-certificadora-tse.html",
+  "url": "https://acurna.tse.jus.br/index.html",
+  "data_no_servidor": "Tue, 24 Nov 2026 23:13:13 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 01:46:53 GMT",
+  "bytes": 24726,
+  "sha256": "ef5a38b44b06d99ad1e39df6cfdfbc55d3ed668cfb5b129e6508ba3791083c90"
+ }
+]

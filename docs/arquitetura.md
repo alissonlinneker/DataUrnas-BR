@@ -85,6 +85,7 @@ flowchart LR
 | `scripts/ele2026/fetch_rdv.py` | Recontagem do RDV e linha do tempo do log |
 | `scripts/ele2026/versionar_t2.py` | Coleta versionada do 2º turno durante a apuração |
 | `scripts/ele2026/ac_urna_vencida.py` | Alcance do certificado vencido da AC URNA e comparação do voto nas urnas que dependem dele |
+| `scripts/ele2026/conferir_regras_ac.py` | Cadeia das autoridades até a raiz, listas de bloqueio e as regras da AC URNA |
 | `scripts/ele2026/alcance_falhas.py` | Boletins e votos que dependem de cada controle que falhou |
 | `scripts/ele2026/cenarios_inversao.py` | Cenários de inversão do resultado do 2º turno, nos dois sentidos |
 | `scripts/ele2026/recontagem_independente/` | Recontagem dos BUs com um segundo leitor, escrito do zero |

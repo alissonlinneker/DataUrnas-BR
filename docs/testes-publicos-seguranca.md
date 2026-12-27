@@ -16,7 +16,7 @@ Análise de 19/12/2026 dos editais e relatórios do Teste Público de Segurança
 
 A chave criptográfica dá identidade à urna. A compilação transforma o código lido pelos fiscais no programa que roda no dia. Quem controlasse um desses pontos poderia produzir arquivos que passam em todas as conferências públicas (inferência técnica, não fato observado).
 
-É também o ponto em que o controle falhou em 2026: a [AC URNA venceu em 18/07/2026](ac-urna-vencida-2026.md) e continuou em uso. Há 54 certificados de urna assinados por ela com data posterior a isso. Segundo a imprensa, o TSE afirma que não identificou comprometimento dos arquivos.
+É também o ponto em que o controle falhou em 2026: a [AC URNA venceu em 18/07/2026](ac-urna-vencida-2026.md) e continuou em uso. Há 54 certificados de urna assinados por ela com data posterior a isso. O TSE afirma que o uso foi uma [decisão deliberada](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html) e que não comprometeu os resultados.
 
 ## O que cada edital diz
 
@@ -61,7 +61,7 @@ Sim. A data de vencimento está escrita no certificado da AC URNA desde a emiss�
 
 O Teste de Confirmação de 2026 ocorreu de 13 a 15 de maio, dois meses antes do vencimento. Ele só reavaliou os achados de dezembro de 2025.
 
-Não localizamos documento que mostre quando o TSE percebeu o problema. Essa data é um dos [pedidos feitos pela Lei de Acesso à Informação](pedidos-lai-tse-2026.md).
+O TSE diz que a decisão foi tomada antes da eleição, mas não mostrou o ato nem a data ([regra por regra](regras-ac-urna-2026.md)). Essa data é um dos [pedidos feitos pela Lei de Acesso à Informação](pedidos-lai-tse-2026.md).
 
 ## O que o TSE precisa responder
 

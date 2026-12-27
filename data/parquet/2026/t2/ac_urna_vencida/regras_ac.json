@@ -1,0 +1,127 @@
+{
+  "autoridades": {
+    "AC RAIZ UE": {
+      "valida_ate": "2028-07-17T19:35:24+00:00",
+      "assinada_pelo_emissor": true,
+      "lcr": {
+        "numero": 16,
+        "assinatura_confere": true,
+        "emitida_em": "2024-10-04T15:52:24+00:00",
+        "proxima_ate": "2024-11-03T15:52:24+00:00",
+        "dias_apos_vencimento_da_ac": 0,
+        "revogados": []
+      }
+    },
+    "AC URNA": {
+      "valida_ate": "2026-07-18T21:59:57+00:00",
+      "assinada_pelo_emissor": true,
+      "lcr": {
+        "numero": 17,
+        "assinatura_confere": true,
+        "emitida_em": "2026-09-27T21:44:28+00:00",
+        "proxima_ate": "2026-12-26T21:44:28+00:00",
+        "dias_apos_vencimento_da_ac": 71,
+        "revogados": [
+          {
+            "serie": "277c31",
+            "revogado_em": "2025-05-16T14:36:17+00:00"
+          },
+          {
+            "serie": "2e6aed",
+            "revogado_em": "2025-05-16T14:37:33+00:00"
+          },
+          {
+            "serie": "336095",
+            "revogado_em": "2025-05-16T14:37:44+00:00"
+          }
+        ]
+      }
+    },
+    "AC RAIZ UE v2": {
+      "valida_ate": "2041-06-23T22:00:52+00:00",
+      "assinada_pelo_emissor": true,
+      "lcr": {
+        "numero": 3,
+        "assinatura_confere": true,
+        "emitida_em": "2026-09-27T21:44:02+00:00",
+        "proxima_ate": "2026-12-26T21:44:02+00:00",
+        "dias_apos_vencimento_da_ac": 0,
+        "revogados": []
+      }
+    },
+    "AC URNA v2": {
+      "valida_ate": "2039-06-27T18:13:17+00:00",
+      "assinada_pelo_emissor": true,
+      "lcr": {
+        "numero": 3,
+        "assinatura_confere": true,
+        "emitida_em": "2026-09-27T21:43:33+00:00",
+        "proxima_ate": "2026-12-26T21:43:33+00:00",
+        "dias_apos_vencimento_da_ac": 0,
+        "revogados": []
+      }
+    },
+    "AC UE2020": {
+      "valida_ate": "2037-07-01T21:31:56+00:00",
+      "assinada_pelo_emissor": true,
+      "lcr": {
+        "numero": 5,
+        "assinatura_confere": true,
+        "emitida_em": "2026-09-27T21:36:31+00:00",
+        "proxima_ate": "2026-12-26T21:36:31+00:00",
+        "dias_apos_vencimento_da_ac": 0,
+        "revogados": []
+      }
+    },
+    "AC UE2022": {
+      "valida_ate": "2039-02-24T13:46:49+00:00",
+      "assinada_pelo_emissor": true,
+      "lcr": {
+        "numero": 4,
+        "assinatura_confere": true,
+        "emitida_em": "2026-09-27T21:37:13+00:00",
+        "proxima_ate": "2026-12-26T21:37:13+00:00",
+        "dias_apos_vencimento_da_ac": 0,
+        "revogados": []
+      }
+    }
+  },
+  "revogados_usados": {
+    "2022": {
+      "certificados_conferidos": 484202,
+      "com_certificado_revogado": [
+        "ueao01786625",
+        "ueao01840110"
+      ]
+    },
+    "2026_1t": {
+      "certificados_conferidos": 499179,
+      "com_certificado_revogado": []
+    },
+    "2026_2t": {
+      "certificados_conferidos": 499179,
+      "com_certificado_revogado": []
+    }
+  },
+  "numeros_2022_e_2026_1t": {
+    "numeros_em_comum": 262859,
+    "numeros_no_total": 720522,
+    "com_dois_certificados": 0
+  },
+  "numeros_1t_e_2t": {
+    "numeros_em_comum": 494833,
+    "numeros_no_total": 503525,
+    "com_dois_certificados": 0
+  },
+  "numeros_2022_e_2026": {
+    "numeros_em_comum": 265660,
+    "numeros_no_total": 722067,
+    "com_dois_certificados": 0
+  },
+  "emitidos_apos_vencimento_2t": {
+    "total": 53,
+    "antes_do_pdf_da_excecao": 25,
+    "primeiro": "2026-07-20T18:25:51+00:00",
+    "ultimo": "2026-10-19T18:04:26+00:00"
+  }
+}
