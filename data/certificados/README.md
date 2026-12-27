@@ -36,16 +36,11 @@ O OpenSSL não reconhece a curva Ed521 dos certificados AC UE2020 e AC UE2022; p
 
 ## O que falta e por quê
 
-Os certificados das raízes (**AC RAIZ UE** e **AC RAIZ UE v2**) e da **AC URNA v2** não estão disponíveis publicamente em forma que o projeto consiga baixar:
+Os certificados das raízes (**AC RAIZ UE** e **AC RAIZ UE v2**) e da **AC URNA v2** foram obtidos em 26/12/2026 na [página oficial das autoridades](https://acurna.tse.jus.br/index.html), que recusa acesso automatizado e abre em navegador comum. Estão em [`docs/fontes-oficiais/autoridades-certificadoras/`](../../docs/fontes-oficiais/README.md), com as listas de revogação das seis autoridades. A cadeia confere até a raiz ([resultado](../../docs/regras-ac-urna-2026.md#o-que-confere)).
 
-- `dpc.acue2020.tse.jus.br` responde 403 a acesso automatizado (testado com `curl` e com navegador automatizado em 14/10/2026);
-- o Internet Archive só tem a página de índice desse endereço (captura de 23/12/2022, <http://web.archive.org/web/20221223060044id_/http://dpc.acue2020.tse.jus.br/>), com links para `acraizue.crt`, `acraizuev2.crt`, `acue2020.crt`, `acurna.crt` e `acurnav2.crt`, mas nenhum dos `.crt` foi arquivado (consulta ao índice CDX sem resultados; os endereços `id_` respondem 404);
-- os endereços de DPC e LCR citados dentro dos certificados (`dpc.acraizue`, `lcr.acraizue`, `dpc.acurnav2`, `lcr.acurnav2` etc.) não têm nenhuma captura;
-- nenhum repositório público consultado (pacote do TSE, `doccaz/urnas-br`, `epicleet/var-ue` e cópias) traz esses certificados.
+As rotinas de 2022 e 2026 foram rodadas só com os certificados desta pasta e param na autoridade intermediária.
 
-**Listas de revogação (19/12/2026).** Continuamos sem nenhuma lista de certificados revogados das AC das urnas (AC URNA, AC UE2020 e AC UE2022). A única lista obtida é de outra cadeia, a da AC DIVULGACAO, que assina os arquivos de resultado: está no Internet Archive, tem assinatura válida e 0 revogados ([detalhes](../../docs/jws-totalizacao-2026.md#chave-pública-usada)). Ela não diz nada sobre os certificados das urnas.
-
-O resumo digital do HOLOCRON publica o SHA-512 deles, o que permite conferir byte a byte quando forem obtidos:
+O resumo digital do HOLOCRON publica o SHA-512 deles, o que permite conferir byte a byte. Os da AC RAIZ UE v2 e da AC URNA v2 são idênticos. O da AC RAIZ UE está em outro arquivo, com outro hash; ela confere pela assinatura que fez no certificado da AC URNA:
 
 | Arquivo no resumo do TSE | SHA-512 (base64) |
 |---|---|

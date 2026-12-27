@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script type="text/javascript">
+
+(function(){
+
+window["loaderConfig"] = "/TSPD/?type=21";
+
+})();
+</script>
+<script type="text/javascript" src="/TSPD/?type=18"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>::. Tribunal Superior Eleitoral .::</title>
+<style>
+
+        :root {
+
+            --tse-verde: #1a5c3a;
+
+            --tse-verde-claro: #2d8a5a;
+
+            --tse-verde-escuro: #0f3d26;
+
+            --tse-dourado: #c9a227;
+
+            --tse-dourado-claro: #e8c94a;
+
+            --tse-azul: #1e3a5f;
+
+            --tse-cinza: #f5f7fa;
+
+            --tse-cinza-escuro: #6b7280;
+
+            --tse-branco: #ffffff;
+
+            --tse-sombra: rgba(0,0,0,0.08);
+
+            --tse-sombra-hover: rgba(0,0,0,0.15);
+
+        }
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+        body {
+
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+            background: var(--tse-cinza);
+
+            color: #1f2937;
+
+            line-height: 1.6;
+
+            min-height: 100vh;
+
+        }
+
+        .tse-container {
+
+            max-width: 900px;
+
+            margin: 0 auto;
+
+            padding: 0 20px 40px;
+
+        }
+
+        .tse-header {
+
+            background: linear-gradient(135deg, var(--tse-verde) 0%, var(--tse-verde-escuro) 100%);
+
+            color: white;
+
+            padding: 40px 30px;
+
+            border-radius: 16px;
+
+            margin: 20px 0 30px;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        .tse-header::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: -50%;
+
+            right: -20%;
+
+            width: 400px;
+
+            height: 400px;
+
+            background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+
+            border-radius: 50%;
+
+        }
+
+        .tse-header::after {
+
+            content: '';
+
+            position: absolute;
+
+            bottom: -30%;
+
+            left: -10%;
+
+            width: 300px;
+
+            height: 300px;
+
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+
+            border-radius: 50%;
+
+        }
+
+        .tse-header h1 {
+
+            font-size: 1.8rem;
+
+            font-weight: 700;
+
+            margin: 0 0 8px 0;
+
+            position: relative;
+
+            z-index: 1;
+
+        }
+
+        .tse-header .subtitle {
+
+            font-size: 1rem;
+
+            opacity: 0.9;
+
+            font-weight: 400;
+
+            position: relative;
+
+            z-index: 1;
+
+        }
+
+        .tse-header .badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            background: rgba(255,255,255,0.15);
+
+            backdrop-filter: blur(10px);
+
+            padding: 6px 14px;
+
+            border-radius: 20px;
+
+            font-size: 0.8rem;
+
+            margin-top: 12px;
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            position: relative;
+
+            z-index: 1;
+
+        }
+
+        .tse-section {
+
+            margin-bottom: 28px;
+
+        }
+
+        .tse-section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 1.15rem;
+
+            font-weight: 700;
+
+            color: var(--tse-verde);
+
+            margin-bottom: 16px;
+
+            padding-bottom: 10px;
+
+            border-bottom: 2px solid #e5e7eb;
+
+        }
+
+        .tse-section-title svg {
+
+            width: 22px;
+
+            height: 22px;
+
+            color: var(--tse-dourado);
+
+        }
+
+        .tse-card-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+
+            gap: 14px;
+
+        }
+
+        .tse-card {
+
+            background: var(--tse-branco);
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+            cursor: pointer;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        .tse-card::before {
+
+            content: '';
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 4px;
+
+            height: 100%;
+
+            background: linear-gradient(to bottom, var(--tse-verde-claro), var(--tse-dourado));
+
+            opacity: 0;
+
+            transition: opacity 0.25s;
+
+        }
+
+        .tse-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 24px var(--tse-sombra-hover);
+
+            border-color: var(--tse-verde-claro);
+
+        }
+
+        .tse-card:hover::before {
+
+            opacity: 1;
+
+        }
+
+        .tse-card-icon {
+
+            width: 44px;
+
+            height: 44px;
+
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 12px;
+
+        }
+
+        .tse-card-icon svg {
+
+            width: 22px;
+
+            height: 22px;
+
+            color: var(--tse-verde);
+
+        }
+
+        .tse-card-title {
+
+            font-size: 0.95rem;
+
+            font-weight: 600;
+
+            color: #111827;
+
+            margin: 0 0 6px 0;
+
+        }
+
+        .tse-card-meta {
+
+            font-size: 0.8rem;
+
+            color: var(--tse-cinza-escuro);
+
+            margin-bottom: 14px;
+
+        }
+
+        .tse-card-actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+        }
+
+        .tse-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 8px 16px;
+
+            border-radius: 8px;
+
+            font-size: 0.85rem;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition: all 0.2s;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+        .tse-btn-primary {
+
+            background: linear-gradient(135deg, var(--tse-verde) 0%, var(--tse-verde-claro) 100%);
+
+            color: white;
+
+            box-shadow: 0 2px 8px rgba(26,92,58,0.25);
+
+        }
+
+        .tse-btn-primary:hover {
+
+            box-shadow: 0 4px 12px rgba(26,92,58,0.35);
+
+            transform: translateY(-1px);
+
+        }
+
+        .tse-btn-secondary {
+
+            background: var(--tse-branco);
+
+            color: var(--tse-verde);
+
+            border: 1px solid #cfe3d7;
+
+            padding: 7px 12px;
+
+        }
+
+        .tse-btn-secondary:hover {
+
+            background: #ecfdf5;
+
+            border-color: var(--tse-verde-claro);
+
+            transform: translateY(-1px);
+
+        }
+
+        .tse-legend {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px 20px;
+
+            font-size: 0.8rem;
+
+            color: var(--tse-cinza-escuro);
+
+            margin: -8px 0 24px;
+
+        }
+
+        .tse-legend strong {
+
+            color: var(--tse-verde);
+
+        }
+
+        .tse-info-box {
+
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+
+            border-left: 4px solid var(--tse-azul);
+
+            border-radius: 0 12px 12px 0;
+
+            padding: 18px 22px;
+
+            margin: 24px 0;
+
+            display: flex;
+
+            gap: 14px;
+
+            align-items: flex-start;
+
+        }
+
+        .tse-info-box svg {
+
+            width: 22px;
+
+            height: 22px;
+
+            color: var(--tse-azul);
+
+            flex-shrink: 0;
+
+            margin-top: 2px;
+
+        }
+
+        .tse-info-box p {
+
+            margin: 0;
+
+            font-size: 0.9rem;
+
+            color: #1e3a5f;
+
+        }
+
+        .tse-info-box strong {
+
+            color: var(--tse-azul);
+
+        }
+
+        .tse-footer {
+
+            text-align: center;
+
+            padding: 24px;
+
+            color: var(--tse-cinza-escuro);
+
+            font-size: 0.8rem;
+
+            border-top: 1px solid #e5e7eb;
+
+            margin-top: 10px;
+
+        }
+
+        .tse-footer a {
+
+            color: var(--tse-verde);
+
+            text-decoration: none;
+
+            font-weight: 500;
+
+        }
+
+        .tse-footer a:hover {
+
+            text-decoration: underline;
+
+        }
+
+        @media (max-width: 600px) {
+
+            .tse-card-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .tse-header {
+
+                padding: 28px 20px;
+
+            }
+
+            .tse-header h1 {
+
+                font-size: 1.4rem;
+
+            }
+
+        }
+
+        .tse-card.copied {
+
+            animation: copiedPulse 0.6s ease;
+
+        }
+
+        @keyframes copiedPulse {
+
+            0% { box-shadow: 0 0 0 0 rgba(26,92,58,0.3); }
+
+            70% { box-shadow: 0 0 0 10px rgba(26,92,58,0); }
+
+            100% { box-shadow: 0 0 0 0 rgba(26,92,58,0); }
+
+        }
+</style>
+</head>
+<body>
+<div class="tse-container">
+<div class="tse-header">
+<h1>Autoridade Certificadora TSE</h1>
+<p class="subtitle">Tribunal Superior Eleitoral — Certificados Digitais</p>
+<div class="badge">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+
+                Ambiente Seguro
+</div>
+</div>
+<div class="tse-info-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+<p><strong>Importante:</strong> Os certificados abaixo são utilizados para validação da cadeia de confiança dos sistemas eleitorais. Faça o download da cadeia completa correspondente à sua necessidade, junto com as respectivas Listas de Certificados Revogados (LCR) e Declarações de Práticas de Certificação (DPC).</p>
+</div>
+<div class="tse-legend">
+<span><strong>Certificado</strong> — certificado da AC (.crt)</span>
+<span><strong>LCR</strong> — Lista de Certificados Revogados (.crl)</span>
+<span><strong>DPC</strong> — Declaração de Práticas de Certificação (.pdf)</span>
+</div>
+<div class="tse-section">
+<div class="tse-section-title">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+
+                Cadeia AC RAIZ UE
+</div>
+<div class="tse-card-grid">
+<div class="tse-card" onclick="copyLink('crt/acraizue.crt', this)">
+<div class="tse-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+</div>
+<h3 class="tse-card-title">AC RAIZ UE</h3>
+<p class="tse-card-meta">Certificado raiz da cadeia UE</p>
+<div class="tse-card-actions">
+<a href="crt/acraizue.crt" download="acraizue.crt" class="tse-btn tse-btn-primary" title="Certificado da AC (crt/acraizue.crt)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+                            Certificado
+</a>
+<a href="lcr/acraizue.crl" download="acraizue.crl" class="tse-btn tse-btn-secondary" title="Lista de Certificados Revogados (lcr/acraizue.crl)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+
+                            LCR
+</a>
+<a href="dpc/DPC-PC-ACRAIZUE.PDF" target="_blank" rel="noopener" class="tse-btn tse-btn-secondary" title="Declaração de Práticas de Certificação (dpc/DPC-PC-ACRAIZUE.PDF)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+
+                            DPC
+</a>
+</div>
+</div>
+<div class="tse-card" onclick="copyLink('crt/acurna.crt', this)">
+<div class="tse-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+</div>
+<h3 class="tse-card-title">AC URNA</h3>
+<p class="tse-card-meta">Certificado da Autoridade Certificadora URNA</p>
+<div class="tse-card-actions">
+<a href="crt/acurna.crt" download="acurna.crt" class="tse-btn tse-btn-primary" title="Certificado da AC (crt/acurna.crt)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+                            Certificado
+</a>
+<a href="lcr/acurna.crl" download="acurna.crl" class="tse-btn tse-btn-secondary" title="Lista de Certificados Revogados (lcr/acurna.crl)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+
+                            LCR
+</a>
+<a href="dpc/DPC-PC-ACURNA.PDF" target="_blank" rel="noopener" class="tse-btn tse-btn-secondary" title="Declaração de Práticas de Certificação (dpc/DPC-PC-ACURNA.PDF)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+
+                            DPC
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="tse-section">
+<div class="tse-section-title">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+
+                Cadeia AC RAIZ UE v2
+</div>
+<div class="tse-card-grid">
+<div class="tse-card" onclick="copyLink('crt/acraizuev2.crt', this)">
+<div class="tse-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+</div>
+<h3 class="tse-card-title">AC RAIZ UE v2</h3>
+<p class="tse-card-meta">Certificado raiz da cadeia UE v2</p>
+<div class="tse-card-actions">
+<a href="crt/acraizuev2.crt" download="acraizuev2.crt" class="tse-btn tse-btn-primary" title="Certificado da AC (crt/acraizuev2.crt)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+                            Certificado
+</a>
+<a href="lcr/acraizuev2.crl" download="acraizuev2.crl" class="tse-btn tse-btn-secondary" title="Lista de Certificados Revogados (lcr/acraizuev2.crl)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+
+                            LCR
+</a>
+<a href="dpc/DPC-PC-ACRAIZUEV2.PDF" target="_blank" rel="noopener" class="tse-btn tse-btn-secondary" title="Declaração de Práticas de Certificação (dpc/dpc-acraizuev2.pdf)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+
+                            DPC
+</a>
+</div>
+</div>
+<div class="tse-card" onclick="copyLink('crt/acurnav2.crt', this)">
+<div class="tse-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+</div>
+<h3 class="tse-card-title">AC URNA v2</h3>
+<p class="tse-card-meta">Certificado AC URNA versão 2</p>
+<div class="tse-card-actions">
+<a href="crt/acurnav2.crt" download="acurnav2.crt" class="tse-btn tse-btn-primary" title="Certificado da AC (crt/acurnav2.crt)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+                            Certificado
+</a>
+<a href="lcr/acurnav2.crl" download="acurnav2.crl" class="tse-btn tse-btn-secondary" title="Lista de Certificados Revogados (lcr/acurnav2.crl)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+
+                            LCR
+</a>
+<a href="dpc/DPC-PC-ACURNAV2.PDF" target="_blank" rel="noopener" class="tse-btn tse-btn-secondary" title="Declaração de Práticas de Certificação (dpc/dpc-acurnav2.pdf)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+
+                            DPC
+</a>
+</div>
+</div>
+<div class="tse-card" onclick="copyLink('crt/acue2020.crt', this)">
+<div class="tse-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+</div>
+<h3 class="tse-card-title">AC UE2020</h3>
+<p class="tse-card-meta">Certificado UE do ano 2020</p>
+<div class="tse-card-actions">
+<a href="crt/acue2020.crt" download="acue2020.crt" class="tse-btn tse-btn-primary" title="Certificado da AC (crt/acue2020.crt)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+                            Certificado
+</a>
+<a href="lcr/acue2020.crl" download="acue2020.crl" class="tse-btn tse-btn-secondary" title="Lista de Certificados Revogados (lcr/acue2020.crl)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+
+                            LCR
+</a>
+<a href="dpc/DPC-PC-ACUE2020.PDF" target="_blank" rel="noopener" class="tse-btn tse-btn-secondary" title="Declaração de Práticas de Certificação (dpc/dpc-acue2020.pdf)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+
+                            DPC
+</a>
+</div>
+</div>
+<div class="tse-card" onclick="copyLink('crt/acue2022.crt', this)">
+<div class="tse-card-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+</div>
+<h3 class="tse-card-title">AC UE2022</h3>
+<p class="tse-card-meta">Certificado UE do ano 2022</p>
+<div class="tse-card-actions">
+<a href="crt/acue2022.crt" download="acue2022.crt" class="tse-btn tse-btn-primary" title="Certificado da AC (crt/acue2022.crt)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+                            Certificado
+</a>
+<a href="lcr/acue2022.crl" download="acue2022.crl" class="tse-btn tse-btn-secondary" title="Lista de Certificados Revogados (lcr/acue2022.crl)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+
+                            LCR
+</a>
+<a href="dpc/DPC-PC-ACUE2022.PDF" target="_blank" rel="noopener" class="tse-btn tse-btn-secondary" title="Declaração de Práticas de Certificação (dpc/dpc-acue2022.pdf)" onclick="event.stopPropagation()">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+
+                            DPC
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="tse-footer">
+<p>© Tribunal Superior Eleitoral — Todos os direitos reservados</p>
+<p style="margin-top:4px;">Para mais informações, acesse <a href="https://www.tse.jus.br" target="_blank">www.tse.jus.br</a></p>
+</div>
+</div>
+<script>
+
+        function copyLink(filename, cardEl) {
+
+            const fullUrl = window.location.origin + '/' + filename;
+
+            navigator.clipboard.writeText(fullUrl).then(() => {
+
+                cardEl.classList.add('copied');
+
+                setTimeout(() => cardEl.classList.remove('copied'), 600);
+
+            }).catch(() => {});
+
+        }
+</script>
+</body>
+</html>
+
+ 

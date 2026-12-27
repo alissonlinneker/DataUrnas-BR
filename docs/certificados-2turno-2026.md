@@ -650,9 +650,9 @@ A data da carga não está no banco; ela vem do extrato do BU gravado por `certi
 
 ## O que não pode ser verificado com dados públicos
 
-- **Raízes e AC URNA v2.** Os certificados da AC RAIZ UE, da AC RAIZ UE v2 e da AC URNA v2 não estão publicados para download; só o SHA-512 deles consta do resumo digital do TSE. A cadeia termina na AC intermediária (AC URNA, AC UE2020, AC UE2022). O script sobe até a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.
+- **Raízes e AC URNA v2.** Os certificados foram obtidos em 26/12/2026, e a cadeia [confere até a raiz](regras-ac-urna-2026.md#o-que-confere). As tabelas deste relatório são anteriores e param na AC intermediária.
 - **Emissões da AC URNA após o vencimento.** O certificado venceu em 18/07/2026 e não localizamos registro público do que a AC emitiu depois dessa data.
-- **Revogação.** Os certificados apontam para listas de revogação (cRLDistributionPoints) que não são públicas na internet; não foi possível conferir se algum certificado de urna foi revogado. A lista achada no Internet Archive em 19/12/2026 é de outra autoridade, a AC DIVULGACAO, que assina os arquivos de resultado ([verificações externas](verificacoes-externas-2turno-2026.md#64-reconferência-de-19122026)).
+- **Revogação.** As listas das AC das urnas foram obtidas em 26/12/2026: nenhum certificado bloqueado foi usado em 2026 ([regras da AC URNA](regras-ac-urna-2026.md)).
 - **Assinatura de software (CEPESC).** A chave pública não é divulgada e o algoritmo não tem confirmação oficial.
 - **Arquivos fora deste estudo.** Só o `bu.dat` e o `.vsc` estão no versionamento da apuração. O hash dos demais arquivos listados no `.vsc` (RDV, log, imagens do BU) não foi comparado aqui, apenas a assinatura sobre a lista de hashes. O conteúdo desses arquivos foi lido depois, em todas as seções: [imagem do BU e log](pacote-nacional-imgbu-logs-2026.md) e [RDV](rdv-log-2026.md).
 - **Hora da urna.** A data e a hora da assinatura e da carga são as do relógio da urna, em hora local; a comparação com a validade do certificado usa tolerância de 3 horas.

@@ -140,6 +140,23 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 >
 > Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
 
+## Pedido 11: regras da AC URNA, exceção e certificados bloqueados
+
+> Com base na Lei 12.527/2011, solicito, sobre a Declaração de Práticas de Certificação e Política de Certificados da AC URNA v1 (DPC-PC, versão 1.1, publicada em `acurna.tse.jus.br`):
+>
+> 1. O Parecer CTTI nº 388 (documento SEI 3756469), na íntegra, com data e autoria, e o ato do Secretário de Tecnologia da Informação que aprovou a versão 1.1 (item 1.5.4).
+> 2. Todas as versões anteriores da DPC-PC e o histórico de modificações mantido pelo Comitê Técnico da ICP-URNA (item 1.5.1), com a data de inclusão dos trechos sobre a "validade estendida e excepcional" (item 4.5.2) e sobre o uso após a expiração (item 6.3.2).
+> 3. A informação sobre se foi gerado novo par de chaves para a AC URNA, como prevê o item 5.6, com a data, ou o motivo de não ter sido.
+> 4. A data e o meio em que foi "divulgada antes do pleito" a decisão de usar o certificado vencido, conforme a checagem publicada em 18/12/2026, com as comunicações enviadas às entidades fiscalizadoras.
+> 5. A quantidade, por modelo e por mês, de placas-mãe de urnas retiradas para manutenção de 01/01/2022 a 26/12/2026, de pedidos de revogação feitos por esse motivo (itens 4.9.1 e 4.9.4) e de certificados revogados.
+> 6. Todas as listas de certificados revogados emitidas pelas AC URNA, AC URNA v2, AC UE2020 e AC UE2022.
+> 7. As datas e as conclusões das auditorias da AC URNA previstas no item 8.1, de 2022 a 2026, com a parte não restrita dos relatórios.
+> 8. O motivo de a lista de certificados revogados da AC RAIZ UE publicada em dezembro de 2026 ser a de 04/10/2024, com validade até 03/11/2024.
+>
+> Se algum documento não existir, solicito que isso seja declarado expressamente. Se houver trecho sigiloso, solicito a parte não sigilosa e a indicação do fundamento legal da restrição.
+
+A análise está em [regra por regra](regras-ac-urna-2026.md).
+
 ## Representação ao Ministério Público Eleitoral: verificação e preservação das urnas
 
 **É o texto mais urgente desta página.** O Ministério Público é uma das entidades que podem pedir a verificação das urnas depois da eleição, e o prazo dele acaba em **07/01/2027**. Envie com antecedência, porque alguém precisa ler, decidir e montar um plano de trabalho.
@@ -159,10 +176,10 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 > **Fatos**
 >
 > 1. Os certificados das urnas dos modelos 2013 e 2015 foram emitidos pela autoridade certificadora AC URNA, cujo próprio certificado venceu em 18/07/2026. Ela está na cadeia de 199.942 boletins dos dois turnos. Quase todos os 101.756 certificados de urna foram emitidos antes dessa data, e 90,7% do total já aparecia em boletins de 2022.
-> 2. Há 54 certificados de urna com data de emissão posterior ao vencimento. Eles foram usados em 98 boletins, que foram totalizados. As 99.957 urnas dessa autoridade usadas no 2º turno receberam carga entre 15/09 e 25/10/2026, depois do vencimento.
+> 2. Há 54 certificados de urna com data de emissão posterior ao vencimento. Eles foram usados em 98 boletins, que foram totalizados. As 99.929 urnas dessa autoridade usadas no 2º turno receberam carga entre 15/09 e 25/10/2026, depois do vencimento.
 > 3. Os arquivos públicos não permitem provar qual programa estava em execução em cada urna.
 > 4. Relatórios do Teste de Integridade, publicados pelo TSE, registram quatro divergências sem explicação concluída: AP zona 4 seção 68, AP zona 6 seção 134 e RR zona 4 seção 25, no 1º turno, e PA zona 73 seção 807, no 2º turno.
-> 5. Segundo a imprensa, a Ouvidoria do TSE confirmou em 27/11/2026 que o certificado da AC URNA não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Não tive acesso à resposta original.
+> 5. Segundo a imprensa, a Ouvidoria do TSE confirmou em 27/11/2026 que o certificado da AC URNA não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Não tive acesso à resposta original. Em 18/12/2026, a Justiça Eleitoral publicou que o uso "foi uma decisão técnica deliberada do Tribunal". A norma da AC URNA permite o uso por exceção, em arquivo criado em 03/09/2026. A norma da autoridade-raiz, de 2016, com o mesmo texto, não tem essa exceção.
 > 6. O termo de referência do Pregão TSE 90005/2026, item 3.3.2.1, prevê a saída das urnas do modelo 2013 do contrato de manutenção em dezembro de 2026.
 > 7. Em 25/10/2026, 497.702 das 499.178 seções com log publicado registraram o erro "Problema ao desmontar a MR", na mídia que ativa o 2º turno. No dia do 1º turno, foi uma. Em 212 seções, todas com urnas UE2013 ou UE2015, o programa de votação falhou ao abrir, com a mensagem "Falha ao desmontar mídia de resultado"; ele abriu depois e a votação ocorreu. O relatório não localizou explicação do TSE. Esses dois modelos não estavam no teste público de segurança desta eleição, cujo edital lista só a UE2022.
 >
@@ -186,6 +203,7 @@ A Lei de Acesso à Informação serve para obter documentos. Ela não obriga nin
 >
 > - Falhas de controle, com as 212 seções do fato 7: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/falhas-de-controle-2026.md
 > - Certificado vencido: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/ac-urna-vencida-2026.md
+> - A norma da AC URNA e o que ocorreu: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/regras-ac-urna-2026.md
 > - Lista das 53 seções do 2º turno com certificado tardio (a do 54º está no relatório acima): https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/certificados-2turno-2026.md
 > - Falhas de controle: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/falhas-de-controle-2026.md
 > - Relatórios do Teste de Integridade: https://github.com/alissonlinneker/DataUrnas-BR/blob/main/docs/teste-integridade-tcu-2026.md

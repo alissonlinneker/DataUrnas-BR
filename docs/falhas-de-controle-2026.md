@@ -14,7 +14,7 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 |---|---|---|---|
 | 1 | Os dados públicos não permitem provar qual software rodou em cada urna | **Crítica** | Provado |
 | 2 | Não existe recontagem do voto independente do software | **Crítica** | Provado |
-| 3 | Autoridade certificadora vencida continuou valendo | **Alta** | Provado |
+| 3 | Autoridade certificadora vencida continuou valendo, por decisão do TSE | **Alta** | Provado |
 | 4 | Não há registro público do que essa autoridade emitiu | **Alta** | Nenhum registro localizado |
 | 5 | Geração de chaves e compilação excluídas dos testes públicos | **Crítica** | Provado nos editais lidos |
 | 6 | Voto liberado sem mesário identificado no log | **Alta** | Provado em amostra de logs; total estimado |
@@ -27,8 +27,9 @@ A gravidade é uma avaliação deste projeto. **Crítica:** impede detectar uma 
 | 13 | Sistemas adaptados na noite do 2º turno, sem registro público do que mudou | **Média** | Declarado pelo TSE; nenhum registro localizado |
 | 14 | Teste público desta eleição feito só com a UE2022; os modelos do certificado vencido ficaram fora | **Alta** | Provado no edital |
 | 15 | Mídia que ativou o 2º turno sem hash público, com erro sem explicação em 497.702 seções | **Alta** | Provado nos logs; causa desconhecida |
+| 16 | Lista de certificados bloqueados com três itens, diante de 1.412 reparos de placa-mãe | **Alta** | Os dois números estão provados; o motivo é desconhecido |
 
-**Por que a lista cresceu.** Eram 10 falhas até 22/12/2026, quando três que estavam dentro da 6 e da 9 passaram a ser contadas em separado, como 11, 12 e 13. Em 26/12/2026 entraram a 14, que estava resumida dentro da 5, e a 15, que é nova. Os números antigos não mudaram.
+**Por que a lista cresceu.** Eram 10 falhas até 22/12/2026, quando três que estavam dentro da 6 e da 9 passaram a ser contadas em separado, como 11, 12 e 13. Em 26/12/2026 entraram a 14, que estava resumida dentro da 5, e a 15, que é nova. No mesmo dia entrou a 16, com documentos do TSE obtidos à noite. Os números antigos não mudaram.
 
 ## Alcance: quantos boletins dependem de cada controle
 
@@ -79,24 +80,29 @@ Como refazer a conta: `scripts/ele2026/alcance_falhas.py`, resultado em `data/pa
 - **Fato:** o certificado da AC URNA venceu em 18/07/2026. Dele dependem 199.942 boletins nos dois turnos, um quinto do total.
 - **Fato:** 54 certificados de urna têm data de emissão posterior ao vencimento. Eles foram usados em 98 boletins, que foram totalizados.
 - **Fato:** o vencimento era previsível. Todos os certificados dessa autoridade usados no 2º turno passam da validade dela, a começar pelo mais antigo, de julho de 2013. O mesmo desenho aparece em 2.248 certificados da AC UE2020, que vence em 2037.
-- **O que o TSE disse, segundo a imprensa:** a Ouvidoria confirmou que o certificado não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. A resposta não trouxe documentação técnica adicional, segundo o [Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros). Este projeto não teve acesso ao e-mail original e conferiu que as assinaturas são válidas.
-- **Quantos boletins falham depende da regra.** Se toda a cadeia precisa estar válida na conferência (RFC 5280), falham os 199.942. Se basta a autoridade estar válida quando emitiu o certificado da urna (modelo de cadeia), falham 98. Não encontramos documento que informe a regra do TSE. Os 98 falham nas duas.
+- **Fato: o uso foi deliberado, segundo o TSE.** A [checagem oficial de 18/12/2026](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html) diz que "foi uma decisão técnica deliberada do Tribunal", "divulgada antes do pleito". [Não localizamos essa divulgação](regras-ac-urna-2026.md#divulgada-antes-do-pleito).
+- **Fato: a norma do TSE manda gerar novas chaves antes do vencimento.** A [norma da AC URNA](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACURNA.pdf), item 5.6, fixa três meses antes, o que daria 18/04/2026. O TSE diz que preservou as antigas. Só temos a versão 1.1, mas a norma da raiz, de 2016, já tinha a mesma regra.
+- **Fato: a norma tem uma exceção** que permite usar o certificado vencido enquanto houver urnas que dependam dele (item 6.3.2). O arquivo foi criado em 03/09/2026, 47 dias após o vencimento, e tem data de 03/10/2026 no servidor, véspera do 1º turno. **A norma irmã, de 2016, tem o mesmo texto sem a exceção.** É indício de que ela foi acrescentada depois, não prova ([comparação](regras-ac-urna-2026.md#a-exceção)).
+- **Fato: a chave seguiu em uso.** Além dos 54 certificados, a lista de bloqueio foi assinada com ela em 27/09/2026. O item 6.3.2 limita a chave privada ao período de validade.
+- **Fato: a lista de bloqueio da autoridade-raiz estava vencida** desde 03/11/2024, 700 dias antes do 1º turno. É ela que diria se a AC URNA foi bloqueada ([detalhes](regras-ac-urna-2026.md#a-lista-da-autoridade-raiz-estava-vencida)).
+- **O que a Ouvidoria disse, segundo a imprensa:** ela confirmou que o certificado não foi renovado nem substituído e que foi usado em caráter excepcional. Afirmou também que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. A resposta não trouxe documentação técnica adicional, segundo o [Aliados Brasil](https://www.aliadosbrasiloficial.com.br/noticia/tse-admite-uso-de-certificado-digital-vencido-nas-eleicoes-de-2026-auditoria-aponta-quase-200-mil-registros). Este projeto não teve acesso ao e-mail original e conferiu que as assinaturas são válidas.
+- **Quantos boletins falham depende da regra.** Se toda a cadeia precisa estar válida na conferência (RFC 5280), falham os 199.942. Se basta a autoridade estar válida quando emitiu o certificado da urna (modelo de cadeia), falham 98. A norma do TSE segue, na prática, o modelo de cadeia ([item 6.3.2](regras-ac-urna-2026.md#o-que-a-norma-diz-sobre-conferir-assinaturas)). Por ela, os 98 só valem com a exceção.
 - **O que reduz a preocupação:** 90,7% dos certificados dessa autoridade vistos em 2026 já estavam em boletins de 2022, com o mesmo SHA-256. Eles não foram criados depois do vencimento.
-- **Fato: as urnas foram preparadas depois do vencimento.** As 99.957 urnas dessa autoridade usadas no 2º turno receberam carga entre 15/09 e 25/10/2026, ao menos 59 dias depois. A lacração dos sistemas foi 48 dias depois. Nenhum registro público lido traz aviso de vencimento ([linha do tempo](ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado)).
+- **Fato: as urnas foram preparadas depois do vencimento.** As urnas dessa autoridade usadas no 2º turno (99.929, em 99.957 seções) receberam carga entre 15/09 e 25/10/2026, ao menos 59 dias depois. A lacração dos sistemas foi 48 dias depois. Nenhum registro público lido traz aviso de vencimento ([linha do tempo](ac-urna-vencida-2026.md#o-uso-poderia-ter-sido-barrado)).
 - **Fato: a data e o plano de uso eram conhecidos.** O TSE distribuiu esse certificado em 2024, com a data dentro. No mês seguinte, um estudo técnico do tribunal previu as UE2013 e UE2015 em 2026 e não tratou do vencimento.
-- **O que não se sabe:** se alguém ligou os dois fatos antes da eleição e por que não houve renovação. Ser fácil de monitorar mostra que deveriam saber. **Que tenha sido de propósito não está provado, e não encontramos indício disso** ([o que se sabe](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito)).
+- **O que não se sabe:** a data da decisão, quem a assinou, se as entidades fiscalizadoras foram avisadas e por que as chaves não foram trocadas. **Deliberado não quer dizer fraudulento:** não encontramos indício de intenção de alterar votos ([o que se sabe](ac-urna-vencida-2026.md#o-tse-sabia-foi-de-propósito)).
 - **Consequência:** a validade da autoridade não funcionou como barreira para os 98 boletins. Quem controla a chave de uma autoridade poderia criar a identidade de uma urna que passa na conferência da cadeia (inferência técnica, não fato observado). Isso vale para qualquer autoridade, vencida ou não, e o risco já existia antes do vencimento. Não há indício de uso indevido.
-- **A manifestação pública do TSE:** o tribunal publicou que o certificado "é uma camada adicional de segurança; vencimento não compromete resultados ou a segurança". O post admite o vencimento e não diz quem autorizou, quando perceberam nem por que não renovaram. O manual do próprio TSE diz que é esse tipo de certificado que "permite a validação independente das assinaturas" ([resposta ponto a ponto](resposta-tse-certificado-2026.md)).
+- **A manifestação pública do TSE:** o tribunal publicou que o certificado "é uma camada adicional de segurança; vencimento não compromete resultados ou a segurança". A checagem admite o vencimento e a decisão, mas não traz o ato, a data nem o autor. O manual do próprio TSE diz que é esse tipo de certificado que "permite a validação independente das assinaturas" ([resposta ponto a ponto](resposta-tse-certificado-2026.md)).
 - **Fato: o programa oficial de conferência saiu com a autoridade já vencida.** O pacote que o TSE oferece ao público, com arquivos de 11/09/2026, traz embutido o certificado vencido e não confere a data.
 - **Fato: a guarda das chaves teve risco grave.** Os 12 equipamentos que guardam as chaves da AC-Urna ficaram sem suporte de 28/12/2024 a 26/01/2026. O TSE tinha alertado por escrito para "consequências catastróficas" se elas se perdessem. Não há sinal de perda ou uso indevido ([documentos oficiais](documentos-oficiais-2026.md)).
 - **A favor do TSE:** a AC URNA emitiu volume parecido no mesmo período de 2022 e de 2024, compatível com rotina de manutenção.
 - **Limite:** os arquivos não têm carimbo de tempo de terceiro. A data de emissão é a declarada pela autoridade, e a hora da assinatura vem do relógio da urna.
-- **Prova:** [certificado vencido da AC URNA](ac-urna-vencida-2026.md) e [explicação para leigos, com teste para repetir](certificado-vencido-explicado.md).
+- **Prova:** [regra por regra](regras-ac-urna-2026.md), [certificado vencido da AC URNA](ac-urna-vencida-2026.md) e [explicação para leigos, com teste para repetir](certificado-vencido-explicado.md).
 
 ## 4. Sem registro público do que a autoridade emitiu (alta)
 
 - **Fato:** entre o primeiro e o último certificado tardio vistos há 946 números de série. Só 54 aparecem em boletins. Os outros 892 são lacunas de numeração sem registro público. Não são certificados que alguém tenha visto: números podem ter sido pulados.
-- **Fato:** não localizamos lista pública de certificados revogados nem os certificados das raízes.
+- **Fato:** a lista de certificados bloqueados e os certificados das raízes são públicos e foram obtidos em 26/12/2026 ([fontes oficiais](fontes-oficiais/README.md)). O registro do que foi emitido, não.
 - **Contexto:** nas autoridades válidas, a maior parte dos números de série do mesmo período também não aparece em boletins. O padrão pode ser rotina, mas só o registro de emissão esclarece.
 
 ## 5. Geração de chaves e compilação fora dos testes públicos (crítica)
@@ -219,6 +225,18 @@ Houve duas trocas, e não encontramos aviso de nenhuma:
 - **Correção possível:** publicar o hash de cada `turno2.jez`, registrar no log a instalação e o hash, anotar em ata a série de cada mídia e explicar o erro.
 - **Prova:** [lista das 212 seções](../data/parquet/2026/t2/midia_resultado/bloqueios.csv), [contagem nacional das mensagens](pacote-nacional-imgbu-logs-2026.md) e o script `scripts/ele2026/midia_resultado_t2.py`, que refaz a lista e a amostra de 2022. A leitura dos 314 logs completos e das 73 recusas foi única, sem script publicado.
 
+## 16. A lista de urnas bloqueadas quase não tem itens (alta)
+
+- **Fato: a norma prevê o bloqueio.** O certificado da urna é revogado "por retirada das placa-mãe da urna eletrônica para manutenção", com pedido em até 5 dias úteis ([declaração da AC URNA](fontes-oficiais/autoridades-certificadoras/DPC-PC-ACURNA.pdf), itens 4.9.1 e 4.9.4). O item 3.4 é mais brando: a revogação "poderá ser feita". O contrato de manutenção de 2026 também trata das informações "necessárias à revogação de certificados digitais" (item 5.1.7.2).
+- **Fato: houve muitos reparos.** O TSE registrou 1.412 reparos de placa-mãe em laboratório, de janeiro de 2022 a outubro de 2024: 1.037 em UE2013 e 375 em UE2015 ([termo de referência](fontes-oficiais/contratos/pregao-90005-2026-termo-de-referencia.pdf), Anexo IX).
+- **Fato: a lista tem três bloqueios,** todos de 16/05/2025. As listas das UE2020 e UE2022 estão vazias.
+- **O que o TSE diz:** certificados de equipamentos extraviados "podem ser revogados", e a urna aceita "não pode constar da lista de equipamentos bloqueados" ([checagem](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html)).
+- **O que confere:** nenhum dos três certificados bloqueados foi usado em 2026. Nenhum número de urna aparece com dois certificados entre 2022 e 2026.
+- **Consequência:** a lista só protege contra o que está nela. Uma placa fora de controle com certificado não bloqueado poderia, em tese, assinar arquivos como uma urna legítima. É inferência técnica, sem indício de que tenha ocorrido, e a totalização só aceita urna associada à seção.
+- **O que falta saber:** quantas placas distintas são (o número é de reparos), quantas exigiam bloqueio, quantas voltaram à mesma urna e se a regra já valia em 2022. Só temos a versão 1.1 do documento.
+- **Correção possível:** publicar o total de placas retiradas, de bloqueios pedidos e todas as listas emitidas.
+- **Prova:** [regra por regra](regras-ac-urna-2026.md#placas-mãe-reparadas-e-certificados-bloqueados) e o script `scripts/ele2026/conferir_regras_ac.py`.
+
 ## Item retirado da lista
 
 A versão anterior citava como falha três seções assinadas por urna diferente da registrada. São 17 (14 no 1º turno e 3 no 2º), e a correspondência oficial explica todas como "BU gerado por RED em urna de seção": o Recuperador de Dados emitiu o boletim em outra urna. As assinaturas são válidas. **Não é consequência do certificado vencido:** em 12 das 17, a autoridade da urna que assinou estava válida. Continua faltando publicar o motivo de cada recuperação ([confronto](confronto-dados-abertos-2026.md)).
@@ -256,6 +274,8 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 
 ## Correções de 21 a 26/12/2026
 
+- Falha 3 (26/12/2026): o projeto dizia não estar provado que o uso do certificado vencido foi deliberado. O TSE afirma que foi, em checagem de 18/12 cujo texto completo só conseguimos abrir em 26/12. Entram também as regras da AC URNA ([regra por regra](regras-ac-urna-2026.md)).
+- Entra a falha 16 (26/12/2026), sobre a lista de certificados bloqueados.
 - Entram as falhas 14 e 15 (26/12/2026). O trecho sobre os modelos de urna sai da falha 5 e vai para a 14.
 - Certificado vencido (26/12/2026): o projeto dizia não haver sinal de ligação entre a AC URNA e o software da urna. Estava errado: na UE2015, ela está acima das chaves que conferem a partida e o sistema ([detalhes](ac-urna-vencida-2026.md#o-certificado-vencido-e-o-software-da-urna)).
 - A lista passa de 10 para 13 falhas (22/12/2026), sem achado novo: as falhas 6 e 9 reuniam problemas diferentes, agora separados nas falhas 11, 12 e 13. As correções abaixo usam a numeração anterior.
@@ -269,4 +289,4 @@ O [checklist](ac-urna-vencida-2026.md#checklist-o-que-precisa-ser-preservado-e-r
 - Falha 3 (22/12/2026): entram a data de carga das urnas, posterior ao vencimento, o estudo técnico de 2024 e a checagem publicada pela Justiça Eleitoral em 18/12, que a versão anterior não conhecia.
 - Falhas 3, 5, 6 e 9 (22/12/2026): entram documentos oficiais sobre os cofres de chaves, o teste público, a identificação do mesário, o caderno em Pernambuco e as mudanças de sistema entre os turnos.
 - Falha 12 (22/12/2026, numeração nova): entra a ressalva de que, em duas seções de Caruaru, o número citado pelo cartório é o do 2º turno. O caso mais claro passa a ser o da seção 105/247.
-- Falha 3 (22/12/2026): a carga depois do vencimento vale também para todas as 99.985 urnas do 1º turno ([detalhes](ac-urna-vencida-2026.md)). O documento detalhado citava 98.025.
+- Falha 3 (22/12/2026): a carga depois do vencimento vale também para as urnas de todas as 99.985 seções do 1º turno ligadas a essa autoridade ([detalhes](ac-urna-vencida-2026.md)). O documento detalhado citava 98.025.

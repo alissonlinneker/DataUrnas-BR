@@ -40,7 +40,7 @@ Eleição de 25/10/2026, eleição `6258`, pleito `3221`. Ficam em `data/parquet
 | `cenarios_inversao.json` | Resultado dos [cenários de inversão](cenarios-inversao-2026.md) (`cenarios_inversao.py`) |
 | `simulacao_inversao.json` | Simulação de fraude do estudo de [virada e probabilidades](virada-2026-probabilidades.md) |
 | `sem_biometria_probabilidade.json` | Teste de votos inseridos sem digital |
-| `ac_urna_vencida/` | `resumo.json` do [certificado vencido](ac-urna-vencida-2026.md) (`ac_urna_vencida.py`), `alcance.json` das [falhas de controle](falhas-de-controle-2026.md) (`alcance_falhas.py`) e a lista de urnas vistas em 2022 e ausentes em 2026 |
+| `ac_urna_vencida/` | `resumo.json` do [certificado vencido](ac-urna-vencida-2026.md) (`ac_urna_vencida.py`), `alcance.json` das [falhas de controle](falhas-de-controle-2026.md) (`alcance_falhas.py`), `regras_ac.json` das [regras da AC URNA](regras-ac-urna-2026.md) (`conferir_regras_ac.py`) e a lista de urnas vistas em 2022 e ausentes em 2026 |
 | `chegada/` | [Chegada dos BUs](chegada-bus-2026.md) |
 | `eleitorado_populacao/` | Eleitorado x população por município |
 | `encerramento_minuto/` | [Encerramento x voto](encerramento-minuto-t2-2026.md) |

@@ -1,6 +1,6 @@
 # O que os testes públicos de segurança deixam de fora
 
-Análise de 19/12/2026 dos editais e relatórios do Teste Público de Segurança (TPS, chamado em 2025 de Teste Público de Segurança dos Sistemas Eleitorais). Fontes: 25 documentos das edições de 2016 a 2025/26, lidos em cópias do Internet Archive. Auditoria independente, não orientação jurídica.
+Análise de 19/12/2026 dos editais e relatórios do Teste Público de Segurança (TPS, chamado em 2025 de Teste Público de Segurança dos Sistemas Eleitorais). Fontes: 25 documentos das edições de 2016 a 2025/26, lidos em cópias do Internet Archive. Os que servem de prova estão [guardados no projeto](fontes-oficiais/README.md#teste-público-de-segurança). Auditoria independente, não orientação jurídica.
 
 ## Resposta curta
 
@@ -16,18 +16,18 @@ Análise de 19/12/2026 dos editais e relatórios do Teste Público de Segurança
 
 A chave criptográfica dá identidade à urna. A compilação transforma o código lido pelos fiscais no programa que roda no dia. Quem controlasse um desses pontos poderia produzir arquivos que passam em todas as conferências públicas (inferência técnica, não fato observado).
 
-É também o ponto em que o controle falhou em 2026: a [AC URNA venceu em 18/07/2026](ac-urna-vencida-2026.md) e continuou em uso. Há 54 certificados de urna assinados por ela com data posterior a isso. Segundo a imprensa, o TSE afirma que não identificou comprometimento dos arquivos.
+É também o ponto em que o controle falhou em 2026: a [AC URNA venceu em 18/07/2026](ac-urna-vencida-2026.md) e continuou em uso. Há 54 certificados de urna assinados por ela com data posterior a isso. O TSE afirma que o uso foi uma [decisão deliberada](fontes-oficiais/comunicados/fato-ou-boato-certificado-2026.html) e que não comprometeu os resultados.
 
 ## O que cada edital diz
 
 | Edição | Geração de chaves | Ambiente de compilação | Totalização | Urna testada | Fonte |
 |---|---|---|---|---|---|
-| 2016 | excluída (IX) | excluído (XI) | excluída (IV) | UE2013 | [edital](https://web.archive.org/web/20240515020709/https://www.justicaeleitoral.jus.br/tps/arquivos/2016/Edital___Abertura_2015.pdf) |
-| 2017 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](https://web.archive.org/web/20180729055525/http://www.tse.jus.br/hotsites/teste-publico-seguranca-2017/arquivos/TPS-testes-publicos-seguranca-edital.pdf) |
-| 2019 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](https://web.archive.org/web/20200926020735/https://www.justicaeleitoral.jus.br/tps/arquivos/tps-edital-testes-seguranca-2019-atualizado-17-12-2019.pdf) |
-| 2021 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](https://web.archive.org/web/20210827141322/https://www.justicaeleitoral.jus.br/tps/arquivos/TPS-edital.pdf) |
-| 2023 | excluída (IX) | excluído (XI) | excluída (IV) | UE2020 e UE2022 | [compêndio](https://web.archive.org/web/20260320232312/https://www.tse.jus.br/eleicoes/arquivos/compendio-do-tps-digital/@@display-file/file/compendio-do-TPS-Digital.pdf) |
-| **2025 (eleição de 2026)** | excluída (1.6, i) | excluído (1.6, k) | excluída (1.6, d) | UE2022 | [edital](https://web.archive.org/web/20250815123619/https://www.tse.jus.br/eleicoes/arquivos/edital-2025/@@display-file/file/Edital-2025.pdf) |
+| 2016 | excluída (IX) | excluído (XI) | excluída (IV) | UE2013 | [edital](fontes-oficiais/teste-publico/edital-teste-publico-2016.pdf) |
+| 2017 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](fontes-oficiais/teste-publico/edital-teste-publico-2017.pdf) |
+| 2019 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](fontes-oficiais/teste-publico/edital-teste-publico-2019.pdf) |
+| 2021 | excluída (IX) | excluído (XI) | excluída (IV) | UE2015 | [edital](fontes-oficiais/teste-publico/edital-teste-publico-2021.pdf) |
+| 2023 | excluída (IX) | excluído (XI) | excluída (IV) | UE2020 e UE2022 | [compêndio](fontes-oficiais/teste-publico/compendio-teste-publico-2023.pdf) |
+| **2025 (eleição de 2026)** | excluída (1.6, i) | excluído (1.6, k) | excluída (1.6, d) | UE2022 | [edital](fontes-oficiais/teste-publico/edital-teste-publico-2025.pdf) |
 
 **Não há edital separado de 2026.** O teste acontece no ano anterior à eleição: o edital de 2025 diz que os sistemas são "para uso nas eleições de 2026" (item 1.1), e a [página atual do TSE](https://www.tse.jus.br/eleicoes/tpu) aponta para ele.
 
@@ -35,9 +35,9 @@ O texto de 2025 é direto: "Não serão objetos do Teste Público de Segurança 
 
 ## A recomendação não atendida
 
-A [comissão avaliadora de 2019](https://web.archive.org/web/20200926021602/https://www.justicaeleitoral.jus.br/tps/arquivos/tps_2019_relatorio_final-atualizado_17_12_2019.pdf) recomendou "Ampliar o objeto de testes do TPS" com oito itens excluídos. Entre eles estão a totalização, os servidores, os bancos de dados e o "sistema de geração de chaves criptográficas". A compilação não estava na lista dela.
+A [comissão avaliadora de 2019](fontes-oficiais/teste-publico/relatorio-comissao-avaliadora-teste-publico-2019.pdf) recomendou "Ampliar o objeto de testes do TPS" com oito itens excluídos. Entre eles estão a totalização, os servidores, os bancos de dados e o "sistema de geração de chaves criptográficas". A compilação não estava na lista dela.
 
-O [relatório da comissão de 2021](https://web.archive.org/web/20211216234458/https://www.justicaeleitoral.jus.br/tps/arquivos/2021/tps-2021-relatorio-comissao-avaliadora.pdf) publica a resposta:
+O [relatório da comissão de 2021](fontes-oficiais/teste-publico/relatorio-comissao-avaliadora-teste-publico-2021.pdf) publica a resposta. O documento não está mais no endereço original ([detalhes](fontes-oficiais/README.md#teste-público-de-segurança)):
 
 > O TSE não atendeu esta recomendação.
 
@@ -51,7 +51,8 @@ A justificativa transcrita fala da biometria e da totalização ("facilmente aud
 - **2017, outro grupo:** obteve a chave usada pelo núcleo do sistema. A comissão descreveu a "possibilidade teórica de construção de programa que assine os produtos de uma urna (modelo anterior a 2009, sem MDS7), que provavelmente seria aceito pelo totalizador". Observou também que o ataque exigiria acesso em momentos específicos e que os verificadores poderiam identificar a adulteração.
 - **2019:** um exame confiável deve usar sistema externo ao analisado, e "as rotinas de verificação hoje disponíveis na urna não obedecem tais princípios".
 - **2023:** uma intervenção no carregador de inicialização, com acesso à semente usada para gerar chave, "deve ser analisada e corrigida".
-- **2025/26:** "Não houve nenhuma proposta para verificar as barreiras de segurança". A comissão acrescenta que o evento "deve ser reavaliado quanto ao seu objetivo e o formato" ([relatório final](https://web.archive.org/web/20260708183433/https://www.tse.jus.br/eleicoes/arquivos/tpu-relatorio-final-da-comissao-avaliadora/@@display-file/file/Final-Relatorio-Comissao-Avaliadora.pdf)).
+- **2025/26:** "Não houve nenhuma proposta para verificar as barreiras de segurança". A comissão acrescenta que o evento "deve ser reavaliado quanto ao seu objetivo e o formato" ([relatório final](fontes-oficiais/teste-publico/relatorio-comissao-avaliadora-teste-publico-2025.pdf)).
+- **2025, o plano sobre chaves:** o plano "Análise de Segurança do Módulo de Segurança Embarcado (MSE)", sobre "Geração e Uso de Chaves Privadas", aparece como "Não executado". A tabela não informa o motivo ([relatório da comissão reguladora](fontes-oficiais/teste-publico/relatorio-comissao-reguladora-teste-publico-2025.pdf), p. 5 do PDF). Foram executados 29 dos 38 planos.
 
 Os Testes de Confirmação existem para o TSE mostrar as correções das falhas apontadas. Este projeto não tem como conferi-las.
 
@@ -61,7 +62,7 @@ Sim. A data de vencimento está escrita no certificado da AC URNA desde a emiss�
 
 O Teste de Confirmação de 2026 ocorreu de 13 a 15 de maio, dois meses antes do vencimento. Ele só reavaliou os achados de dezembro de 2025.
 
-Não localizamos documento que mostre quando o TSE percebeu o problema. Essa data é um dos [pedidos feitos pela Lei de Acesso à Informação](pedidos-lai-tse-2026.md).
+O TSE diz que a decisão foi tomada antes da eleição, mas não mostrou o ato nem a data ([regra por regra](regras-ac-urna-2026.md)). Essa data é um dos [pedidos feitos pela Lei de Acesso à Informação](pedidos-lai-tse-2026.md).
 
 ## O que o TSE precisa responder
 
@@ -72,7 +73,7 @@ Não localizamos documento que mostre quando o TSE percebeu o problema. Essa dat
 
 ## Limites desta análise
 
-- **2009:** o [edital](https://web.archive.org/web/20240515022638/https://www.justicaeleitoral.jus.br/tps/arquivos/2009/Edital_Abertura_2009.pdf) não traz lista de exclusões. O escopo (art. 2º) cita geração de mídias, preparação, hardware, lacre físico e software de votação, sem mencionar chaves nem compilação. O lacre, que era testável em 2009, passou a ser excluído.
+- **2009:** o [edital](fontes-oficiais/teste-publico/edital-teste-publico-2009.pdf) não traz lista de exclusões. O escopo (art. 2º) cita geração de mídias, preparação, hardware, lacre físico e software de votação, sem mencionar chaves nem compilação. O lacre, que era testável em 2009, passou a ser excluído.
 - **2012:** localizamos só portarias de comissões, não o edital nem o relatório.
 - A busca por "AC URNA" e por validade de certificado foi feita no texto extraído dos PDFs. Trechos em imagem podem ter escapado.
 - Os editais definem o que é teste público. Pode existir auditoria interna ou inspeção por entidades fiscalizadoras sobre chaves e compilação. Não localizamos relatório público dela.

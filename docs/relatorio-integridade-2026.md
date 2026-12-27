@@ -270,7 +270,7 @@ Cada modelo de urna tem uma única AC emissora e um único algoritmo.
 | AC UE2022 | AC URNA v2 | 28/02/2023 a 24/02/2039 | sim | acue2022.cer |
 | AC URNA | AC RAIZ UE | 22/07/2011 a 18/07/2026 | não | não consta |
 
-**Até onde vai a cadeia.** A conferência chega à AC intermediária (AC URNA, AC UE2020 e AC UE2022). Os certificados das raízes (AC RAIZ UE e AC RAIZ UE v2) e da AC URNA v2 não estão disponíveis publicamente para download; o SHA-512 deles, publicado pelo TSE, já está no script, que sobe até a raiz assim que os arquivos forem colocados em `data/certificados/ac/`.
+**Até onde vai a cadeia.** A conferência chega à AC intermediária (AC URNA, AC UE2020 e AC UE2022). O trecho até a raiz foi conferido à parte em 26/12/2026, com os certificados obtidos na página oficial do TSE ([resultado](regras-ac-urna-2026.md#o-que-confere)).
 
 **Observação sobre a AC URNA.** O certificado publicado da AC URNA tem validade até 18/07/2026, antes da eleição, e há certificado de urna emitido depois dessa data cuja assinatura confere com a chave dessa AC (por exemplo, seção `sp-66818-0400-0141`: emitido em 2026-08-03; AC URNA válida de 2011-07-22 a 2026-07-18). Segundo a imprensa, a Ouvidoria do TSE confirmou que o certificado não foi renovado e foi usado depois de vencido, e afirmou que não identificou comprometimento da autenticidade, da integridade ou da validação criptográfica dos arquivos. Nos dois turnos, 54 certificados de urna têm data de emissão posterior ao vencimento e foram usados em 98 boletins. É uma falha de procedimento a esclarecer (ver [certificado vencido da AC URNA](ac-urna-vencida-2026.md)); sozinha, não indica adulteração.
 
