@@ -587,6 +587,58 @@ def ler_entrada(p: Path) -> list[tuple[str, str]]:
         return saida
     return [(p.name, bruto)]
 
+def _conteudo_imgbu(raw: bytes) -> bytes:
+    """Conteúdo do -imgbu.dat: envelope ASN.1 (quando decodificável) ou bytes brutos."""
+    try:
+        from dataurnas.parsers.imgbu import conteudo_imgbu
+
+        return conteudo_imgbu(raw)
+    except Exception:
+        return raw
+
+
+def texto_qr_de_imgbu(caminho: Path) -> str:
+    """Texto dos QR Codes (QRBU/QRCE) contido em um -imgbu.dat."""
+    conteudo = _conteudo_imgbu(caminho.read_bytes()).decode("latin-1", errors="replace")
+    blocos = separar_blocos(conteudo)
+    if not blocos:
+        raise ValueError(f"nenhum QR Code (QRBU/QRCE) encontrado em {caminho.name}")
+    return "\n".join(blocos)
+
+
+def comparar_qr_imgbu(texto_papel: str, texto_imgbu: str) -> dict:
+    """Compara o texto dos QR Codes caractere a caractere.
+
+    O texto de cada lado é normalizado para a mesma forma (blocos QRBU/QRCE
+    separados por quebra de linha), como no QR Code lido no papel e como no
+    conteúdo do -imgbu.dat publicado pelo TSE.
+    """
+    blocos_papel = separar_blocos(texto_papel)
+    blocos_img = separar_blocos(texto_imgbu)
+    if not blocos_papel:
+        raise ValueError("nenhum QR Code (QRBU/QRCE) encontrado no arquivo do papel")
+    if not blocos_img:
+        raise ValueError("nenhum QR Code (QRBU/QRCE) encontrado no -imgbu.dat")
+    papel = "\n".join(blocos_papel)
+    img = "\n".join(blocos_img)
+    resultado = {
+        "iguais": papel == img,
+        "tamanho_papel": len(papel),
+        "tamanho_imgbu": len(img),
+        "primeira_diferenca": None,
+    }
+    if papel != img:
+        limite = min(len(papel), len(img))
+        pos = next((i for i in range(limite) if papel[i] != img[i]), limite)
+        a = papel[max(0, pos - 40):pos + 40]
+        b = img[max(0, pos - 40):pos + 40]
+        resultado["primeira_diferenca"] = {
+            "posicao": pos, "papel": a, "imgbu": b,
+            "char_papel": papel[pos] if pos < len(papel) else "<fim>",
+            "char_imgbu": img[pos] if pos < len(img) else "<fim>",
+        }
+    return resultado
+
 
 def _get_json(url: str, tentativas: int = 3) -> dict:
     ultimo = None
@@ -753,6 +805,21 @@ def autoteste() -> int:
         if DIR_AC.is_dir():
             checa("BU real 2026 (UE2015): certificado emitido pela AC URNA",
                   "AC URNA" in (b8.certificado.get("cadeia") or ""))
+    # 4. QR do papel x imgbu.dat: comparação caractere a caractere.
+    texto_papel = fx.read_text(encoding="ascii") if fx.exists() else "\n".join(blocos)
+    imgbu_texto = "CABECALHO DO BU\nBU DIGITAL\n" + texto_papel
+    rimg = comparar_qr_imgbu(texto_papel, imgbu_texto)
+    checa("papel x imgbu: iguais quando o texto é o mesmo", rimg["iguais"] is True)
+    pos = len(texto_papel) - 20
+    texto_um_char = texto_papel[:pos] + ("A" if texto_papel[pos] != "A" else "B") + texto_papel[pos + 1:]
+    rimg2 = comparar_qr_imgbu(texto_um_char, imgbu_texto)
+    checa("papel x imgbu: 1 caractere diferente é detectado",
+          rimg2["iguais"] is False and rimg2["primeira_diferenca"] is not None
+          and rimg2["primeira_diferenca"]["posicao"] == pos)
+    imgbu_curto = "CABECALHO DO BU\nBU DIGITAL\n" + "\n".join(blocos[:2])
+    rimg3 = comparar_qr_imgbu(texto_papel, imgbu_curto)
+    checa("papel x imgbu: QR faltando no imgbu é detectado", rimg3["iguais"] is False)
+
     print(f"\n{'autoteste aprovado' if not falhas else f'{falhas} falha(s)'}")
     return 0 if not falhas else 1
 
@@ -764,6 +831,8 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--qr", action="append", type=Path, default=[],
                     help="arquivo .txt com os QR Codes de um BU, ou .json com qr_raw")
+    ap.add_argument("--imgbu", type=Path,
+                    help="arquivo -imgbu.dat da mesma seção; compara o texto dos QR Codes com o do papel (--qr), caractere a caractere")
     ap.add_argument("--dir", type=Path, help="diretório com vários .txt/.json")
     ap.add_argument("--baixar-cmind", type=Path, metavar="DIR",
                     help="baixa os BUs públicos da Totalização Paralela (CMInd) para DIR")
@@ -787,6 +856,41 @@ def main(argv=None) -> int:
 
     if a.autoteste:
         return autoteste()
+
+    if a.imgbu:
+        if not a.qr:
+            ap.error("--imgbu requer --qr com o arquivo do papel")
+        try:
+            texto_imgbu = texto_qr_de_imgbu(a.imgbu)
+        except (OSError, ValueError) as e:
+            print(f"ERRO lendo {a.imgbu}: {e}", file=sys.stderr)
+            return 2
+        ok = True
+        for p in a.qr:
+            try:
+                entradas = ler_entrada(p)
+            except (OSError, ValueError) as e:
+                print(f"ERRO lendo {p}: {e}", file=sys.stderr)
+                ok = False
+                continue
+            for origem, texto in entradas:
+                try:
+                    r = comparar_qr_imgbu(texto, texto_imgbu)
+                except ValueError as e:
+                    print(f"ERRO {origem}: {e}", file=sys.stderr)
+                    ok = False
+                    continue
+                if r["iguais"]:
+                    print(f"IGUAL    {origem} x {a.imgbu.name}  ({r['tamanho_papel']} caracteres)")
+                else:
+                    ok = False
+                    d = r["primeira_diferenca"]
+                    print(f"DIFERE   {origem} x {a.imgbu.name}")
+                    print(f"    primeira diferença na posição {d['posicao']} "
+                          f"(papel={d['char_papel']!r}, imgbu={d['char_imgbu']!r})")
+                    print(f"    papel: ...{d['papel']}...")
+                    print(f"    imgbu: ...{d['imgbu']}...")
+        return 0 if ok else 1
 
     arquivos = list(a.qr)
     if a.dir:

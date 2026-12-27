@@ -103,3 +103,20 @@ def test_wrong_signature_stays_wrong_without_the_tse_certificates():
     bulletin = M.montar_boletim(forged, "forged")
     M.verificar_assinatura(bulletin, {}, None)
     assert bulletin.assinatura_ok is False
+
+
+def test_compara_qr_papel_com_imgbu_caractere_a_caractere(tmp_path):
+    texto_papel = GOOD.read_text(encoding="ascii")
+    imgbu = tmp_path / "o00407-7213303120209.imgbu.dat"
+    imgbu.write_text("CABECALHO IMPRESSO\nBU DIGITAL\n" + texto_papel, encoding="latin-1")
+
+    code = M.main(["--qr", str(GOOD), "--imgbu", str(imgbu)])
+    assert code == 0
+
+    # um caractere diferente no QR do papel deve ser detectado
+    papel_alterado = tmp_path / "papel_alterado.txt"
+    pos = texto_papel.find("APTO:")
+    papel_alterado.write_text(
+        texto_papel[:pos] + "XPTO:" + texto_papel[pos + 5:], encoding="ascii")
+    code2 = M.main(["--qr", str(papel_alterado), "--imgbu", str(imgbu)])
+    assert code2 == 1
