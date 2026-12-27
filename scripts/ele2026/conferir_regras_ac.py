@@ -8,7 +8,7 @@ every voting machine, and answers:
 2. Is each revocation list signed by its authority, and was any signed after the authority expired?
 3. Was any revoked certificate used in 2022 or 2026?
 4. How many voting machine certificates were issued after the AC URNA expired, and how many of
-   them before the PDF with the exception rule was created?
+   them before the PDF with the exception rule was created, and before the opinion that approved it?
 5. Does any machine number appear with two certificates between 2022 and 2026?
 
 The 2nd round table is written by certificados_t2.py and is not in the repository because of its
@@ -43,6 +43,9 @@ T2 = ROOT / "data/parquet/2026/t2/certificados/secoes.parquet"
 SAIDA = ROOT / "data/parquet/2026/t2/ac_urna_vencida/regras_ac.json"
 # CreationDate of DPC-PC-ACURNA.pdf, the file that has the exception rule (item 6.3.2)
 PDF_EXCECAO = datetime(2026, 9, 3, 15, 56, 24, tzinfo=UTC)
+# CreationDate of the file stored as SEI document 3750964. SEI numbers grow with time, and opinion
+# CTTI 388, which approved the rule text with the exception, is SEI 3756469: it is newer than this.
+PARECER_388_DEPOIS_DE = datetime(2026, 8, 27, 20, 7, 35, tzinfo=UTC)
 # authority name -> (file name, file name of the issuer)
 CADEIA = {
     "AC RAIZ UE": ("acraizue", "acraizue"), "AC URNA": ("acurna", "acraizue"),
@@ -157,6 +160,7 @@ def conferir(t2: Path | None) -> dict:
     res["emitidos_apos_vencimento_2t"] = {
         "total": len(tardios),
         "antes_do_pdf_da_excecao": int((tardios.emitido < pd.Timestamp(PDF_EXCECAO)).sum()),
+        "antes_do_parecer_388": int((tardios.emitido < pd.Timestamp(PARECER_388_DEPOIS_DE)).sum()),
         "primeiro": tardios.emitido.min().isoformat(), "ultimo": tardios.emitido.max().isoformat()}
     return res
 

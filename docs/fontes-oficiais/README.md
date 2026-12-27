@@ -2,7 +2,7 @@
 
 Cópias dos documentos do TSE e da Justiça Eleitoral que servem de prova neste projeto. Foram guardadas porque páginas e arquivos podem mudar ou sair do ar.
 
-- **Origem:** baixados dos endereços oficiais em 26/12/2026 (horário de Brasília), sem nenhuma alteração. Dois saíram do Internet Archive, porque o endereço original dava erro 404 (estão indicados). Os metadados originais foram mantidos de propósito, porque datas fazem parte da prova.
+- **Origem:** baixados dos endereços oficiais em 26 e 27/12/2026 (horário de Brasília), sem nenhuma alteração. Dois saíram do Internet Archive, porque o endereço original dava erro 404 (estão indicados). Os metadados originais foram mantidos de propósito, porque datas fazem parte da prova.
 - **Conferência:** `shasum -a 256 -c SHA256SUMS`, dentro desta pasta. O teste automático do projeto falha se um byte mudar.
 - **Registro completo:** [`registro.json`](registro.json), com endereço, data informada pelo servidor, data da coleta, tamanho e SHA-256.
 - **Limite:** a cópia prova o que o servidor entregou naquele momento, segundo este projeto. Ela não tem carimbo de tempo de terceiro. Para uso em processo, peça ata notarial ou o documento ao próprio TSE.
@@ -36,6 +36,21 @@ Regras e listas de bloqueio das autoridades que reconhecem as urnas. Análise: [
 | [Certificado da AC URNA v2](autoridades-certificadoras/acurnav2.crt) | Mesmo SHA-512 publicado na lacração | 02/10/2026 14h26 | [TSE](https://acurna.tse.jus.br/crt/acurnav2.crt) |
 | [Certificado da AC UE2020](autoridades-certificadoras/acue2020.crt) | Vale até 01/07/2037 | 02/10/2026 14h26 | [TSE](https://acurna.tse.jus.br/crt/acue2020.crt) |
 | [Certificado da AC UE2022](autoridades-certificadoras/acue2022.crt) | Vale até 24/02/2039 | 02/10/2026 14h26 | [TSE](https://acurna.tse.jus.br/crt/acue2022.crt) |
+
+## Numeração do SEI
+
+Atos do TSE que mostram a ordem dos números no sistema de processos do tribunal. Servem para delimitar a data do Parecer CTTI nº 388, SEI 3756469. Análise: [o parecer foi criado depois do vencimento](../regras-ac-urna-2026.md#o-parecer-foi-criado-depois-do-vencimento).
+
+Foram baixados do [SinTSE](https://sintse.tse.jus.br/), a seleção de matérias da Seção de Legislação do TSE, em 27/12/2026. Os cinco primeiros têm uma ou mais páginas do Diário da Justiça Eletrônico, que podem trazer outros atos.
+
+| Documento | O que prova | Original |
+|---|---|---|
+| [Portaria 433](numeracao-sei/portaria-tse-433-2026-sei-3689574-3689592.pdf) | SEI 3689574 assinado em 15/07/2026, às 10h50 | [SinTSE](https://sintse.tse.jus.br/documentos/2026/Jul/16/diario-da-justica-eletronico-tse/portaria-no-433-de-14-de-julho-de-2026-designacao-paula-christina-batista-dos-santos-substituicao) |
+| [Portaria 452](numeracao-sei/portaria-tse-452-2026-sei-3699702.pdf) | SEI 3699702 assinado em 22/07/2026, às 15h41 | [SinTSE](https://sintse.tse.jus.br/documentos/2026/Jul/23/diario-da-justica-eletronico-tse/portaria-no-452-de-21-de-julho-de-2026-designacoes-substituicao-chefe-da-secao-de-museu-fc6) |
+| [Portaria 499](numeracao-sei/portaria-tse-499-2026-sei-3723332.pdf) | SEI 3723332 assinado em 07/08/2026, às 17h31 | [SinTSE](https://sintse.tse.jus.br/documentos/2026/Ago/13/diario-da-justica-eletronico-tse/portaria-no-499-de-7-de-agosto-de-2026-designacoes-substituicao-chefe-da-secao-de-biblioteca-fc6) |
+| [Portaria 567](numeracao-sei/portaria-tse-567-2026-sei-3753180.pdf) | SEI 3753180 assinado em 31/08/2026, às 17h24 | [SinTSE](https://sintse.tse.jus.br/documentos/2026/Set/1/diario-da-justica-eletronico-tse/portaria-no-567-de-28-de-agosto-de-2026-revoga-a-portaria-tse-no-114-de-18-de-marco-de-2026) |
+| [Portaria 619](numeracao-sei/portaria-tse-619-2026-sei-3779624.pdf) | SEI 3779624 assinado em 15/09/2026, às 15h55 | [SinTSE](https://sintse.tse.jus.br/documentos/2026/Set/16/diario-da-justica-eletronico-tse/portaria-no-619-de-14-de-setembro-de-2026-designacoes-substituicoes-secretaria-integrada-de-saude) |
+| [Anexos da Resolução 23.775](numeracao-sei/anexos-resolucao-23775-2026-sei-3750964.pdf) | SEI 3750964, em arquivo gerado em 27/08/2026, às 17h07 (metadado do PDF) | [SinTSE](https://sintse.tse.jus.br/documentos/2026/Set/14/diario-da-justica-eletronico-tse/anexos-republicacao-resolucao-no-23-775-de-20-de-agosto-de-2026) |
 
 ## Comunicados da Justiça Eleitoral
 
