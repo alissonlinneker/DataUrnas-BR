@@ -109,6 +109,25 @@ def test_fetch_secoes_linha_definitiva_vence_a_provisoria(tmp_path):
     assert M.consolidar(tmp_path, ["ac"]) is True
 
 
+@pytest.mark.parametrize(("nome", "partes", "tabela", "campo"), [
+    ("fetch_secoes", "secoes_parts", "secoes_2026.parquet", "status"),
+    ("fetch_integridade", "parts", "secoes.parquet", "status_secao"),
+    ("fetch_rdv", "parts", "log_tempo_secoes.parquet", "status")])
+def test_uma_uf_nao_apaga_a_tabela_nacional(tmp_path, nome, partes, tabela, campo):
+    M = _carregar(nome)
+    (tmp_path / partes).mkdir()
+    con = duckdb.connect()
+    con.execute(f"COPY (SELECT unnest(['ac', 'sp']) AS uf) TO '{tmp_path / tabela}' (FORMAT PARQUET)")
+    con.execute(f"""COPY (SELECT 'ac' AS uf, '01000' AS cd_mun, '0001' AS zona, '0001' AS secao,
+                                 'ok' AS {campo}, '1' AS _lote)
+                    TO '{tmp_path / partes / "secoes-1-1-1.parquet"}' (FORMAT PARQUET)""")
+    con.execute(f"""COPY (SELECT 'ac' AS uf, '01000' AS cd_mun, '0001' AS zona, '0001' AS secao, '1' AS _lote)
+                    TO '{tmp_path / partes / "arquivos-1-1-1.parquet"}' (FORMAT PARQUET)""")
+    antes = (tmp_path / tabela).read_bytes()
+    assert M.consolidar(tmp_path) is False
+    assert (tmp_path / tabela).read_bytes() == antes
+
+
 # --- consolidation: exit code and concurrent processes -----------------------
 
 class _FetcherListaPronta:

@@ -100,6 +100,7 @@ def bloqueios(secoes: Path, ufs: list[str]) -> list[dict]:
                 from read_parquet('{secoes}/secoes_*_2.parquet', union_by_name=true)
                 where log_linhas_what > 0 and log_linhas_erro > 0""").fetchall():
         candidatas.setdefault(uf.upper(), set()).add(tuple(chave))
+    lidos: Counter = Counter()
 
     def da_uf(uf: str) -> list[dict]:
         url = BASE.format(ano=2026, uf=uf)
@@ -109,6 +110,7 @@ def bloqueios(secoes: Path, ufs: list[str]) -> list[dict]:
             m = NOME.match(info.filename)
             if not m or m.groups()[1:] not in candidatas.get(uf, ()):
                 continue
+            lidos[uf] += 1
             b = bloqueio(texto_log(ler_membro(url, remoto.size, info)))
             if b:
                 cd_mun, zona, secao = m.groups()[1:]
@@ -118,6 +120,9 @@ def bloqueios(secoes: Path, ufs: list[str]) -> list[dict]:
 
     with ThreadPoolExecutor(CONEXOES) as ex:
         linhas = [x for parte in ex.map(da_uf, ufs) for x in parte]
+    esperado = sum(len(candidatas.get(uf, ())) for uf in ufs)
+    if lidos.total() != esperado or not all(candidatas.get(uf) for uf in ufs):
+        raise SystemExit(f"read {lidos.total()} logs, expected {esperado}: nothing was written")
     return sorted(linhas, key=lambda x: (x["uf"], x["cd_mun"], x["zona"], x["secao"]))
 
 
@@ -257,6 +262,8 @@ def main() -> None:
         p.add_argument("--uf", nargs="+", type=str.upper, choices=UFS, default=UFS)
         p.add_argument("--saida", type=Path, default=SAIDA)
     args = ap.parse_args()
+    if args.uf != UFS and args.saida == SAIDA:
+        ap.error("--uf needs --saida: the default folder holds the national result")
     args.saida.mkdir(parents=True, exist_ok=True)
     if args.modo == "bloqueios":
         linhas = bloqueios(args.secoes, args.uf)

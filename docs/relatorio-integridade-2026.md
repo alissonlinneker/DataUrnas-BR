@@ -17,7 +17,7 @@ Registro da coleta: gerado em: 2026-10-14T13:41:17.
 - **2.658 arquivos listados e indisponíveis** (HTTP 404), todos fora da conferência de BU, RDV e log: ver [Arquivos listados e indisponíveis](#arquivos-listados-e-indisponíveis-no-servidor-do-tse).
 - **Auditoria do BU e do log:** nenhuma ocorrência do grupo 1; ver [Auditoria do BU e do log](#auditoria-do-bu-e-do-log-de-2026).
 
-**O que mudou desde a geração do relatório (até 19/12/2026):**
+**O que mudou desde a geração do relatório (até 26/12/2026):**
 
 - O RDV que faltava está no [pacote do MA republicado em 03/11](ma-republicacao-2026.md) e confere com a assinatura da urna. As imagens do BU estão no [pacote nacional](pacote-nacional-imgbu-logs-2026.md) e são iguais aos BUs. Os dois casos abaixo descrevem o site de resultados em outubro.
 - As 14 seções assinadas por outra urna constam na correspondência oficial como "BU gerado por RED em urna de seção", isto é, pelo Recuperador de Dados ([confronto](confronto-dados-abertos-2026.md#47-correspondência-efetivada-do-2º-turno-confronto-de-19122026)).
@@ -354,6 +354,6 @@ O resultado do passo 3 deve ser idêntico ao do passo 4 e ao valor do catálogo 
 python scripts/docs/gerar_relatorio_integridade.py --md /tmp/relatorio.md --svg /tmp/relatorio.svg
 ```
 
-Sem `--md`, o script substitui este arquivo e apaga as notas escritas depois de 15/10. Antes de rodar, baixe o [catálogo de hashes](#catálogo-de-hashes-por-arquivo) para `data/parquet/2026/integridade`. Ele não está no git, e sem ele o script informa 0 arquivos indisponíveis em vez de 2.658.
+Sem `--md`, o script substitui este arquivo e apaga as notas escritas depois de 15/10. Antes de rodar, baixe o [catálogo de hashes](#catálogo-de-hashes-por-arquivo) para `data/parquet/2026/integridade`: ele não está no git, e sem ele o script informa 0 arquivos indisponíveis em vez de 2.658. Antes de rodar, baixe o [catálogo de hashes](#catálogo-de-hashes-por-arquivo) para `data/parquet/2026/integridade`. Ele não está no git, e sem ele o script informa 0 arquivos indisponíveis em vez de 2.658.
 
 Os dados de entrada ficam em `data/parquet/2026/integridade` (`arquivos_<uf>.parquet`, `secoes.parquet`, `resumo.json`, `divergencias.jsonl`, `ocorrencias_publicacao.jsonl` e `certificados_resumo.json`) e em `data/parquet/2026/auditoria`; o número de seções instaladas vem de `data/parquet/2026/resultado_uf.parquet`. Veja também a [metodologia](metodologia.md#integridade-em-2026) e as [perguntas frequentes](faq.md).

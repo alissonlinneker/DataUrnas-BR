@@ -320,9 +320,13 @@ Duração (abertura a encerramento, Brasil, minutos):
 | 2º | urna da seção | 492.225 | 523 | 537 | 541 | 660 | 666 | 233 | 765 |
 | 2º | reserva | 5.670 | 432 | 489 | 541 | 660 | 665 | 361 | 904 |
 
+Percentis aproximados, calculados pelo ClickHouse; os exatos diferem em até 7%. Medianas, mínimos e máximos conferem.
+
 A duração normal é de 540 minutos (8h às 17h). Durações curtas vêm de abertura atrasada; as longas, do encerramento depois das 17h, tratado em [encerramento tardio](encerramento-tardio-2turno-2026.md) e [prorrogação](prorrogacao-votacao-2turno-2026.md). Nenhuma duração negativa ou zerada.
 
 ### Abertura atrasada
+
+Nenhuma das 84 seções abaixo está entre as 212 em que o programa falhou ao abrir por causa da mídia do 2º turno ([falha 15](falhas-de-controle-2026.md)): no Brasil, todas as 211 abriram a votação antes das 8h10 de Brasília (a outra é do exterior).
 
 No 2º turno, 84 seções do Brasil abriram às 9h de Brasília ou depois: 47 com urna de reserva (a urna original falhou e a substituta abriu depois) e 37 com a urna original. O comparecimento médio das 47 de reserva (81,3%) é igual ao do país (81,0%); o das 37 com urna original é menor (75,6%), como se espera de quem ficou fechado parte da manhã. No 1º turno foram 213, das quais 19 são artefato do relógio adiantado na zona 0053 de MT. As 16 aberturas do 2º turno às 10h ou depois:
 

@@ -44,7 +44,7 @@ if AQUI not in sys.path:
 
 import pyarrow as pa  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
-from coleta_comum import prefixo_lote, um_por_vez  # noqa: E402
+from coleta_comum import prefixo_lote, ufs_perdidas, um_por_vez  # noqa: E402
 
 from dataurnas.config import ESTADOS  # noqa: E402
 from dataurnas.downloader import ele2026 as E  # noqa: E402
@@ -298,6 +298,8 @@ def consolidar(out: Path, exigidas: Sequence[str] = TODAS_UFS) -> bool:
     """)
     dst_s = out / "secoes_2026.parquet"
     dst_v = out / "votos_presidente_2026.parquet"
+    if ufs_perdidas(con, dst_s, {r[0] for r in con.execute("SELECT DISTINCT uf FROM s").fetchall()}):
+        return False
     con.execute(f"""COPY (SELECT * EXCLUDE (_lote) FROM s ORDER BY uf, cd_mun, zona, secao)
                     TO '{dst_s}.tmp' (FORMAT PARQUET, COMPRESSION ZSTD)""")
     con.execute(f"""COPY (

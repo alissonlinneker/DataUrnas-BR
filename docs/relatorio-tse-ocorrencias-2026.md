@@ -142,11 +142,13 @@ Na seção BA 39934/0183/0175, a urna original da seção passou a gravar, às 1
 
 Também se registra a seção RJ 58971/0087/0184: uma única urna reiniciou 17 vezes no dia, sem contingência, com 12 votos interrompidos; o log publicado soma 256 votos contra 258 no BU, e não permite identificar quais 2 eleitores concluíram o voto antes de um reinício.
 
-**Pedido:** publicar ou disponibilizar os logs das urnas 02424441 (BA 39934/0183/0175), da urna que abriu a votação em SP 71072/0002/0035 (1º turno) e em MA 08893/0047/0609 (2º turno), as duas únicas seções sem registro de zerésima no log publicado ([zeresima-2026.md](zeresima-2026.md)), e da urna 01675257 (RS 89036/0083/0044), e esclarecer como a mídia externa da seção 0181 passou a integrar o pacote da seção 0175.
+No 2º turno, 7 seções têm a mesma situação ([lista](pacote-nacional-imgbu-logs-2026.md#destaques-divergências-primeiro)). A maior falta sem pedido próprio é a de BA 35653/0173/0235: 204 votos no log e 217 no BU, sem o trecho de 07:48 a 09:01.
+
+**Pedido:** publicar ou disponibilizar os logs das urnas 02424441 (BA 39934/0183/0175) e 01833178 (BA 35653/0173/0235, 2º turno), da urna que abriu a votação em SP 71072/0002/0035 (1º turno) e em MA 08893/0047/0609 (2º turno), as duas únicas seções sem registro de zerésima no log publicado ([zeresima-2026.md](zeresima-2026.md)), e da urna 01675257 (RS 89036/0083/0044), e esclarecer como a mídia externa da seção 0181 passou a integrar o pacote da seção 0175.
 
 ### Erro na mídia de resultado do 2º turno
 
-No dia do 2º turno, 497.702 das 499.178 seções com log registraram "Problema ao desmontar a MR", de nível ERRO. No dia do 1º, foi uma. Em 212 seções, 206 com UE2015 e 6 com UE2013, o programa de votação falhou ao abrir junto com esse erro; todas votaram e encerraram depois. O arquivo `turno2.jez`, que a urna lê dessa mídia, não tem hash publicado ([falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta)).
+No dia do 2º turno, 497.702 das 499.178 seções com log registraram "Problema ao desmontar a MR", de nível ERRO. No dia do 1º, foi uma. Numa amostra nacional de 1.120 logs, o erro apareceu em 3.575 das 3.576 vezes em que a urna leu essa mídia. Em 212 seções, 206 com UE2015 e 6 com UE2013, o programa de votação falhou ao abrir junto com esse erro; todas votaram e encerraram depois. O arquivo `turno2.jez`, que a urna lê dessa mídia, não tem hash publicado ([falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta)).
 
 **Pedido:** informar a causa do erro e do bloqueio, o conteúdo e o hash do `turno2.jez` ([Pedido 10](pedidos-lai-tse-2026.md#pedido-10-mídia-do-2º-turno-e-modelos-de-urna-no-teste-público)).
 
@@ -160,6 +162,7 @@ O art. 69 da Res. TSE 23.673/2021 manda encerrar a votação do Teste de Integri
 - Houve divergência em ao menos 82 urnas no 1º turno e 38 no 2º, de 648 por turno. Quase todas foram atribuídas a erro de digitação.
 - Quatro ficaram sem explicação concluída: AP 4/68, AP 6/134 e RR 4/25 (1º turno) e PA 73/807 (2º turno).
 - Nenhum relatório atribui divergência a defeito ou adulteração da urna.
+- O TSE tem até 23/01/2027 para publicar o relatório consolidado (Res. TSE 23.673/2021, art. 66, § 3º).
 
 **Pedidos:**
 

@@ -9,7 +9,7 @@ Levantamento feito em 27/10/2026 no servidor de processamento, só com arquivos 
 **Não.** Nenhum arquivo público por seção traz o hash dos programas da urna.
 
 - O `.vsc` assina e lista o SHA-512 de **11 arquivos de resultado** da seção (BU, RDV, log, imagens, biometria, `hash.dat`, `mr.ver`). Nenhum programa (`.vst`) está na lista.
-- O log registra que a urna **verificou** a assinatura de 25 pacotes de software na carga e de 28 itens a cada inicialização. Os pacotes de programa terminam sempre em `[SUCESSO]`; houve falhas em arquivos de dado ou de mídia ([lista](#falhas-de-verificação-registradas)). O log não traz o hash de nenhum deles: só o nome do pacote e o resultado.
+- O log registra que a urna **verificou** a assinatura de 25 pacotes de software na carga e de 32 a 34 itens a cada inicialização. Na amostra de 6.732 logs, os pacotes de programa terminam sempre em `[SUCESSO]`. Na leitura nacional, há recusas também em pacotes de programa, em poucas seções ([lista](#falhas-de-verificação-registradas)). O log não traz o hash de nenhum deles: só o nome do pacote e o resultado.
 - O BU traz a **versão** (`10.23.0.0 - Praia da Barra do Cahy`) e o **código de carga**, mas nenhum hash do software ou da carga.
 
 O que dá para conferir publicamente é a consistência: a mesma versão, os mesmos pacotes verificados e o mesmo resultado em todas as urnas da amostra. O que não dá para conferir é se os bytes dos programas eram os lacrados. Essa conferência só existe fora dos arquivos públicos: na lista de hashes que a própria urna emite sob demanda e nas cerimônias do TSE.
@@ -65,7 +65,7 @@ A lista de arquivos e os hashes são os mesmos nas duas partes; as assinaturas d
 
 **Nenhum programa aparece na lista.** Todos os nomes começam pelo prefixo da seção (`o03221uf...`) e são arquivos gerados no encerramento. Não há `.vst`, `.vsu`, binário, biblioteca ou módulo.
 
-Dos 11 arquivos, o TSE publica por seção só BU, RDV, log, o próprio `.vsc` e, em algumas seções, a imagem do BU (aux.json, campo `tp`: `bu`, `rdv`, `log`, `vota`, `imgbu`, e `busa`, `logsa`, `sa` no exterior). O `.vsc` traz o SHA-512 de `-hash.dat` e `-mr.ver`, mas esses arquivos não são publicados; pelo nome, `-mr.ver` poderia conter informação de versão, o que **não pode ser conferido** sem o arquivo.
+Dos 11 arquivos, o TSE publica por seção só BU, RDV, log, o próprio `.vsc` e, em algumas seções, a imagem do BU (no pacote do portal de dados abertos ela está em [quase todas](pacote-nacional-imgbu-logs-2026.md)) (aux.json, campo `tp`: `bu`, `rdv`, `log`, `vota`, `imgbu`, e `busa`, `logsa`, `sa` no exterior). O `.vsc` traz o SHA-512 de `-hash.dat` e `-mr.ver`, mas esses arquivos não são publicados; segundo a [documentação do TSE](fontes-oficiais/manuais/formato-arquivos-bu-rdv-assinatura-2026.zip), são o "arquivo de hashes" e o "arquivo de versões dos pacotes ASN.1". Ela não diz de quais arquivos são os hashes.
 
 ### Exemplos (2 a 3 seções por modelo, 2º turno)
 
@@ -77,8 +77,8 @@ Dos 11 arquivos, o TSE publica por seção só BU, RDV, log, o próprio `.vsc` e
 | `SP/61298/0047/0006` | UE2020 | `UEAO02073214` | AC UE2020 | 05/05/2022 | idem |
 | `SP/61298/0047/0070` | UE2020 | `UEAO02072145` | AC UE2020 | 05/05/2022 | idem |
 | `SP/61298/0047/0167` | UE2020 | `UEAO02072703` | AC UE2020 | 05/05/2022 | idem |
-| `SP/61336/0239/0001` | UE2015 | `ueao01806274` | AC URNA | 04/08/2016 | idem |
-| `SP/61336/0239/0002` | UE2015 | `ueao01806351` | AC URNA | 04/08/2016 | idem |
+| `SP/61336/0239/0001` | UE2015 | `ueao01806351` | AC URNA | 04/08/2016 | idem |
+| `SP/61336/0239/0002` | UE2015 | `ueao01806274` | AC URNA | 04/08/2016 | idem |
 | `SP/61336/0239/0003` | UE2015 | `ueao01806883` | AC URNA | 05/08/2016 | idem |
 | `SP/61336/0239/0017` | UE2013 | `ueao01668508` | AC URNA | 27/08/2013 | idem |
 | `SP/61336/0239/0045` | UE2013 | `ueao01665140` | AC URNA | 22/08/2013 | idem |
@@ -86,7 +86,7 @@ Dos 11 arquivos, o TSE publica por seção só BU, RDV, log, o próprio `.vsc` e
 
 ### Chave da parte de hardware
 
-É uma chave por urna: 499.179 certificados distintos e 499.179 chaves públicas distintas para 499.207 seções (as repetições são as 29 seções do exterior apuradas por duas urnas de contingência e as seções 0085 e 0112 de ES 57932/0009, assinadas pela mesma urna; ver `docs/certificados-2turno-2026.md`). O certificado é emitido pela AC do modelo, com validade de cerca de 5.000 dias, e foi gerado anos antes da eleição (2013 a 2026). A assinatura de hardware foi conferida em todas as seções e em todos os 5.487.289 arquivos listados, sem nenhuma falha.
+É uma chave por urna: 499.179 certificados distintos e 499.179 chaves públicas distintas para 499.207 seções (as repetições são as 29 seções do exterior apuradas por duas urnas de contingência e as seções 0085 e 0112 de ES 57932/0009, assinadas pela mesma urna; ver `docs/certificados-2turno-2026.md`). O certificado é emitido pela AC do modelo, com validade de 5.000 dias em quase todos (4.088 no menor), e foi gerado anos antes da eleição (2013 a 2026). A assinatura de hardware foi conferida em todas as seções e em todos os 5.487.289 arquivos listados, sem nenhuma falha.
 
 Essa assinatura prova que os arquivos de resultado foram assinados por um equipamento que guarda a chave privada de uma urna certificada pelo TSE. **Ela não diz nada sobre o software**: a chave assina o que o programa em execução pedir. Não há no `.vsc` nenhuma medição do software (hash do sistema carregado, atestado de inicialização medida ou valor de registrador de TPM).
 
@@ -96,9 +96,9 @@ O descritor é o mesmo em todas as urnas, dos quatro modelos: usuário `SEVIN`, 
 
 **Formato pós-quântico (19/12/2026).** O final dessas assinaturas segue o formato da família Dilithium, nível 5, que inclui o Dilithium5 e o ML-DSA-87 (FIPS 204): 636 de 636 assinaturas de 2026 testadas, das 53 seções com certificado tardio, contra 0 de 200.000 sequências aleatórias de controle. As 24 assinaturas de 2022 das amostras de teste do projeto seguem o mesmo formato. Isso sustenta a afirmação do TSE de que há assinatura pós-quântica nos arquivos da urna, mas prova só o formato: sem a chave pública não dá para verificar nenhuma delas. A assinatura de hardware, que identifica cada urna, usa curvas elípticas (ECDSA P-521 ou Ed521) e **não** é pós-quântica. O reconhecimento está em `dataurnas.parsers.signature.formato_mldsa87`.
 
-**Limite do teste:** ele lê só os 83 bytes finais, iguais nas duas versões, portanto não separa o Dilithium5 do ML-DSA-87. O tamanho não resolve a dúvida: são 4.765 bytes, contra 4.627 no ML-DSA-87 e 4.595 no [Dilithium5](https://pq-crystals.org/dilithium/), e a diferença não tem explicação pública. A [norma final](https://csrc.nist.gov/pubs/fips/204/final) é de agosto de 2024, portanto as assinaturas de 2022 não podem segui-la.
+**Algoritmo confirmado pelo TSE (26/12/2026).** O [manual de logs](fontes-oficiais/manuais/manual-log-do-ecossistema-2026.pdf) (p. 10) diz que a assinatura de software usa a biblioteca libharpia, do Cepesc/Abin, com um algoritmo híbrido: Ed448, convencional, e Dilithium, pós-quântico. O tamanho fecha com isso. Em 2026 são 8 bytes de versão, 16 de data e hora, 114 de Ed448 e 4.627 da parte pós-quântica, o tamanho exato do ML-DSA-87. Em 2022 são 8, 8, 114 e 4.595, o tamanho exato do [Dilithium5](https://pq-crystals.org/dilithium/). O manual não informa o nível nem a versão: a indicação de ML-DSA-87 vem do tamanho e do formato. Nos arquivos de teste do projeto, a regra de formato do Ed448 passa em 48 de 48 assinaturas, só na posição prevista.
 
-O conteúdo da assinatura continua opaco. Nas 6.005.636 assinaturas de software examinadas (a do conteúdo e a de cada arquivo, em todas as linhas `vota` e `sa`, com as cópias entre pastas), todas têm 4.765 bytes e começam pelos mesmos 8 bytes ASCII `24.01.03`; o resto varia de uma assinatura para outra. Não há certificado nem chave pública embutidos: numa amostra de 583 `.vsc`, só 20 das 4.765 posições de byte são iguais em todas as assinaturas, o que exclui um bloco comum como um certificado ou uma chave. O TSE identifica o algoritmo como CEPESC e não publica a chave pública para conferir essa parte; o formato segue a família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), sem confirmação oficial do algoritmo. Por isso **essa assinatura não pode ser verificada** por quem está fora do TSE; só o SHA-512 do conteúdo da parte de software é conferível (e confere em todas).
+A estrutura da assinatura é conhecida, mas a validade não pode ser testada. Nas 6.005.636 assinaturas de software examinadas (a do conteúdo e a de cada arquivo, em todas as linhas `vota` e `sa`, com as cópias entre pastas), todas têm 4.765 bytes e começam pelos mesmos 8 bytes ASCII `24.01.03`; o resto varia de uma assinatura para outra. Não há certificado nem chave pública embutidos: numa amostra de 583 `.vsc`, só 20 das 4.765 posições de byte são iguais em todas as assinaturas, o que exclui um bloco comum como um certificado ou uma chave. O TSE identifica o algoritmo como CEPESC e não publica a chave pública para conferir essa parte; o formato segue a família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), sem confirmação oficial do algoritmo. Por isso **essa assinatura não pode ser verificada** por quem está fora do TSE; só o SHA-512 do conteúdo da parte de software é conferível (e confere em todas).
 
 ### O que dá para afirmar a partir do `.vsc`
 
@@ -125,8 +125,9 @@ Textos exatos (com números trocados por `N` onde variam) e cobertura nos 6.732 
 | SCUE | `Verificação de assinatura de dado por etapa [N] - [Pacote: ...] - [Arquivo: ...] - [SUCESSO]` | todos; 9 pacotes de dado, que variam só pela UF |
 | SCUE | `Identificação de assinatura do arquivo` seguido de `UENUX CFG`, `Tabela de correspondência`, `EG Geral MI`, `EG GAP 1 MI`, `EG VOTA MI`, `EG SA MI`, `EG RED MI` | todos; a linha não traz hash nem resultado |
 | SCUE | `Imprimindo extrato de carga`, `Confirmação do extrato de carga` | todos |
-| GAP | `Verificação de assinatura - Etapa [N] - [<caminho>] - [SUCESSO]` | todos; 28 etapas por inicialização, mesmo conjunto em todos os modelos a menos dos arquivos de dado da UF (`oNuf-ce.vsc`, `oNuf-ste.vsc`) |
+| GAP | `Verificação de assinatura - Etapa [N] - [<caminho>] - [SUCESSO]` | todos; 32 a 34 etapas por inicialização, mesmo conjunto em todos os modelos a menos dos arquivos de dado da UF (`oNuf-ce.vsc`, `oNuf-ste.vsc`) |
 | GAP | `Solicitação ao INIT para executar o aplicativo - SISTEMA DE AUTOTESTE` | todos |
+| GAP | `Número de série da MR`, `Aplicativo presente na MR [VOTA]`, `MR gerada pelo computador`, `Data e hora da geração da MR`, `Instalada ou alterada informação de candidatura`, `Urna transitada para 2º Turno` | ativação do 2º turno, em 314 de 314 logs completos lidos em 26/12/2026; o pacote `turno2.jez`, o hash e a conferência da assinatura não são citados ([falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta)) |
 | GAP | `A chave pública (99.pub) foi encontrada na mídia de resultado`, `O número de série da chave pública (99.pub): 36452507285E23E9`, `Iniciando aplicação VERIFICAÇÃO DE ASSINATURAS` | 278 logs (3% a 7% por modelo); o número de série é o **mesmo** em todas as 290 ocorrências, dos quatro modelos |
 | VOTA | `Gerando relatório [RESUMO DA ZERÉSIMA] [INÍCIO]` / `[TÉRMINO]`, `Imprimindo relatório [RESUMO DA ZERÉSIMA] via nº [N]` | 6.731 |
 | VOTA | `Gerando arquivo de resultado [hash.dat] + [Início]` / `+ [Término]` | 6.728 |
@@ -145,7 +146,7 @@ Na inicialização (GAP) entram, além dos pacotes acima na versão do modelo, `
 - nomes de log aninhado (`Arquivo <número>-01.jez referente ao log da ME`);
 - número de série da chave pública `99.pub` (`36452507285E23E9`, igual em todas as urnas; é uma chave da mídia de resultado usada pelo aplicativo de verificação, não um hash de software).
 
-A última coluna de cada linha do log é um código de 16 dígitos hexadecimais que muda a cada linha; é um código de integridade da própria linha do log, não um hash do software.
+A última coluna de cada linha do log é um código de 16 dígitos hexadecimais que muda a cada linha; é um autenticador (SipHash-4-6 com chave secreta), encadeado com o da linha anterior, segundo o [manual de logs](fontes-oficiais/manuais/manual-log-do-ecossistema-2026.pdf) (p. 9). Não é hash do software, e só quem tem a chave pode conferi-lo. O que o público confere é o hash do log inteiro, no `.vsc`.
 
 O aplicativo `VERIFICAÇÃO DE ASSINATURAS` (é por ele que a urna pode mostrar ou imprimir a lista de hashes dos seus sistemas, conferida no Teste de Autenticidade) foi iniciado em 278 logs, mas o log só registra a abertura e a finalização; **a lista de hashes não vai para o log**.
 
@@ -164,7 +165,7 @@ Todas as linhas de verificação de assinatura de pacote de software (`.vst`) te
 | `BA/38830/0162/0153` | UE2013 | `MSD - MSD com problema ao assinar.: Erro ao inicializar assinatura. - 6` (autoteste) |
 | `SP/71072/0389/0154`, 1º turno | UE2015 | 12:57:59 `Erro na verificação de assinatura do arquivo - uenux.vsu`; às 12:58:26 o aplicativo de votação abriu e a votação seguiu (acrescentado em 19/12/2026) |
 
-São eventos operacionais de mídia (mídia de votação, mídia de resultado, área de trabalho do BU) que a urna detectou; não indicam software diferente e não trazem hash. A recusa não é geral: em `SP/71072/0389/0154`, no 1º turno, a urna registrou o erro no `uenux.vsu` depois de reiniciar, o aplicativo de votação abriu 27 segundos depois e 78 dos 210 votos da seção foram computados em seguida. Na mesma inicialização, todos os pacotes de programa (`.vst`) tinham passado na verificação. Que o `uenux.vsu` não seja pacote de programa é inferência pelo sufixo: os pacotes de programa terminam em `.vst`. O log não explica por que a urna seguiu.
+São eventos operacionais de mídia (mídia de votação, mídia de resultado, área de trabalho do BU) que a urna detectou; não provam software diferente e não trazem hash. A recusa não é geral: em `SP/71072/0389/0154`, no 1º turno, a urna registrou o erro no `uenux.vsu` depois de reiniciar, o aplicativo de votação abriu 27 segundos depois e 78 dos 210 votos da seção foram computados em seguida. Na mesma inicialização, todos os pacotes de programa (`.vst`) tinham passado na verificação. Que o `uenux.vsu` não seja pacote de programa é inferência pelo sufixo: os pacotes de programa terminam em `.vst`. O log não explica por que a urna seguiu.
 
 ## 3. BU e zerésima
 
@@ -183,7 +184,7 @@ O BU (`EntidadeBoletimUrna`, `spec/v2/bu.asn1`) traz, sobre software e carga, s�
 
 Não existe campo de hash do software nem da carga. O código de carga é um número de 24 dígitos próprio de cada carga de urna (499.180 códigos distintos para 499.207 seções; o mesmo número aparece no log como `Código de carga N.N.N.N.N.N.N.N gravado na tabela de correspondência`). Ele identifica **qual carga** foi feita, não **o que** havia nela. O identificador do gerador de mídia aponta o computador e a instalação que gravaram a mídia de carga, não o conteúdo.
 
-A zerésima não é publicada como arquivo; o log só registra que o relatório `[RESUMO DA ZERÉSIMA]` foi gerado e impresso. O relatório impresso fica na seção.
+A urna grava a imagem da zerésima em `-imgze.dat` e o `.vsc` traz o SHA-512 dela, mas o TSE não publica o arquivo. O log só registra que o relatório `[RESUMO DA ZERÉSIMA]` foi gerado e impresso. O relatório impresso fica na seção.
 
 ## O que é e o que não é verificável publicamente
 
@@ -191,19 +192,20 @@ A zerésima não é publicada como arquivo; o log só registra que o relatório 
 |---|---|---|
 | Os arquivos de resultado (BU, RDV, log) são os que a urna assinou? | **Sim** | SHA-512 e assinatura de hardware do `.vsc`, cadeia até a AC do modelo (feito em `docs/certificados-2turno-2026.md`) |
 | Qual versão de software a urna declarou? | **Sim**, como texto | `versaoVotacao` no BU e `Versão da aplicação` no log: `10.23.0.0 - Praia da Barra do Cahy` em todas |
-| A urna diz ter verificado a assinatura dos seus pacotes? | **Sim**, como registro | log: 25 pacotes na carga e 28 etapas a cada inicialização, mesmo conjunto em todos os modelos. Todos os pacotes de programa em `[SUCESSO]`; as falhas em arquivos de dado ou de mídia estão [listadas](#falhas-de-verificação-registradas) |
+| A urna diz ter verificado a assinatura dos seus pacotes? | **Sim**, como registro | log: 25 pacotes na carga e 32 a 34 etapas a cada inicialização, mesmo conjunto em todos os modelos. Na amostra, todos os pacotes de programa em `[SUCESSO]`; as falhas, inclusive as da leitura nacional em pacotes de programa, estão [listadas](#falhas-de-verificação-registradas) |
 | Versão de firmware (UEFI) | **Sim**, nas UE2020 e UE2022 | log: `IYEA24_P` (UE2020) e `IYEA26_P` (UE2022), uniforme |
 | Hash dos programas que rodaram, para comparar com os resumos digitais lacrados | **Não** | nenhum arquivo público por seção traz esse hash |
-| Assinatura de software (SEVIN, CEPESC) | **Não** | chave pública não publicada; o formato segue a família Dilithium, nível 5 (Dilithium5 ou ML-DSA-87), sem confirmação oficial do algoritmo |
+| Assinatura de software (SEVIN, CEPESC) | **Não** | chave pública não publicada; o algoritmo é Ed448 com Dilithium, segundo o manual de logs do TSE |
 | A chave de hardware só assina se o software for o lacrado | **Não** | o `.vsc` não traz medição de inicialização nem atestado do TPM |
 | Conteúdo de `-hash.dat` e `-mr.ver` | **Não** | listados no `.vsc` com SHA-512, mas não publicados |
+| Conteúdo da mídia que ativou o 2º turno (`turno2.jez`) | **Não** | a urna confere a assinatura do pacote, mas ele não está nas 32 listas de hashes e o log não traz o hash ([falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta)) |
 
 ## O que seria preciso para fechar a lacuna
 
 1. **Lista oficial de resumos digitais.** O TSE publica os arquivos `path1u13`, `path1u15`, `path1u20` e `path1u22` (ambiente da urna por modelo) na página "Resumos digitais (hashes) das Eleições 2026". Na tentativa registrada em `docs/verificacoes-externas-2turno-2026.md`, o site respondeu 403 e não havia cópia arquivada; em 27/10 as 32 listas foram baixadas ([confronto](#confronto-com-a-lista-oficial-de-hashes)). A página avisa que `uenux.cfg` e `avbootcfg.vsu` não têm hash publicado por serem gerados pela urna; os dois aparecem no log (`Identificação de assinatura do arquivo UENUX CFG` e a etapa `/boot/boot/avbootcfg.vsu`).
 2. **Lista emitida pela urna.** A comparação entre essa lista oficial e a urna em uso só acontece quando a urna emite a própria lista (aplicativo `VERIFICAÇÃO DE ASSINATURAS`, Teste de Autenticidade nas seções sorteadas, auditorias de partidos e entidades). O resultado não vai para o log nem para o `.vsc`. Os relatórios do Teste de Autenticidade do 2º turno não foram encontrados (ver `docs/verificacoes-externas-2turno-2026.md`).
 3. **Publicação de `-hash.dat` e `-mr.ver`.** Ambos já são assinados por cada urna; publicá-los permitiria ao menos ver o que contêm.
-4. **Meio de verificar a assinatura SEVIN.** Sem a chave pública e a confirmação do algoritmo, a parte de software do `.vsc` continua sem conferência independente.
+4. **Meio de verificar a assinatura SEVIN.** Sem a chave pública, a parte de software do `.vsc` continua sem conferência independente.
 
 ## Limites deste levantamento
 
@@ -241,7 +243,7 @@ O bloqueio do site recusa clientes sem os cabeçalhos de navegador; nenhum proxy
 
 ### (a) Pacotes verificados no log contra a lista do modelo
 
-Mesma amostra da seção 2 (6.732 logs; por modelo declarado no log: UE2022 2.639, UE2020 2.446, UE2015 1.195, UE2013 452). As 276.748 linhas `Verificação de assinatura de aplicação/dado por etapa` da carga terminam todas em `[SUCESSO]`, assim como as da inicialização que tratam de pacotes de programa. Entre as 28 etapas da inicialização, a do `infomidia.vsc`, que é dado de mídia, terminou em `[ERRO]` em `RJ/60011/0125/0335` e `RJ/60011/0123/0054`. O conjunto verificado é o mesmo nos quatro modelos.
+Mesma amostra da seção 2 (6.732 logs; por modelo declarado no log: UE2022 2.639, UE2020 2.446, UE2015 1.195, UE2013 452). As 276.748 linhas `Verificação de assinatura de aplicação/dado por etapa` da carga terminam todas em `[SUCESSO]`, assim como as da inicialização que tratam de pacotes de programa. Entre as etapas da inicialização, a do `infomidia.vsc`, que é dado de mídia, terminou em `[ERRO]` em `RJ/60011/0125/0335` e `RJ/60011/0123/0054`. O conjunto verificado é o mesmo nos quatro modelos.
 
 **Correção de 21/12/2026:** este documento e o de [cadeia de confiança](cadeia-de-confianca-2026.md) diziam que os 28 itens tinham sucesso em todas as amostras. Isso contradizia a tabela de falhas acima, e vale só para os pacotes de programa.
 
@@ -256,9 +258,9 @@ A lista de cada modelo traz só o nome instalado: `/lib/modules/ue20NN/avmodue.v
 
 Na mesma etapa de carga a urna verifica, como "dado", os pacotes da mídia de votação `/dsk/fe/estatico/jez/vota_apl.vst`, `vota_ofi.vst` e `avpart_ofi.vst`. Eles **não** estão nas listas da urna, mas estão na lista do GEDAI (`D:\Aplic\SEVIN\GEDAIUE\aplic\uenux\vota_apl.vst`, `vota_ofi.vst`, `avpart_ofi.vst`, com os `.jez` correspondentes), o que é coerente com o GEDAI gerar a mídia de votação. O `avgm.vsc` e os pacotes de dados da eleição (`o<pleito><uf>00000-ca.vsc`, `-fo.vsc`, `-ce.vsc`) não estão em nenhuma lista, o que é esperado para dados.
 
-**Inicialização (GAP, 28 etapas):** a soma de toda a amostra reúne os 30 arquivos listados a seguir, e cada inicialização registra 28 etapas; não conferimos quais ficam de fora em cada caso. Os 22 pacotes de programa estão todos na lista do modelo: `/bin/avbin.vst`, `/boot/boot/avboot.vst`, `/etc/avetc.vst`, `/etc/RHVoice/avrhvoice.vst`, `/lib/avlib.vst`, `/lib/modules/avmod.vst`, `/lib/modules/ue20NN/avmodue.vst` (o do próprio modelo, em 100% dos logs de cada modelo), os três plugins Qt, os quatro de RHVoice, `/uenux/bin/avpart90.vst`, `avpart91.vst`, `avpart97.vst`, `avpart99.vst`, `/uenux/bin/avusrbin.vst`, `/uenux/lib/avusrlib.vst`, `/uenux/lib/avusrlibue.vst` e `/dsk/fi/estatico/chave/avusrchave.vst`. Fora da lista ficam só arquivos gerados ou de dados: `/boot/boot/avbootcfg.vsu` (exceção declarada pelo TSE), `/dsk/fi/estatico/dadoscarga.vsu`, `/dsk/fe/estatico/infomidia.vsc`, `<seção>-lo.vsc`, `o00000br-pu.vsc`, `o01219-cp.vsc` e os arquivos da UF `-ce.vsc` e `-ste.vsc`.
+**Inicialização (GAP):** cada inicialização completa registra de 32 a 34 etapas, conforme o número de eleições na urna. São 22 pacotes de programa e até 10 arquivos de dados; `avusrbin.vst` e `-ste.vsc` são conferidos duas vezes. A versão anterior dizia 28 etapas; a contagem foi refeita em 26/12/2026, em 314 logs completos do 2º turno. Os 22 pacotes de programa estão todos na lista do modelo: `/bin/avbin.vst`, `/boot/boot/avboot.vst`, `/etc/avetc.vst`, `/etc/RHVoice/avrhvoice.vst`, `/lib/avlib.vst`, `/lib/modules/avmod.vst`, `/lib/modules/ue20NN/avmodue.vst` (o do próprio modelo, em 100% dos logs de cada modelo), os três plugins Qt, os quatro de RHVoice, `/uenux/bin/avpart90.vst`, `avpart91.vst`, `avpart97.vst`, `avpart99.vst`, `/uenux/bin/avusrbin.vst`, `/uenux/lib/avusrlib.vst`, `/uenux/lib/avusrlibue.vst` e `/dsk/fi/estatico/chave/avusrchave.vst`. Fora da lista ficam só arquivos gerados ou de dados: `/boot/boot/avbootcfg.vsu` (exceção declarada pelo TSE), `/dsk/fi/estatico/dadoscarga.vsu`, `/dsk/fe/estatico/infomidia.vsc`, `<seção>-lo.vsc`, `o00000br-pu.vsc`, `o01219-cp.vsc` e os arquivos da UF `-ce.vsc` e `-ste.vsc`.
 
-**No sentido inverso**, dos 23 pacotes `.vst`/`.vsu`/`.vsc` de cada lista da urna, só um nunca aparece verificado em nenhum log: **`/uenux/bin/avusrbinof.vst`** (nos quatro modelos). Os demais itens das listas (binários, bibliotecas `.so`, módulos `.ko`, arquivos de voz e chaves) não são citados um a um no log; em tese estão cobertos pelos pacotes `.vst` que os assinam, mas o log não permite conferir isso.
+**No sentido inverso**, dos 23 pacotes `.vst`/`.vsu`/`.vsc` de cada lista da urna, só um nunca aparece verificado em nenhum log: **`/uenux/bin/avusrbinof.vst`** (nos quatro modelos). Ele guarda a assinatura do programa oficial de votação, `/uenux/bin/vota.of`: é o que mostram 12 erros registrados na leitura nacional ("Erro verificando assinatura do arquivo /uenux/bin/vota.of em /uenux/bin/avusrbinof.vst"). A urna, portanto, faz essa conferência, mas o log só a cita quando falha. Os demais itens das listas (binários, bibliotecas `.so`, módulos `.ko`, arquivos de voz e chaves) não são citados um a um no log; em tese estão cobertos pelos pacotes `.vst` que os assinam, mas o log não permite conferir isso.
 
 ### (b) Versão 10.23.0.0
 
@@ -272,7 +274,7 @@ As listas **não trazem número de versão**: só o título, a data e os hashes.
 | `acue2020.pem` (`data/certificados/ac/`) | Sim, `D:\Aplic\SEVIN\Holocron\certificados\acue2020.cer` (lista HOLOCRON) | **Confere** byte a byte: `LLveJWbhgUEiPfm/WlQL...` |
 | `acue2022.pem` | Sim, `acue2022.cer` (HOLOCRON) | **Confere**: `nawawQDNRHwS4X5kYuMN...` |
 | `acurna.pem` (AC URNA) | Não, em nenhuma das 32 listas | Sem confronto (SHA-512 do nosso arquivo: `rMtCT745kgM9uj0IY6x5...`) |
-| `acraiz-ue.pem`, `acraizuev2.cer`, `acurnav2.cer` | Sim (HOLOCRON), com os mesmos hashes já registrados em `data/certificados/README.md` | Os arquivos continuam não obtidos |
+| `acraiz-ue.pem`, `acraizuev2.cer`, `acurnav2.cer` | Sim (HOLOCRON), com os mesmos hashes já registrados em `data/certificados/README.md` | Obtidos em 26/12/2026 ([cópias](fontes-oficiais/README.md)). `acraizuev2` e `acurnav2` **conferem** byte a byte. O da AC RAIZ UE está em outro arquivo, com outro hash; ele confere pela assinatura que fez no certificado da AC URNA |
 | Outros certificados | `uedadoschaves.cer`, `ACHSM-DesktopJE-RegistroAssinatura.cer`, `ACHSM-DesktopJE-RegistroSigilo.cer` (HOLOCRON); `acraiz-je.pem` (GEDAI, Sorteio e Votação, mesmo hash) | Não temos os arquivos |
 
 Nenhuma lista da urna traz certificado (`.cer`, `.pem`, `.crt`). As chaves da urna aparecem por UF em `/dsk/fi/estatico/chave/` (17 arquivos, inclusive `.pri`): `sevin.ber.pub`, `pu.ber.pub`, `sc.ber.pub`, `secad.ber.pub`, `secinp.ber.pub` e `seint.ber.pub` têm **um único hash** nas 28 UFs e nos quatro modelos; os outros 11 (`ue.ber.pri`, `ue.ber.pub`, `tse.ber.pub`, `log.ber.pri`, `cv.ber.pri`, `sc.ber.pri`, `bu.pk1`, `bio.sk1`, `jufa.pk1`, `wsq.pk1`, `avusrchave.vst`) mudam de UF para UF e são iguais entre modelos. O `sevin.ber.pub` único reforça a leitura da seção 1 de que a chave SEVIN é comum a todas as urnas, mas o arquivo não é publicado, então a assinatura de software do `.vsc` continua sem conferência.
@@ -292,17 +294,18 @@ A lista `pc1geda` ("GEDAI-UE - 02/09/2026", 69 arquivos) traz `gedai-ue.exe`, `g
 
 - O GEDAI-UE tem uma só versão (8.23.0.0) em todas as estações, e o envelope que ele verifica ao abrir (`gedai-ue.vst`) está na lista. O log não traz hash, então a versão não pode ser ligada ao hash publicado.
 - **`app.ini.vsc` é verificado em toda abertura e não está na lista do GEDAI.**
-- **Duas versões do HotSwapFlash.** No pacote de 25/10, quatro estações registraram a versão 8.10.0.0 entre 18/09 e 17/10/2026: `ZBA056WKS01` (BA, 11 registros, todos em 13/10; a estação também tem 52 registros da 8.12.0.0), `ZBA168WKS01` (BA, 31 registros de 18/09 a 17/10 e nenhum da 8.12.0.0), `ZPA052STD92` (PA, 12 registros de 29/09 a 16/10; 10 da 8.12.0.0) e `ZPI006STD01` (PI, 19 registros de 28/09 a 13/10; 21 da 8.12.0.0). A lista `pc1hsfg` publica um único conjunto de hashes (`HotSwapFlash.exe`, `NotificadorHSF.exe` e 5 bibliotecas) sem versão; duas versões em uso significam que ao menos uma delas não corresponde a esse conjunto. É ponto a esclarecer com o TSE; o log não mostra qual versão foi lacrada.
+- **Duas versões do HotSwapFlash.** No pacote de 25/10, quatro estações registraram a versão 8.10.0.0 entre 18/09 e 17/10/2026: `ZBA056WKS01` (BA, 11 registros, todos em 13/10; a estação também tem 52 registros da 8.12.0.0), `ZBA168WKS01` (BA, 31 registros de 18/09 a 17/10 e nenhum da 8.12.0.0), `ZPA052STD92` (PA, 12 registros de 29/09 a 16/10; 10 da 8.12.0.0) e `ZPI006STD01` (PI, 19 registros de 28/09 a 13/10; 21 da 8.12.0.0). A lista `pc1hsfg` publica um único conjunto de hashes (`HotSwapFlash.exe`, `NotificadorHSF.exe` 4 bibliotecas e um ícone) sem versão; duas versões em uso significam que ao menos uma delas não corresponde a esse conjunto. É ponto a esclarecer com o TSE; o log não mostra qual versão foi lacrada.
 
 ### Divergências, em resumo
 
 1. Pacotes verificados na carga e ausentes da lista pelo nome: `/boot/boot/avbootcfg.vst`, `avmodue2013/2015/2020/2022.vst` e `avusrlibue2013/2015/2020/2022.vst` (nos quatro modelos).
-2. Pacote da lista nunca verificado nos logs: `/uenux/bin/avusrbinof.vst` (nos quatro modelos).
+2. O pacote que assina o programa de votação, `/uenux/bin/avusrbinof.vst`, só aparece no log quando a conferência falha; o sucesso não é registrado (nos quatro modelos).
 3. Pacotes da mídia de votação (`vota_apl.vst`, `vota_ofi.vst`, `avpart_ofi.vst`) estão na lista do GEDAI, não nas da urna; `avgm.vsc` não está em nenhuma.
 4. GEDAI: `app.ini.vsc` verificado e ausente da lista; HotSwapFlash 8.10.0.0 em quatro estações, ao lado da 8.12.0.0.
 5. Nenhuma lista traz versão; a ligação entre `10.23.0.0`/`8.23.0.0` e os hashes depende do conteúdo de `versoes.properties`, que não é publicado.
 6. As listas não são assinadas digitalmente.
-7. Certificado da AC URNA (`acurna.pem`) e arquivo `99.pub` sem possibilidade de confronto (o primeiro não está nas listas; o segundo não é publicado).
+7. O pacote que ativou o 2º turno, `turno2.jez`, não está em nenhuma das 32 listas.
+8. Certificado da AC URNA (`acurna.pem`) e arquivo `99.pub` sem possibilidade de confronto (o primeiro não está nas listas; o segundo não é publicado).
 
 Com isso, o item 1 de "O que seria preciso para fechar a lacuna" fica atendido em parte: a lista oficial foi obtida, mas ela confere arquivos que estão dentro da urna e do GEDAI, e os arquivos públicos por seção continuam sem hash de software. O confronto acima é de **nomes** (o log não traz hash); o confronto de bytes continua dependendo da lista emitida pela própria urna.
 
@@ -310,7 +313,7 @@ Com isso, o item 1 de "O que seria preciso para fechar a lacuna" fica atendido e
 
 Textos prontos para enviar em [pedidos de informação](pedidos-lai-tse-2026.md#pedido-6-verificação-do-software). Pontos técnicos:
 
-- Explicação para os nove pacotes da carga ausentes da lista (`avbootcfg.vst` e os `avmodue20NN.vst`/`avusrlibue20NN.vst`) e os hashes deles; papel do `avusrbinof.vst`.
+- Explicação para os nove pacotes da carga ausentes da lista (`avbootcfg.vst` e os `avmodue20NN.vst`/`avusrlibue20NN.vst`) e os hashes deles; motivo de o log não registrar a conferência bem-sucedida do `vota.of` (pacote `avusrbinof.vst`).
 - Inclusão de `app.ini.vsc` na lista do GEDAI ou explicação de por que não entra; versão do HotSwapFlash lacrada e motivo das estações com 8.10.0.0.
 - Publicação de `versoes.properties`, `99.pub` (e `90`, `91`, `97`). Os certificados das autoridades já são públicos ([cópias](fontes-oficiais/README.md)).
 - Assinatura digital das listas de resumos, e descrição do cálculo do `HASH GERAL UF`.

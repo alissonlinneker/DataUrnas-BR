@@ -104,7 +104,7 @@ Total: 38 BUs, 38 com cadeia de hash íntegra, 38 com assinatura válida da urna
 - **Seleção pelo coletor.** Quem publica escolhe o que enviar. Uma assinatura válida garante a origem de cada BU, mas não garante que os BUs que não foram enviados também confeririam.
 - **Fonte sem licença e API sem documentação.** A API da Totalização Paralela pode mudar ou sair do ar. Os arquivos baixados não são redistribuídos neste repositório, exceto dois BUs usados como fixture de teste (documentos públicos afixados na seção).
 - **Recuperador de Dados e Sistema de Apuração não testados à parte.** O manual de 2026 descreve os campos próprios desses boletins (`ORIG:RED` e `ORIG:SA`, `DTEM`, `HREM`, `JUNT`, `TURM`, `MAJO`, `PROP`), e os do Sistema de Apuração não trazem `APTO` nem `COMP`. Se a assinatura não puder ser conferida, o script a marca como não verificada.
-- **Escopo do script.** Compara só o cargo de Presidente e, por padrão, o 1º turno de 2026. Com `--sem-escopo`, `--secoes` e `--votos` ele aceita outras tabelas no mesmo esquema.
+- **Escopo do script.** Compara só o cargo de Presidente, nos dois turnos de 2026. Com `--sem-escopo`, `--secoes` e `--votos` ele aceita outras tabelas no mesmo esquema.
 - **Seções agregadas.** O QR Code traz a seção principal e as agregadas em `AGRE`; o confronto usa a seção principal, como o TSE.
 
 ## Como verificar a sua seção
@@ -118,6 +118,7 @@ Total: 38 BUs, 38 com cadeia de hash íntegra, 38 com assinatura válida da urna
    ```
 
 4. Leia o status:
+   - Código de saída 0: todos os boletins lidos são autênticos e conferem. Com 2, algum não pôde ser lido, autenticado ou comparado;
    - `confere`: hash e assinatura válidos e números iguais aos do TSE;
    - `DIVERGE`: BU autêntico com número diferente do TSE (o script lista cada diferença e termina com código 1);
    - `confere_sem_autenticidade` ou `diverge_sem_autenticidade`: números lidos, mas a assinatura não pôde ser confirmada;
@@ -138,6 +139,7 @@ Autoteste sem rede (vetor oficial do manual, BU sintético com 3 QR Codes, alter
 - Prefira coletar todas as seções de um local de votação, o que reduz o viés de seleção.
 - Se você tiver as chaves de 2024, uma cópia ajuda a conferir boletins daquele ano.
 - Próximo passo sugerido: comparar o SHA-256 do certificado impresso no QR Code com o certificado do `-vota.vsc` da mesma seção, já verificado por `scripts/ele2026/analisar_certificados.py`.
+- Também é possível comparar, caractere a caractere, o QR Code lido no papel com o que está na imagem publicada (`-imgbu.dat`) da mesma seção. Isso ainda não foi feito.
 
 ## Arquivos
 

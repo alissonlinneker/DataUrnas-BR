@@ -112,7 +112,8 @@ def _verificacoes(v: dict) -> None:
         "situacao_label": "Situação",
         "link": st.column_config.LinkColumn("Documento", display_text=r"docs/(.*)\.md"),
     })
-    st.caption("Cada linha remete ao documento com o método, as consultas e os números completos. "
+    st.caption("Cada linha remete ao documento com o método e os números. O código das verificações 17, 29 e 31 "
+               "ainda não foi publicado, e a 32 é leitura de relatórios. "
                "\"Contagem confere; pendência de registro\" indica que os votos conferem, mas há ponto de registro "
                "listado nas pendências.")
 

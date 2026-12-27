@@ -1,6 +1,6 @@
 # Zerésima em todos os logs de urna, 1º e 2º turnos de 2026
 
-> **Resultado:** em todas as seções com log no pacote oficial (499.176 no 1º turno e 499.178 no 2º), a zerésima foi gerada antes do primeiro voto. Nenhum voto foi registrado antes da zerésima, nenhuma zerésima veio depois de "Urna pronta para receber votos" da mesma urna e nenhuma traz data fora dos dias de votação. Só uma seção por turno não tem zerésima no log publicado: SP 71072/0002/0035 (1º turno) e MA 08893/0047/0609 (2º turno). Nas duas, o pacote não traz o log da urna que abriu a votação, falha que já estava documentada em [pacote-nacional-imgbu-logs-2026.md](pacote-nacional-imgbu-logs-2026.md). O que falta é registro, não voto. Nada do que foi encontrado muda votos, assinaturas ou hashes.
+> **Resultado:** em todas as seções com log no pacote oficial (499.176 no 1º turno e 499.178 no 2º), menos uma por turno, o log mostra a zerésima antes do primeiro voto. Nenhum voto foi registrado antes da zerésima, nenhuma zerésima veio depois de "Urna pronta para receber votos" da mesma urna e nenhuma traz data fora dos dias de votação. Só uma seção por turno não tem zerésima no log publicado: SP 71072/0002/0035 (1º turno) e MA 08893/0047/0609 (2º turno). Nas duas, o pacote não traz o log da urna que abriu a votação, falha que já estava documentada em [pacote-nacional-imgbu-logs-2026.md](pacote-nacional-imgbu-logs-2026.md). O que falta é registro, não voto. Nada do que foi encontrado muda votos, assinaturas ou hashes.
 
 ## O que foi verificado
 
@@ -198,6 +198,6 @@ Saídas em `data/parquet/2026/zeresima/`:
 
 ## Limites
 
-- O log registra que a zerésima foi gerada e impressa, não o conteúdo dela. O relatório impresso fica na seção e não é publicado. O que se confere aqui é a ordem dos eventos, não os zeros impressos.
+- O log registra que a zerésima foi gerada e impressa, não o conteúdo dela. O relatório impresso fica na seção. A urna também grava a imagem dele (`-imgze.dat`) e assina o hash, que é público no `.vsc`, mas o TSE não publica o arquivo. Com ele, daria para conferir os zeros de cada seção. O que se confere aqui é a ordem dos eventos, não os zeros impressos.
 - As horas são as do relógio de cada urna. Se o relógio está errado, a hora convertida também está (ver a zona 0053 de MT, em [Horário](#horário)). A comparação entre urnas de uma mesma seção depende de os relógios estarem acertados (ver SP 71374/0172/0098). A checagem por urna, pela ordem do log, não depende disso.
 - Seção sem log no pacote não pode ser examinada. Nas duas seções sem zerésima, o que falta é o log da urna que abriu a votação.

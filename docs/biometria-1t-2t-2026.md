@@ -279,6 +279,8 @@ Os números nacionais saem do estrato **aleatório** (2.038 seções, 511.619 ha
 | Tentativas por eleitor reconhecido | 1,369 | 1,377 |
 | Habilitações canceladas por mil | 8,74 | 5,50 |
 
+Margens (95%, reamostragem de seções): falhas por habilitado, 0,569 a 0,585 no 1º turno, sem mudança detectada no 2º. O reconhecimento na 1ª tentativa caiu de 0,39 a 0,74 ponto: a mudança é pequena, mas não é acaso da amostra.
+
 Por região (estrato aleatório), reconhecimento na 1ª tentativa: Centro-Oeste 75,6% e 75,5%, Nordeste 74,4% e 73,1%, Norte 76,5% e 75,7%, Sudeste 75,4% e 75,3%, Sul 74,3% e 74,0%. Timeouts por mil: Sul 44,3 e 49,8, nas demais regiões entre 16 e 28.
 
 Por modelo (estrato aleatório, mesma urna nos dois turnos):
@@ -470,9 +472,11 @@ Dentro de cada município, a variação de votos do 13 e do 22 em cada seção f
 | 2026 | 63,02% | 63,02% | 0,00 ponto (-0,30 a +0,36) |
 | 2022 (controle) | 54,79% | 54,53% | +0,26 ponto (+0,01 a +0,54) |
 
-Em 2022 há uma diferença pequena a favor do 13, no limite da margem. Em 2026 não há. O eleitor a mais sem digital de 2026 votou exatamente como o eleitor a mais com digital. O voto com digital reconhecida é o mais difícil de falsificar, por isso serve de referência do eleitor real. A referência não é perfeita: no teste de integridade houve digital errada aceita como se fosse a do eleitor ([relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto)). Se houvesse votos inseridos sem digital a favor de um candidato, a primeira coluna se afastaria da segunda.
+Em 2022 há uma diferença pequena a favor do 13, no limite da margem. Em 2026 não há. O eleitor a mais sem digital de 2026 dividiu o voto na mesma proporção que o eleitor a mais com digital, na média. O voto com digital reconhecida é o mais difícil de falsificar, por isso serve de referência do eleitor real. A referência não é perfeita: no teste de integridade houve digital errada aceita como se fosse a do eleitor ([relatórios do TCU](teste-integridade-tcu-2026.md#a-digital-errada-liberou-o-voto)). Se houvesse votos inseridos sem digital a favor de um candidato, a primeira coluna se afastaria da segunda.
 
 Nas seções com excesso de voto sem digital (z > 4), a fatia do 13 subiu **0,17 ponto a menos** que no resto do mesmo município. Nas 660 com excesso de liberação pelo ano de nascimento, subiu 0,05 ponto a menos. A correlação, dentro do município, entre a variação da liberação pelo ano de nascimento e a variação da fatia do 13 é -0,001.
+
+A seção 9 dá 60% porque divide as variações pelos aptos; aqui são contagens de votos. Nas duas contas, o eleitor com digital e o sem digital dão a mesma divisão.
 
 ### 10.5 Poder de detecção: quanto voto inserido o teste enxergaria
 

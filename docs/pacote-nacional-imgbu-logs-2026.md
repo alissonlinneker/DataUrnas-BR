@@ -20,7 +20,7 @@ Pergunta: no pacote que o TSE publicou com todos os arquivos de todas as seçõe
 | 2º | RJ 58971/0068/0154 | 02164896 | 02226870 |
 | 2º | RS 84913/0138/0014 | 02334491 | 02282678 |
 
-**B. Log x BU: 16 seções (9 no 1º turno, 7 no 2º) em que os votos do log não somam o comparecimento do BU.** Em 15 delas o log tem **menos** votos que o BU, e o motivo aparece no próprio pacote: falta o log da urna substituída, ou falta o trecho final do log antes de um reinício. Em 1 o log tem **mais** votos, porque o pacote traz também o log de outra seção. A BA 39934/0183/0175 tem os dois problemas: log de outra seção e falta do próprio. Em nenhuma o BU e a imagem divergem, e a recontagem nacional do RDV dos dois turnos ([rdv-log-2026.md](rdv-log-2026.md)) já mostrou RDV igual ao BU em todas as seções com voto. Ou seja: o que falta é registro no log, não voto no resultado.
+**B. Log x BU: 16 seções (9 no 1º turno, 7 no 2º) em que os votos do log não somam o comparecimento do BU.** Em 15 delas o log tem **menos** votos que o BU, e o motivo aparece no próprio pacote: falta o log da urna substituída, ou falta o trecho final do log antes de um reinício. Em 1 o log tem **mais** votos, porque o pacote traz também o log de outra seção. A BA 39934/0183/0175 tem os dois problemas: log de outra seção e falta do próprio. Em nenhuma o BU e a imagem divergem, e a recontagem nacional do RDV dos dois turnos ([rdv-log-2026.md](rdv-log-2026.md)) já mostrou RDV igual ao BU em todas as seções com voto com voto. Ou seja: o que falta é registro no log, não voto no resultado.
 
 | Turno | Seção | Votos no log | Comparecimento no BU | O que o pacote mostra |
 |---|---|---:|---:|---|
@@ -247,7 +247,7 @@ Mensagens de nível ERRO mais frequentes (lista completa, com ALERTA e os demais
 | Falha na execução do aplicativo, ao iniciar a votação oficial | 5 / 5 | 236 / 234 |
 | Impressora com atolamento de papel | 201 / 175 | 78 / 68 |
 
-"Problema ao desmontar a MR" já tinha sido visto na amostra ([rdv-log-2026.md](rdv-log-2026.md)): aparece na inicialização do aplicativo, antes da "Urna pronta", e agora se confirma em 497.702 das 499.178 seções com log do 2º turno. Não localizamos explicação do TSE. Em 212 seções, todas com UE2013 ou UE2015, o programa de votação falhou ao abrir junto com esse erro, e abriu depois. É a [falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta), de gravidade alta. "O voto do eleitor NÃO foi registrado" é a mensagem da urna que trava com o eleitor na cabine: o voto daquele eleitor não entra e a urna é reiniciada.
+"Problema ao desmontar a MR" já tinha sido visto na amostra ([rdv-log-2026.md](rdv-log-2026.md)): aparece na inicialização do aplicativo, antes da "Urna pronta", e agora se confirma em 497.702 das 499.178 seções com log do 2º turno. Não localizamos explicação do TSE. Em 1.120 logs sorteados nas 27 UFs e no exterior, o erro apareceu em 3.575 das 3.576 aberturas em que a urna leu essa mídia; e 1.462 das 1.471 seções sem nenhum erro no dia já o tinham registrado antes. Em 212 seções, todas com UE2013 ou UE2015, o programa de votação falhou ao abrir junto com esse erro, e abriu depois. É a [falha 15](falhas-de-controle-2026.md#15-a-mídia-que-ativou-o-2º-turno-não-tem-hash-público-e-deu-erro-em-quase-todas-as-urnas-alta), de gravidade alta. "O voto do eleitor NÃO foi registrado" é a mensagem da urna que trava com o eleitor na cabine: o voto daquele eleitor não entra e a urna é reiniciada.
 
 ## 1º x 2º turno e teste de swing
 

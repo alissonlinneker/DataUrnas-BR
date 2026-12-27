@@ -69,6 +69,7 @@ from coleta_comum import (  # noqa: E402
     fechar_linha_cortada,
     ler_jsonl,
     prefixo_lote,
+    ufs_perdidas,
     um_por_vez,
 )
 
@@ -527,6 +528,8 @@ def consolidar(out: Path, dst_auditoria: Optional[Path] = None, turno: int = 1,
             con.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {tipo}")
         con.execute(f"UPDATE {tbl} SET {col} = {padrao} WHERE {col} IS NULL")
     dst_s = out / "secoes.parquet"
+    if ufs_perdidas(con, dst_s, {r[0] for r in con.execute("SELECT DISTINCT uf FROM s").fetchall()}):
+        return False
     con.execute(f"""COPY (SELECT * EXCLUDE (_lote) FROM s ORDER BY uf, cd_mun, zona, secao)
                     TO '{dst_s}.tmp' (FORMAT PARQUET, COMPRESSION ZSTD)""")
     os.replace(f"{dst_s}.tmp", dst_s)

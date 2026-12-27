@@ -47,10 +47,6 @@ dist
 .idea
 ARCHITECTURE.md
 
-# Configurações locais que não devem ir para o contexto de build
-.mcp.json
-.memory-bank/
-
 # Intermediários da coleta de integridade (2026)
 data/parquet/2026/integridade/parts/
 data/parquet/2026/integridade/checkpoint.txt

@@ -108,6 +108,8 @@ Os números da tabela são declarações dos tribunais, feitas no calor do dia. 
 | SP | cerca de 80% encerradas às 17h18 | 101.425 de 103.656 até 17:18 (97,8%) |
 | PR | cerca de 87% dos locais encerrados às 18h18 | 27.141 de 27.142 seções até 18:18 |
 | BA | número não informado | 1.047 seções encerraram depois de 17:30, e 727 depois de 19:00 |
+| RJ | número não informado | 3.316 seções encerraram depois de 17:30, e 2.029 depois de 19:00 |
+| PE | número não informado | 715 seções encerraram depois de 17:30, e 411 depois de 19:00 |
 | Brasil | número não divulgado | 7.581 seções depois de 17:30, e 4.359 depois de 19:00 |
 
 As declarações podem se referir a outra coisa, como locais de votação ou boletins já recebidos. A diferença não indica erro nos boletins. O horário é o do relógio da urna. Fonte: `data/parquet/2026/t2/encerramento/nacional/secoes_encerramento.parquet`; detalhes em [encerramento tardio](encerramento-tardio-2turno-2026.md).

@@ -31,6 +31,10 @@ votação e fica como registro de como repetir a coleta. Os resultados estão em
 em 19/12/2026
 ([seção 6.4](verificacoes-externas-2turno-2026.md#64-reconferência-de-19122026)).
 
+Na noite de 25/10, a coleta foi feita por `scripts/ele2026/versionar_t2.py`, que guarda
+cada versão publicada. A tabela do 2º turno usada pelo painel, `secoes_t2.parquet`, foi
+exportada dessa coleta ([dados](dados-2026.md)) e não é gerada pelos passos abaixo.
+
 ## Interpretadores
 
 - Coleta (rede, processos longos): um Python 3.11 ou mais recente com as dependências do projeto.

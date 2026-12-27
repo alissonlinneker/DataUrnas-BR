@@ -34,8 +34,12 @@ Uso típico (na raiz do repositório, com o ambiente do projeto):
     # autoteste sem rede
     .venv/bin/python -I scripts/externo/confrontar_bu_externo.py --autoteste
 
-Código de saída: 0 sem divergência, 1 se algum BU autêntico diverge do TSE,
-2 em erro de uso ou de leitura.
+BUs do 2º turno (TURN:2) são comparados com
+``data/parquet/2026/t2/secoes_t2.parquet``.
+
+Código de saída: 0 se todos os BUs são autênticos e conferem, 1 se algum BU
+autêntico diverge do TSE, 2 em erro de uso ou se algum BU não pôde ser lido,
+autenticado ou comparado.
 """
 
 from __future__ import annotations
@@ -71,6 +75,9 @@ OID_ED521 = "1.3.6.1.4.1.44588.2.1"
 # parquets do projeto contêm. BUs de outro pleito ou turno são marcados como
 # "fora_escopo" e não são comparados.
 ESCOPO_PADRAO = {"DTPL": "20261004", "TURN": "1"}
+# BUs do 2º turno (TURN:2) são comparados com a tabela própria do 2º turno.
+PARQUET_T2 = RAIZ / "data/parquet/2026/t2/secoes_t2.parquet"
+ESCOPO_T2 = {"DTPL": "20261025", "TURN": "2"}
 
 
 # ---------------------------------------------------------------------------
@@ -459,6 +466,25 @@ def carregar_tse(chaves: list[tuple], secoes: Path, votos: Path) -> tuple[dict, 
     return tse_sec, tse_vot
 
 
+def carregar_tse_t2(chaves: list[tuple], tabela: Path = PARQUET_T2) -> tuple[dict, dict]:
+    """Same as carregar_tse for the 2nd round, whose single table has one column per candidate."""
+    import duckdb
+
+    if not chaves:
+        return {}, {}
+    con = duckdb.connect()
+    con.execute("CREATE TEMP TABLE k(uf VARCHAR, cd_mun VARCHAR, zona VARCHAR, secao VARCHAR)")
+    con.executemany("INSERT INTO k VALUES (?, ?, ?, ?)", [list(k) for k in set(chaves)])
+    linhas = con.execute(
+        "SELECT uf, cd_mun, zona, secao, numero_interno_urna, aptos, comparecimento, v13, v22, "
+        "brancos, nulos FROM read_parquet(?) JOIN k USING (uf, cd_mun, zona, secao)",
+        [str(tabela)]).fetchall()
+    con.close()
+    sec = {r[:4]: {"numero_interno_urna": r[4], "aptos": r[5], "comparecimento": r[6]} for r in linhas}
+    vot = {r[:4]: {"candidatos": {13: r[7], 22: r[8]}, "BRAN": r[9], "NULO": r[10]} for r in linhas}
+    return sec, vot
+
+
 def _int(v) -> Optional[int]:
     try:
         if v is None or v != v:  # NaN
@@ -533,7 +559,9 @@ def comparar(bol: BoletimQR, tse_sec: dict, tse_vot: dict, escopo: dict) -> dict
             {**{str(a): b for a, b in sorted(p["candidatos"].items())},
              "brancos": p["BRAN"], "nulos": p["NULO"]}, ensure_ascii=False)
 
-    if div:
+    if p is None and not div:  # nothing says the votes match: never "confere"
+        linha["status"] = "qr_invalido_ou_incompleto"
+    elif div:
         linha["status"] = "DIVERGE" if bol.assinatura_ok else "diverge_sem_autenticidade"
     else:
         linha["status"] = "confere" if bol.assinatura_ok else "confere_sem_autenticidade"
@@ -787,10 +815,13 @@ def main(argv=None) -> int:
                 falha_leitura = True
             boletins.append(bol)
 
-    chaves_sec = [k for k in (chave_secao(b) for b in boletins) if k]
-    tse_sec, tse_vot = carregar_tse(chaves_sec, a.secoes, a.votos)
+    def do_t2(b: BoletimQR) -> bool:
+        return not a.sem_escopo and b.cabecalho.get("TURN") == "2"
+
     escopo = {} if a.sem_escopo else ESCOPO_PADRAO
-    linhas = [comparar(b, tse_sec, tse_vot, escopo) for b in boletins]
+    t1 = carregar_tse([k for b in boletins if not do_t2(b) and (k := chave_secao(b))], a.secoes, a.votos)
+    t2 = carregar_tse_t2([k for b in boletins if do_t2(b) and (k := chave_secao(b))])
+    linhas = [comparar(b, *t2, ESCOPO_T2) if do_t2(b) else comparar(b, *t1, escopo) for b in boletins]
 
     from collections import Counter
     cont = Counter(lin["status"] for lin in linhas)
@@ -819,7 +850,8 @@ def main(argv=None) -> int:
                             "erros": " | ".join(lin["erros"])})
     if cont.get("DIVERGE"):
         return 1
-    return 2 if falha_leitura else 0
+    # 0 only when every bulletin was authentic and compared
+    return 0 if not falha_leitura and set(cont) == {"confere"} else 2
 
 
 if __name__ == "__main__":

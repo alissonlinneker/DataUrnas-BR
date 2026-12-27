@@ -86,3 +86,9 @@ def test_published_list_matches_its_summary_and_the_document():
     doc = (ROOT / "docs/falhas-de-controle-2026.md").read_text(encoding="utf-8")
     milhar = f"{a['logs']:,}".replace(",", ".")
     assert "UE2015 (206) ou UE2013 (6)" in doc and f"Em {milhar} logs do 2º turno de 2022" in doc
+    b = json.loads((DADOS / "amostra_2026_resumo.json").read_text(encoding="utf-8"))["aberturas"]["leu_mr"]
+    lidas, com = (f"{n:,}".replace(",", ".") for n in (sum(b.values()), b["com_erro"]))
+    assert f"leu essa mídia em {lidas} aberturas do programa de votação e registrou o erro em {com}." in doc
+    c = json.loads((DADOS / "sem_erro_resumo.json").read_text(encoding="utf-8"))
+    sem, antes = (f"{c[k]:,}".replace(",", ".") for k in ("secoes_sem_linha_de_erro_no_dia", "com_erro_antes"))
+    assert f"Das {sem} seções sem nenhuma linha de erro no dia 25/10, {antes} já o tinham registrado antes" in doc

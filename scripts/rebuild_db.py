@@ -129,6 +129,8 @@ def main():
     logger.info("Erros: %d (de %d tentativas)", errors, total)
     logger.info("Reboots T2: %d seções (%.1f%%); antes da correção eram ~96%%", reboots_t2, pct_reboot_t2)
     logger.info("=" * 60)
+    if errors:
+        sys.exit(1)  # sections with an error are missing from the base
 
     if backup.exists():
         logger.info("Backup preservado em: %s", backup)

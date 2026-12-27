@@ -39,6 +39,23 @@ def prefixo_lote(parts: Path, agora: float) -> str:
     return atual
 
 
+def ufs_perdidas(con, destino: Path, ufs: set[str]) -> list[str]:
+    """States of the published table that have no part in this folder.
+
+    The repository ships the national tables but not the parts they came from:
+    after collecting one state in a fresh clone, writing the result over the
+    published table would erase the other 27.
+    """
+    if not destino.exists():
+        return []
+    atuais = con.execute("SELECT DISTINCT uf FROM read_parquet(?)", [str(destino)]).fetchall()
+    perdidas = sorted({r[0] for r in atuais} - ufs)
+    if perdidas:
+        log.error("nada foi gravado: %s tem %d UFs sem partes nesta pasta (%s). Use --saida com "
+                  "outra pasta.", destino.name, len(perdidas), ", ".join(perdidas))
+    return perdidas
+
+
 def um_por_vez(consolidar: Callable) -> Callable:
     """Decorator: only one process at a time consolidates the folder given as
     the first argument; the others wait.

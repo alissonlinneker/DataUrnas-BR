@@ -8,6 +8,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Revisão completa de 26/12/2026: todos os documentos, o painel, os dados e o código foram relidos contra os originais do TSE e contra os dados. Nenhuma soma e nenhum resultado mudou. As correções estão abaixo.
+- Falha 15, dado novo: em 1.120 logs de 2026 sorteados nas 27 UFs e no exterior, o erro da mídia apareceu em 3.575 das 3.576 vezes em que a urna a leu. Das 1.471 seções sem nenhum erro no dia, 1.462 já o tinham registrado antes.
+- Falha 1, dado novo: lista das seções em que a urna recusou a assinatura de um programa no dia da votação, com a ordem dada pela urna e o que ocorreu depois (`scripts/ele2026/falhas_assinatura_programa.py`).
+- `reconcile.py --turno 2` roda com a tabela publicada: qualquer pessoa confere a soma do 2º turno sem baixar nada.
+- O conferidor de QR Code aceita boletins do 2º turno e só termina com sucesso quando todos foram autenticados e comparados.
+- README: o que os testes não enxergam, como conferir sozinho e as falhas de registro que pedem explicação.
 - Pasta `docs/fontes-oficiais/`: 46 documentos do TSE, da Justiça Eleitoral e do portal de contratações, sem alteração, com endereço, data informada pelo servidor e SHA-256. O teste falha se um byte mudar. Inclui os editais e relatórios dos testes públicos de 2009 a 2025; dois deles já não estavam no endereço original.
 - `docs/regras-ac-urna-2026.md`: a norma da AC URNA confrontada com o que ocorreu, item por item, com a comparação com a norma da raiz, de 2016, e o script `scripts/ele2026/conferir_regras_ac.py`.
 - Cadeia de certificados conferida até a raiz e listas de bloqueio das seis autoridades. A da raiz estava vencida desde 03/11/2024.
@@ -19,6 +25,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- `docs/hash-software-urna-2026.md` dizia que nenhuma falha de assinatura envolvia programa. Isso valia só para a amostra de 6.732 logs. A leitura nacional mostra recusas em pacotes de programa e no programa de votação, em poucas seções.
+- Falha 15: o texto dizia que o log não registra a ativação do 2º turno. Registra, com a série da mídia, o computador e a hora. O que falta é o nome do pacote, o hash e o resultado da assinatura.
+- Assinatura de software: o projeto dizia que o TSE não informava o algoritmo. O manual de logs informa: Ed448 com Dilithium. A chave pública continua sem divulgação.
+- Coletar um só estado com `fetch_secoes.py`, `fetch_integridade.py` ou `fetch_rdv.py` substituía a tabela nacional do repositório pela desse estado, sem erro. Agora nada é gravado.
+- `gedai_assinaturas.py` tratava a hora da assinatura, que está em UTC, como hora de Brasília. A conferência foi refeita.
+- Encerramento em 2022: 11 municípios do Amazonas e Fernando de Noronha com o fuso certo. O 13 vai de 47,85% a 53,41%, e não de 48,03% a 53,37%.
 - Certificado vencido: o projeto dizia não estar provado que o uso fosse deliberado. O texto completo da checagem do TSE de 18/12/2026, lido em 26/12, afirma que foi "uma decisão técnica deliberada do Tribunal". A norma da AC URNA também mostra a regra de validação, que o projeto dizia não conhecer. Corrigidos a falha 3, o documento do certificado, a resposta ao TSE, a explicação para leigos e o README.
 - Certificado vencido: o projeto dizia não haver sinal de ligação entre a AC URNA e o software da urna. Um documento do TSE de 2021 mostra que, na UE2015, ela está acima das chaves que conferem a partida e o sistema. O texto antigo fica registrado em `docs/ac-urna-vencida-2026.md`.
 - Documentação: `docs/banco-clickhouse.md` passa a dizer que o banco ClickHouse foi desativado em novembro de 2026. O site e o painel não usam esse banco.

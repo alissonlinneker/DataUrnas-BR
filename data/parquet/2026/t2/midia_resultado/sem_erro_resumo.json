@@ -1,0 +1,32 @@
+{
+ "secoes_sem_linha_de_erro_no_dia": 1471,
+ "com_erro_antes": 1462,
+ "sem_erro_em_nenhum_dia": 9,
+ "por_motivo": [
+  {
+   "motivo": "não reabriu o programa no dia",
+   "erro_antes": true,
+   "secoes": 1337
+  },
+  {
+   "motivo": "reabriu no dia sem ler a mídia",
+   "erro_antes": true,
+   "secoes": 108
+  },
+  {
+   "motivo": "leu a mídia no dia e não registrou o erro",
+   "erro_antes": true,
+   "secoes": 17
+  },
+  {
+   "motivo": "reabriu no dia sem ler a mídia",
+   "erro_antes": false,
+   "secoes": 8
+  },
+  {
+   "motivo": "leu a mídia no dia e não registrou o erro",
+   "erro_antes": false,
+   "secoes": 1
+  }
+ ]
+}

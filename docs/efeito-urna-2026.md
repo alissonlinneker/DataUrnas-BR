@@ -178,7 +178,7 @@ Desfecho principal: swing da fatia do 13 (13+22), 2º menos 1º turno. Controle:
 as 490.611 seções estáveis. Quatro controles geográficos; abaixo o de local
 (onde há vizinhos) e o de município.
 
-| Grupo | Seções | Identificadas no local | Swing, local | IC 95% | Swing, município | IC 95% | Votos equivalentes (local) | Pior caso na margem |
+| Grupo | Seções | Identificadas no local | Swing, local | IC 95% | Swing, município | IC 95% | Votos equivalentes (local) | Pior caso na margem (maior entre local e município) |
 |---|---|---|---|---|---|---|---|---|
 | Trocou de urna, urna de seção | 1.608 | 1.527 | +0,05 | -0,06 a +0,14 | -0,02 | -0,12 a +0,08 | 183 | 1.113 |
 | Trocou de urna, urna de reserva | 2.818 | 2.654 | -0,06 | -0,15 a +0,02 | -0,04 | -0,12 a +0,03 | -435 | 2.163 |

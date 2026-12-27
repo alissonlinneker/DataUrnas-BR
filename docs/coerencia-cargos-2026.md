@@ -107,7 +107,7 @@ Em TO, as 34 seções do município 95338 (zona 32) tiveram no mesmo dia uma ele
 
 ## 2º turno de 2022 (linha de base)
 
-As 249.040 seções das 12 UFs com 2º turno de governador em 2022 passaram em todas as checagens: 0 divergências. O comparecimento do Presidente foi maior que o do Governador em 11.038 seções, sempre dentro da diferença de aptos (92.371 votos só para Presidente). Houve eleição suplementar de prefeito em 871 seções (PE, RO, RS, SC e SP), todas coerentes. Contra o `detalhe_votacao_munzona_2022`, comparecimento e brancos batem em todas as combinações; a única diferença é de aptos em AM, município 2550, zona 68 (84 no Presidente e 81 no Governador), que tem uma seção não instalada sem BU.
+As 249.040 seções das 12 UFs com 2º turno de governador em 2022 passaram em todas as checagens: 0 divergências. O comparecimento do Presidente foi maior que o do Governador em 11.038 seções, sempre dentro da diferença de aptos (92.371 votos só para Presidente). Houve eleição suplementar de prefeito em 871 seções (PE, RO, RS, SC e SP), todas coerentes. Contra o `detalhe_votacao_munzona_2022`, comparecimento e brancos batem em todas as combinações que têm par. Oito só existem no BU, porque o arquivo das eleições gerais não traz as suplementares de prefeito. A única diferença é de aptos em AM, município 2550, zona 68 (84 no Presidente e 81 no Governador), que tem uma seção não instalada sem BU.
 
 ## Voto dividido Presidente x Governador no 2º turno
 

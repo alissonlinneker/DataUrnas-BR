@@ -100,7 +100,7 @@ A API de resultados não serve mais os arquivos de urna de 2022 (HTTP 404). Os s
 
 Os demais scripts de `scripts/ele2026/` atendem a um estudo cada. O documento do estudo, listado no [índice](README.md), mostra como rodar.
 
-`fetch_resultados.py`, `fetch_secoes.py`, `reconcile.py`, `fetch_integridade.py`, `fetch_rdv.py` e `analisar_certificados.py` aceitam `--turno 2`; o padrão é o 1º turno.
+`fetch_resultados.py`, `fetch_secoes.py`, `reconcile.py`, `fetch_integridade.py`, `fetch_rdv.py` e `analisar_certificados.py` aceitam `--turno 2`; o padrão é o 1º turno. `reconcile.py --turno 2` lê direto a tabela publicada, `secoes_t2.parquet`.
 
 `ac_urna_vencida.py`, `alcance_falhas.py` e `cenarios_inversao.py` leem também arquivos derivados que não estão no git (por exemplo, `data/parquet/2026/t2/dados_abertos/` e `data/parquet/2026/t2/efeito_urna/`). Só com o repositório clonado, eles não rodam. Os resultados deles estão versionados em `data/parquet/2026/t2/`.
 

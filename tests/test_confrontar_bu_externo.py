@@ -53,10 +53,47 @@ def test_signature_is_not_authentic_without_the_tse_certificates(tmp_path, fixtu
     # Anyone can sign with a certificate of their own: only the chain up to the TSE proves the origin
     code, rows = _run(tmp_path, "--qr", FIXTURES / fixture, "--dir-ac", tmp_path / "wrong_folder")
     row = rows[fixture]
-    assert row["assinatura_ok"] is None and row["status"] == "confere_sem_autenticidade" and code == 0
+    assert row["assinatura_ok"] is None and row["status"] == "confere_sem_autenticidade" and code == 2
     assert any("AC" in e for e in row["erros"])
     code, rows = _run(tmp_path, "--qr", FIXTURES / fixture)
     assert rows[fixture]["assinatura_ok"] is True and rows[fixture]["status"] == "confere" and code == 0
+
+
+def test_success_only_when_every_bulletin_was_compared(tmp_path):
+    lines = GOOD.read_text(encoding="ascii").splitlines()
+    partial, empty = tmp_path / "partial.txt", tmp_path / "empty.txt"
+    partial.write_text(lines[0], encoding="ascii")
+    empty.write_text("", encoding="ascii")
+    for path in (partial, empty):
+        code, rows = _run(tmp_path, "--qr", GOOD, "--qr", path)
+        assert rows[path.name]["status"] == "qr_invalido_ou_incompleto" and code == 2
+
+
+def _second_round(**votes) -> M.BoletimQR:
+    """A bulletin of the first section of the published 2nd round table."""
+    import duckdb
+
+    uf, mun, zona, secao, urna, aptos, comp, v13, v22, brancos, nulos = duckdb.sql(
+        f"""SELECT uf, cd_mun, zona, secao, numero_interno_urna, aptos, comparecimento, v13, v22,
+                   brancos, nulos FROM read_parquet('{M.PARQUET_T2}') LIMIT 1""").fetchall()[0]
+    bol = M.BoletimQR(origem="t2")
+    bol.cabecalho = {"DTPL": "20261025", "TURN": "2", "FASE": "O", "UNFE": uf.upper(), "MUNI": str(int(mun)),
+                     "ZONA": str(int(zona)), "SECA": str(int(secao)), "IDUE": str(urna),
+                     "APTO": str(aptos), "COMP": str(comp)}
+    bol.hash_ok = bol.assinatura_ok = True
+    bol.presidente = {"candidatos": {13: v13, 22: v22}, "BRAN": brancos, "NULO": nulos,
+                      "TOTC": v13 + v22 + brancos + nulos} | votes
+    return bol
+
+
+def test_second_round_bulletin_is_compared_with_the_second_round_table():
+    good = _second_round()
+    table = M.carregar_tse_t2([M.chave_secao(good)])
+    assert M.comparar(good, *table, M.ESCOPO_T2)["status"] == "confere"
+    assert M.comparar(_second_round(BRAN=999), *table, M.ESCOPO_T2)["status"] == "DIVERGE"
+    no_votes = _second_round()
+    no_votes.presidente = None
+    assert M.comparar(no_votes, *table, M.ESCOPO_T2)["status"] == "qr_invalido_ou_incompleto"
 
 
 def test_wrong_signature_stays_wrong_without_the_tse_certificates():
