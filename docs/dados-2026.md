@@ -56,6 +56,7 @@ Resultado oficial do 2º turno (totalização final de 25/10/2026 às 23:26:38):
 | `integridade/` | Hashes, assinaturas e certificados do 1º turno ([relatório](relatorio-integridade-2026.md)) |
 | `auditoria/` | Auditoria do BU e do log por seção, 1º turno |
 | `rdv/` | [Recontagem do RDV e linha do tempo do log](#recontagem-do-rdv-e-linha-do-tempo-do-log), 1º turno |
+| `falhas_assinatura/falhas.csv` | Seções em que a urna recusou a assinatura de um programa ou do `turno2.jez` no dia da votação, com a ordem dada e o que o log mostra depois. Script: `falhas_assinatura_programa.py` |
 | `pacote_nacional/` | [Imagem do BU e logs](pacote-nacional-imgbu-logs-2026.md), dois turnos |
 | `zeresima/` | [Zerésima](zeresima-2026.md), dois turnos |
 | `coerencia_cargos/` | [Coerência entre cargos](coerencia-cargos-2026.md) |

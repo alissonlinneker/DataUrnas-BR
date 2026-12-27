@@ -422,7 +422,8 @@ def gerar(pasta: Path) -> str:
         L.append(f"- **Outras seções com motivo registrado ({fi(len(outros))}):** "
                  + "; ".join(f"`{m.secao_id}` ({m.motivo})" for m in outros.head(50).itertuples())
                  + ("; e outras" if len(outros) > 50 else "") + ".")
-    L.append("- **Assinatura de software (CEPESC):** algoritmo de governo não publicado; não verificada.")
+    L.append("- **Assinatura de software (CEPESC):** o TSE não divulga a chave pública; não verificada. "
+             "O formato é o da família Dilithium, nível 5, nas 24 assinaturas de 2022 examinadas ([detalhes](hash-software-urna-2026.md)).")
     if (pasta / "certificados_amostra.json").exists():
         L.append("- **Cadeia de certificados:** conferida numa amostra de 5% (ver [Cadeia de certificados]"
                  "(#cadeia-de-certificados-amostra-de-5)); subject, emissor, número de série e SHA-256 do "

@@ -10,7 +10,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 - Revisão completa de 26/12/2026: todos os documentos, o painel, os dados e o código foram relidos contra os originais do TSE e contra os dados. Nenhuma soma e nenhum resultado mudou. As correções estão abaixo.
 - Falha 15, dado novo: em 1.120 logs de 2026 sorteados nas 27 UFs e no exterior, o erro da mídia apareceu em 3.575 das 3.576 vezes em que a urna a leu. Das 1.471 seções sem nenhum erro no dia, 1.462 já o tinham registrado antes.
-- Falha 1, dado novo: lista das seções em que a urna recusou a assinatura de um programa no dia da votação, com a ordem dada pela urna e o que ocorreu depois (`scripts/ele2026/falhas_assinatura_programa.py`).
+- Falha 1, dado novo: a lista das 25 seções em que a urna recusou uma assinatura no dia da votação, com a ordem dada pela urna e o que ocorreu depois. Em 6, o recusado foi o próprio programa de votação; em 5 dessas, a mesma urna foi só religada e recebeu os votos.
+- Falha 15, outro dado novo: nas 3 seções em que a urna recusou a mídia do 2º turno no dia e pediu uma nova, a mesma mídia foi aceita minutos depois.
+- `docs/summary-en.md`: resumo da auditoria em inglês.
 - `reconcile.py --turno 2` roda com a tabela publicada: qualquer pessoa confere a soma do 2º turno sem baixar nada.
 - O conferidor de QR Code aceita boletins do 2º turno e só termina com sucesso quando todos foram autenticados e comparados.
 - README: o que os testes não enxergam, como conferir sozinho e as falhas de registro que pedem explicação.

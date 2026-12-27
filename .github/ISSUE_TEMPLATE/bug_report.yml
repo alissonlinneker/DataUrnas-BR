@@ -48,7 +48,7 @@ body:
     id: versao
     attributes:
       label: Versão ou commit
-      placeholder: "0.2.0 ou hash do commit"
+      placeholder: "0.3.0 ou hash do commit"
   - type: input
     id: ambiente
     attributes:

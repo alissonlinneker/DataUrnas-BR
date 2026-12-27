@@ -52,7 +52,7 @@ A versão antiga contava por diferença: liberações por biografia no boletim m
 
 ## O que pode explicar
 
-**A falta de registro do mesário explica pouco.** Mais de 92% das liberações não identificadas ocorreram em seções com quatro mesários ou mais registrados. Com quatro, a fração é de 38,4% e 31,6%, quase igual à média.
+**A falta de registro do mesário explica pouco.** Mais de 92% das liberações não identificadas ocorreram em seções com quatro mesários ou mais registrados. Essas seções têm 93,3% de todas as liberações manuais, portanto a proporção é a mesma. Com quatro, a fração é de 38,4% e 31,6%, quase igual à média.
 
 Sobram explicações que o log não separa:
 

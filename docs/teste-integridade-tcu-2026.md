@@ -57,7 +57,7 @@ No TO, 1º turno, as cédulas foram colocadas nas urnas de lona "uma semana ante
 
 ## Seções excluídas antes do sorteio
 
-Na BA, 1º turno, a comissão deliberou sobre pedidos para retirar seções do sorteio, quase sempre por acesso difícil (p. 41 a 43). Um dos pedidos cita também o "parque de urnas (modelos de 2013/2015)", que são os modelos ligados ao certificado vencido. A norma só prevê excluir seções de difícil acesso, de comum acordo com as entidades fiscalizadoras (art. 60, II). Modelo de urna não é motivo previsto. Não verificamos se esse pedido foi aceito. Seção excluída não tem chance de ser testada. O relatório não aponta má-fé, e nós também não encontramos sinal dela.
+Na BA, 1º turno, a comissão deliberou sobre pedidos para retirar seções do sorteio, quase sempre por acesso difícil (p. 41 a 43). Um dos pedidos cita também o "parque de urnas (modelos de 2013/2015)", que são os modelos ligados ao certificado vencido. A norma só prevê excluir seções de difícil acesso, de comum acordo com as entidades fiscalizadoras (Res. TSE 23.673/2021, art. 60, II). Modelo de urna não é motivo previsto. Não verificamos se esse pedido foi aceito. A norma só prevê excluir seções de difícil acesso, de comum acordo com as entidades fiscalizadoras (art. 60, II). Modelo de urna não é motivo previsto. Não verificamos se esse pedido foi aceito. Seção excluída não tem chance de ser testada. O relatório não aponta má-fé, e nós também não encontramos sinal dela.
 
 ## O que o teste consegue detectar
 
@@ -79,6 +79,7 @@ Incluir não é detectar. O teste não vê o que depende de uma condição ausen
 
 ## Limites
 
+- A lista das 82 e 38 urnas, com UF e página, ainda não está publicada aqui. Por isso essa contagem não pode ser refeita sem reler os 54 relatórios.
 - As atas completas não estão nos relatórios, portanto faltam cargo e quantidade de votos em muitos casos.
 - Alguns relatórios dizem que houve divergência sem informar quantas urnas. Nesses casos contamos uma. O total real pode ser maior.
 - Quatro PDFs são imagem (BA nos dois turnos, CE e ES no 1º) e foram lidos por reconhecimento de texto.

@@ -25,7 +25,7 @@ Pleitos: 1º turno 406 (02/10/2022), 2º turno 407 (30/10/2022). Cada zip é lid
 
 - **SHA-512:** SHA-512 do arquivo publicado comparado ao hash da lista de arquivos assinados no .vscmr (partes SW e HW).
 - **Assinatura de hardware:** ECDSA P-521 com SHA-512 (ou Ed521, se o certificado trouxer a chave Ed521); a mensagem assinada é o hash SHA-512 do arquivo. Verificados o autoAssinado (lista inteira) e cada arquivo publicado. r e s vêm como INTEGER de 66 bytes (BER não mínimo) e são recodificados em DER antes da verificação.
-- **Assinatura de software:** CEPESC (algoritmo de governo não publicado): não verificada.
+- **Assinatura de software:** CEPESC (chave pública não divulgada): não verificada.
 - **Cadeia do certificado:** não validada aqui; registramos subject, issuer, serial e SHA-256 do certificado da urna.
 - **CRC-32:** CRC-32 de cada entrada do zip conferido na extração.
 - **Votos:** votos de Presidente do BU comparados com data/parquet/votos_t*.parquet
@@ -451,7 +451,7 @@ Certificados de AC usados (pasta `data/certificados/ac`, origem e conferência e
 
 - **Votos não conferidos (2.398):** 2.064 são seções fora do banco; as outras 334 estão no banco, mas a base Parquet (`votos_t*.parquet`) não traz votos de Presidente para elas (traz os demais cargos): 1º turno BA: 167; 2º turno BA: 166; 2º turno GO: 1. É uma lacuna da base do projeto, não do arquivo da urna; o hash e a assinatura dessas seções conferem.
 - **Certificado com CN diferente do usuário registrado (2 seções):** a assinatura é válida; o nome comum do certificado difere do identificador de usuário gravado no arquivo de assinatura. Seções: `1T/se/31690/0012/0018` (UE2013: CN do certificado (ueao01654951) difere do usuário (ueao01308856)); `2T/mg/40720/0167/0080` (UE2010: CN do certificado (ueao01221893) difere do usuário (ueao01241440)).
-- **Assinatura de software (CEPESC):** o TSE não divulga a chave pública nem confirma o algoritmo; não verificada. O formato é o da família Dilithium, nível 5, nas 24 assinaturas de 2022 examinadas ([detalhes](hash-software-urna-2026.md)).
+- **Assinatura de software (CEPESC):** o TSE não divulga a chave pública; não verificada. O formato é o da família Dilithium, nível 5, nas 24 assinaturas de 2022 examinadas ([detalhes](hash-software-urna-2026.md)).
 - **Cadeia de certificados:** conferida numa amostra de 5% (ver [Cadeia de certificados](#cadeia-de-certificados-amostra-de-5)); subject, emissor, número de série e SHA-256 do certificado de cada urna ficam em `secoes.parquet`.
 
 ## Catálogo de hashes por arquivo

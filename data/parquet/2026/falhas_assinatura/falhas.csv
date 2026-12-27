@@ -1,0 +1,26 @@
+turno,uf,cd_mun,zona,secao,modelo,item,ocorrencias,primeira,ultima,instrucao,trocou_urna,nova_carga,passou_depois,pronta_depois,votos_depois,mr_recusada,mr_aceita
+1,BA,33537,0077,0080,UE2022,/uenux/bin/vota.of,1,04/10/2026 07:22:41,04/10/2026 07:22:41,Desligue a urna e faça uma nova carga.,False,False,False,04/10/2026 08:00:01,271,,
+1,BA,33553,0169,0132,UE2022,/uenux/bin/avusrbin.vst,1,04/10/2026 08:24:40,04/10/2026 08:24:40,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,False,04/10/2026 08:48:11,303,,
+1,MT,91294,0004,0022,UE2022,/uenux/lib/avusrlib.vst,1,04/10/2026 06:23:28,04/10/2026 06:23:28,Desligue a urna e faça uma nova carga.,False,False,True,04/10/2026 07:00:01,152,,
+1,PA,05053,0038,0072,UE2022,/uenux/bin/vota.of,1,04/10/2026 07:29:58,04/10/2026 07:29:58,Desligue a urna e faça uma nova carga.,False,False,False,04/10/2026 08:00:01,287,,
+1,PI,10529,0021,0070,UE2020,/boot/boot/avboot.vst,2,04/10/2026 10:13:58,04/10/2026 10:16:08,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,True,04/10/2026 10:32:33,241,,
+1,PR,74250,0028,0331,UE2022,/lib/avlib.vst,1,04/10/2026 07:13:02,04/10/2026 07:13:02,Desligue a urna e faça uma nova carga.,False,False,True,04/10/2026 08:00:01,280,,
+1,PR,75353,0176,0433,UE2020,/uenux/bin/vota.of,1,04/10/2026 07:17:33,04/10/2026 07:17:33,Desligue a urna e faça uma nova carga.,False,False,False,04/10/2026 08:00:01,244,,
+1,PR,77771,0015,0312,UE2020,/share/RHVoice/voices/Leticia-F123/16000/avsharerhvoice24khz.vst,1,04/10/2026 09:24:34,04/10/2026 09:24:34,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,True,04/10/2026 09:38:50,263,,
+1,RJ,58432,0107,0191,UE2022,/boot/boot/avboot.vst,1,04/10/2026 09:53:35,04/10/2026 09:53:35,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,True,04/10/2026 09:58:12,219,,
+1,RJ,58815,0045,0039,UE2022,/uenux/bin/vota.of,1,04/10/2026 08:08:37,04/10/2026 08:08:37,Desligue a urna e faça a sua substituição.,False,False,False,04/10/2026 08:14:54,168,,
+1,RN,16691,0009,0189,UE2022,/dsk/fi/estatico/chave/avusrchave.vst,1,04/10/2026 09:41:35,04/10/2026 09:41:35,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",False,False,True,04/10/2026 09:46:06,200,,
+1,RS,87858,0033,0536,UE2020,/uenux/lib/avusrlib.vst,1,04/10/2026 10:26:33,04/10/2026 10:26:33,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",False,False,True,04/10/2026 10:30:50,148,,
+1,SC,83739,0034,0094,UE2015,/bin/avbin.vst,1,04/10/2026 07:55:19,04/10/2026 07:55:19,Desligue a urna e faça uma nova carga.,True,False,False,04/10/2026 08:19:45,236,,
+1,SE,31712,0013,0021,UE2020,/share/RHVoice/voices/Leticia-F123/16000/avsharerhvoice24khz.vst,1,04/10/2026 09:39:49,04/10/2026 09:39:49,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,True,04/10/2026 09:45:10,213,,
+1,SP,63096,0038,0169,UE2020,/uenux/bin/avusrbin.vst,1,04/10/2026 08:41:53,04/10/2026 08:41:53,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,True,04/10/2026 08:52:09,213,,
+1,SP,67954,0082,0169,UE2022,/boot/boot/avboot.vst,1,04/10/2026 07:35:42,04/10/2026 07:35:42,Desligue a urna e faça uma nova carga.,False,False,True,04/10/2026 08:00:01,206,,
+1,SP,71072,0353,0853,UE2022,/lib/avlib.vst,1,04/10/2026 07:35:09,04/10/2026 07:35:09,Desligue a urna e faça uma nova carga.,False,False,True,04/10/2026 08:00:02,275,,
+2,BA,33138,0163,0417,UE2020,/uenux/bin/avusrbin.vst,1,25/10/2026 11:37:11,25/10/2026 11:37:11,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,True,25/10/2026 11:43:02,166,,
+2,MG,47570,0087,0343,UE2022,/uenux/bin/vota.of,7,25/10/2026 07:28:00,25/10/2026 08:11:41,Desligue a urna e faça uma nova carga.,True,False,False,25/10/2026 08:28:53,253,,
+2,MS,90492,0014,0020,UE2015,turno2.jez,1,25/10/2026 06:42:20,25/10/2026 06:42:20,"Desligue a urna, insira uma nova mídia de resultado de 2º turno e tente novamente.",False,False,False,25/10/2026 07:02:14,177,181599F2,181599F2
+2,RJ,59013,0186,0047,UE2020,/uenux/bin/vota.of,1,25/10/2026 08:28:06,25/10/2026 08:28:06,Desligue a urna e faça a sua substituição.,False,False,False,25/10/2026 08:33:48,221,,
+2,RS,85111,0124,0078,UE2020,/share/RHVoice/voices/Leticia-F123/16000/avsharerhvoice24khz.vst,1,25/10/2026 07:57:48,25/10/2026 07:57:48,"Desligue e ligue a urna. Se o erro persistir, substitua a urna.",True,False,True,25/10/2026 08:07:57,241,,
+2,RS,85995,0016,0472,UE2020,/share/RHVoice/voices/Leticia-F123/16000/avsharerhvoice24khz.vst,1,25/10/2026 07:21:34,25/10/2026 07:21:34,Desligue a urna e faça uma nova carga.,False,False,True,25/10/2026 08:00:01,285,,
+2,SP,71072,0258,0495,UE2022,turno2.jez,1,25/10/2026 07:24:56,25/10/2026 07:24:56,"Desligue a urna, insira uma nova mídia de resultado de 2º turno e tente novamente.",False,False,False,25/10/2026 08:00:02,297,7785FD89,7785FD89
+2,SP,71072,0352,0569,UE2013,turno2.jez,1,25/10/2026 06:27:49,25/10/2026 06:27:49,"Desligue a urna, insira uma nova mídia de resultado de 2º turno e tente novamente.",False,False,False,25/10/2026 08:00:01,283,4A328ABF,4A328ABF

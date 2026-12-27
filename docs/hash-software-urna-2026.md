@@ -152,7 +152,7 @@ O aplicativo `VERIFICAÇÃO DE ASSINATURAS` (é por ele que a urna pode mostrar 
 
 ### Falhas de verificação registradas
 
-Todas as linhas de verificação de assinatura de pacote de software (`.vst`) terminam em `[SUCESSO]`. As falhas encontradas envolvem só arquivos de dado ou de mídia, nunca um programa:
+**Correção de 27/12/2026.** Este documento dizia que nenhuma falha envolvia programa. Isso vale só para esta amostra de 6.732 logs. No país, a urna recusou programas em poucas seções ([lista completa](#recusas-de-programa-em-todo-o-país)). Na amostra, as falhas foram estas:
 
 | Seção | Modelo | Evento (texto do log, resumido) |
 |---|---|---|
@@ -166,6 +166,48 @@ Todas as linhas de verificação de assinatura de pacote de software (`.vst`) te
 | `SP/71072/0389/0154`, 1º turno | UE2015 | 12:57:59 `Erro na verificação de assinatura do arquivo - uenux.vsu`; às 12:58:26 o aplicativo de votação abriu e a votação seguiu (acrescentado em 19/12/2026) |
 
 São eventos operacionais de mídia (mídia de votação, mídia de resultado, área de trabalho do BU) que a urna detectou; não provam software diferente e não trazem hash. A recusa não é geral: em `SP/71072/0389/0154`, no 1º turno, a urna registrou o erro no `uenux.vsu` depois de reiniciar, o aplicativo de votação abriu 27 segundos depois e 78 dos 210 votos da seção foram computados em seguida. Na mesma inicialização, todos os pacotes de programa (`.vst`) tinham passado na verificação. Que o `uenux.vsu` não seja pacote de programa é inferência pelo sufixo: os pacotes de programa terminam em `.vst`. O log não explica por que a urna seguiu.
+
+### Recusas de programa em todo o país
+
+Leitura dirigida de 27/12/2026, sobre os logs de todas as seções com erro grave no dia da votação. O total bate com a contagem nacional de mensagens: 18 recusas no 1º turno e 14 no 2º, em 25 seções.
+
+| Turno | Seção | Modelo | Item recusado | Hora | O que a urna mandou fazer | O que o log mostra depois | Votos depois |
+|---|---|---|---|---|---|---|---:|
+| 1º | BA 33537/0077/0080, Barra | UE2022 | `vota.of` | 07:22 | nova carga | mesma urna, só religada; o log não diz se passou | 271 |
+| 1º | BA 33553/0169/0132, Barra da Estiva | UE2022 | `avusrbin.vst` | 08:24 | religar; se persistir, substituir | urna trocada | 303 |
+| 1º | MT 91294/0004/0022, Poconé | UE2022 | `avusrlib.vst` | 06:23 | nova carga | mesma urna, só religada; o pacote passou depois | 152 |
+| 1º | PA 05053/0038/0072, Oriximiná | UE2022 | `vota.of` | 07:29 | nova carga | mesma urna, só religada; o log não diz se passou | 287 |
+| 1º | PI 10529/0021/0070, São José do Divino | UE2020 | `avboot.vst` | 10:16 (2 vezes) | religar; se persistir, substituir | urna trocada | 241 |
+| 1º | PR 74250/0028/0331, Apucarana | UE2022 | `avlib.vst` | 07:13 | nova carga | mesma urna, só religada; o pacote passou depois | 280 |
+| 1º | PR 75353/0176/0433, Curitiba | UE2020 | `vota.of` | 07:17 | nova carga | mesma urna, só religada; o log não diz se passou | 244 |
+| 1º | PR 77771/0015/0312, Ponta Grossa | UE2020 | `avsharerhvoice24khz.vst` | 09:24 | religar; se persistir, substituir | urna trocada | 263 |
+| 1º | RJ 58432/0107/0191, Itaperuna | UE2022 | `avboot.vst` | 09:53 | religar; se persistir, substituir | urna trocada | 219 |
+| 1º | RJ 58815/0045/0039, Porciúncula | UE2022 | `vota.of` | 08:08 | substituir a urna | mesma urna, só religada; o log não diz se passou | 168 |
+| 1º | RN 16691/0009/0189, Espírito Santo | UE2022 | `avusrchave.vst` | 09:41 | religar; se persistir, substituir | mesma urna, só religada; o pacote passou depois | 200 |
+| 1º | RS 87858/0033/0536, Passo Fundo | UE2020 | `avusrlib.vst` | 10:26 | religar; se persistir, substituir | mesma urna, só religada; o pacote passou depois | 148 |
+| 1º | SC 83739/0034/0094, Urussanga | UE2015 | `avbin.vst` | 07:55 | nova carga | urna trocada | 236 |
+| 1º | SE 31712/0013/0021, Laranjeiras | UE2020 | `avsharerhvoice24khz.vst` | 09:39 | religar; se persistir, substituir | urna trocada | 213 |
+| 1º | SP 63096/0038/0169, Capivari | UE2020 | `avusrbin.vst` | 08:41 | religar; se persistir, substituir | urna trocada | 213 |
+| 1º | SP 67954/0082/0169, Ourinhos | UE2022 | `avboot.vst` | 07:35 | nova carga | mesma urna, só religada; o pacote passou depois | 206 |
+| 1º | SP 71072/0353/0853, São Paulo | UE2022 | `avlib.vst` | 07:35 | nova carga | mesma urna, só religada; o pacote passou depois | 275 |
+| 2º | BA 33138/0163/0417, Alagoinhas | UE2020 | `avusrbin.vst` | 11:37 | religar; se persistir, substituir | urna trocada | 166 |
+| 2º | MG 47570/0087/0343, Lamim | UE2022 | `vota.of` | 08:11 (7 vezes) | nova carga | urna trocada | 253 |
+| 2º | MS 90492/0014/0020, Camapuã | UE2015 | `turno2.jez` | 06:42 | nova mídia | mesma urna e mesma mídia, série 181599F2 | 177 |
+| 2º | RJ 59013/0186/0047, São João de Meriti | UE2020 | `vota.of` | 08:28 | substituir a urna | mesma urna, só religada; o log não diz se passou | 221 |
+| 2º | RS 85111/0124/0078, Alvorada | UE2020 | `avsharerhvoice24khz.vst` | 07:57 | religar; se persistir, substituir | urna trocada | 241 |
+| 2º | RS 85995/0016/0472, Caxias do Sul | UE2020 | `avsharerhvoice24khz.vst` | 07:21 | nova carga | mesma urna, só religada; o pacote passou depois | 285 |
+| 2º | SP 71072/0258/0495, São Paulo | UE2022 | `turno2.jez` | 07:24 | nova mídia | mesma urna e mesma mídia, série 7785FD89 | 297 |
+| 2º | SP 71072/0352/0569, São Paulo | UE2013 | `turno2.jez` | 06:27 | nova mídia | mesma urna e mesma mídia, série 4A328ABF | 283 |
+
+**O que importa aqui.** O `vota.of` é o programa oficial de votação. Em 5 das 6 seções em que a assinatura dele foi recusada (Barra (BA), Oriximiná (PA), Curitiba (PR), Porciúncula (RJ), São João de Meriti (RJ)), a mesma urna foi só desligada e religada, abriu a votação e recebeu os votos. A urna tinha mandado fazer nova carga ou trocá-la. O log não registra carga nova nem diz se a segunda conferência passou, porque o sucesso dessa conferência nunca é registrado.
+
+**O que pesa do outro lado.** Religar a urna é o primeiro passo que a norma manda dar (Res. TSE 23.751/2026, art. 147). Nos pacotes `.vst`, em que o log registra o resultado, a mesma urna aceitou depois o item que tinha recusado. Isso é compatível com erro de leitura da memória. Na seção de Minas Gerais, a recusa se repetiu 7 vezes, e a urna foi trocada.
+
+**O que não está provado.** A causa das recusas, e que algum programa fosse diferente do oficial. O log não traz o hash do que foi recusado.
+
+**O que o TSE deveria responder:** o que causou cada recusa, por que a ordem de nova carga não foi seguida e o que diz a ata de cada seção.
+
+Lista: [`falhas.csv`](../data/parquet/2026/falhas_assinatura/falhas.csv). Código: `scripts/ele2026/falhas_assinatura_programa.py`.
 
 ## 3. BU e zerésima
 
