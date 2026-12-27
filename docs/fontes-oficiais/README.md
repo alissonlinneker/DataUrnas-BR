@@ -2,7 +2,7 @@
 
 Cópias dos documentos do TSE e da Justiça Eleitoral que servem de prova neste projeto. Foram guardadas porque páginas e arquivos podem mudar ou sair do ar.
 
-- **Origem:** baixados dos endereços oficiais em 26/12/2026 (horário de Brasília), sem nenhuma alteração. Os metadados originais foram mantidos de propósito, porque datas fazem parte da prova.
+- **Origem:** baixados dos endereços oficiais em 26/12/2026 (horário de Brasília), sem nenhuma alteração. Dois saíram do Internet Archive, porque o endereço original dava erro 404 (estão indicados). Os metadados originais foram mantidos de propósito, porque datas fazem parte da prova.
 - **Conferência:** `shasum -a 256 -c SHA256SUMS`, dentro desta pasta. O teste automático do projeto falha se um byte mudar.
 - **Registro completo:** [`registro.json`](registro.json), com endereço, data informada pelo servidor, data da coleta, tamanho e SHA-256.
 - **Limite:** a cópia prova o que o servidor entregou naquele momento, segundo este projeto. Ela não tem carimbo de tempo de terceiro. Para uso em processo, peça ata notarial ou o documento ao próprio TSE.
@@ -60,6 +60,19 @@ Regras e listas de bloqueio das autoridades que reconhecem as urnas. Análise: [
 | [Edital do teste de 2025, que vale para 2026](teste-publico/edital-teste-publico-2025.pdf) | **1.4, f:** só a UE2022. Análise: [testes públicos](../testes-publicos-seguranca.md) | 08/07/2026 01h07 | [TSE](https://www.tse.jus.br/eleicoes/arquivos/edital-2025) |
 | [Relatório final da comissão avaliadora](teste-publico/relatorio-comissao-avaliadora-teste-publico-2025.pdf) | Resultado do teste de 2025 | 08/07/2026 01h07 | [TSE](https://www.tse.jus.br/eleicoes/arquivos/tpu-relatorio-final-da-comissao-avaliadora) |
 | [Apresentação do TSE sobre a UE2015, de 2021](teste-publico/apresentacao-tse-tps-2021-hardware-ue2015.pdf) | **Slide 13:** a AC URNA acima das chaves que conferem o software. **Slides 16 a 18:** uso de cada chave | 19/04/2026 15h19 | [TSE](https://www.justicaeleitoral.jus.br/tps/arquivos/2021/apresentacao-7-tps-2021-cotel-urna-eletronica.pdf) |
+| [Relatório final da comissão reguladora](teste-publico/relatorio-comissao-reguladora-teste-publico-2025.pdf) | Lista os 38 planos do teste de 2025, com 29 executados. O que trata da geração e do uso de chaves privadas no módulo de segurança consta como "Não executado" | 08/07/2026 01h07 | [TSE](https://www.tse.jus.br/eleicoes/arquivos/tse-relatorio-final-da-comissao-reguladora-2026) |
+| [Compêndio do teste de 2023](teste-publico/compendio-teste-publico-2023.pdf) | Edital e relatórios: as UE2020 e UE2022 | 08/07/2026 01h07 | [TSE](https://www.tse.jus.br/eleicoes/arquivos/compendio-do-tps-digital) |
+| [Relatório da comissão avaliadora de 2021](teste-publico/relatorio-comissao-avaliadora-teste-publico-2021.pdf) | "O TSE não atendeu esta recomendação", sobre incluir a geração de chaves | não informada | [404 em 26/12/2026](https://www.justicaeleitoral.jus.br/tps/arquivos/2021/tps-2021-relatorio-comissao-avaliadora.pdf); cópia do [Internet Archive](https://web.archive.org/web/20211216234458/https://www.justicaeleitoral.jus.br/tps/arquivos/2021/tps-2021-relatorio-comissao-avaliadora.pdf) |
+| [Edital do teste de 2021](teste-publico/edital-teste-publico-2021.pdf) | **Art. 2º, § 2º, IX e XI:** exclui a geração de chaves e a compilação. Urna modelo 2015 | 19/04/2026 15h19 | [TSE](https://www.justicaeleitoral.jus.br/tps/arquivos/TPS-edital.pdf) |
+| [Relatório da comissão avaliadora de 2019](teste-publico/relatorio-comissao-avaliadora-teste-publico-2019.pdf) | Recomenda ampliar o teste, com a geração de chaves | 19/04/2026 15h19 | [TSE](https://www.justicaeleitoral.jus.br/tps/arquivos/tps_2019_relatorio_final-atualizado_17_12_2019.pdf) |
+| [Edital do teste de 2019](teste-publico/edital-teste-publico-2019.pdf) | **Art. 2º, § 2º, IX e XI:** exclui a geração de chaves e a compilação. Urna modelo 2015 | 19/04/2026 15h19 | [TSE](https://www.justicaeleitoral.jus.br/tps/arquivos/tps-edital-testes-seguranca-2019-atualizado-17-12-2019.pdf) |
+| [Edital do teste de 2017](teste-publico/edital-teste-publico-2017.pdf) | **Art. 2º, § 2º, IX e XI:** exclui a geração de chaves e a compilação. Urna modelo 2015 | não informada | [404 em 26/12/2026](http://www.tse.jus.br/hotsites/teste-publico-seguranca-2017/arquivos/TPS-testes-publicos-seguranca-edital.pdf); cópia do [Internet Archive](https://web.archive.org/web/20180729055525/http://www.tse.jus.br/hotsites/teste-publico-seguranca-2017/arquivos/TPS-testes-publicos-seguranca-edital.pdf) |
+| [Edital do teste de 2016](teste-publico/edital-teste-publico-2016.pdf) | **Art. 2º, § 2º, IX e XI:** exclui a geração de chaves e a compilação. Urna modelo 2013 | 19/04/2026 15h19 | [TSE](https://www.justicaeleitoral.jus.br/tps/arquivos/2016/Edital___Abertura_2015.pdf) |
+| [Edital do teste de 2009](teste-publico/edital-teste-publico-2009.pdf) | Sem lista de exclusões | 19/04/2026 15h19 | [TSE](https://www.justicaeleitoral.jus.br/tps/arquivos/2009/Edital_Abertura_2009.pdf) |
+
+Dois desses documentos não estavam mais no endereço original em 26/12/2026: o relatório de 2021 e o edital de 2017. Não achamos outro endereço oficial nem o motivo. As cópias vieram do Internet Archive, sem o cabeçalho que ele acrescenta às páginas.
+
+O compêndio do teste de 2025 (118 MB) passa do limite de tamanho do GitHub e ficou só no [endereço do TSE](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/arquivos/compendio-teste-publico-de-seguranca-dos-sistemas-eleitorais-de-2025-teste-publico-da-urna).
 
 ## Manuais e formatos
 

@@ -8,7 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
-- Pasta `docs/fontes-oficiais/`: 37 documentos do TSE, da Justiça Eleitoral e do portal de contratações, sem alteração, com endereço, data informada pelo servidor e SHA-256. O teste falha se um byte mudar.
+- Pasta `docs/fontes-oficiais/`: 46 documentos do TSE, da Justiça Eleitoral e do portal de contratações, sem alteração, com endereço, data informada pelo servidor e SHA-256. O teste falha se um byte mudar. Inclui os editais e relatórios dos testes públicos de 2009 a 2025; dois deles já não estavam no endereço original.
 - `docs/regras-ac-urna-2026.md`: a norma da AC URNA confrontada com o que ocorreu, item por item, com a comparação com a norma da raiz, de 2016, e o script `scripts/ele2026/conferir_regras_ac.py`.
 - Cadeia de certificados conferida até a raiz e listas de bloqueio das seis autoridades. A da raiz estava vencida desde 03/11/2024.
 - Falha 16: a lista de certificados bloqueados da AC URNA tem três itens, diante de 1.412 reparos de placa-mãe registrados pelo TSE de 2022 a outubro de 2024.

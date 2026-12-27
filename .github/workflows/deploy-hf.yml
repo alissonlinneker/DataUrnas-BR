@@ -58,7 +58,10 @@ jobs:
             cp -r "${item}" .
           done
           shopt -u dotglob
+          # The Space rejects plain binary files, so the copies of official documents go through LFS too
           # Depois da cópia, pois o .gitattributes do projeto sobrescreve o gerado aqui
+          git lfs track "docs/fontes-oficiais/**/*.pdf" "docs/fontes-oficiais/**/*.zip" \
+            "docs/fontes-oficiais/**/*.crl" "docs/fontes-oficiais/**/*.crt"
           git lfs track "data/parquet/*.parquet" "data/parquet/**/*.parquet" "*.gz" "*.png" "*.jpg" "*.ico"
 
           # Frontmatter do HF Space no README

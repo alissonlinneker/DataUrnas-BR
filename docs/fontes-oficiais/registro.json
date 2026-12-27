@@ -298,5 +298,81 @@
   "coletado_em": "Sun, 27 Dec 2026 01:46:53 GMT",
   "bytes": 24726,
   "sha256": "ef5a38b44b06d99ad1e39df6cfdfbc55d3ed668cfb5b129e6508ba3791083c90"
+ },
+ {
+  "arquivo": "teste-publico/edital-teste-publico-2009.pdf",
+  "url": "https://www.justicaeleitoral.jus.br/tps/arquivos/2009/Edital_Abertura_2009.pdf",
+  "data_no_servidor": "Sun, 19 Apr 2026 18:19:41 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 02:01:30 GMT",
+  "bytes": 10452779,
+  "sha256": "06044fb61ea60464ac0621379c1c7415eba5ce8947001134592e0b9c9129e7e4"
+ },
+ {
+  "arquivo": "teste-publico/edital-teste-publico-2016.pdf",
+  "url": "https://www.justicaeleitoral.jus.br/tps/arquivos/2016/Edital___Abertura_2015.pdf",
+  "data_no_servidor": "Sun, 19 Apr 2026 18:19:41 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 02:01:32 GMT",
+  "bytes": 1870285,
+  "sha256": "6c04932bd774d17be8610312a767c1a80d554a5155b97bda6e22375fbd32a8df"
+ },
+ {
+  "arquivo": "teste-publico/edital-teste-publico-2017.pdf",
+  "url": "http://www.tse.jus.br/hotsites/teste-publico-seguranca-2017/arquivos/TPS-testes-publicos-seguranca-edital.pdf",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 02:02:52 GMT",
+  "bytes": 93300,
+  "sha256": "d571c529e0755a48842e10c3054d4abba3b0e1f6b1868e3759d4326cb1812ead",
+  "obtido_em": "https://web.archive.org/web/20180729055525id_/http://www.tse.jus.br/hotsites/teste-publico-seguranca-2017/arquivos/TPS-testes-publicos-seguranca-edital.pdf",
+  "observacao": "The original address returned 404 on 2026-12-26 (BRT); copy retrieved from the Internet Archive."
+ },
+ {
+  "arquivo": "teste-publico/edital-teste-publico-2019.pdf",
+  "url": "https://www.justicaeleitoral.jus.br/tps/arquivos/tps-edital-testes-seguranca-2019-atualizado-17-12-2019.pdf",
+  "data_no_servidor": "Sun, 19 Apr 2026 18:19:42 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 02:01:33 GMT",
+  "bytes": 189528,
+  "sha256": "947ce46cf6984beafac771e10ea97f056e19b4bda32467f82d4ceeab5d70c34d"
+ },
+ {
+  "arquivo": "teste-publico/relatorio-comissao-avaliadora-teste-publico-2019.pdf",
+  "url": "https://www.justicaeleitoral.jus.br/tps/arquivos/tps_2019_relatorio_final-atualizado_17_12_2019.pdf",
+  "data_no_servidor": "Sun, 19 Apr 2026 18:19:42 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 02:01:34 GMT",
+  "bytes": 336103,
+  "sha256": "c2793aa89bfe3afee86a6f29a3717af122515030466f6c80d44499781f971868"
+ },
+ {
+  "arquivo": "teste-publico/edital-teste-publico-2021.pdf",
+  "url": "https://www.justicaeleitoral.jus.br/tps/arquivos/TPS-edital.pdf",
+  "data_no_servidor": "Sun, 19 Apr 2026 18:19:41 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 02:01:35 GMT",
+  "bytes": 181249,
+  "sha256": "007a8a82d27df0cb9231d57d7c7fb41e92d1b7d09c153f77a1af4216085988d7"
+ },
+ {
+  "arquivo": "teste-publico/relatorio-comissao-avaliadora-teste-publico-2021.pdf",
+  "url": "https://www.justicaeleitoral.jus.br/tps/arquivos/2021/tps-2021-relatorio-comissao-avaliadora.pdf",
+  "data_no_servidor": null,
+  "coletado_em": "Sun, 27 Dec 2026 02:02:05 GMT",
+  "bytes": 787205,
+  "sha256": "73ad709ffbd3f889dbf6efbc3c287e2c4931a725bf7997421d37cf78adcfc269",
+  "obtido_em": "https://web.archive.org/web/20211216234458id_/https://www.justicaeleitoral.jus.br/tps/arquivos/2021/tps-2021-relatorio-comissao-avaliadora.pdf",
+  "observacao": "The original address returned 404 on 2026-12-26 (BRT); copy retrieved from the Internet Archive."
+ },
+ {
+  "arquivo": "teste-publico/compendio-teste-publico-2023.pdf",
+  "url": "https://www.tse.jus.br/eleicoes/arquivos/compendio-do-tps-digital",
+  "data_no_servidor": "Wed, 08 Jul 2026 04:07:48 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 02:03:12 GMT",
+  "bytes": 29026978,
+  "sha256": "68d1877ed3e533abff0e02d0e001c2a8f1668d99950f5326c102681c95d417b2"
+ },
+ {
+  "arquivo": "teste-publico/relatorio-comissao-reguladora-teste-publico-2025.pdf",
+  "url": "https://www.tse.jus.br/eleicoes/arquivos/tse-relatorio-final-da-comissao-reguladora-2026",
+  "data_no_servidor": "Wed, 08 Jul 2026 04:07:50 GMT",
+  "coletado_em": "Sun, 27 Dec 2026 02:02:19 GMT",
+  "bytes": 1532568,
+  "sha256": "77200164de439ec0f20d4fd925ad6a94a7a61dd075fccc024f2af1fcddbe7e19"
  }
 ]
