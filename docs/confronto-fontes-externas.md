@@ -139,9 +139,10 @@ Autoteste sem rede (vetor oficial do manual, BU sintético com 3 QR Codes, alter
 - Prefira coletar todas as seções de um local de votação, o que reduz o viés de seleção.
 - Se você tiver as chaves de 2024, uma cópia ajuda a conferir boletins daquele ano.
 - Próximo passo sugerido: comparar o SHA-256 do certificado impresso no QR Code com o certificado do `-vota.vsc` da mesma seção, já verificado por `scripts/ele2026/analisar_certificados.py`.
-- Também é possível comparar, caractere a caractere, o QR Code lido no papel com o que está na imagem publicada (`-imgbu.dat`) da mesma seção. Isso ainda não foi feito.
+- **Papel e imagem oficial são idênticos nas duas seções que temos em papel (27/12/2026, 1º turno).** O QR Code lido no papel foi comparado, caractere a caractere, com o que está na imagem publicada (`-imgbu.dat`): SP 72133/0312/0209 (5.149 caracteres) e MG 46752/0140/0089 (4.980). Na imagem, o QR Code está gravado como desenho, e não em texto. O comando para qualquer pessoa repetir a comparação está em desenvolvimento na [issue #54](https://github.com/alissonlinneker/DataUrnas-BR/issues/54). Duas seções não são amostra do país: mais boletins de papel são bem-vindos.
 
 ## Arquivos
 
 - `scripts/externo/confrontar_bu_externo.py`: leitura, verificação de hash e assinatura, download da Totalização Paralela e confronto com os parquets do projeto.
 - `scripts/externo/fixtures/qr_sp_72133_0312_0209.txt` e `scripts/externo/fixtures/qr_mg_46752_0140_0089.txt`: textos dos QR Codes de dois BUs reais de 2026, usados no autoteste.
+- `scripts/externo/fixtures/imgbu_sp_72133_0312_0209.bin` e `scripts/externo/fixtures/imgbu_mg_46752_0140_0089.bin`: imagens oficiais dos mesmos dois BUs, sem nenhuma alteração. São os arquivos `o03220sp7213303120209-imgbu.dat` e `o03220mg4675201400089-imgbu.dat` dos pacotes do 1º turno publicados pelo TSE, com a extensão trocada porque o repositório ignora `*.dat`.

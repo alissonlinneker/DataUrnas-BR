@@ -8,6 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- QR Code do papel igual ao da imagem oficial do boletim, caractere a caractere, nas duas seções que o projeto tem em papel (1º turno de 2026). As duas imagens oficiais entram como arquivos de teste, para o comando da issue #54.
 - Falha 3, dado novo: o Parecer CTTI nº 388, que aprovou a norma com a exceção para o certificado vencido, foi criado entre 27/08 e 03/09/2026, de 40 a 47 dias depois do vencimento. A data vem da ordem dos números no sistema de processos do TSE. Antes dele, a autoridade vencida já tinha emitido ao menos 18 dos 54 certificados tardios.
 - `docs/fontes-oficiais/numeracao-sei/`: seis atos do TSE que sustentam essa datação.
 - Falha 15, dado novo: nas 212 seções em que o programa de votação falhou ao abrir, o erro da mídia tem sempre o código 19. O simulador publicado pelo TSE tem a mesma função e mostra que o número é a resposta do INIT, outro programa da urna. O significado do 19 segue sem confirmação e entrou no pedido de informação.
