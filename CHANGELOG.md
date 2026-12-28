@@ -15,6 +15,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Corrigido
 
+- Base de 2022: as 18 seções de Fernando de Noronha passam a usar UTC-2; saem 18 ocorrências A04 falsas (total de 499.294 para 499.276) e os agregados do painel foram regerados.
 - Teste público de 2025: o plano sobre geração e uso de chaves não foi executado porque a investigadora desistiu, depois de concluir que não era possível extrair as chaves. O motivo está no compêndio do TSE (p. 471); o texto antigo dizia só que a tabela não o informava.
 
 ## [0.4.0] - 2026-12-27

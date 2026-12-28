@@ -135,6 +135,7 @@ A base de 2022 em `data/parquet` foi compilada antes de o leitor abrir o log ani
   - **A01, de 30.572 para 0:** todas eram explicadas pelo voto em trânsito.
   - **A05, de 691 para 0:** todas eram erro de fuso do projeto em 11 municípios do oeste do Amazonas (UTC-5). Com o fuso certo, A04 passou de 8.204 para 8.220 e M02, de 141 para 144.
   - **M06, de 3.221 para 22.638:** no BU de 2022, `CompBiometrico` já inclui os liberados à mão, que estavam sendo contados duas vezes no denominador. A coluna `pct_biometria` tinha o mesmo erro (a média por seção cai de 90,8% para 89,4%).
+- **Fernando de Noronha, corrigido em 28/12/2026:** as 18 seções (9 em cada turno) passam a usar UTC-2. Saem 18 A04 que só existiam pelo fuso errado: A04 vai de 8.220 para 8.202, o total de 499.294 para 499.276 e as seções com alguma ocorrência de 305.580 para 305.573. Os horários gravados não mudam.
 - **O que não muda:** votos, comparecimento e totais, que vêm do BU. A base de 2026 já foi feita com o leitor que abre o log aninhado.
 
 A amostra mostra a causa, mas não dá uma estimativa nacional: foi escolhida por UF e tipo de urna, não por sorteio proporcional.
@@ -162,7 +163,7 @@ A amostra mostra a causa, mas não dá uma estimativa nacional: foi escolhida po
 | AM, MT, MS, RO, RR | UTC-4 | -1 h |
 | Demais | UTC-3 | 0 |
 
-O fuso é resolvido por município quando há exceção conhecida (`analyzer/timezones.py`): os 11 municípios do oeste do Amazonas (Amaturá, Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna, Itamarati, Jutaí, São Paulo de Olivença e Tabatinga) seguem UTC-5, e Fernando de Noronha (PE) segue UTC-2. A base de 2022 distribuída já usa o fuso certo no oeste do Amazonas (984 seções, corrigidas em 22/12/2026). As seções de Fernando de Noronha seguem no horário de Brasília até uma recompilação a partir dos dados brutos.
+O fuso é resolvido por município quando há exceção conhecida (`analyzer/timezones.py`): os 11 municípios do oeste do Amazonas (Amaturá, Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna, Itamarati, Jutaí, São Paulo de Olivença e Tabatinga) seguem UTC-5, e Fernando de Noronha (PE) segue UTC-2. A base de 2022 distribuída já usa o fuso certo no oeste do Amazonas (984 seções, corrigidas em 22/12/2026) e em Fernando de Noronha (18 seções, corrigidas em 28/12/2026).
 
 ## Recontagem do RDV e linha do tempo do log (2026)
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="titulo descricao">
 <title id="titulo">Eleições 2022: cobertura da auditoria</title>
-<desc id="descricao">Infográfico: 941.987 seções (470.986 no 1º turno e 471.001 no 2º), 27 UFs para Presidente, 1º e 2º turnos, sem o exterior; o log de 19.354 seções não pôde ser lido, 72.943.229 registros de votos, modelos de urna UE2009: 93.214, UE2010: 187.954, UE2011: 54.422, UE2013: 49.658, UE2015: 171.408, UE2020: 385.331. 499.294 ocorrências: Crítica 0, Alta 38.984, Média 134.479, Informativa 325.831.</desc>
+<desc id="descricao">Infográfico: 941.987 seções (470.986 no 1º turno e 471.001 no 2º), 27 UFs para Presidente, 1º e 2º turnos, sem o exterior; o log de 19.354 seções não pôde ser lido, 72.943.229 registros de votos, modelos de urna UE2009: 93.214, UE2010: 187.954, UE2011: 54.422, UE2013: 49.658, UE2015: 171.408, UE2020: 385.331. 499.276 ocorrências: Crítica 0, Alta 38.966, Média 134.479, Informativa 325.831.</desc>
 <rect x="1" y="1" width="998" height="558" rx="18" fill="#FFFFFF" stroke="#CBD8E3" stroke-width="1.5"/>
 <g font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
 <rect x="32.0" y="30.0" width="6.0" height="30.0" rx="3" fill="#E69F00"/>
@@ -23,7 +23,7 @@
 <text x="522.0" y="194.0" font-size="12" font-weight="400" fill="#4F6B80" text-anchor="start">por seção, cargo e candidato</text>
 <rect x="737.0" y="100.0" width="222.0" height="112.0" rx="12" fill="#F2F6F9"/>
 <rect x="737.0" y="100.0" width="5.0" height="112.0" rx="2.5" fill="#E69F00"/>
-<text x="757.0" y="146.0" font-size="30" font-weight="800" fill="#0B3A5B" text-anchor="start">499.294</text>
+<text x="757.0" y="146.0" font-size="30" font-weight="800" fill="#0B3A5B" text-anchor="start">499.276</text>
 <text x="757.0" y="172.0" font-size="15" font-weight="700" fill="#0B3A5B" text-anchor="start">ocorrências</text>
 <text x="757.0" y="194.0" font-size="12" font-weight="400" fill="#4F6B80" text-anchor="start">indicadores para investigação</text>
 <text x="32.0" y="252.0" font-size="15" font-weight="700" fill="#0B3A5B" text-anchor="start">Seções por turno</text>
@@ -55,9 +55,9 @@
 <rect x="32.0" y="484.0" width="222.0" height="10.0" rx="5" fill="#F2F6F9"/>
 <rect x="32.0" y="484.0" width="0.0" height="10.0" rx="5" fill="#D55E00"/>
 <text x="267.0" y="474.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">Alta</text>
-<text x="489.0" y="474.0" font-size="13" font-weight="400" fill="#4F6B80" text-anchor="end">38.984 (7,8%)</text>
+<text x="489.0" y="474.0" font-size="13" font-weight="400" fill="#4F6B80" text-anchor="end">38.966 (7,8%)</text>
 <rect x="267.0" y="484.0" width="222.0" height="10.0" rx="5" fill="#F2F6F9"/>
-<rect x="267.0" y="484.0" width="26.6" height="10.0" rx="5" fill="#E69F00"/>
+<rect x="267.0" y="484.0" width="26.5" height="10.0" rx="5" fill="#E69F00"/>
 <text x="502.0" y="474.0" font-size="13.5" font-weight="700" fill="#0B3A5B" text-anchor="start">Média</text>
 <text x="724.0" y="474.0" font-size="13" font-weight="400" fill="#4F6B80" text-anchor="end">134.479 (26,9%)</text>
 <rect x="502.0" y="484.0" width="222.0" height="10.0" rx="5" fill="#F2F6F9"/>
