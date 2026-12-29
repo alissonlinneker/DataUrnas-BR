@@ -171,7 +171,7 @@ def load_2022(data: Path) -> pd.DataFrame:
     p.columns = ["v13", "v22"]
     s = s.merge(p, left_on="id", right_index=True)
     local = pd.to_datetime(s.hora_encerramento, format="%d/%m/%Y %H:%M:%S", errors="coerce")
-    # The stored fuso_offset is the one of the state; western AM and Fernando de Noronha differ.
+    # Resolved by city: a database older than 28/12/2026 stores the state offset of western AM or Fernando de Noronha.
     fuso = {k: get_tz_offset(*k) for k in set(zip(s.uf, s.municipio, strict=True))}
     s["enc"] = local - pd.to_timedelta([fuso[k] for k in zip(s.uf, s.municipio, strict=True)], unit="h")
     s = s[s.enc.notna() & (s.enc.dt.date == pd.Timestamp("2022-10-30").date())]

@@ -440,7 +440,7 @@ A única fonte pública e independente de boletins de 2026 encontrada é a Total
 ## Eleições 2022: cobertura da auditoria
 
 <p align="center">
-  <img src="docs/assets/2022-cobertura.svg" alt="Infográfico da cobertura de 2022: 941.987 seções auditadas nos dois turnos, 27 UFs, sem o exterior; 72.943.229 registros de votos e 499.294 ocorrências (38.984 de severidade alta, 134.479 média e 325.831 informativa); urnas dos modelos UE2009 a UE2020, com o UE2020 em 40,9% das seções" width="100%">
+  <img src="docs/assets/2022-cobertura.svg" alt="Infográfico da cobertura de 2022: 941.987 seções auditadas nos dois turnos, 27 UFs, sem o exterior; 72.943.229 registros de votos e 499.276 ocorrências (38.966 de severidade alta, 134.479 média e 325.831 informativa); urnas dos modelos UE2009 a UE2020, com o UE2020 em 40,9% das seções" width="100%">
 </p>
 
 | Métrica | Valor |
@@ -450,7 +450,7 @@ A única fonte pública e independente de boletins de 2026 encontrada é a Total
 | 2º turno (30/10/2022) | 471.001 seções |
 | Linhas de votos por seção, cargo e candidato | 72.943.229 |
 | Totais por cargo e seção | 3.074.096 |
-| Ocorrências registradas | 499.294 ([corrigido em 22/12/2026](docs/metodologia.md#limitação-da-base-de-2022-distribuída)) |
+| Ocorrências registradas | 499.276 ([corrigido em 22 e 28/12/2026](docs/metodologia.md#limitação-da-base-de-2022-distribuída)) |
 | UFs | 27 |
 | Modelos de urna | UE2009, UE2010, UE2011, UE2013, UE2015, UE2020 |
 | Versão do software de votação | 8.26.0.0 (Onça-pintada) em 941.986 seções; uma seção sem versão registrada |
@@ -564,7 +564,7 @@ Os horários do log são locais, e a votação segue o horário de Brasília (8h
 | Oeste do Amazonas: Amaturá, Atalaia do Norte, Benjamin Constant, Eirunepé, Envira, Guajará, Ipixuna, Itamarati, Jutaí, São Paulo de Olivença e Tabatinga | UTC-5 | -2 h |
 | Fernando de Noronha (PE) | UTC-2 | +1 h |
 
-As exceções municipais ficam em `src/dataurnas/analyzer/timezones.py` e são resolvidas pelo código TSE do município, com a UF como alternativa. A base de 2022 distribuída já usa o fuso certo no oeste do Amazonas (984 seções, corrigidas em 22/12/2026). As seções de Fernando de Noronha seguem no horário de Brasília até uma recompilação a partir dos dados brutos.
+As exceções municipais ficam em `src/dataurnas/analyzer/timezones.py` e são resolvidas pelo código TSE do município, com a UF como alternativa. A base de 2022 distribuída já usa o fuso certo no oeste do Amazonas (984 seções, corrigidas em 22/12/2026) e em Fernando de Noronha (18 seções, corrigidas em 28/12/2026).
 
 ---
 
@@ -682,7 +682,7 @@ As demais páginas cobrem a auditoria de 2022:
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="docs/assets/telas/2022-veredicto.png" alt="Página Veredicto final da auditoria de 2022, com indicadores gerais (941.987 seções, 305.580 com ocorrências) e a cobertura dos dados do 1º turno" width="100%"></td>
+    <td width="50%" valign="top"><img src="docs/assets/telas/2022-veredicto.png" alt="Página Veredicto final da auditoria de 2022, com indicadores gerais (941.987 seções, 305.573 com ocorrências) e a cobertura dos dados do 1º turno" width="100%"></td>
     <td width="50%" valign="top"><img src="docs/assets/telas/2022-benford.png" alt="Página Lei de Benford da auditoria de 2022, com a distribuição observada e a esperada do primeiro dígito dos votos por candidato" width="100%"></td>
   </tr>
   <tr>
@@ -968,7 +968,7 @@ DataUrnas-BR/
 - A base de 2022 foi compilada sem conferência de hashes, feita depois à parte (nenhum divergente). O resultado dessa conferência já vem registrado na base e entra no índice de confiança; um banco gerado antes de 15/10/2026 precisa ser refeito com `make build-db`. Em 2022 a cadeia de certificados foi validada numa amostra de 5% e o RDV não é recontado.
 - Testes que comparam grupos de urnas (modelo, troca, região, 2022) não detectam uma alteração aplicada igualmente a todas as urnas; a proteção contra ela é o Teste de Integridade: o TSE mantém [página com relatórios dos dois turnos](https://www.tse.jus.br/eleicoes/eleicoes-2026-content/testes-de-integridade-relatorios-referentes-aos-1o-e-2o-turnos), [lidos por este projeto em 19/12/2026](docs/teste-integridade-tcu-2026.md): ao menos 82 urnas com divergência no 1º turno e 38 no 2º, quase todas atribuídas a erro de digitação, e 4 sem explicação concluída.
 - Em 2026 o RDV é decodificado e recontado em todas as seções dos dois turnos; nas seções apuradas no Sistema de Apuração o RDV é gerado pelo próprio sistema, e a conferência com o BU não é independente. Em 2022 o RDV ainda não é recontado. A imagem do BU foi lida e comparada com o BU em todas as seções.
-- Os códigos E01, E02 e E03 foram introduzidos na versão 0.2.0; os Parquet de 2022 distribuídos foram compilados antes deles e só passam a refleti-los após uma recompilação a partir dos dados brutos. O mesmo vale para o fuso de Fernando de Noronha.
+- Os códigos E01, E02 e E03 foram introduzidos na versão 0.2.0; os Parquet de 2022 distribuídos foram compilados antes deles e só passam a refleti-los após uma recompilação a partir dos dados brutos.
 
 ---
 
