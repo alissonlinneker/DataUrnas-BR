@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -120,3 +121,74 @@ def test_compara_qr_papel_com_imgbu_caractere_a_caractere(tmp_path):
         texto_papel[:pos] + "XPTO:" + texto_papel[pos + 5:], encoding="ascii")
     code2 = M.main(["--qr", str(papel_alterado), "--imgbu", str(imgbu)])
     assert code2 == 1
+
+
+@pytest.mark.parametrize("imgbu_nome,papel_nome,tamanho", [
+    ("imgbu_sp_72133_0312_0209.bin", "qr_sp_72133_0312_0209.txt", 5149),
+    ("imgbu_mg_46752_0140_0089.bin", "qr_mg_46752_0140_0089.txt", 4980),
+])
+def test_qr_bitmap_de_imgbu_real_confere_com_o_papel(capsys, imgbu_nome, papel_nome, tamanho):
+    pytest.importorskip("zxingcpp")
+    imgbu, papel = FIXTURES / imgbu_nome, FIXTURES / papel_nome
+    code = M.main(["--qr", str(papel), "--imgbu", str(imgbu)])
+    saida = capsys.readouterr().out
+    assert code == 0
+    assert f"IGUAL    {papel_nome} x {imgbu_nome}  ({tamanho} caracteres)" in saida
+    assert len(M.separar_blocos(M.texto_qr_de_imgbu(imgbu))) == 5
+
+
+def test_papel_de_sp_contra_imgbu_de_mg_avisar_que_nao_e_a_mesma_secao(capsys):
+    pytest.importorskip("zxingcpp")
+    code = M.main([
+        "--qr", str(FIXTURES / "qr_sp_72133_0312_0209.txt"),
+        "--imgbu", str(FIXTURES / "imgbu_mg_46752_0140_0089.bin"),
+    ])
+    saida = capsys.readouterr().out
+    assert code == 1
+    assert "não é a mesma seção" in saida
+    assert "MUNI: papel=72133 imgbu=46752" in saida
+
+
+def test_ordem_dos_blocos_do_papel_nao_gera_falso_difere(tmp_path, capsys):
+    pytest.importorskip("zxingcpp")
+    imgbu = FIXTURES / "imgbu_sp_72133_0312_0209.bin"
+    papel = FIXTURES / "qr_sp_72133_0312_0209.txt"
+    embaralhado = tmp_path / "ordem_troca.txt"
+    blocos = M.separar_blocos(papel.read_text(encoding="ascii"))
+    embaralhado.write_text("\n".join(reversed(blocos)), encoding="ascii")
+    code = M.main(["--qr", str(embaralhado), "--imgbu", str(imgbu)])
+    assert code == 0
+    assert "IGUAL" in capsys.readouterr().out
+    assert M.comparar_qr_imgbu(embaralhado.read_text(encoding="ascii"),
+                               M.texto_qr_de_imgbu(imgbu))["iguais"] is True
+
+
+@pytest.mark.parametrize("campo", ["PLEI", "MUNI", "ZONA", "SECA", "TURN"])
+def test_campos_de_secao_e_turno_divergentes_sao_avistados(campo):
+    papel = GOOD.read_text(encoding="ascii")
+    valor = re.search(rf"\b{campo}:(\d+)\b", papel).group(1)
+    alterado = papel.replace(f"{campo}:{valor}", f"{campo}:{int(valor) + 1}", 1)
+    resultado = M.comparar_qr_imgbu(alterado, papel)
+    assert resultado["iguais"] is False
+    assert campo in resultado["secao_divergente"]
+    assert resultado["secao_divergente"][campo] == (str(int(valor) + 1), valor)
+
+
+def test_imgbu_com_dir_avisa_que_dir_e_ignorado(tmp_path, capsys):
+    papel = GOOD.read_text(encoding="ascii")
+    imgbu = tmp_path / "o00407-7213303120209.imgbu.dat"
+    imgbu.write_text("CABECALHO IMPRESSO\nBU DIGITAL\n" + papel, encoding="latin-1")
+    diretorio = tmp_path / "outros_qrs"
+    diretorio.mkdir()
+    (diretorio / "outro.txt").write_text("lixo", encoding="ascii")
+    code = M.main(["--qr", str(GOOD), "--imgbu", str(imgbu), "--dir", str(diretorio)])
+    captura = capsys.readouterr()
+    assert code == 0
+    assert "--imgbu ignora --dir" in captura.err
+    assert "IGUAL" in captura.out
+
+
+def test_sem_zxingcpp_mensagem_clara_para_bitmap(monkeypatch):
+    monkeypatch.setitem(sys.modules, "zxingcpp", None)
+    with pytest.raises(ValueError, match="zxing-cpp"):
+        M.texto_qr_de_imgbu(FIXTURES / "imgbu_sp_72133_0312_0209.bin")

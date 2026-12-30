@@ -27,6 +27,11 @@ Uso típico (na raiz do repositório, com o ambiente do projeto):
     # QR Codes que você mesmo leu (um por linha, em qualquer ordem)
     .venv/bin/python -I scripts/externo/confrontar_bu_externo.py --qr minha_secao.txt
 
+    # comparar o QR do papel com os QR Codes em bitmap de um -imgbu.dat oficial
+    # (requer a dependência opcional zxing-cpp: pip install 'dataurnas-br[qr]')
+    .venv/bin/python -I scripts/externo/confrontar_bu_externo.py \\
+        --qr minha_secao.txt --imgbu o03220sp7213303120209-imgbu.dat
+
     # baixa os BUs públicos da Totalização Paralela para um diretório novo
     .venv/bin/python -I scripts/externo/confrontar_bu_externo.py \\
         --baixar-cmind /caminho/novo/diretorio --saida-csv confronto.csv
@@ -49,6 +54,7 @@ import csv
 import hashlib
 import json
 import re
+import struct
 import sys
 import time
 import urllib.parse
@@ -64,6 +70,9 @@ if str(RAIZ / "src") not in sys.path:
 PARQUET_SECOES = RAIZ / "data/parquet/2026/secoes_2026.parquet"
 PARQUET_VOTOS = RAIZ / "data/parquet/2026/votos_presidente_2026.parquet"
 DIR_AC = RAIZ / "data/certificados/ac"
+FIXTURES = RAIZ / "scripts/externo/fixtures"
+# Campos do cabeçalho que identificam a seção e o turno do BU.
+CAMPOS_SECAO = ("PLEI", "MUNI", "ZONA", "SECA", "TURN")
 
 CMIND_API = "https://totalizacaoparalela.com.br/api/public-bu"
 USER_AGENT = "dataurnas-confronto-bu/1.0 (auditoria independente; pesquisa)"
@@ -587,31 +596,107 @@ def ler_entrada(p: Path) -> list[tuple[str, str]]:
         return saida
     return [(p.name, bruto)]
 
-def _conteudo_imgbu(raw: bytes) -> bytes:
-    """Conteúdo do -imgbu.dat: envelope ASN.1 (quando decodificável) ou bytes brutos."""
-    try:
-        from dataurnas.parsers.imgbu import conteudo_imgbu
+def _bitmaps_qr_imgbu(conteudo: bytes) -> list:
+    """Desenhos (bitmaps) dos QR Codes gravados em um -imgbu.dat oficial.
 
-        return conteudo_imgbu(raw)
-    except Exception:
-        return raw
+    Depois de "BU DIGITAL", cada QR Code começa com ``\\n\\x0b``, seguido de
+    ``n`` (uint32), ``w`` (uint32, largura em módulos), ``escala`` (1 byte) e
+    ``n`` bytes com 1 bit por módulo, do menos significativo para o mais.
+    """
+    import numpy as np
+
+    inicio = conteudo.find(b"BU DIGITAL")
+    if inicio < 0:
+        return []
+    parte = conteudo[inicio:]
+    mapas = []
+    i = parte.find(b"\n\x0b")
+    while i >= 0:
+        j = i + 1  # posição do \x0b
+        if j + 10 <= len(parte):
+            n, w, _escala = struct.unpack("<IIB", parte[j + 1:j + 10])
+            fim = j + 10 + n
+            if w > 0 and n == (w * w + 7) // 8 and fim <= len(parte):
+                bits = np.unpackbits(
+                    np.frombuffer(parte[j + 10:fim], np.uint8), bitorder="little")
+                mapas.append(bits[:w * w].reshape(w, w))
+                i = parte.find(b"\n\x0b", fim)
+                continue
+        i = parte.find(b"\n\x0b", i + 1)
+    return mapas
+
+
+def _ler_bitmaps_qr(conteudo: bytes, nome: str) -> list[str]:
+    """Decodifica os bitmaps dos QR Codes com zxing-cpp (dependência opcional)."""
+    mapas = _bitmaps_qr_imgbu(conteudo)
+    if not mapas:
+        return []
+    try:
+        import zxingcpp
+    except ImportError as e:
+        raise ValueError(
+            f"{nome}: os QR Codes estão gravados como bitmap; instale a dependência "
+            "opcional `zxing-cpp` (pip install 'dataurnas-br[qr]') para decodificá-los") from e
+    import numpy as np
+
+    margem, escala = 4, 4
+    textos = []
+    for modulos in mapas:
+        w = modulos.shape[0]
+        img = np.full((w + 2 * margem, w + 2 * margem), 255, dtype=np.uint8)
+        img[margem:margem + w, margem:margem + w] = np.where(modulos == 1, 0, 255).astype(np.uint8)
+        img = np.repeat(np.repeat(img, escala, axis=0), escala, axis=1)
+        lidos = zxingcpp.read_barcodes(img)
+        if not lidos:
+            raise ValueError(f"{nome}: não foi possível ler um QR Code gravado como bitmap")
+        textos.append(lidos[0].text)
+    return textos
 
 
 def texto_qr_de_imgbu(caminho: Path) -> str:
-    """Texto dos QR Codes (QRBU/QRCE) contido em um -imgbu.dat."""
-    conteudo = _conteudo_imgbu(caminho.read_bytes()).decode("latin-1", errors="replace")
-    blocos = separar_blocos(conteudo)
+    """Texto dos QR Codes (QRBU/QRCE) contido em um -imgbu.dat.
+
+    Nos arquivos oficiais do TSE os QR Codes são desenhos em bitmap; arquivos
+    sintéticos de teste podem trazer o texto dos blocos diretamente no conteúdo.
+    """
+    from dataurnas.parsers.imgbu import conteudo_imgbu
+
+    conteudo = conteudo_imgbu(caminho.read_bytes())
+    textos = _ler_bitmaps_qr(conteudo, caminho.name)
+    if textos:
+        return "\n".join(textos)
+    blocos = separar_blocos(conteudo.decode("latin-1", errors="replace"))
     if not blocos:
         raise ValueError(f"nenhum QR Code (QRBU/QRCE) encontrado em {caminho.name}")
     return "\n".join(blocos)
 
 
+def _ordenar_blocos(blocos: list[str]) -> list[str]:
+    """Ordena QRBU 1..n e depois QRCE 1..n (o papel aceita os QRs em qualquer ordem)."""
+    def chave(bloco: str):
+        m = re.match(r"(QRBU|QRCE):(\d+):(\d+)\b", bloco)
+        if not m:
+            return (2, 0, 0, bloco)
+        return (0 if m.group(1) == "QRBU" else 1, int(m.group(2)), int(m.group(3)), "")
+    return sorted(blocos, key=chave)
+
+
+def _campos_secao(texto: str) -> dict[str, str]:
+    """Valores de PLEI/MUNI/ZONA/SECA/TURN presentes nos blocos do QR."""
+    campos = {}
+    for bloco in separar_blocos(texto):
+        for tok in bloco.split(" "):
+            k, sep, v = tok.partition(":")
+            if sep and k in CAMPOS_SECAO and k not in campos:
+                campos[k] = v
+    return campos
+
+
 def comparar_qr_imgbu(texto_papel: str, texto_imgbu: str) -> dict:
     """Compara o texto dos QR Codes caractere a caractere.
 
-    O texto de cada lado é normalizado para a mesma forma (blocos QRBU/QRCE
-    separados por quebra de linha), como no QR Code lido no papel e como no
-    conteúdo do -imgbu.dat publicado pelo TSE.
+    Os blocos de cada lado são ordenados (QRBU 1..n, QRCE 1..n) e normalizados
+    antes da comparação; divergências de seção/turno são sinalizadas à parte.
     """
     blocos_papel = separar_blocos(texto_papel)
     blocos_img = separar_blocos(texto_imgbu)
@@ -619,13 +704,19 @@ def comparar_qr_imgbu(texto_papel: str, texto_imgbu: str) -> dict:
         raise ValueError("nenhum QR Code (QRBU/QRCE) encontrado no arquivo do papel")
     if not blocos_img:
         raise ValueError("nenhum QR Code (QRBU/QRCE) encontrado no -imgbu.dat")
-    papel = "\n".join(blocos_papel)
-    img = "\n".join(blocos_img)
+    papel = "\n".join(_ordenar_blocos(blocos_papel))
+    img = "\n".join(_ordenar_blocos(blocos_img))
+    cab_papel, cab_img = _campos_secao(papel), _campos_secao(img)
+    secao_divergente = {
+        k: (cab_papel.get(k), cab_img.get(k))
+        for k in CAMPOS_SECAO if cab_papel.get(k) != cab_img.get(k)
+    }
     resultado = {
-        "iguais": papel == img,
+        "iguais": papel == img and not secao_divergente,
         "tamanho_papel": len(papel),
         "tamanho_imgbu": len(img),
         "primeira_diferenca": None,
+        "secao_divergente": secao_divergente,
     }
     if papel != img:
         limite = min(len(papel), len(img))
@@ -775,7 +866,7 @@ def autoteste() -> int:
     checa("sintético: chave errada reprovada", b5.assinatura_ok is False)
 
     # 3. BU real de 2026 (formato VRQR 6.0, Ed521), se a fixture existir.
-    fx = Path(__file__).resolve().parent / "fixtures" / "qr_sp_72133_0312_0209.txt"
+    fx = FIXTURES / "qr_sp_72133_0312_0209.txt"
     if fx.exists():
         b6 = montar_boletim(fx.read_text(encoding="ascii"), fx.name)
         verificar_assinatura(b6, {}, DIR_AC if DIR_AC.is_dir() else None)
@@ -795,7 +886,7 @@ def autoteste() -> int:
             adult = texto6[:ini] + novo + texto6[ini + len(alvo.group(0)):]
         b7 = montar_boletim(adult, "real-adulterado")
         checa("BU real 2026 com 1 voto alterado: hash acusa", b7.hash_ok is False)
-    fx2 = Path(__file__).resolve().parent / "fixtures" / "qr_mg_46752_0140_0089.txt"
+    fx2 = FIXTURES / "qr_mg_46752_0140_0089.txt"
     if fx2.exists():
         b8 = montar_boletim(fx2.read_text(encoding="ascii"), fx2.name)
         verificar_assinatura(b8, {}, DIR_AC if DIR_AC.is_dir() else None)
@@ -819,6 +910,38 @@ def autoteste() -> int:
     imgbu_curto = "CABECALHO DO BU\nBU DIGITAL\n" + "\n".join(blocos[:2])
     rimg3 = comparar_qr_imgbu(texto_papel, imgbu_curto)
     checa("papel x imgbu: QR faltando no imgbu é detectado", rimg3["iguais"] is False)
+    rimg4 = comparar_qr_imgbu(
+        "\n".join(reversed(_ordenar_blocos(separar_blocos(texto_papel)))), imgbu_texto)
+    checa("papel x imgbu: ordem dos QR Codes não gera falso DIFERE", rimg4["iguais"] is True)
+
+    # 5. QR Codes em bitmap dos -imgbu.dat oficiais (zxing-cpp é opcional).
+    pares = [
+        ("imgbu_sp_72133_0312_0209.bin", "qr_sp_72133_0312_0209.txt", 5149),
+        ("imgbu_mg_46752_0140_0089.bin", "qr_mg_46752_0140_0089.txt", 4980),
+    ]
+    textos_imgbu = {}
+    for img_nome, papel_nome, esperado in pares:
+        img_f, papel_f = FIXTURES / img_nome, FIXTURES / papel_nome
+        if not (img_f.exists() and papel_f.exists()):
+            continue
+        try:
+            texto_img = texto_qr_de_imgbu(img_f)
+        except ValueError as e:
+            if "zxing-cpp" in str(e):
+                print(f"AVISO: {e} (teste de bitmap pulado)")
+                continue
+            checa(f"{img_nome}: decodificação dos QR Codes", False)
+            continue
+        textos_imgbu[img_nome] = texto_img
+        r = comparar_qr_imgbu(papel_f.read_text(encoding="ascii"), texto_img)
+        checa(f"{img_nome} x {papel_nome}: IGUAL ({esperado} caracteres)",
+              r["iguais"] is True
+              and r["tamanho_papel"] == esperado and r["tamanho_imgbu"] == esperado)
+    if "imgbu_sp_72133_0312_0209.bin" in textos_imgbu and fx2.exists():
+        r = comparar_qr_imgbu(
+            fx2.read_text(encoding="ascii"), textos_imgbu["imgbu_sp_72133_0312_0209.bin"])
+        checa("papel MG x imgbu SP: não é a mesma seção",
+              r["iguais"] is False and bool(r["secao_divergente"]))
 
     print(f"\n{'autoteste aprovado' if not falhas else f'{falhas} falha(s)'}")
     return 0 if not falhas else 1
@@ -832,7 +955,8 @@ def main(argv=None) -> int:
     ap.add_argument("--qr", action="append", type=Path, default=[],
                     help="arquivo .txt com os QR Codes de um BU, ou .json com qr_raw")
     ap.add_argument("--imgbu", type=Path,
-                    help="arquivo -imgbu.dat da mesma seção; compara o texto dos QR Codes com o do papel (--qr), caractere a caractere")
+                    help="arquivo -imgbu.dat da mesma seção; decodifica os QR Codes em bitmap "
+                         "(dependência opcional zxing-cpp) e compara com o papel (--qr), caractere a caractere")
     ap.add_argument("--dir", type=Path, help="diretório com vários .txt/.json")
     ap.add_argument("--baixar-cmind", type=Path, metavar="DIR",
                     help="baixa os BUs públicos da Totalização Paralela (CMInd) para DIR")
@@ -857,6 +981,9 @@ def main(argv=None) -> int:
     if a.autoteste:
         return autoteste()
 
+    if a.imgbu and a.dir:
+        print("AVISO: --imgbu ignora --dir; informe os arquivos do papel com --qr", file=sys.stderr)
+
     if a.imgbu:
         if not a.qr:
             ap.error("--imgbu requer --qr com o arquivo do papel")
@@ -880,6 +1007,11 @@ def main(argv=None) -> int:
                     print(f"ERRO {origem}: {e}", file=sys.stderr)
                     ok = False
                     continue
+                if r["secao_divergente"]:
+                    campos = ", ".join(
+                        f"{k}: papel={p or '?'} imgbu={i or '?'}"
+                        for k, (p, i) in r["secao_divergente"].items())
+                    print(f"ATENÇÃO  {origem} x {a.imgbu.name}: não é a mesma seção/turno ({campos})")
                 if r["iguais"]:
                     print(f"IGUAL    {origem} x {a.imgbu.name}  ({r['tamanho_papel']} caracteres)")
                 else:
